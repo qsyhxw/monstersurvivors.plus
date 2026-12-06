@@ -1,0 +1,38 @@
+name: Version sentinel (notify only)
+# SOP 05 §2.9.1 — opens a GitHub Issue + Gmail digest when official store version/date changes.
+# Never edits site files.
+on:
+  schedule:
+    - cron: '17 2 * * *'   # daily at 02:17 UTC (10:17 Asia/Shanghai), off the hour
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the issue and email that would be sent, without opening or sending
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: site-watch-sentinel
+  cancel-in-progress: false
+jobs:
+  sentinel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check sources and open issues on change
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PATCH_ALERT_EMAIL: ${{ secrets.PATCH_ALERT_EMAIL }}
+        run: >
+          python scripts/site_watch.py sentinel --config config/sentinel.json
+          ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}

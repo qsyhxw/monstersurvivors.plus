@@ -1,0 +1,41 @@
+{
+  "site": "monstersurvivors.plus",
+  "label": "auto-sentinel",
+  "sources": [
+    {
+      "id": "ios-appstore",
+      "name": "iOS App Store 官方版本 (VOODOO)",
+      "type": "json",
+      "url": "https://itunes.apple.com/lookup?id=6463493974",
+      "fields": [
+        "results.0.version",
+        "results.0.currentVersionReleaseDate",
+        "results.0.releaseNotes"
+      ],
+      "note": "官方 iTunes Lookup 接口（bundleId: games.rivvy.monstersurvivors）。版本号或发布时间变更后，核对更新说明并同步受影响页面。",
+      "affected": [
+        "/versions/",
+        "/ios/",
+        "/guides/best-weapons",
+        "/tier-list/",
+        "/jp/guides/saikyou/"
+      ]
+    },
+    {
+      "id": "google-play",
+      "name": "Google Play 官方更新日期 (VOODOO)",
+      "type": "page_hash",
+      "url": "https://play.google.com/store/apps/details?id=games.rivvy.monstersurvivors&hl=en&gl=US",
+      "extract": "Updated on</div><div[^>]*>([^<]+)</div>",
+      "min_chars": 6,
+      "note": "Google Play 仅公开更新日期（Updated on），通常不含逐条武器/英雄平衡细项；收到提醒后请人工核对商店页与游戏内实际变化。",
+      "affected": [
+        "/versions/",
+        "/download/",
+        "/guides/",
+        "/guides/best-weapons",
+        "/jp/guides/saikyou/"
+      ]
+    }
+  ]
+}
