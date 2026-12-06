@@ -55,7 +55,7 @@
         "description": "A Monster Survivors App guide explaining Damage, Attack Speed, Crit, Range, Move Speed, HP, Defense, Pickup Range, Luck and Gold stat priorities.",
         "image": "https://monstersurvivors.plus/images/guides/monster-survivors-app-heroes-builds.jpg",
         "datePublished": "2026-06-29",
-        "dateModified": "2026-06-29",
+        "dateModified": "2026-12-06",
         "author": {"@type": "Organization", "name": "Monster Survivors Plus"},
         "publisher": {"@type": "Organization", "name": "Monster Survivors Plus", "logo": {"@type": "ImageObject", "url": "https://monstersurvivors.plus/images/logo.png"}},
         "mainEntityOfPage": {"@type": "WebPage", "@id": "https://monstersurvivors.plus/guides/stats/"}
@@ -85,7 +85,7 @@
     }
     </script>
 </head>
-<body class="antialiased">
+<body class="antialiased" data-format="other">
     <nav class="sticky top-0 z-50 border-b border-gray-800 bg-opacity-95 backdrop-blur-sm" style="background-color:rgba(26,26,46,.95)">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
@@ -103,7 +103,7 @@
         <section class="gradient-bg px-4 pt-12 pb-16">
             <div class="max-w-6xl mx-auto grid lg:grid-cols-[1.08fr_.92fr] gap-10 items-center">
                 <div>
-                    <span class="inline-flex items-center gap-2 text-xs font-bold text-cyan-200 bg-cyan-950 bg-opacity-70 px-3 py-1.5 rounded-full border border-cyan-700 mb-5"><i class="fas fa-chart-simple" aria-hidden="true"></i>APP STATS GUIDE · UPDATED JUNE 29, 2026</span>
+                    <span class="inline-flex items-center gap-2 text-xs font-bold text-cyan-200 bg-cyan-950 bg-opacity-70 px-3 py-1.5 rounded-full border border-cyan-700 mb-5"><i class="fas fa-chart-simple" aria-hidden="true"></i>APP STATS GUIDE · UPDATED DECEMBER 6, 2026</span>
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">Monster Survivors <span class="text-cyan-300">Stats</span> Guide</h1>
                     <p class="text-lg sm:text-xl text-gray-300 leading-relaxed mb-8">Stats are only good when they solve the next failed run. Use this page to choose between Damage, Attack Speed, Crit, Range, Move Speed, defense, Pickup Range, Luck and Gold without wasting upgrades or gear rolls.</p>
                     <div class="flex flex-col sm:flex-row gap-3">
@@ -128,6 +128,39 @@
                 <aside class="bg-yellow-950 bg-opacity-25 border border-yellow-700 rounded-xl p-6 mb-12">
                     <div class="flex items-start gap-4"><i class="fas fa-circle-info text-2xl text-yellow-300 mt-1" aria-hidden="true"></i><div><h2 class="text-xl font-bold text-yellow-100 mb-2">Use Current App Names and Values</h2><p class="text-gray-300 leading-relaxed">The App may rename, rebalance or display stats differently across updates. This guide explains how to judge the stat role. When spending rare resources, confirm the exact value on your current upgrade, gear or reward screen.</p></div></div>
                 </aside>
+
+                <section id="caps-and-mechanics" class="mb-14">
+                    <div class="max-w-3xl mb-7">
+                        <p class="text-cyan-400 font-bold uppercase tracking-widest text-sm mb-3">Hidden caps &amp; skill rules</p>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-4">Stat Caps, Dodge, Life Steal &amp; Scavenger Rules</h2>
+                        <p class="text-gray-300 text-lg">Several combat stats hit hard caps or follow internal cooldowns that the upgrade screen does not spell out. Know these limits so you stop wasting level-up picks.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                        <div class="card panel p-6 border-t-4 border-cyan-500">
+                            <span class="tag mb-3">HARD CAPS</span>
+                            <h3 class="text-lg font-bold mb-2">60% / 200% / 25%</h3>
+                            <p class="text-sm text-gray-300"><strong>Dodge caps at 60%</strong>, <strong>Move Speed caps at 200%</strong>, and <strong>Lifesteal caps at 25%</strong>. Stop stacking those stats once you hit the ceiling.</p>
+                        </div>
+                        <div class="card panel p-6 border-t-4 border-emerald-500">
+                            <span class="tag mb-3">DODGE BONUS</span>
+                            <h3 class="text-lg font-bold mb-2">Dodge Lv 3 Damage</h3>
+                            <p class="text-sm text-gray-300">Reaching Dodge Level 3 adds a passive damage ramp for each consecutive second you avoid taking a hit—making clean kiting a direct DPS boost.</p>
+                        </div>
+                        <div class="card panel p-6 border-t-4 border-red-500">
+                            <span class="tag mb-3">LIFESTEAL RULE</span>
+                            <h3 class="text-lg font-bold mb-2">3-Second Cooldown</h3>
+                            <p class="text-sm text-gray-300">Standard lifesteal items trigger on roughly a 3-second internal cooldown, so burst AoE will not instantly full-heal you. Only <strong>Level 5 Vampire</strong> bypasses this cooldown.</p>
+                        </div>
+                        <div class="card panel p-6 border-t-4 border-amber-500">
+                            <span class="tag mb-3">LEVEL-1 RNG</span>
+                            <h3 class="text-lg font-bold mb-2">Scavenger &amp; Vampire</h3>
+                            <p class="text-sm text-gray-300">If <strong>Scavenger</strong> or <strong>Vampire</strong> does not appear on your first level-up pool, it will not appear for the rest of that run. Restart early if your build depends on Legendary Scavenger scaling.</p>
+                        </div>
+                    </div>
+                    <figure class="panel p-4 text-center">
+                        <img src="/images/guides/monster-survivors-app-weapons.jpg" alt="Monster Survivors App weapon and combat attribute upgrade overview" class="mx-auto max-h-[380px] w-auto max-w-full rounded-xl object-contain" width="444" height="592" loading="lazy">
+                    </figure>
+                </section>
 
                 <section id="priority" class="mb-14">
                     <div class="max-w-3xl mb-7">
