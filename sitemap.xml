@@ -111,7 +111,7 @@
     </url>
     <url>
         <loc>https://monstersurvivors.plus/guides/best-gear-set</loc>
-        <lastmod>2026-09-21</lastmod>
+        <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -159,19 +159,19 @@
     </url>
     <url>
         <loc>https://monstersurvivors.plus/guides/stats/</loc>
-        <lastmod>2026-06-29</lastmod>
+        <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://monstersurvivors.plus/guides/bosses/</loc>
-        <lastmod>2026-06-29</lastmod>
+        <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://monstersurvivors.plus/guides/levels/</loc>
-        <lastmod>2026-08-25</lastmod>
+        <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -267,7 +267,7 @@
     </url>
     <url>
         <loc>https://monstersurvivors.plus/heroes/echo/</loc>
-        <lastmod>2026-04-03</lastmod>
+        <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
@@ -374,6 +374,19 @@
         <lastmod>2026-04-03</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://monstersurvivors.plus/guides/pets/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/guides/crashing-fix/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
     </url>
 
     <!-- Generic Pages (Priority: 0.5) -->

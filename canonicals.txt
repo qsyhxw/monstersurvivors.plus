@@ -65,3 +65,5 @@ https://monstersurvivors.plus/weapons-database/steel-sword/
 https://monstersurvivors.plus/weapons-database/wooden-wand/
 https://monstersurvivors.plus/wiki/
 https://monstersurvivors.plus/zh/guides/gonglue
+https://monstersurvivors.plus/guides/pets/
+https://monstersurvivors.plus/guides/crashing-fix/
