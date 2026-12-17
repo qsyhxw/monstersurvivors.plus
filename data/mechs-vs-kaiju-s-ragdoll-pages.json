@@ -1,0 +1,145 @@
+{
+  "game": "Mechs vs Kaiju's Ragdoll",
+  "slug": "mechs-vs-kaiju-s-ragdoll",
+  "site_base": "https://monstersurvivors.plus",
+  "hub_url": "/mechs-vs-kaiju-s-ragdoll/",
+  "brand_subtitle": "Unofficial Guide & Wiki",
+  "patch": "Christmas Update (Dec 16, 2026)",
+  "updated": "2026-12-17",
+  "contact_email": "contact@monstersurvivors.plus",
+  "official_links": [
+    {
+      "label": "Play on Roblox",
+      "url": "https://www.roblox.com/games/137036044759831/Mechs-vs-Kaijus-Ragdoll"
+    }
+  ],
+  "footer": {
+    "tagline": "Practical guides, developer-listed codes, community mech rankings, and boss strategies for Mechs vs Kaiju's Ragdoll on Roblox.",
+    "disclaimer": "Unofficial fan guide hosted on MonsterSurvivors.plus. Not affiliated with Mechs vs Kaiju Studios, Jadyboy467, EZMON107, or Roblox Corporation.",
+    "version": "Christmas Update (Dec 16, 2026)",
+    "info": [
+      { "label": "About", "url": "/mechs-vs-kaiju-s-ragdoll/about/" },
+      { "label": "Contact", "url": "/mechs-vs-kaiju-s-ragdoll/contact/" },
+      { "label": "Privacy", "url": "/privacy-policy/#mechs-vs-kaiju-s-ragdoll" },
+      { "label": "More games", "url": "/#more-games" }
+    ]
+  },
+  "pages": [
+    {
+      "slug": "",
+      "url": "/mechs-vs-kaiju-s-ragdoll/",
+      "title": "Mechs vs Kaiju's Ragdoll Guide & Wiki (Codes & Tier List)",
+      "short_title": "Hub Home",
+      "section": "Hub",
+      "format": "hub",
+      "nav": false,
+      "footer": false,
+      "plain": false,
+      "updated": "2026-12-17"
+    },
+    {
+      "slug": "codes",
+      "url": "/mechs-vs-kaiju-s-ragdoll/codes/",
+      "title": "Mechs vs Kaiju's Ragdoll Codes (Dec 2026): Active Rewards",
+      "short_title": "Codes",
+      "section": "Codes",
+      "format": "codes",
+      "nav": true,
+      "card_order": 1,
+      "card_desc": "Developer-listed codes, Roblox group unlock steps, and expired code archive.",
+      "thumb": "/assets/mechs-vs-kaiju-s-ragdoll/icons/card-codes.webp",
+      "footer": true,
+      "plain": false,
+      "related": ["tier-list", "beginner-guide", "updates-and-bosses"],
+      "updated": "2026-12-17"
+    },
+    {
+      "slug": "tier-list",
+      "url": "/mechs-vs-kaiju-s-ragdoll/tier-list/",
+      "title": "Mechs vs Kaiju's Ragdoll Tier List: Best Mechs Ranked",
+      "short_title": "Tier List",
+      "section": "Rankings",
+      "format": "tier",
+      "nav": true,
+      "card_order": 2,
+      "card_desc": "Community-reported S-to-C mech rankings covering Red Tsunami, Krampus, Drill, buffed Black Alpha, and top F2P picks.",
+      "thumb": "/assets/mechs-vs-kaiju-s-ragdoll/icons/card-tier.webp",
+      "footer": true,
+      "plain": false,
+      "related": ["codes", "beginner-guide", "updates-and-bosses"],
+      "updated": "2026-12-17"
+    },
+    {
+      "slug": "beginner-guide",
+      "url": "/mechs-vs-kaiju-s-ragdoll/beginner-guide/",
+      "title": "Mechs vs Kaiju's Ragdoll Beginner Guide: Combat & Secrets",
+      "short_title": "Beginner Guide",
+      "section": "Guides",
+      "format": "beginner",
+      "nav": true,
+      "card_order": 3,
+      "card_desc": "First 30 minutes checklist, camera-lean punches, grab throws, mobile controls, and Secret Mech odds.",
+      "thumb": "/assets/mechs-vs-kaiju-s-ragdoll/icons/card-beginner.webp",
+      "footer": true,
+      "plain": false,
+      "related": ["codes", "tier-list", "updates-and-bosses"],
+      "updated": "2026-12-17"
+    },
+    {
+      "slug": "updates-and-bosses",
+      "url": "/mechs-vs-kaiju-s-ragdoll/updates-and-bosses/",
+      "title": "Christmas Event, Drill Update & Ravager Boss Guide",
+      "short_title": "Updates & Bosses",
+      "section": "Updates & Bosses",
+      "format": "location",
+      "nav": true,
+      "card_order": 4,
+      "card_desc": "How to hit 200 kills for Christmas Event, beat Ravager & Abominable Snowman, and farm Rudolph 1.5x Scrap.",
+      "thumb": "/assets/mechs-vs-kaiju-s-ragdoll/icons/card-bosses.webp",
+      "footer": true,
+      "plain": false,
+      "related": ["tier-list", "codes", "beginner-guide"],
+      "updated": "2026-12-17"
+    },
+    {
+      "slug": "about",
+      "url": "/mechs-vs-kaiju-s-ragdoll/about/",
+      "title": "About Our Mechs vs Kaiju's Ragdoll Guide Hub",
+      "short_title": "About",
+      "section": "Info",
+      "format": "other",
+      "nav": false,
+      "footer": false,
+      "plain": true,
+      "updated": "2026-12-17"
+    },
+    {
+      "slug": "contact",
+      "url": "/mechs-vs-kaiju-s-ragdoll/contact/",
+      "title": "Contact the Mechs vs Kaiju's Ragdoll Guide Team",
+      "short_title": "Contact",
+      "section": "Info",
+      "format": "other",
+      "nav": false,
+      "footer": false,
+      "plain": true,
+      "updated": "2026-12-17"
+    }
+  ],
+  "hub_extra_cards": [
+    {
+      "title": "Secret Mechs & Pack Rolling",
+      "url": "/mechs-vs-kaiju-s-ragdoll/beginner-guide/#secret-mechs",
+      "desc": "How Scrap rolls, Lucky Packs, and Festive Presents unlock Mythic and Secret rarity mechs.",
+      "thumb": "/assets/mechs-vs-kaiju-s-ragdoll/icons/card-secret.webp",
+      "badge": "Progression"
+    },
+    {
+      "title": "Ravager & Snowman Boss Tactics",
+      "url": "/mechs-vs-kaiju-s-ragdoll/updates-and-bosses/#ravager-boss",
+      "desc": "Counters for the buffed Ravager Boss, Abominable Snowman phases, and Black Alpha armor buff.",
+      "thumb": "/assets/mechs-vs-kaiju-s-ragdoll/icons/card-ravager.webp",
+      "badge": "Boss Fight"
+    }
+  ]
+}

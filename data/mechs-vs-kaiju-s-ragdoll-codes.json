@@ -1,0 +1,115 @@
+{
+  "game": "Mechs vs Kaiju's Ragdoll",
+  "slug": "mechs-vs-kaiju-s-ragdoll",
+  "patch": "Christmas Update (Dec 16, 2026)",
+  "updated": "2026-12-17",
+  "code_system_live": true,
+  "official_group_name": "Mechs vs Kaiju Studios",
+  "official_game_url": "https://www.roblox.com/games/137036044759831/Mechs-vs-Kaijus-Ragdoll",
+  "event_end_note": "The official Roblox listing states the Christmas Event runs until January 9, 2027. Exact expiration timestamps for individual codes are not announced by the developer.",
+  "prerequisites": [
+    "Like the official Mechs vs Kaiju's Ragdoll experience on Roblox.",
+    "Favorite the experience on its Roblox page.",
+    "Join the official Mechs vs Kaiju Studios Roblox group before entering codes."
+  ],
+  "active_codes": [
+    {
+      "code": "MERRYMECHMAS",
+      "reward_summary": "150 Festive Scrap + 2 Christmas Presents",
+      "festive_scrap": 150,
+      "christmas_presents": 2,
+      "lucky_christmas_presents": 0,
+      "added": "2026-12-16",
+      "expires_at": null,
+      "review_by": "2027-01-09",
+      "source_note": "Listed by the developer on Dec 16, 2026"
+    },
+    {
+      "code": "HOHOHO",
+      "reward_summary": "250 Festive Scrap",
+      "festive_scrap": 250,
+      "christmas_presents": 0,
+      "lucky_christmas_presents": 0,
+      "added": "2026-12-16",
+      "expires_at": null,
+      "review_by": "2027-01-09",
+      "source_note": "Listed by the developer on Dec 16, 2026"
+    },
+    {
+      "code": "KRAMPUS",
+      "reward_summary": "150 Festive Scrap + 1 Lucky Christmas Present",
+      "festive_scrap": 150,
+      "christmas_presents": 0,
+      "lucky_christmas_presents": 1,
+      "added": "2026-12-16",
+      "expires_at": null,
+      "review_by": "2027-01-09",
+      "source_note": "Listed by the developer on Dec 16, 2026"
+    },
+    {
+      "code": "CHRISTMAS",
+      "reward_summary": "100 Festive Scrap + 1 Lucky Christmas Present",
+      "festive_scrap": 100,
+      "christmas_presents": 0,
+      "lucky_christmas_presents": 1,
+      "added": "2026-12-16",
+      "expires_at": null,
+      "review_by": "2027-01-09",
+      "source_note": "Listed by the developer on Dec 16, 2026"
+    },
+    {
+      "code": "CANDYCANE",
+      "reward_summary": "100 Festive Scrap + 1 Lucky Christmas Present",
+      "festive_scrap": 100,
+      "christmas_presents": 0,
+      "lucky_christmas_presents": 1,
+      "added": "2026-12-16",
+      "expires_at": null,
+      "review_by": "2027-01-09",
+      "source_note": "Listed by the developer on Dec 16, 2026"
+    },
+    {
+      "code": "SNOWMAN",
+      "reward_summary": "3 Christmas Presents",
+      "festive_scrap": 0,
+      "christmas_presents": 3,
+      "lucky_christmas_presents": 0,
+      "added": "2026-12-16",
+      "expires_at": null,
+      "review_by": "2027-01-09",
+      "source_note": "Listed by the developer on Dec 16, 2026"
+    }
+  ],
+  "expired_codes": [
+    {
+      "code": "JUNGLE",
+      "previous_reward": "Scrap / Pack reward (Jungle Update)",
+      "status": "Expired"
+    },
+    {
+      "code": "NEWMAP",
+      "previous_reward": "Scrap reward (Map Release)",
+      "status": "Expired"
+    },
+    {
+      "code": "KAIJUS",
+      "previous_reward": "Early release Scrap bonus",
+      "status": "Expired"
+    },
+    {
+      "code": "SECRET",
+      "previous_reward": "Early release pack bonus",
+      "status": "Expired"
+    },
+    {
+      "code": "5MVISITS",
+      "previous_reward": "5M Visits milestone reward",
+      "status": "Expired"
+    },
+    {
+      "code": "9KACTIVE",
+      "previous_reward": "9K concurrent players milestone reward",
+      "status": "Expired"
+    }
+  ]
+}

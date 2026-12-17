@@ -1,0 +1,301 @@
+{
+  "game": "Mechs vs Kaiju's Ragdoll",
+  "updated": "2026-12-17",
+  "assets": [
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/frames/boss-snowman.webp",
+      "status": "active",
+      "width": 480,
+      "height": 270,
+      "sha256": "3dd0ae04db97715bb79f2cf2fba954ff94570439a9c7a294573f0a81bc490ae1",
+      "source_url": "https://www.youtube.com/watch?v=3AEtw1Ntxcs",
+      "author": "Christmas Noob (in-game Abominable Snowman Phase 4/4)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/updates-and-bosses/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/frames/codes-shop-ui.webp",
+      "status": "active",
+      "width": 480,
+      "height": 270,
+      "sha256": "462cfc5b0ff0809a76cc564b91c0cf18b3d4ea321f39209e1f2d5f521742e36b",
+      "source_url": "https://www.youtube.com/watch?v=aIavxw8q-dw",
+      "author": "ItzVexo (in-game lobby frame)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/codes/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/frames/combat-basics.webp",
+      "status": "active",
+      "width": 480,
+      "height": 270,
+      "sha256": "250e36d139c299c1aebd4a57430d5b3ca8313aa87cc0b9e22848cd9ceedf7c75",
+      "source_url": "https://www.youtube.com/watch?v=aIavxw8q-dw",
+      "author": "ItzVexo (in-game combat frame)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/beginner-guide/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/frames/drill-update.webp",
+      "status": "active",
+      "width": 480,
+      "height": 270,
+      "sha256": "a301ae3a46d0bb51ca2306803a91aab9e8a4fdc23b3bf059ef0ae34abf935952",
+      "source_url": "https://www.youtube.com/watch?v=5Kp7fLZqiiU",
+      "author": "Upinn (in-game Drill Mech city frame)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/updates-and-bosses/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/frames/heavy-brawler-combat.webp",
+      "status": "active",
+      "width": 480,
+      "height": 270,
+      "sha256": "2e1f3b7fc84b1702767d47d6b6cd38e8cf3bd2e02fce87617e22e6e007b68c8b",
+      "source_url": "https://www.youtube.com/watch?v=uAKOQEY-GCc",
+      "author": "Iso (in-game heavy brawler mech frame)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/updates-and-bosses/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/frames/movement-tips.webp",
+      "status": "active",
+      "width": 480,
+      "height": 270,
+      "sha256": "49f78672c183f8521dc071388d7b1f091a03ad54dcb56119246c96cf794dcf9c",
+      "source_url": "https://www.youtube.com/watch?v=HccXQk-zvkY",
+      "author": "Ricoko Tutorial & Showcase (in-game throw frame)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/beginner-guide/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/frames/secret-packs.webp",
+      "status": "active",
+      "width": 480,
+      "height": 270,
+      "sha256": "b8c4c27b73be9a862490a393f08f8359c30291982be7e807289ea2be155ff133",
+      "source_url": "https://www.youtube.com/watch?v=WZWNiXqGSUM",
+      "author": "Kurarenzo (in-game Mystery Presents screen)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/beginner-guide/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/icons/card-beginner.webp",
+      "status": "active",
+      "width": 192,
+      "height": 192,
+      "sha256": "865026d2cdadc23838a1375bca5b74c31ca41254b1dc7d518ecfe0f221d2adbf",
+      "source_url": "https://www.youtube.com/watch?v=HccXQk-zvkY",
+      "author": "Ricoko Tutorial & Showcase (in-game throw)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/icons/card-bosses.webp",
+      "status": "active",
+      "width": 192,
+      "height": 192,
+      "sha256": "0eff5c7f1fa3fda5821a73d4526e766e30fdc7dbbd0579e2646d488f3717ecd0",
+      "source_url": "https://www.youtube.com/watch?v=3AEtw1Ntxcs",
+      "author": "Christmas Noob (in-game Snowman Boss)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/icons/card-codes.webp",
+      "status": "active",
+      "width": 192,
+      "height": 192,
+      "sha256": "c8f1a90a0a9b57b0c821177478506733e4a8040c84171a90af51c88a49770a3c",
+      "source_url": "https://www.youtube.com/watch?v=aIavxw8q-dw",
+      "author": "ItzVexo (in-game lobby)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/icons/card-ravager.webp",
+      "status": "active",
+      "width": 192,
+      "height": 192,
+      "sha256": "fdc3d78fc9430960d843d74a9744054f7ad47ffadf2960721437b21d5762b662",
+      "source_url": "https://www.youtube.com/watch?v=3AEtw1Ntxcs",
+      "author": "Christmas Noob (in-game Snowman Boss Phase 1/4)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/icons/card-secret.webp",
+      "status": "active",
+      "width": 192,
+      "height": 192,
+      "sha256": "b27c746cccb8cb4e00663a41b0bb1e9dbc1d9ab06bf224c3b7b41b4d0bc6f3f9",
+      "source_url": "https://www.youtube.com/watch?v=WZWNiXqGSUM",
+      "author": "Kurarenzo (in-game Mystery Presents)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/icons/card-tier.webp",
+      "status": "active",
+      "width": 192,
+      "height": 192,
+      "sha256": "1dd2fde704f45d0e2dd24159a6c1355cb7192d8a39becd3446f77864d3c2d2cd",
+      "source_url": "https://www.youtube.com/watch?v=5Kp7fLZqiiU",
+      "author": "Upinn (in-game Drill Mech)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/icons/mech-drill.webp",
+      "status": "active",
+      "width": 192,
+      "height": 192,
+      "sha256": "1dd2fde704f45d0e2dd24159a6c1355cb7192d8a39becd3446f77864d3c2d2cd",
+      "source_url": "https://www.youtube.com/watch?v=5Kp7fLZqiiU",
+      "author": "Upinn (in-game Drill Mech frame)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/tier-list/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/icons/mech-hammer.webp",
+      "status": "active",
+      "width": 192,
+      "height": 192,
+      "sha256": "fb61da1beaac0f6521375a959730d9c140790e8dabc6d5b43556d486c47f5689",
+      "source_url": "https://www.youtube.com/watch?v=spbjcXGKOgg",
+      "author": "Tuli (in-game Hammer Mech frame)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/tier-list/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/icons/mech-krampus.webp",
+      "status": "active",
+      "width": 192,
+      "height": 192,
+      "sha256": "547569312b3784e94a51d6251b4af44a18114f11240d68829b93b6f06cd4ebde",
+      "source_url": "https://www.youtube.com/watch?v=OLlDMfNWzeM",
+      "author": "Noob playz (in-game Krampus frame)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/tier-list/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/icons/mech-red-tsunami.webp",
+      "status": "active",
+      "width": 192,
+      "height": 192,
+      "sha256": "4b7db719c5f7a5a386ddb750fe735d754d0f60398f5df0889a89d5bddc8419f8",
+      "source_url": "https://www.youtube.com/watch?v=7U--PTej690",
+      "author": "Kurarenzo (in-game frame)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/tier-list/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/icons/mech-santa.webp",
+      "status": "active",
+      "width": 192,
+      "height": 192,
+      "sha256": "d018a4640a23fbb8eba96156eec647d9ba13c0483ec60efc975de79cf78ba552",
+      "source_url": "https://www.youtube.com/watch?v=WZWNiXqGSUM",
+      "author": "Kurarenzo (in-game Santa Mech frame)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/tier-list/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/icons/mech-scout.webp",
+      "status": "active",
+      "width": 192,
+      "height": 192,
+      "sha256": "f438f8dadb3ffd06e1ab225ede2776d931b7e4a1275e0f9d9d899c9019c96a11",
+      "source_url": "https://www.youtube.com/watch?v=aIavxw8q-dw",
+      "author": "ItzVexo (in-game Scout lobby frame)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/tier-list/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/icons/mech-shielder.webp",
+      "status": "active",
+      "width": 192,
+      "height": 192,
+      "sha256": "8b205ee970b0f9c42426a8e0f6a7ac061a3090719da411461f162024fcec01e3",
+      "source_url": "https://www.youtube.com/watch?v=E-n761P3M2A",
+      "author": "Upinn (in-game Shielder frame)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/tier-list/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/promo/hero.webp",
+      "status": "active",
+      "width": 768,
+      "height": 432,
+      "sha256": "fab1938461849d87370b9316f8e20be174f8c75038b68b75fb648f340e337832",
+      "source_url": "https://www.roblox.com/games/137036044759831/Mechs-vs-Kaijus-Ragdoll",
+      "author": "Mechs vs Kaiju Studios (Official Roblox API)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/mechs-vs-kaiju-s-ragdoll/",
+        "/mechs-vs-kaiju-s-ragdoll/about/",
+        "/mechs-vs-kaiju-s-ragdoll/contact/"
+      ]
+    },
+    {
+      "path": "assets/mechs-vs-kaiju-s-ragdoll/promo/icon.webp",
+      "status": "active",
+      "width": 512,
+      "height": 512,
+      "sha256": "4d79cea47fc019f1837b2e57d55ea7cbf7aab60ee66d921582eedab295626271",
+      "source_url": "https://www.roblox.com/games/137036044759831/Mechs-vs-Kaijus-Ragdoll",
+      "author": "Mechs vs Kaiju Studios (Official Roblox API)",
+      "downloaded_date": "2026-12-17",
+      "used_on": [
+        "/",
+        "/mechs-vs-kaiju-s-ragdoll/",
+        "/mechs-vs-kaiju-s-ragdoll/codes/",
+        "/mechs-vs-kaiju-s-ragdoll/tier-list/",
+        "/mechs-vs-kaiju-s-ragdoll/beginner-guide/",
+        "/mechs-vs-kaiju-s-ragdoll/updates-and-bosses/",
+        "/mechs-vs-kaiju-s-ragdoll/about/",
+        "/mechs-vs-kaiju-s-ragdoll/contact/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+/* Mechs vs Kaiju's Ragdoll — Hub Homepage Layout (F9) */
+
+.mvkr-hero {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  background: linear-gradient(135deg, #131d33 0%, #0d1322 65%, #1c1220 100%);
+  border: 1px solid var(--mvkr-line);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.mvkr-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #221426;
+  border: 1px solid #f43f5e;
+  color: #fecdd3;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+.mvkr-hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+}
+.mvkr-status-bar {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  color: var(--mvkr-muted);
+}
+.mvkr-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.mvkr-hero-media {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--mvkr-line);
+  background: #070b13;
+}
+.mvkr-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  object-fit: cover;
+}
+
+/* Task Entry Cards (6 cards, compact 2-col on 390px) */
+.mvkr-task-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin: 0.85rem 0 1.5rem;
+}
+.mvkr-task-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: var(--mvkr-surface);
+  border: 1px solid var(--mvkr-line);
+  text-decoration: none;
+  color: #ffffff;
+  min-height: 84px;
+}
+.mvkr-task-card:hover {
+  border-color: var(--mvkr-gold);
+  color: var(--mvkr-gold);
+  text-decoration: none;
+}
+.mvkr-task-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #3b4f75;
+  flex-shrink: 0;
+}
+.mvkr-task-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.mvkr-task-title {
+  font-family: 'Goldman', system-ui, sans-serif;
+  font-size: 0.98rem;
+  color: #ffffff;
+}
+.mvkr-task-desc {
+  font-size: 0.84rem;
+  color: var(--mvkr-muted);
+  line-height: 1.45;
+}
+
+/* Live Codes Preview Strip */
+.mvkr-preview-box {
+  background: var(--mvkr-surface);
+  border: 1px solid var(--mvkr-line);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  margin: 1.25rem 0 1.75rem;
+}
+.mvkr-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.mvkr-preview-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.mvkr-preview-codes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+.mvkr-mini-code {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  background: #0d1424;
+  border: 1px solid #2b3c5e;
+}
+.mvkr-mini-code strong {
+  color: #fde68a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+}
+.mvkr-mini-code span {
+  font-size: 0.82rem;
+  color: var(--mvkr-muted);
+}
+
+/* Updates list */
+.mvkr-update-list {
+  list-style: none;
+  margin: 0.75rem 0 1.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.mvkr-update-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  background: var(--mvkr-surface);
+  border: 1px solid var(--mvkr-line);
+}
+.mvkr-update-date {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  color: #fde68a;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .mvkr-hero {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  .mvkr-task-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mvkr-preview-codes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .mvkr-hero {
+    padding: 0.7rem;
+    gap: 0.55rem;
+    margin-bottom: 0.65rem;
+  }
+  .mvkr-hero-badge { margin-bottom: 0.25rem; font-size: 0.72rem; }
+  .mvkr-hero h1 { font-size: 1.28rem; margin-bottom: 0.25rem; }
+  .mvkr-status-bar { font-size: 0.78rem; margin-bottom: 0.45rem; line-height: 1.35; }
+  .mvkr-hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+  }
+  .mvkr-hero-actions a {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.5rem;
+    text-align: center;
+  }
+  .mvkr-hero-media img {
+    max-height: 112px;
+  }
+  .mvkr-task-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.45rem;
+    margin: 0.5rem 0 0.75rem;
+  }
+  .mvkr-task-card {
+    padding: 0.42rem 0.48rem;
+    gap: 0.42rem;
+    min-height: 50px;
+    align-items: center;
+  }
+  .mvkr-task-thumb {
+    width: 34px;
+    height: 34px;
+  }
+  .mvkr-task-title {
+    font-size: 0.8rem;
+  }
+  .mvkr-task-desc {
+    display: none;
+  }
+  .mvkr-preview-box {
+    padding: 0.7rem 0.8rem;
+    margin: 0.65rem 0 1rem;
+  }
+  .mvkr-preview-codes {
+    grid-template-columns: 1fr;
+  }
+}

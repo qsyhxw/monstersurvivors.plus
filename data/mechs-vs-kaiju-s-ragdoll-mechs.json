@@ -1,0 +1,102 @@
+{
+  "game": "Mechs vs Kaiju's Ragdoll",
+  "patch": "Christmas Update (Dec 16, 2026)",
+  "updated": "2026-12-17",
+  "ranking_basis": "Community-reported rankings synthesized from high-wave gameplay showcases and December 2026 patch buffs.",
+  "mechs": [
+    {
+      "id": "red-tsunami",
+      "name": "Red Tsunami",
+      "tier": "S",
+      "category": "Standard / High-Tier",
+      "role": "Boss Shredder & Burst",
+      "obtain": "High-tier Mech Packs (Scrap / Lucky Packs)",
+      "icon": "/assets/mechs-vs-kaiju-s-ragdoll/icons/mech-red-tsunami.webp",
+      "why": "Fast multi-angle strikes strip Kaiju legs quickly and melt high-HP bosses when you lean into punches.",
+      "tradeoff": "Requires close-range positioning; mistimed leaps leave you open to Ravager counters."
+    },
+    {
+      "id": "krampus",
+      "name": "Krampus Mech",
+      "tier": "S",
+      "category": "Christmas Event (Limited)",
+      "role": "Heavy Event Brawler",
+      "obtain": "Limited Christmas Event (Festive Scrap or Shop purchase while event runs)",
+      "icon": "/assets/mechs-vs-kaiju-s-ragdoll/icons/mech-krampus.webp",
+      "why": "Headliner unit of the December 2026 Christmas Update with heavy knockback and strong boss survivability.",
+      "tradeoff": "Time-limited availability; requires focused Festive Scrap farming or direct purchase."
+    },
+    {
+      "id": "drill-mech",
+      "name": "Drill Mech",
+      "tier": "S",
+      "category": "Standard / Mastery",
+      "role": "Sustained Armor Piercer",
+      "obtain": "Mech Packs (features Jungle Skin and Max mastery progression)",
+      "icon": "/assets/mechs-vs-kaiju-s-ragdoll/icons/mech-drill.webp",
+      "why": "Sustained piercing damage chews through armored wave Kaiju and scales sharply when maxed.",
+      "tradeoff": "Shorter reach on basic swings compared with wide-arc weapon mechs."
+    },
+    {
+      "id": "hammer-mech",
+      "name": "Hammer Mech",
+      "tier": "A",
+      "category": "F2P Standout",
+      "role": "Headshot Crit Bruiser",
+      "obtain": "Standard Scrap Packs (accessible F2P progression)",
+      "icon": "/assets/mechs-vs-kaiju-s-ragdoll/icons/mech-hammer.webp",
+      "why": "Top F2P value pick: precise overhead strikes aimed at a Kaiju head trigger heavy critical hits.",
+      "tradeoff": "Slower wind-up; against aggressive Ravagers, switching to quick punches can feel safer."
+    },
+    {
+      "id": "santa-mech",
+      "name": "Santa Mech",
+      "tier": "A",
+      "category": "Christmas Event",
+      "role": "Event Crowd Control",
+      "obtain": "Christmas Mystery Presents (Festive Scrap & Codes)",
+      "icon": "/assets/mechs-vs-kaiju-s-ragdoll/icons/mech-santa.webp",
+      "why": "Strong holiday wave-clear kit that pairs well with Festive Scrap farming runs during the event.",
+      "tradeoff": "Tied to Mystery Present RNG; claim active holiday codes first to maximize free rolls."
+    },
+    {
+      "id": "shielder",
+      "name": "Shielder",
+      "tier": "B",
+      "category": "F2P / Standard",
+      "role": "Defensive Early-Mid Frame",
+      "obtain": "Standard Scrap Packs",
+      "icon": "/assets/mechs-vs-kaiju-s-ragdoll/icons/mech-shielder.webp",
+      "why": "Accessible F2P mid-tier frame that absorbs wave pressure cleanly while farming toward Hammer, Drill, or holiday units.",
+      "tradeoff": "Lower burst ceiling than S-tier boss shredders on late Ravager waves."
+    },
+    {
+      "id": "scout",
+      "name": "Scout",
+      "tier": "C",
+      "category": "Starter / Common",
+      "role": "Starter Learning Frame",
+      "obtain": "Starting / Common Mech Pool (with Rookie)",
+      "icon": "/assets/mechs-vs-kaiju-s-ragdoll/icons/mech-scout.webp",
+      "why": "Baseline frame for learning camera-lean punches, grabs, and building throws before your first pack rolls.",
+      "tradeoff": "Low HP and damage; replace immediately after claiming codes and rolling packs."
+    }
+  ],
+  "patch_movers": [
+    {
+      "mech": "Black Alpha",
+      "direction": "UP",
+      "note": "Received turbine flames, tesla fists, and heavy armor in the Dec 16, 2026 Christmas Update."
+    },
+    {
+      "mech": "Krampus Mech",
+      "direction": "NEW (S)",
+      "note": "Added as the limited Christmas Event headline mech (earnable via Festive Scrap or direct purchase)."
+    },
+    {
+      "mech": "Santa & Mystery Present Mechs",
+      "direction": "NEW (Event)",
+      "note": "Santa, Candy Cane, Gingerbread, and Frostbite joined Christmas Mystery Presents, giving new accounts quick upgrades."
+    }
+  ]
+}
