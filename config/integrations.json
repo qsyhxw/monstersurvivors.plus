@@ -154,6 +154,13 @@
         "jp/codes/index.html",
         "jp/guides/kouryaku.html",
         "jp/guides/saikyou/index.html",
+        "mechs-vs-kaiju-s-ragdoll/about/index.html",
+        "mechs-vs-kaiju-s-ragdoll/beginner-guide/index.html",
+        "mechs-vs-kaiju-s-ragdoll/codes/index.html",
+        "mechs-vs-kaiju-s-ragdoll/contact/index.html",
+        "mechs-vs-kaiju-s-ragdoll/index.html",
+        "mechs-vs-kaiju-s-ragdoll/tier-list/index.html",
+        "mechs-vs-kaiju-s-ragdoll/updates-and-bosses/index.html",
         "play/index.html",
         "privacy-policy/index.html",
         "resources/index.html",
@@ -266,6 +273,11 @@
         "jp/codes/index.html",
         "jp/guides/kouryaku.html",
         "jp/guides/saikyou/index.html",
+        "mechs-vs-kaiju-s-ragdoll/beginner-guide/index.html",
+        "mechs-vs-kaiju-s-ragdoll/codes/index.html",
+        "mechs-vs-kaiju-s-ragdoll/index.html",
+        "mechs-vs-kaiju-s-ragdoll/tier-list/index.html",
+        "mechs-vs-kaiju-s-ragdoll/updates-and-bosses/index.html",
         "play/index.html",
         "resources/index.html",
         "tier-list/heroes.html",
@@ -293,6 +305,8 @@
       "exclude": [
         "404.html",
         "contact/index.html",
+        "mechs-vs-kaiju-s-ragdoll/about/index.html",
+        "mechs-vs-kaiju-s-ragdoll/contact/index.html",
         "privacy-policy/index.html",
         "terms/index.html"
       ],
@@ -1126,6 +1140,61 @@
           "location": "head",
           "tag": "script",
           "text_sha256": "d4a46853526ca638e9f7bb2c2a1c7dd7f8ced36606a4f35161af4b711eb97f76"
+        }
+      ]
+    },
+    {
+      "id": "mvkr-ga-inline",
+      "kind": "analytics",
+      "enabled": true,
+      "authorization": "2026-12-17 Mechs vs Kaiju's Ragdoll GAME_HUB; inherits existing GA4 G-511JG9F2HD.",
+      "include": [
+        "mechs-vs-kaiju-s-ragdoll/about/index.html",
+        "mechs-vs-kaiju-s-ragdoll/beginner-guide/index.html",
+        "mechs-vs-kaiju-s-ragdoll/codes/index.html",
+        "mechs-vs-kaiju-s-ragdoll/contact/index.html",
+        "mechs-vs-kaiju-s-ragdoll/index.html",
+        "mechs-vs-kaiju-s-ragdoll/tier-list/index.html",
+        "mechs-vs-kaiju-s-ragdoll/updates-and-bosses/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "attrs": {},
+          "boolean_attrs": [],
+          "count": 1,
+          "location": "head",
+          "tag": "script",
+          "text_sha256": "74385b0e5248415eeb5eaa56ece44b813f034eda6627ae38a761794619b178d9"
+        }
+      ]
+    },
+    {
+      "id": "mvkr-hub-js",
+      "kind": "existing-ui",
+      "enabled": true,
+      "authorization": "2026-12-17 Mechs vs Kaiju's Ragdoll GAME_HUB interactive copy/filter/menu script.",
+      "include": [
+        "mechs-vs-kaiju-s-ragdoll/about/index.html",
+        "mechs-vs-kaiju-s-ragdoll/beginner-guide/index.html",
+        "mechs-vs-kaiju-s-ragdoll/codes/index.html",
+        "mechs-vs-kaiju-s-ragdoll/contact/index.html",
+        "mechs-vs-kaiju-s-ragdoll/index.html",
+        "mechs-vs-kaiju-s-ragdoll/tier-list/index.html",
+        "mechs-vs-kaiju-s-ragdoll/updates-and-bosses/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "attrs": {
+            "src": "/assets/mechs-vs-kaiju-s-ragdoll/hub.js?v=40b0ff71"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "count": 1,
+          "location": "body",
+          "tag": "script"
         }
       ]
     }
