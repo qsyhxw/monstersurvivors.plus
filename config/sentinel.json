@@ -36,6 +36,34 @@
         "/guides/best-weapons",
         "/jp/guides/saikyou/"
       ]
+    },
+    {
+      "id": "kaiju-alpha-sulu-games",
+      "name": "Roblox 官方蓝标群组 SULU OPPA 公开游戏列表 (Kaiju Alpha)",
+      "type": "page_hash",
+      "url": "https://games.roblox.com/v2/groups/706620526/games?accessFilter=2&limit=10",
+      "min_chars": 20,
+      "note": "官方蓝标群组 SULU OPPA (706620526) 公开体验列表。当前因 Dec 3 私有化返回空数组，一旦重新公开上架或推出新服，指纹会立即变化；收到提醒后核对新 Place ID 与活跃兑换码。",
+      "affected": [
+        "/kaiju-alpha/",
+        "/kaiju-alpha/codes/"
+      ]
+    },
+    {
+      "id": "kaiju-alpha-fandom-status",
+      "name": "Kaiju Alpha Fandom Wiki 主条目修订监测",
+      "type": "json",
+      "url": "https://roblox-kaiju-alpha.fandom.com/api.php?action=query&titles=Kaiju_Alpha&prop=revisions&rvprop=ids|timestamp&format=json&formatversion=2",
+      "fields": [
+        "query.pages.0.revisions.0.revid",
+        "query.pages.0.revisions.0.timestamp"
+      ],
+      "note": "监测社区 Wiki 主条目最新修订号与时间戳，第一时间发现正版回归公告、新版本或重大状态变化；收到提醒后按 FACT_CHECK 核实再更新专区。",
+      "affected": [
+        "/kaiju-alpha/",
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/tier-list/"
+      ]
     }
   ]
 }
