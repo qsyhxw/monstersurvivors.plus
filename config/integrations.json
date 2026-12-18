@@ -154,6 +154,13 @@
         "jp/codes/index.html",
         "jp/guides/kouryaku.html",
         "jp/guides/saikyou/index.html",
+        "kaiju-alpha/about/index.html",
+        "kaiju-alpha/cells-and-leveling/index.html",
+        "kaiju-alpha/codes/index.html",
+        "kaiju-alpha/contact/index.html",
+        "kaiju-alpha/index.html",
+        "kaiju-alpha/tier-list/index.html",
+        "kaiju-alpha/unlocks-and-locations/index.html",
         "mechs-vs-kaiju-s-ragdoll/about/index.html",
         "mechs-vs-kaiju-s-ragdoll/beginner-guide/index.html",
         "mechs-vs-kaiju-s-ragdoll/codes/index.html",
@@ -273,6 +280,11 @@
         "jp/codes/index.html",
         "jp/guides/kouryaku.html",
         "jp/guides/saikyou/index.html",
+        "kaiju-alpha/cells-and-leveling/index.html",
+        "kaiju-alpha/codes/index.html",
+        "kaiju-alpha/index.html",
+        "kaiju-alpha/tier-list/index.html",
+        "kaiju-alpha/unlocks-and-locations/index.html",
         "mechs-vs-kaiju-s-ragdoll/beginner-guide/index.html",
         "mechs-vs-kaiju-s-ragdoll/codes/index.html",
         "mechs-vs-kaiju-s-ragdoll/index.html",
@@ -305,6 +317,8 @@
       "exclude": [
         "404.html",
         "contact/index.html",
+        "kaiju-alpha/about/index.html",
+        "kaiju-alpha/contact/index.html",
         "mechs-vs-kaiju-s-ragdoll/about/index.html",
         "mechs-vs-kaiju-s-ragdoll/contact/index.html",
         "privacy-policy/index.html",
@@ -1149,6 +1163,13 @@
       "enabled": true,
       "authorization": "2026-12-17 Mechs vs Kaiju's Ragdoll GAME_HUB; inherits existing GA4 G-511JG9F2HD.",
       "include": [
+        "kaiju-alpha/about/index.html",
+        "kaiju-alpha/cells-and-leveling/index.html",
+        "kaiju-alpha/codes/index.html",
+        "kaiju-alpha/contact/index.html",
+        "kaiju-alpha/index.html",
+        "kaiju-alpha/tier-list/index.html",
+        "kaiju-alpha/unlocks-and-locations/index.html",
         "mechs-vs-kaiju-s-ragdoll/about/index.html",
         "mechs-vs-kaiju-s-ragdoll/beginner-guide/index.html",
         "mechs-vs-kaiju-s-ragdoll/codes/index.html",
@@ -1188,6 +1209,35 @@
         {
           "attrs": {
             "src": "/assets/mechs-vs-kaiju-s-ragdoll/hub.js?v=40b0ff71"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "count": 1,
+          "location": "body",
+          "tag": "script"
+        }
+      ]
+    },
+    {
+      "id": "ka-hub-js",
+      "kind": "existing-ui",
+      "enabled": true,
+      "authorization": "2026-12-18 Kaiju Alpha GAME_HUB interactive copy/filter/menu script.",
+      "include": [
+        "kaiju-alpha/about/index.html",
+        "kaiju-alpha/cells-and-leveling/index.html",
+        "kaiju-alpha/codes/index.html",
+        "kaiju-alpha/contact/index.html",
+        "kaiju-alpha/index.html",
+        "kaiju-alpha/tier-list/index.html",
+        "kaiju-alpha/unlocks-and-locations/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "attrs": {
+            "src": "/assets/kaiju-alpha/hub.js?v=ba1a931a"
           },
           "boolean_attrs": [
             "defer"
