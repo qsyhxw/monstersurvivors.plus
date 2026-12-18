@@ -5,13 +5,13 @@
   "site_name": "MonsterSurvivors.plus",
   "brand_subtitle": "Unofficial Roblox Guide Hub",
   "updated": "2026-12-18",
-  "version_label": "Post-Dec 3 Private Status (Awaiting SULU OPPA Return)",
+  "version_label": "Reported Private Since Dec 3 (Awaiting SULU OPPA Return)",
   "contact_email": "contact@monstersurvivors.plus",
   "official_group_url": "https://www.roblox.com/communities/706620526/SULU-OPPA",
   "official_group_label": "SULU OPPA Verified Roblox Group",
   "wiki_url": "https://roblox-kaiju-alpha.fandom.com/wiki/Kaiju_Alpha",
   "footer": {
-    "tagline": "Verified codes status, community kaiju tier list, cell farming routes, and endgame unlock guides for Kaiju Alpha on Roblox.",
+    "tagline": "Tracked code status, community kaiju tier list, cell farming routes, and endgame unlock guides for Kaiju Alpha on Roblox.",
     "disclaimer": "Unofficial fan guide hosted on MonsterSurvivors.plus. Not affiliated with SULU OPPA (SULU KAKA), Toho Company Ltd., or Roblox Corporation."
   },
   "pages": [
@@ -36,7 +36,7 @@
       "short_title": "Codes",
       "title": "Kaiju Alpha Codes (December 2026) — Active & Status",
       "card_title": "Kaiju Alpha Codes",
-      "card_desc": "Last active codes, playtime requirements, Dec 3 private status, and fake server warnings.",
+      "card_desc": "Last-tracked codes, playtime requirements, Dec 3 private reports, and clone warnings.",
       "format": "codes",
       "nav": true,
       "card": true,
@@ -105,7 +105,7 @@
       "short_title": "Unlocks & Locations",
       "title": "Kaiju Alpha Unlocks, Monster Zero Skulls & Archetypes",
       "card_title": "Unlocks & Locations",
-      "card_desc": "Endgame unlock chains, 10 Monster Zero skulls, Ultima Archetypes, and Secret Arena Island.",
+      "card_desc": "Endgame unlock chains, 10 reported skull spawn spots, Ultima Archetypes, and Secret Arena Island.",
       "format": "location",
       "nav": true,
       "card": true,
@@ -159,7 +159,7 @@
     },
     {
       "title": "Secret Arena Island",
-      "desc": "How to reach the hidden volcano arena and check Monster Zero skull routes.",
+      "desc": "How to reach the hidden volcano arena and check Monster Zero skull spawn routes.",
       "url": "/kaiju-alpha/unlocks-and-locations/#secret-arena-island",
       "thumb": "/assets/kaiju-alpha/icons/space-godzilla.webp"
     }

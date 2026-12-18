@@ -2,8 +2,8 @@
   "game": "Kaiju Alpha",
   "updated": "2026-12-18",
   "code_system_live": true,
-  "server_status": "privated",
-  "server_status_note": "The original SULU OPPA (SULU KAKA) Kaiju Alpha experience was set to private on December 3, 2026 during a Toho copyright wave. Codes below reflect the last active list recorded prior to privating and require verification once the official server reopens. Avoid fake reuploads such as MSEGI or SEJME.",
+  "server_status": "community_reported_privated",
+  "server_status_note": "Community wiki trackers and creators report that the original SULU OPPA (formerly SULU KAKA) Kaiju Alpha server was set to private on December 3, 2026 amid Toho copyright enforcement, and warn against spending Robux on unverified clones such as MSEGI or SEJME. The codes below reflect the last community-tracked list prior to privating and require fresh in-game verification once the official experience reopens.",
   "official_group_name": "SULU OPPA",
   "official_group_id": 706620526,
   "official_group_members": 1102339,
@@ -14,11 +14,12 @@
       "levels_bonus": 50,
       "cells_bonus": 500000,
       "boost_hours": 5,
-      "requirement": "Join the official SULU OPPA group and play for at least 60 minutes",
-      "added": "2026-11-15",
+      "requirement": "60 minutes playtime required (community guides also advise joining the verified SULU OPPA group)",
+      "added": "2026-12-14",
+      "first_tracked_note": "Cross-checked on GamesRadar+ (2026-12-14); exact developer release date not officially archived",
       "expires_at": null,
       "review_by": "2026-12-25",
-      "source_note": "Listed prior to Dec 3 privating; last cross-checked Dec 14, 2026"
+      "source_url": "https://www.gamesradar.com/games/action/kaiju-alpha-codes/"
     },
     {
       "code": "NOLIMITTOTHELARVA",
@@ -26,11 +27,12 @@
       "levels_bonus": 20,
       "cells_bonus": 0,
       "boost_hours": 0,
-      "requirement": "Play for at least 30 minutes",
-      "added": "2026-11-10",
+      "requirement": "30 minutes playtime required",
+      "added": "2026-12-14",
+      "first_tracked_note": "Cross-checked on GamesRadar+ (2026-12-14); exact developer release date not officially archived",
       "expires_at": null,
       "review_by": "2026-12-25",
-      "source_note": "Listed prior to Dec 3 privating; last cross-checked Dec 14, 2026"
+      "source_url": "https://www.gamesradar.com/games/action/kaiju-alpha-codes/"
     }
   ],
   "expired_codes": [

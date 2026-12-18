@@ -100,7 +100,7 @@
       "name": "Shimo",
       "tier": "S",
       "era": "MonsterVerse",
-      "can_fly": false,
+      "can_fly": null,
       "cost_type": "Cells",
       "cost_cells": 300000,
       "cost_display": "300,000 Cells",
@@ -123,7 +123,7 @@
       "cost_display": "400,000 Cells",
       "hp_base": 5250,
       "hp_max": 6800,
-      "unlock_req": "Lv.100 Godzilla 2019 + Monster Zero Skulls quest",
+      "unlock_req": "Lv.100 Godzilla 2019 (community guides also report Monster Zero skull collection)",
       "best_role": "Aerial Skirmisher & Beam Harassment",
       "tags": ["tier-s", "era-monsterverse", "fly", "endgame"],
       "icon": "/assets/kaiju-alpha/icons/monster-zero.webp",
@@ -139,7 +139,7 @@
       "cost_cells": 0,
       "cost_display": "Event (Lv.100 Battlepass)",
       "hp_base": 4600,
-      "hp_max": 4600,
+      "hp_max": null,
       "unlock_req": "Halloween 2026 Battlepass Level 100",
       "best_role": "Burst Duelist & Second-Wind",
       "tags": ["tier-s", "era-comics", "event"],
@@ -155,13 +155,13 @@
       "cost_type": "Cells",
       "cost_cells": 655000,
       "cost_display": "655,000 Cells",
-      "hp_base": null,
-      "hp_max": null,
+      "hp_base": 5000,
+      "hp_max": 7200,
       "unlock_req": "Lv.100 Godzilla Junior + 15 Heisei Godzilla kills",
       "best_role": "Heavy Beam Fighter & SpaceG Prereq",
       "tags": ["tier-a", "era-heisei", "endgame"],
       "icon": "/assets/kaiju-alpha/icons/heisei-godzilla.webp",
-      "summary": "A mandatory stepping stone to Space Godzilla (requires Lv.100 Heisei) with heavy spiral-beam pressure and reliable swim sprint (30) for repositioning between islands."
+      "summary": "Scales from 5,000 to 7,200 HP and serves as a mandatory stepping stone to Space Godzilla (requires Lv.100 Heisei) with heavy spiral-beam pressure and reliable swim sprint (30) for repositioning between islands."
     },
     {
       "id": "biollante",
@@ -173,12 +173,12 @@
       "cost_cells": 50000,
       "cost_display": "50,000 Cells",
       "hp_base": 4900,
-      "hp_max": 4900,
+      "hp_max": null,
       "unlock_req": "None (50,000 Cells only)",
       "best_role": "Best Early-Mid Cell Grinder",
       "tags": ["tier-a", "era-heisei", "grinder"],
       "icon": "/assets/kaiju-alpha/icons/biollante.webp",
-      "summary": "Widely rated the best early-to-mid Cells and EXP grinder in Kaiju Alpha. Tendril Whip hits a 360-degree radius around Biollante, letting you tag entire crowds for assist payouts while tanking with 4,900 HP. Also needed at Lv.75 for Space Godzilla."
+      "summary": "Widely rated the best early-to-mid Cells and EXP grinder in Kaiju Alpha. Tendril Whip hits a 360-degree radius around Biollante, letting you tag entire crowds for assist payouts while tanking with 4,900 base HP. Also needed at Lv.75 for Space Godzilla."
     },
     {
       "id": "shin-godzilla",
@@ -207,29 +207,29 @@
       "cost_cells": 200000,
       "cost_display": "200,000 Cells",
       "hp_base": 5500,
-      "hp_max": 5500,
+      "hp_max": null,
       "unlock_req": "None (200,000 Cells only)",
       "best_role": "Agile Striker & Monster X Prereq",
       "tags": ["tier-a", "era-millennium"],
       "icon": "/assets/kaiju-alpha/icons/final-wars-godzilla.webp",
-      "summary": "Zero prerequisite grind, 5,500 HP, and agile melee combos make Final Wars Godzilla a strong direct purchase that also unlocks Monster X (Lv.50 + 10 kills)."
+      "summary": "Zero prerequisite grind, 5,500 reported HP, and agile melee combos make Final Wars Godzilla a strong direct purchase that also unlocks Monster X (Lv.50 + 10 kills)."
     },
     {
       "id": "mechagodzilla-2021",
       "name": "Mechagodzilla 2021",
       "tier": "A",
       "era": "MonsterVerse",
-      "can_fly": false,
+      "can_fly": null,
       "cost_type": "Cells",
-      "cost_cells": null,
-      "cost_display": "Unverified (Wiki WIP)",
-      "hp_base": null,
+      "cost_cells": 350000,
+      "cost_display": "350,000 Cells",
+      "hp_base": 5000,
       "hp_max": null,
-      "unlock_req": "Unverified (MonsterVerse tier)",
+      "unlock_req": "Lv.45 Godzilla 2021 (25 kills) + Lv.45 Kong 2021 (25 kills)",
       "best_role": "High-Tempo Melee Rushdown",
       "tags": ["tier-a", "era-monsterverse"],
       "icon": "/assets/kaiju-alpha/icons/mechagodzilla-2021.webp",
-      "summary": "Popular MonsterVerse brawler prized for aggressive thruster rushdown and Proton Scream burst in mid-tier PvP rooms."
+      "summary": "Popular 350,000-Cell MonsterVerse brawler with 5,000 reported HP, prized for aggressive thruster rushdown and Proton Scream burst in mid-tier PvP rooms."
     },
     {
       "id": "godzilla-2021",
@@ -241,12 +241,12 @@
       "cost_cells": null,
       "cost_display": "Unverified (Wiki WIP)",
       "hp_base": 5125,
-      "hp_max": null,
-      "unlock_req": "MonsterVerse progression",
-      "best_role": "Balanced Brawler & Beam",
+      "hp_max": 6400,
+      "unlock_req": "Unverified (Wiki WIP)",
+      "best_role": "Balanced Brawler & Mechagodzilla 2021 Prereq",
       "tags": ["tier-a", "era-monsterverse"],
       "icon": "/assets/kaiju-alpha/icons/godzilla-2021.webp",
-      "summary": "Solid 5,125 base HP and a reliable melee-to-breath kit; actively teased for major roar and SFX resounds ahead of the official server return."
+      "summary": "Scales from 5,125 to 6,400 HP with a reliable melee-to-breath kit, serves as a Lv.45 + 25-kill prerequisite for Mechagodzilla 2021, and has been previewed for roar/SFX resounds ahead of server reopening."
     },
     {
       "id": "godzilla-2019",
@@ -291,13 +291,13 @@
       "cost_type": "Cells",
       "cost_cells": 65000,
       "cost_display": "65,000 Cells",
-      "hp_base": null,
-      "hp_max": null,
+      "hp_base": 4350,
+      "hp_max": 5600,
       "unlock_req": "None (65,000 Cells only)",
       "best_role": "Entry MonsterVerse Unlock",
       "tags": ["tier-b", "era-monsterverse"],
       "icon": "/assets/kaiju-alpha/icons/godzilla-2014.webp",
-      "summary": "Direct 65,000 Cells entry point into the MonsterVerse tree. Level it to 50 with 50 kills to unlock Godzilla 2019 on the road to Monster Zero."
+      "summary": "Direct 65,000 Cells entry point into the MonsterVerse tree with 4,350-5,600 HP. Level it to 50 with 50 kills to unlock Godzilla 2019 on the road to Monster Zero."
     },
     {
       "id": "godzilla-1954",
