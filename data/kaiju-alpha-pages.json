@@ -1,0 +1,167 @@
+{
+  "game": "Kaiju Alpha",
+  "slug": "kaiju-alpha",
+  "hub_url": "/kaiju-alpha/",
+  "site_name": "MonsterSurvivors.plus",
+  "brand_subtitle": "Unofficial Roblox Guide Hub",
+  "updated": "2026-12-18",
+  "version_label": "Post-Dec 3 Private Status (Awaiting SULU OPPA Return)",
+  "contact_email": "contact@monstersurvivors.plus",
+  "official_group_url": "https://www.roblox.com/communities/706620526/SULU-OPPA",
+  "official_group_label": "SULU OPPA Verified Roblox Group",
+  "wiki_url": "https://roblox-kaiju-alpha.fandom.com/wiki/Kaiju_Alpha",
+  "footer": {
+    "tagline": "Verified codes status, community kaiju tier list, cell farming routes, and endgame unlock guides for Kaiju Alpha on Roblox.",
+    "disclaimer": "Unofficial fan guide hosted on MonsterSurvivors.plus. Not affiliated with SULU OPPA (SULU KAKA), Toho Company Ltd., or Roblox Corporation."
+  },
+  "pages": [
+    {
+      "slug": "",
+      "url": "/kaiju-alpha/",
+      "file": "kaiju-alpha/index.html",
+      "short_title": "Home",
+      "title": "Kaiju Alpha Guide & Wiki — Codes, Tier List & Unlocks",
+      "format": "hub",
+      "nav": false,
+      "card": false,
+      "footer": false,
+      "plain": false,
+      "thumb": "/assets/kaiju-alpha/promo/hero.webp",
+      "updated": "2026-12-18"
+    },
+    {
+      "slug": "codes",
+      "url": "/kaiju-alpha/codes/",
+      "file": "kaiju-alpha/codes/index.html",
+      "short_title": "Codes",
+      "title": "Kaiju Alpha Codes (December 2026) — Active & Status",
+      "card_title": "Kaiju Alpha Codes",
+      "card_desc": "Last active codes, playtime requirements, Dec 3 private status, and fake server warnings.",
+      "format": "codes",
+      "nav": true,
+      "card": true,
+      "card_order": 1,
+      "footer": true,
+      "plain": false,
+      "thumb": "/assets/kaiju-alpha/icons/burning-godzilla.webp",
+      "related": [
+        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/unlocks-and-locations/",
+        "/kaiju-alpha/"
+      ],
+      "updated": "2026-12-18"
+    },
+    {
+      "slug": "tier-list",
+      "url": "/kaiju-alpha/tier-list/",
+      "file": "kaiju-alpha/tier-list/index.html",
+      "short_title": "Tier List",
+      "title": "Kaiju Alpha Tier List — Best Kaiju & Unlock Costs",
+      "card_title": "Kaiju Tier List",
+      "card_desc": "S+ to C community rankings, era filter, Cell costs, and combat roles for top kaiju.",
+      "format": "tier",
+      "nav": true,
+      "card": true,
+      "card_order": 2,
+      "footer": true,
+      "plain": false,
+      "thumb": "/assets/kaiju-alpha/icons/destoroyah-final-form.webp",
+      "related": [
+        "/kaiju-alpha/unlocks-and-locations/",
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/"
+      ],
+      "updated": "2026-12-18"
+    },
+    {
+      "slug": "cells-and-leveling",
+      "url": "/kaiju-alpha/cells-and-leveling/",
+      "file": "kaiju-alpha/cells-and-leveling/index.html",
+      "short_title": "Cells & Leveling",
+      "title": "Kaiju Alpha Cells Farming, Leveling & Skill Points",
+      "card_title": "Cells & Leveling",
+      "card_desc": "Fast Cell assist farming, best grinders like Biollante, controls, and Level 200 Skill Points.",
+      "format": "beginner",
+      "nav": true,
+      "card": true,
+      "card_order": 3,
+      "footer": true,
+      "plain": false,
+      "thumb": "/assets/kaiju-alpha/icons/biollante.webp",
+      "related": [
+        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/unlocks-and-locations/",
+        "/kaiju-alpha/"
+      ],
+      "updated": "2026-12-18"
+    },
+    {
+      "slug": "unlocks-and-locations",
+      "url": "/kaiju-alpha/unlocks-and-locations/",
+      "file": "kaiju-alpha/unlocks-and-locations/index.html",
+      "short_title": "Unlocks & Locations",
+      "title": "Kaiju Alpha Unlocks, Monster Zero Skulls & Archetypes",
+      "card_title": "Unlocks & Locations",
+      "card_desc": "Endgame unlock chains, 10 Monster Zero skulls, Ultima Archetypes, and Secret Arena Island.",
+      "format": "location",
+      "nav": true,
+      "card": true,
+      "card_order": 4,
+      "footer": true,
+      "plain": false,
+      "thumb": "/assets/kaiju-alpha/icons/monster-zero.webp",
+      "related": [
+        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/"
+      ],
+      "updated": "2026-12-18"
+    },
+    {
+      "slug": "about",
+      "url": "/kaiju-alpha/about/",
+      "file": "kaiju-alpha/about/index.html",
+      "short_title": "About",
+      "title": "About the Kaiju Alpha Guide Hub",
+      "format": "other",
+      "nav": false,
+      "card": false,
+      "footer": false,
+      "plain": true,
+      "thumb": "/assets/kaiju-alpha/promo/icon.webp",
+      "updated": "2026-12-18"
+    },
+    {
+      "slug": "contact",
+      "url": "/kaiju-alpha/contact/",
+      "file": "kaiju-alpha/contact/index.html",
+      "short_title": "Contact",
+      "title": "Contact the Kaiju Alpha Guide Team",
+      "format": "other",
+      "nav": false,
+      "card": false,
+      "footer": false,
+      "plain": true,
+      "thumb": "/assets/kaiju-alpha/promo/icon.webp",
+      "updated": "2026-12-18"
+    }
+  ],
+  "extra_hub_cards": [
+    {
+      "title": "Skill Points & Limit Break",
+      "desc": "How to allocate Charge, Regeneration, Damage, and Speed up to Level 200.",
+      "url": "/kaiju-alpha/cells-and-leveling/#skill-points",
+      "thumb": "/assets/kaiju-alpha/icons/godzilla-ultima.webp"
+    },
+    {
+      "title": "Secret Arena Island",
+      "desc": "How to reach the hidden volcano arena and check Monster Zero skull routes.",
+      "url": "/kaiju-alpha/unlocks-and-locations/#secret-arena-island",
+      "thumb": "/assets/kaiju-alpha/icons/space-godzilla.webp"
+    }
+  ]
+}

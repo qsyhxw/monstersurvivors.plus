@@ -1,0 +1,78 @@
+{
+  "game": "Kaiju Alpha",
+  "updated": "2026-12-18",
+  "code_system_live": true,
+  "server_status": "privated",
+  "server_status_note": "The original SULU OPPA (SULU KAKA) Kaiju Alpha experience was set to private on December 3, 2026 during a Toho copyright wave. Codes below reflect the last active list recorded prior to privating and require verification once the official server reopens. Avoid fake reuploads such as MSEGI or SEJME.",
+  "official_group_name": "SULU OPPA",
+  "official_group_id": 706620526,
+  "official_group_members": 1102339,
+  "active_codes": [
+    {
+      "code": "1MILLIONMEMBERS",
+      "reward_summary": "50x Levels, 500,000 Cells, 5-hour Cell Boost, 5-hour EXP Boost",
+      "levels_bonus": 50,
+      "cells_bonus": 500000,
+      "boost_hours": 5,
+      "requirement": "Join the official SULU OPPA group and play for at least 60 minutes",
+      "added": "2026-11-15",
+      "expires_at": null,
+      "review_by": "2026-12-25",
+      "source_note": "Listed prior to Dec 3 privating; last cross-checked Dec 14, 2026"
+    },
+    {
+      "code": "NOLIMITTOTHELARVA",
+      "reward_summary": "20x Levels",
+      "levels_bonus": 20,
+      "cells_bonus": 0,
+      "boost_hours": 0,
+      "requirement": "Play for at least 30 minutes",
+      "added": "2026-11-10",
+      "expires_at": null,
+      "review_by": "2026-12-25",
+      "source_note": "Listed prior to Dec 3 privating; last cross-checked Dec 14, 2026"
+    }
+  ],
+  "expired_codes": [
+    {
+      "code": "PRIME",
+      "previous_reward": "1-hour Cell Boost and 1-hour EXP Boost",
+      "status": "Expired"
+    },
+    {
+      "code": "HAPPYHALLOWEEN",
+      "previous_reward": "31x Levels (required 31 minutes playtime)",
+      "status": "Expired"
+    },
+    {
+      "code": "SRRYFORBUGGUYS",
+      "previous_reward": "100 Event Tokens",
+      "status": "Expired"
+    },
+    {
+      "code": "SINGULARITY",
+      "previous_reward": "100,000 Cells",
+      "status": "Expired"
+    },
+    {
+      "code": "ROSE",
+      "previous_reward": "Cell Boost and EXP Boost",
+      "status": "Expired"
+    },
+    {
+      "code": "SRRYFORBUGS",
+      "previous_reward": "Compensation Cells and EXP",
+      "status": "Expired"
+    },
+    {
+      "code": "SRRYFORREVERTLEVEL",
+      "previous_reward": "Level rollback compensation",
+      "status": "Expired"
+    },
+    {
+      "code": "SRRYFORBUG",
+      "previous_reward": "Early bugfix compensation",
+      "status": "Expired"
+    }
+  ]
+}

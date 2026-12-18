@@ -1,0 +1,205 @@
+/* Kaiju Alpha Hub Homepage Layout (08 F9) */
+.ka-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.15rem;
+  background: linear-gradient(135deg, #131c2c 0%, #1d1414 100%);
+  border: 1px solid var(--ka-line);
+  border-radius: 14px;
+  margin-bottom: 1.1rem;
+}
+.ka-hero-copy { min-width: 0; }
+.ka-hero-copy h1 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.55rem, 3.2vw, 2.3rem);
+}
+.ka-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 0.7rem;
+  font-size: 0.84rem;
+}
+.ka-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: #182334;
+  border: 1px solid var(--ka-line);
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+.ka-pill-alert {
+  background: #450a0a;
+  border-color: #ef4444;
+  color: #fecaca;
+  font-weight: 700;
+}
+.ka-hero-lead {
+  margin: 0 0 0.85rem;
+  color: var(--ka-muted);
+  font-size: 0.97rem;
+}
+.ka-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.ka-hero-media {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--ka-line);
+  background: #090d14;
+}
+.ka-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 250px;
+  object-fit: cover;
+}
+
+/* Hub Task Cards (6 cards before first H2 for F9 & mobile viewport budget) */
+.ka-task-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 0 0 1.45rem;
+}
+body.ka-theme .ka-task-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  background: var(--ka-surface);
+  border: 1px solid var(--ka-line);
+  border-radius: 11px;
+  text-decoration: none;
+  color: var(--ka-ink);
+  min-width: 0;
+}
+body.ka-theme .ka-task-card:hover {
+  border-color: var(--ka-ember);
+  background: var(--ka-surface-2);
+}
+.ka-task-card img {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  border: 1px solid var(--ka-line);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.ka-task-card-body { min-width: 0; overflow-wrap: anywhere; }
+.ka-task-card-title {
+  display: block;
+  font-family: 'Goldman', system-ui, sans-serif;
+  font-size: 0.98rem;
+  color: #ffffff;
+  margin-bottom: 0.2rem;
+}
+.ka-task-card-desc {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ka-muted);
+  line-height: 1.45;
+}
+
+/* Hub Data Preview & Updates */
+.ka-hub-section {
+  margin: 1.65rem 0 0;
+}
+.ka-hub-section h2 {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--ka-line);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+}
+.ka-update-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.ka-update-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--ka-surface);
+  border: 1px solid var(--ka-line);
+  border-radius: 9px;
+}
+.ka-update-date {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  color: #fde68a;
+  white-space: nowrap;
+}
+
+.ka-group-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.ka-group-card {
+  background: var(--ka-surface);
+  border: 1px solid var(--ka-line);
+  border-radius: 10px;
+  padding: 0.95rem 1.05rem;
+}
+.ka-group-card h3 { margin: 0 0 0.35rem; font-size: 1.02rem; }
+.ka-group-card p { margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--ka-muted); }
+.ka-group-card ul { margin: 0; padding-left: 1.15rem; }
+.ka-group-card li { margin-bottom: 0.3rem; }
+
+@media (max-width: 900px) {
+  .ka-hero { grid-template-columns: 1fr; }
+  .ka-task-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .ka-hero {
+    padding: 0.85rem;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+  .ka-hero-media img {
+    max-height: 168px;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+  .ka-hero-lead { display: none; }
+  .ka-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .ka-hero-actions .ka-btn {
+    padding: 0.45rem 0.5rem;
+    font-size: 0.86rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .ka-task-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+  }
+  body.ka-theme .ka-task-card {
+    padding: 0.6rem;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .ka-task-card img { width: 38px; height: 38px; }
+  .ka-task-card-title { font-size: 0.86rem; margin-bottom: 0; }
+  .ka-task-card-desc { display: none; }
+  .ka-group-grid { grid-template-columns: 1fr; }
+}
