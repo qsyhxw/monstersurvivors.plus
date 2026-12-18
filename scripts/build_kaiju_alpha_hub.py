@@ -539,18 +539,19 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
 
 {faq_html}"""
 
+    code_word = "code" if len(active_codes) == 1 else "codes"
     web_ld = {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Kaiju Alpha Guide & Wiki",
         "url": f"https://monstersurvivors.plus/{SLUG}/",
-        "description": f"Kaiju Alpha Roblox guide hub with {len(active_codes)} last-tracked codes, {len(roster)}-kaiju tier list, Cell farming, and Monster Zero skull landmarks.",
+        "description": f"Kaiju Alpha Roblox guide hub with {len(active_codes)} last-tracked {code_word}, {len(roster)}-kaiju tier list, Cell farming, and Monster Zero skull landmarks.",
     }
     return render_shell(
         pages_data=pages_data,
         updates=updates,
         title="Kaiju Alpha Guide & Wiki — Codes, Tier List & Unlocks",
-        description=f"Kaiju Alpha Roblox guide hub: {len(active_codes)} last-tracked codes, Dec 3 private reports, {len(roster)}-kaiju tier list, fast Cell farming, and endgame unlock routes.",
+        description=f"Kaiju Alpha Roblox guide hub: {len(active_codes)} last-tracked {code_word}, Dec 3 private reports, {len(roster)}-kaiju tier list, fast Cell farming, and endgame unlock routes.",
         url=f"/{SLUG}/",
         og_image=f"/assets/{SLUG}/promo/hero.webp",
         data_format="hub",
@@ -693,7 +694,7 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
         pages_data=pages_data,
         updates=updates,
         title="Kaiju Alpha Codes (December 2026) — Active & Status",
-        description=f"Kaiju Alpha Roblox codes for December 2026: {len(active_codes)} last-tracked level & Cell codes, playtime rules, Options redeem steps, and Dec 3 private status reports.",
+        description=f"Kaiju Alpha Roblox codes for December 2026: {len(active_codes)} last-tracked level & Cell {code_count_word}, playtime rules, Options redeem steps, and Dec 3 private status reports.",
         url=f"/{SLUG}/codes/",
         og_image=f"/assets/{SLUG}/frames/codes-options-ui.webp",
         data_format="codes",
@@ -770,7 +771,7 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
 
     combat_img = img_tag(
         f"/assets/{SLUG}/frames/endgame-combat-hud.webp",
-        "In-game Kaiju Alpha combat frame showing Shin Eva Godzilla unleashing a glowing red attack with health and energy gauges on the left HUD",
+        "Kaiju Alpha combat scene showing a large red spear, nearby kaiju, and status icons along the left edge",
         eager=False,
     )
 
@@ -813,7 +814,7 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
         <tr><td><strong>1v1 PvP Duels</strong></td><td>Destoroyah Final Form, Godzilla in Hell</td><td>Fast grounded melee chains, strong burst beams, and high kill conversion</td><td>Destoroyah requires 1.5M Cells + two Lv.100 forms; GIH is event-locked</td></tr>
         <tr><td><strong>Ranged Beam &amp; Traps</strong></td><td>Godzilla Ultima, Space Godzilla</td><td>9,100 max HP beam DPS (Ultima) or 4,650 Detonate Crystal Garden traps (SpaceG)</td><td>Ultima has slow 5-10 movement; SpaceG loses Photon Shield during Garden</td></tr>
         <tr><td><strong>Fast Cell Grinding</strong></td><td>Biollante, Shin Godzilla</td><td>Biollante's 360-degree Tendril Whip and Shin's Back Beams farm assists effortlessly</td><td>Biollante moves slowly on land (6 run speed) if focused by fliers</td></tr>
-        <tr><td><strong>Aerial Harassment</strong></td><td>Monster Zero, Space Godzilla</td><td>Monster Zero hits 32-40 fly speed with 7-8% regen scaling for hit-and-run fights</td><td>Requires Lv.100 Godzilla 2019, 400k Cells, and skull collection</td></tr>
+        <tr><td><strong>Aerial Harassment</strong></td><td>Monster Zero, Space Godzilla</td><td>Monster Zero hits 32-40 fly speed with 7-8% regen scaling for hit-and-run fights</td><td>Requires Lv.100 Godzilla 2019 and 400k Cells (community guides also note skull collection)</td></tr>
         <tr><td><strong>Free Starter</strong></td><td>Godzilla 1954, Godzilla Junior</td><td>Zero Cell cost and feeds directly into Godzilla Minus One or Heisei Godzilla</td><td>Outscaled quickly once servers fill with Level 150-200 endgames</td></tr>
       </tbody>
     </table>
@@ -848,7 +849,7 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
 
   <figure class="ka-figure">
     {combat_img}
-    <figcaption>In-game PvP combat view showing the left-side health and energy HUD while two high-tier kaiju exchange long-range attacks.</figcaption>
+    <figcaption>In-game arena fight showing Shin Eva Godzilla wielding a red spear against nearby kaiju in an open coastal zone.</figcaption>
   </figure>
 
   <h2 id="tier-breakdown">Kaiju Breakdown by Tier</h2>
@@ -898,7 +899,7 @@ def build_cells_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
     )
     combat_img = img_tag(
         f"/assets/{SLUG}/frames/endgame-combat-hud.webp",
-        "In-game Kaiju Alpha multi-kaiju clash showing Shin Eva Godzilla attacking across an open coastal arena with HUD status gauges",
+        "Kaiju Alpha combat scene showing a large red spear, nearby kaiju, and status icons along the left edge",
         eager=False,
     )
 
@@ -1269,8 +1270,10 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
         raise RuntimeError(f"1-code test failed: got {len(act_1)}")
     hub_1 = build_hub_page(pages_data, one_data, roster_data, act_1, rev_1, dynamic_updates(pages_data, act_1, len(roster_data["kaiju"])))
     codes_1 = build_codes_page(pages_data, one_data, act_1, exp_1, rev_1, dynamic_updates(pages_data, act_1, len(roster_data["kaiju"])))
-    if "1 codes were active" in hub_1 or "Both require" in hub_1:
-        raise RuntimeError("1-code singular grammar regression in Hub FAQ")
+    if "1 codes" in hub_1 or "1 last-tracked codes" in hub_1 or "Both require" in hub_1:
+        raise RuntimeError("1-code singular grammar regression in Hub HTML/meta/JSON-LD")
+    if "1 last-tracked level &amp; Cell codes" in codes_1 or "1 last-tracked codes" in codes_1 or "1 codes" in codes_1:
+        raise RuntimeError("1-code singular grammar regression in Codes HTML/meta/OG")
     if "SOLOCODE1" not in codes_1 or "1MILLIONMEMBERS" in codes_1 or "NOLIMITTOTHELARVA" in codes_1:
         raise RuntimeError("1-code Codes FAQ failed to render dynamically or leaked stale code names")
 
