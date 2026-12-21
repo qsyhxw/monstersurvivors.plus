@@ -158,7 +158,9 @@
         "kaiju-alpha/cells-and-leveling/index.html",
         "kaiju-alpha/codes/index.html",
         "kaiju-alpha/contact/index.html",
+        "kaiju-alpha/es/codigos/index.html",
         "kaiju-alpha/index.html",
+        "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
         "kaiju-alpha/unlocks-and-locations/index.html",
         "mechs-vs-kaiju-s-ragdoll/about/index.html",
@@ -282,7 +284,9 @@
         "jp/guides/saikyou/index.html",
         "kaiju-alpha/cells-and-leveling/index.html",
         "kaiju-alpha/codes/index.html",
+        "kaiju-alpha/es/codigos/index.html",
         "kaiju-alpha/index.html",
+        "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
         "kaiju-alpha/unlocks-and-locations/index.html",
         "mechs-vs-kaiju-s-ragdoll/beginner-guide/index.html",
@@ -1167,7 +1171,9 @@
         "kaiju-alpha/cells-and-leveling/index.html",
         "kaiju-alpha/codes/index.html",
         "kaiju-alpha/contact/index.html",
+        "kaiju-alpha/es/codigos/index.html",
         "kaiju-alpha/index.html",
+        "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
         "kaiju-alpha/unlocks-and-locations/index.html",
         "mechs-vs-kaiju-s-ragdoll/about/index.html",
@@ -1229,7 +1235,9 @@
         "kaiju-alpha/cells-and-leveling/index.html",
         "kaiju-alpha/codes/index.html",
         "kaiju-alpha/contact/index.html",
+        "kaiju-alpha/es/codigos/index.html",
         "kaiju-alpha/index.html",
+        "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
         "kaiju-alpha/unlocks-and-locations/index.html"
       ],
@@ -1237,7 +1245,7 @@
       "checks": [
         {
           "attrs": {
-            "src": "/assets/kaiju-alpha/hub.js?v=ba1a931a"
+            "src": "/assets/kaiju-alpha/hub.js?v=a1f7bc88"
           },
           "boolean_attrs": [
             "defer"

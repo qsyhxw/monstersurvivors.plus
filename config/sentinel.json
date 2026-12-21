@@ -43,10 +43,12 @@
       "type": "page_hash",
       "url": "https://games.roblox.com/v2/groups/706620526/games?accessFilter=2&limit=10",
       "min_chars": 20,
-      "note": "官方蓝标群组 SULU OPPA (706620526) 公开体验列表。当前因 Dec 3 私有化返回空数组，一旦重新公开上架或推出新服，指纹会立即变化；收到提醒后核对新 Place ID 与活跃兑换码。",
+      "note": "官方蓝标群组 SULU OPPA (706620526) 公开体验列表。2026-12-20 已重新公开上架 Update 58（Place 127403135954624），后续若发布 Update 59 或再次下架，指纹会立即变化；收到提醒后核对 Place 状态与最新兑换码。",
       "affected": [
         "/kaiju-alpha/",
-        "/kaiju-alpha/codes/"
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/es/codigos/",
+        "/kaiju-alpha/pt/codigos/"
       ]
     },
     {
