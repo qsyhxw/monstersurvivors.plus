@@ -32,15 +32,18 @@
   }
 
   function setCopyState(btn, state, label) {
+    var defaultLabel = btn.getAttribute('data-copy-label') || 'Copy';
     btn.setAttribute('data-state', state);
     btn.textContent = label;
     window.setTimeout(function () {
       btn.removeAttribute('data-state');
-      btn.textContent = 'Copy';
+      btn.textContent = defaultLabel;
     }, 2200);
   }
 
   function fallbackCopy(text, btn) {
+    var copiedLabel = btn.getAttribute('data-copied-label') || 'Copied';
+    var manualLabel = btn.getAttribute('data-manual-label') || 'Copy manually';
     var ta = document.createElement('textarea');
     ta.value = text;
     ta.setAttribute('readonly', '');
@@ -57,10 +60,10 @@
     }
     document.body.removeChild(ta);
     if (ok) {
-      setCopyState(btn, 'copied', 'Copied');
+      setCopyState(btn, 'copied', copiedLabel);
     } else {
       selectCodePill(btn);
-      setCopyState(btn, 'manual', 'Copy manually');
+      setCopyState(btn, 'manual', manualLabel);
     }
   }
 
@@ -69,12 +72,13 @@
     if (!btn) return;
     var code = btn.getAttribute('data-code') || '';
     if (!code) return;
+    var copiedLabel = btn.getAttribute('data-copied-label') || 'Copied';
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       try {
         var p = navigator.clipboard.writeText(code);
         if (p && typeof p.then === 'function') {
           p.then(function () {
-            setCopyState(btn, 'copied', 'Copied');
+            setCopyState(btn, 'copied', copiedLabel);
           }, function () {
             fallbackCopy(code, btn);
           });

@@ -1,7 +1,7 @@
 {
   "game": "Kaiju Alpha",
-  "updated": "2026-12-18",
-  "ranking_scope": "Community-Reported Rankings (Pre-Dec 3 Meta)",
+  "updated": "2026-12-21",
+  "ranking_scope": "Community Rankings (Pre-U58 Baseline)",
   "tiers": [
     {"id": "S+", "label": "S+ Tier", "desc": "Dominant endgame apex titans with unmatched burst, survivability, or map control."},
     {"id": "S", "label": "S Tier", "desc": "Elite PvP and crowd-clearing fighters that compete with top unlocks and gamepasses."},

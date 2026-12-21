@@ -4,21 +4,29 @@
   "hub_url": "/kaiju-alpha/",
   "site_name": "MonsterSurvivors.plus",
   "brand_subtitle": "Unofficial Roblox Guide Hub",
-  "updated": "2026-12-18",
-  "version_label": "Reported Private Since Dec 3 (Awaiting SULU OPPA Return)",
+  "updated": "2026-12-21",
+  "version_label": "Update 58 Live (Returned Dec 20 · Godzilla 2024 & Map Revamp)",
   "contact_email": "contact@monstersurvivors.plus",
+  "official_game_url": "https://www.roblox.com/games/127403135954624/Kaiju-Alpha",
+  "official_game_label": "Official Kaiju Alpha on Roblox (Place 127403135954624)",
   "official_group_url": "https://www.roblox.com/communities/706620526/SULU-OPPA",
   "official_group_label": "SULU OPPA Verified Roblox Group",
   "wiki_url": "https://roblox-kaiju-alpha.fandom.com/wiki/Kaiju_Alpha",
   "footer": {
-    "tagline": "Tracked code status, community kaiju tier list, cell farming routes, and endgame unlock guides for Kaiju Alpha on Roblox.",
+    "tagline": "Tracked Update 58 code status, community kaiju tier list, cell farming routes, and endgame unlock guides for Kaiju Alpha on Roblox.",
     "disclaimer": "Unofficial fan guide hosted on MonsterSurvivors.plus. Not affiliated with SULU OPPA (SULU KAKA), Toho Company Ltd., or Roblox Corporation."
   },
+  "codes_hreflang": [
+    {"lang": "en", "url": "/kaiju-alpha/codes/", "label": "English"},
+    {"lang": "es", "url": "/kaiju-alpha/es/codigos/", "label": "Español"},
+    {"lang": "pt-BR", "url": "/kaiju-alpha/pt/codigos/", "label": "Português"}
+  ],
   "pages": [
     {
       "slug": "",
       "url": "/kaiju-alpha/",
       "file": "kaiju-alpha/index.html",
+      "lang": "en",
       "short_title": "Home",
       "title": "Kaiju Alpha Guide & Wiki — Codes, Tier List & Unlocks",
       "format": "hub",
@@ -27,16 +35,17 @@
       "footer": false,
       "plain": false,
       "thumb": "/assets/kaiju-alpha/promo/hero.webp",
-      "updated": "2026-12-18"
+      "updated": "2026-12-21"
     },
     {
       "slug": "codes",
       "url": "/kaiju-alpha/codes/",
       "file": "kaiju-alpha/codes/index.html",
+      "lang": "en",
       "short_title": "Codes",
       "title": "Kaiju Alpha Codes (December 2026) — Active & Status",
       "card_title": "Kaiju Alpha Codes",
-      "card_desc": "Last-tracked codes, playtime requirements, Dec 3 private reports, and clone warnings.",
+      "card_desc": "Update 58 return status, tracked codes, playtime rules, and official vs clone checks.",
       "format": "codes",
       "nav": true,
       "card": true,
@@ -50,12 +59,59 @@
         "/kaiju-alpha/unlocks-and-locations/",
         "/kaiju-alpha/"
       ],
-      "updated": "2026-12-18"
+      "updated": "2026-12-21"
+    },
+    {
+      "slug": "es/codigos",
+      "url": "/kaiju-alpha/es/codigos/",
+      "file": "kaiju-alpha/es/codigos/index.html",
+      "lang": "es",
+      "short_title": "Códigos (ES)",
+      "title": "Códigos de Kaiju Alpha (Diciembre 2026) — Canje y Estado",
+      "card_title": "Códigos de Kaiju Alpha (Español)",
+      "card_desc": "Códigos recientes, pasos de canje en Opciones y guía oficial de Update 58 en español.",
+      "format": "codes",
+      "nav": false,
+      "card": false,
+      "footer": false,
+      "plain": false,
+      "thumb": "/assets/kaiju-alpha/icons/burning-godzilla.webp",
+      "related": [
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/"
+      ],
+      "updated": "2026-12-21"
+    },
+    {
+      "slug": "pt/codigos",
+      "url": "/kaiju-alpha/pt/codigos/",
+      "file": "kaiju-alpha/pt/codigos/index.html",
+      "lang": "pt-BR",
+      "short_title": "Códigos (PT)",
+      "title": "Códigos de Kaiju Alpha (Dezembro 2026) — Resgate",
+      "card_title": "Códigos de Kaiju Alpha (Português)",
+      "card_desc": "Códigos rastreados, como resgatar em Opções e aviso de servidor oficial na Update 58.",
+      "format": "codes",
+      "nav": false,
+      "card": false,
+      "footer": false,
+      "plain": false,
+      "thumb": "/assets/kaiju-alpha/icons/burning-godzilla.webp",
+      "related": [
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/"
+      ],
+      "updated": "2026-12-21"
     },
     {
       "slug": "tier-list",
       "url": "/kaiju-alpha/tier-list/",
       "file": "kaiju-alpha/tier-list/index.html",
+      "lang": "en",
       "short_title": "Tier List",
       "title": "Kaiju Alpha Tier List — Best Kaiju & Unlock Costs",
       "card_title": "Kaiju Tier List",
@@ -73,12 +129,13 @@
         "/kaiju-alpha/codes/",
         "/kaiju-alpha/"
       ],
-      "updated": "2026-12-18"
+      "updated": "2026-12-21"
     },
     {
       "slug": "cells-and-leveling",
       "url": "/kaiju-alpha/cells-and-leveling/",
       "file": "kaiju-alpha/cells-and-leveling/index.html",
+      "lang": "en",
       "short_title": "Cells & Leveling",
       "title": "Kaiju Alpha Cells Farming, Leveling & Skill Points",
       "card_title": "Cells & Leveling",
@@ -96,12 +153,13 @@
         "/kaiju-alpha/unlocks-and-locations/",
         "/kaiju-alpha/"
       ],
-      "updated": "2026-12-18"
+      "updated": "2026-12-21"
     },
     {
       "slug": "unlocks-and-locations",
       "url": "/kaiju-alpha/unlocks-and-locations/",
       "file": "kaiju-alpha/unlocks-and-locations/index.html",
+      "lang": "en",
       "short_title": "Unlocks & Locations",
       "title": "Kaiju Alpha Unlocks, Monster Zero Skulls & Archetypes",
       "card_title": "Unlocks & Locations",
@@ -119,12 +177,13 @@
         "/kaiju-alpha/codes/",
         "/kaiju-alpha/"
       ],
-      "updated": "2026-12-18"
+      "updated": "2026-12-21"
     },
     {
       "slug": "about",
       "url": "/kaiju-alpha/about/",
       "file": "kaiju-alpha/about/index.html",
+      "lang": "en",
       "short_title": "About",
       "title": "About the Kaiju Alpha Guide Hub",
       "format": "other",
@@ -133,12 +192,13 @@
       "footer": false,
       "plain": true,
       "thumb": "/assets/kaiju-alpha/promo/icon.webp",
-      "updated": "2026-12-18"
+      "updated": "2026-12-21"
     },
     {
       "slug": "contact",
       "url": "/kaiju-alpha/contact/",
       "file": "kaiju-alpha/contact/index.html",
+      "lang": "en",
       "short_title": "Contact",
       "title": "Contact the Kaiju Alpha Guide Team",
       "format": "other",
@@ -147,14 +207,14 @@
       "footer": false,
       "plain": true,
       "thumb": "/assets/kaiju-alpha/promo/icon.webp",
-      "updated": "2026-12-18"
+      "updated": "2026-12-21"
     }
   ],
   "extra_hub_cards": [
     {
-      "title": "Skill Points & Limit Break",
-      "desc": "How to allocate Charge, Regeneration, Damage, and Speed up to Level 200.",
-      "url": "/kaiju-alpha/cells-and-leveling/#skill-points",
+      "title": "What Happened & Update 58",
+      "desc": "Dec 3 Toho DMCA privacy timeline, Dec 20 official return, and verified Place ID check.",
+      "url": "/kaiju-alpha/#what-happened",
       "thumb": "/assets/kaiju-alpha/icons/godzilla-ultima.webp"
     },
     {

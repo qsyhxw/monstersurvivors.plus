@@ -1,20 +1,30 @@
 {
   "game": "Kaiju Alpha",
-  "updated": "2026-12-18",
+  "updated": "2026-12-21",
   "code_system_live": true,
-  "server_status": "community_reported_privated",
-  "server_status_note": "Community wiki trackers and creators report that the original SULU OPPA (formerly SULU KAKA) Kaiju Alpha server was set to private on December 3, 2026 amid Toho copyright enforcement, and warn against spending Robux on unverified clones such as MSEGI or SEJME. The codes below reflect the last community-tracked list prior to privating and require fresh in-game verification once the official experience reopens.",
+  "server_status": "official_returned_update_58",
+  "official_place_id": 127403135954624,
+  "official_universe_id": 10732236937,
+  "official_game_url": "https://www.roblox.com/games/127403135954624/Kaiju-Alpha",
+  "official_update_label": "Update 58 (Returned Dec 20, 2026 — Godzilla 2024 & Revamp Map)",
+  "server_status_note": "Official Kaiju Alpha by the blue-verified SULU OPPA group (Place 127403135954624) returned to public access on December 20, 2026 with Update 58 (Godzilla 2024 and a revamped map) after being set to private on December 3 amid Toho DMCA takedowns. Avoid unverified clones such as MSEGI ([Godzilla 2019] Kaiju Alpha, Place 104855309197265) or SEJME. No separate Update 58 promo code has been confirmed yet; the codes below reflect the latest tracked pre-reopen list and await live in-game re-verification.",
+  "server_status_note_es": "La versión oficial de Kaiju Alpha del grupo verificado SULU OPPA (Place 127403135954624) volvió a estar pública el 20 de diciembre de 2026 con la Update 58 (Godzilla 2024 y mapa renovado), tras pasar a modo privado el 3 de diciembre por la ola de avisos DMCA de Toho. Evita servidores falsos sin insignia azul como MSEGI (Place 104855309197265) o SEJME. Aún no se confirma un código exclusivo de la Update 58; la tabla inferior muestra los últimos códigos rastreados pendientes de verificación dentro del juego.",
+  "server_status_note_pt": "O Kaiju Alpha oficial do grupo verificado SULU OPPA (Place 127403135954624) voltou ao público em 20 de dezembro de 2026 com a Update 58 (Godzilla 2024 e mapa reformulado), após ficar privado em 3 de dezembro durante a onda de DMCA da Toho. Evite clones sem selo azul como MSEGI (Place 104855309197265) ou SEJME. Nenhum código exclusivo da Update 58 foi confirmado ainda; a lista abaixo reúne os últimos códigos rastreados sujeitos a conferência dentro do jogo.",
   "official_group_name": "SULU OPPA",
   "official_group_id": 706620526,
-  "official_group_members": 1102339,
+  "official_group_members": 1112206,
   "active_codes": [
     {
       "code": "1MILLIONMEMBERS",
       "reward_summary": "50x Levels, 500,000 Cells, 5-hour Cell Boost, 5-hour EXP Boost",
+      "reward_summary_es": "50 niveles, 500,000 Cells, potenciador de Cells (5 h) y potenciador de EXP (5 h)",
+      "reward_summary_pt": "50 níveis, 500.000 Cells, Boost de Cells (5h) e Boost de EXP (5h)",
       "levels_bonus": 50,
       "cells_bonus": 500000,
       "boost_hours": 5,
-      "requirement": "60 minutes playtime required (community guides also advise joining the verified SULU OPPA group)",
+      "requirement": "60 minutes playtime required (join verified SULU OPPA group recommended)",
+      "requirement_es": "Requiere 60 minutos jugados (se recomienda unirse al grupo verificado SULU OPPA)",
+      "requirement_pt": "Exige 60 minutos de jogo (recomendado entrar no grupo verificado SULU OPPA)",
       "added": "2026-12-14",
       "first_tracked_note": "Cross-checked on GamesRadar+ (2026-12-14); exact developer release date not officially archived",
       "expires_at": null,
@@ -24,10 +34,14 @@
     {
       "code": "NOLIMITTOTHELARVA",
       "reward_summary": "20x Levels",
+      "reward_summary_es": "20 niveles gratis",
+      "reward_summary_pt": "20 níveis grátis",
       "levels_bonus": 20,
       "cells_bonus": 0,
       "boost_hours": 0,
       "requirement": "30 minutes playtime required",
+      "requirement_es": "Requiere 30 minutos de juego acumulados",
+      "requirement_pt": "Exige 30 minutos de tempo de jogo",
       "added": "2026-12-14",
       "first_tracked_note": "Cross-checked on GamesRadar+ (2026-12-14); exact developer release date not officially archived",
       "expires_at": null,
@@ -39,42 +53,74 @@
     {
       "code": "PRIME",
       "previous_reward": "1-hour Cell Boost and 1-hour EXP Boost",
-      "status": "Expired"
+      "previous_reward_es": "Potenciador de Cells (1 h) y de EXP (1 h)",
+      "previous_reward_pt": "Boost de Cells (1h) e Boost de EXP (1h)",
+      "status": "Expired",
+      "status_es": "Caducado",
+      "status_pt": "Expirado"
     },
     {
       "code": "HAPPYHALLOWEEN",
       "previous_reward": "31x Levels (required 31 minutes playtime)",
-      "status": "Expired"
+      "previous_reward_es": "31 niveles (requería 31 minutos jugados)",
+      "previous_reward_pt": "31 níveis (exigia 31 minutos de jogo)",
+      "status": "Expired",
+      "status_es": "Caducado",
+      "status_pt": "Expirado"
     },
     {
       "code": "SRRYFORBUGGUYS",
       "previous_reward": "100 Event Tokens",
-      "status": "Expired"
+      "previous_reward_es": "100 Event Tokens",
+      "previous_reward_pt": "100 Event Tokens",
+      "status": "Expired",
+      "status_es": "Caducado",
+      "status_pt": "Expirado"
     },
     {
       "code": "SINGULARITY",
       "previous_reward": "100,000 Cells",
-      "status": "Expired"
+      "previous_reward_es": "100,000 Cells",
+      "previous_reward_pt": "100.000 Cells",
+      "status": "Expired",
+      "status_es": "Caducado",
+      "status_pt": "Expirado"
     },
     {
       "code": "ROSE",
       "previous_reward": "Cell Boost and EXP Boost",
-      "status": "Expired"
+      "previous_reward_es": "Potenciador de Cells y EXP",
+      "previous_reward_pt": "Boost de Cells e EXP",
+      "status": "Expired",
+      "status_es": "Caducado",
+      "status_pt": "Expirado"
     },
     {
       "code": "SRRYFORBUGS",
       "previous_reward": "Compensation Cells and EXP",
-      "status": "Expired"
+      "previous_reward_es": "Cells y EXP de compensación",
+      "previous_reward_pt": "Cells e EXP de compensação",
+      "status": "Expired",
+      "status_es": "Caducado",
+      "status_pt": "Expirado"
     },
     {
       "code": "SRRYFORREVERTLEVEL",
       "previous_reward": "Level rollback compensation",
-      "status": "Expired"
+      "previous_reward_es": "Compensación por reinicio de nivel",
+      "previous_reward_pt": "Compensação por reversão de nível",
+      "status": "Expired",
+      "status_es": "Caducado",
+      "status_pt": "Expirado"
     },
     {
       "code": "SRRYFORBUG",
       "previous_reward": "Early bugfix compensation",
-      "status": "Expired"
+      "previous_reward_es": "Compensación por corrección de errores",
+      "previous_reward_pt": "Compensação por correção de bugs",
+      "status": "Expired",
+      "status_es": "Caducado",
+      "status_pt": "Expirado"
     }
   ]
 }

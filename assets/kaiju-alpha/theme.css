@@ -750,3 +750,44 @@ body.ka-theme footer.site-footer a:hover {
   .ka-filter-bar { flex-direction: column; align-items: stretch; }
   .ka-search-input { width: 100%; }
 }
+
+.ka-status-bar .ka-pill.ka-pill-live {
+  background: rgba(22, 163, 74, 0.22);
+  border-color: rgba(74, 222, 128, 0.58);
+  color: #bbf7d0;
+}
+
+.ka-lang-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.65rem 0 1rem;
+  font-size: 0.88rem;
+  color: var(--ka-muted);
+}
+
+body.ka-theme .ka-lang-bar a,
+.ka-lang-bar .ka-lang-current {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--ka-line);
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--ka-ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+body.ka-theme .ka-lang-bar a:hover {
+  border-color: var(--ka-accent);
+  color: #ffffff;
+}
+
+.ka-lang-bar .ka-lang-current {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #e0f2fe;
+}

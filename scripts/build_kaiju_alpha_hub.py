@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Data-driven static generator for the Kaiju Alpha GAME_HUB on monstersurvivors.plus."""
+"""Data-driven static generator for the Kaiju Alpha GAME_HUB on monstersurvivors.plus (stdlib-only)."""
 import argparse
 import datetime as dt
 import hashlib
 import html
 import json
+import struct
 from pathlib import Path
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SLUG = "kaiju-alpha"
@@ -37,12 +37,33 @@ def asset_ver(web_path: str) -> str:
 
 
 def img_dims(web_path: str) -> tuple[int, int]:
+    """Read real pixel dimensions for WebP/PNG using Python stdlib only (CI zero third-party deps)."""
     rel = web_path.lstrip("/")
     p = ROOT / rel
     if not p.exists():
         raise FileNotFoundError(f"Missing referenced image asset: {p}")
-    with Image.open(p) as im:
-        return im.size
+    data = p.read_bytes()
+    # PNG
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        w, h = struct.unpack(">II", data[16:24])
+        return int(w), int(h)
+    # WebP (RIFF....WEBP)
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP" and len(data) >= 30:
+        chunk = data[12:16]
+        if chunk == b"VP8X" and len(data) >= 30:
+            w = 1 + int.from_bytes(data[24:27], "little")
+            h = 1 + int.from_bytes(data[27:30], "little")
+            return w, h
+        if chunk == b"VP8 " and len(data) >= 30:
+            w = struct.unpack("<H", data[26:28])[0] & 0x3FFF
+            h = struct.unpack("<H", data[28:30])[0] & 0x3FFF
+            return int(w), int(h)
+        if chunk == b"VP8L" and len(data) >= 25:
+            bits = struct.unpack("<I", data[21:25])[0]
+            w = (bits & 0x3FFF) + 1
+            h = ((bits >> 14) & 0x3FFF) + 1
+            return int(w), int(h)
+    raise ValueError(f"Unsupported or unreadable image format: {p}")
 
 
 def img_tag(web_path: str, alt: str, css_class: str = "", eager: bool = False) -> str:
@@ -84,7 +105,11 @@ def filter_active_codes(codes_data: dict, as_of: dt.datetime) -> tuple[list[dict
             expired.insert(0, {
                 "code": item["code"],
                 "previous_reward": item["reward_summary"],
+                "previous_reward_es": item.get("reward_summary_es", item["reward_summary"]),
+                "previous_reward_pt": item.get("reward_summary_pt", item["reward_summary"]),
                 "status": "Expired",
+                "status_es": "Caducado",
+                "status_pt": "Expirado",
             })
         else:
             active.append(item)
@@ -119,51 +144,55 @@ def format_fly(val) -> str:
 
 def dynamic_updates(pages_data: dict, active_codes: list[dict], roster_count: int) -> list[dict]:
     if len(active_codes) == 1:
-        code_title = "1 Last-Tracked Code + Dec 3 Private Status Report"
+        code_title = "Update 58 Live + 1 Tracked Code & Official Place Check"
     elif active_codes:
-        code_title = f"{len(active_codes)} Last-Tracked Codes + Dec 3 Private Status Report"
+        code_title = f"Update 58 Live + {len(active_codes)} Tracked Codes (EN / ES / PT)"
     else:
-        code_title = "Codes Status Checked (No Active Codes Currently Listed)"
+        code_title = "Update 58 Live — Codes Status Checked (0 Active)"
     return [
         {"date": pages_data["updated"], "title": code_title, "url": f"/{SLUG}/codes/"},
-        {"date": pages_data["updated"], "title": f"Community Tier List Updated Across {roster_count} Featured Kaiju", "url": f"/{SLUG}/tier-list/"},
-        {"date": pages_data["updated"], "title": "Monster Zero Skull Landmarks, Ultima Archetypes & Secret Arena Island", "url": f"/{SLUG}/unlocks-and-locations/"},
+        {"date": pages_data["updated"], "title": "What Happened to Kaiju Alpha & Dec 20 Update 58 Return", "url": f"/{SLUG}/#what-happened"},
+        {"date": pages_data["updated"], "title": f"Community Tier List Across {roster_count} Featured Kaiju", "url": f"/{SLUG}/tier-list/"},
     ]
 
 
 def dynamic_hub_faq(active_codes: list[dict], codes_data: dict, roster_count: int) -> list[dict]:
     if len(active_codes) == 1:
         c = active_codes[0]
-        q1_a = (
-            f"Before community trackers reported the original SULU OPPA server going private on December 3, 2026, "
-            f"1 code was tracked as active: {c['code']} ({c['requirement']}). "
-            f"It requires fresh in-game verification once the official server reopens."
+        q_codes_a = (
+            f"1 tracked code is listed alongside the December 20 Update 58 return: {c['code']} ({c['requirement']}). "
+            f"No separate Update 58 promo code has been confirmed yet, so verify redemption inside the official Place 127403135954624 server."
         )
     elif active_codes:
         names = ", ".join(c["code"] for c in active_codes)
-        q1_a = (
-            f"Before community trackers reported the original SULU OPPA server going private on December 3, 2026, "
-            f"{len(active_codes)} codes were tracked as active: {names}. "
-            f"They require playtime thresholds in the official server and fresh in-game verification once the game reopens."
+        q_codes_a = (
+            f"{len(active_codes)} tracked codes are listed alongside the December 20 Update 58 return: {names}. "
+            f"No separate Update 58 promo code has been confirmed yet; both require playtime thresholds inside the official SULU OPPA server."
         )
     else:
-        q1_a = "No active codes are currently listed for Kaiju Alpha. Check the Codes page once the official SULU OPPA server reopens."
+        q_codes_a = "No active codes are currently listed for Kaiju Alpha. Check the Codes page for newly released Update 58 promotions."
     return [
         {
+            "q": "What happened to Kaiju Alpha on Roblox?",
+            "a": "On December 3, 2026, the blue-verified SULU OPPA team set the original Kaiju Alpha experience to private as a precaution during a Toho DMCA copyright takedown wave across Roblox kaiju games. Unverified clones such as MSEGI and SEJME appeared while the original game was offline.",
+            "link_label": "See full timeline & official vs clone check",
+            "link_url": f"/{SLUG}/#what-happened",
+        },
+        {
+            "q": "When is Kaiju Alpha coming back? Is it back now?",
+            "a": "Yes — the official Kaiju Alpha returned to public access on December 20, 2026 under the blue-verified SULU OPPA group (Place ID 127403135954624) with Update 58, adding Godzilla 2024 and a revamped map while keeping existing player progress.",
+            "link_label": "Check Update 58 return details",
+            "link_url": f"/{SLUG}/#what-happened",
+        },
+        {
             "q": "What are the latest Kaiju Alpha codes?",
-            "a": q1_a,
+            "a": q_codes_a,
             "link_label": "Open the Codes page",
             "link_url": f"/{SLUG}/codes/",
         },
         {
-            "q": "Why is the original Kaiju Alpha reported private on Roblox right now?",
-            "a": "Community wiki trackers and creators report that the original Kaiju Alpha server by SULU OPPA (formerly SULU KAKA) was set to private on December 3, 2026 amid Toho copyright enforcement. Avoid spending Robux on unverified clones such as MSEGI or SEJME while waiting for the official return.",
-            "link_label": "Read server status & code notes",
-            "link_url": f"/{SLUG}/codes/#official-channels",
-        },
-        {
             "q": "What is the strongest kaiju in Kaiju Alpha?",
-            "a": f"Across our {roster_count}-kaiju community tier list, Destoroyah Final Form leads 1v1 PvP with fast grounded combos and 8,600 max HP, while Godzilla Ultima (up to 9,100 HP) and Space Godzilla dominate ranged beam and area burst fights.",
+            "a": f"Across our {roster_count}-kaiju community tier list, Destoroyah Final Form leads 1v1 PvP with fast grounded combos and 8,600 max HP, while Godzilla Ultima (up to 9,100 HP) and Space Godzilla dominate ranged beam and area burst fights. Update 58's new Godzilla 2024 awaits full meta placement.",
             "link_label": "View the full Kaiju Tier List",
             "link_url": f"/{SLUG}/tier-list/",
         },
@@ -179,22 +208,28 @@ def dynamic_hub_faq(active_codes: list[dict], codes_data: dict, roster_count: in
             "link_label": "See all unlock requirements",
             "link_url": f"/{SLUG}/unlocks-and-locations/",
         },
-        {
-            "q": "How do Skill Points and Limit Break work in Kaiju Alpha?",
-            "a": "Every 5 levels grants 1 Skill Point that can be allocated into Charge, Regeneration, Damage, or Speed and refunded anytime. Base progression caps at 20 points by Level 100, and spending Cells to Limit Break raises the level cap to 200 so you can max all four stats.",
-            "link_label": "Read the Skill Points breakdown",
-            "link_url": f"/{SLUG}/cells-and-leveling/#skill-points",
-        },
     ]
 
 
-def build_header(pages_data: dict, current_url: str) -> str:
+def build_header(pages_data: dict, current_url: str, lang: str = "en") -> str:
     nav_links = []
     for p in pages_data["pages"]:
         if not p.get("nav"):
             continue
         cur = ' aria-current="page"' if p["url"] == current_url else ""
         nav_links.append(f'<a href="{p["url"]}"{cur}>{html.escape(p["short_title"])}</a>')
+    if lang == "es":
+        sub = "Guía no oficial de Roblox"
+        menu_label = "Menú"
+        nav_aria = "Navegación de Kaiju Alpha"
+    elif lang == "pt-BR":
+        sub = "Guia não oficial de Roblox"
+        menu_label = "Menu"
+        nav_aria = "Navegação de Kaiju Alpha"
+    else:
+        sub = pages_data["brand_subtitle"]
+        menu_label = "Menu"
+        nav_aria = "Kaiju Alpha navigation"
     icon_html = img_tag(f"/assets/{SLUG}/promo/icon.webp", "", css_class="ka-brand-icon", eager=True)
     return f"""<header class="ka-header">
   <div class="ka-wrap ka-header-inner">
@@ -202,18 +237,18 @@ def build_header(pages_data: dict, current_url: str) -> str:
       {icon_html}
       <span class="ka-brand-text">
         <span class="ka-brand-title">{html.escape(pages_data['game'])}</span>
-        <span class="ka-brand-sub">{html.escape(pages_data['brand_subtitle'])}</span>
+        <span class="ka-brand-sub">{html.escape(sub)}</span>
       </span>
     </a>
-    <button id="ka-menu-btn" class="ka-menu-btn" type="button" aria-expanded="false" aria-controls="ka-nav">Menu</button>
-    <nav id="ka-nav" class="ka-nav" aria-label="Kaiju Alpha navigation">
+    <button id="ka-menu-btn" class="ka-menu-btn" type="button" aria-expanded="false" aria-controls="ka-nav">{html.escape(menu_label)}</button>
+    <nav id="ka-nav" class="ka-nav" aria-label="{html.escape(nav_aria)}">
       {''.join(nav_links)}
     </nav>
   </div>
 </header>"""
 
 
-def build_footer(pages_data: dict, updates: list[dict]) -> str:
+def build_footer(pages_data: dict, updates: list[dict], lang: str = "en") -> str:
     core_links = "".join(
         f'<li><a href="{p["url"]}">{html.escape(p["short_title"])}</a></li>'
         for p in pages_data["pages"]
@@ -223,41 +258,62 @@ def build_footer(pages_data: dict, updates: list[dict]) -> str:
         f'<li><a href="{u["url"]}">{html.escape(u["title"])}</a></li>'
         for u in updates
     )
+    if lang == "es":
+        tagline = "Códigos actualizados de Update 58, tier list comunitaria, farmeo de Cells y desbloqueos de Kaiju Alpha en Roblox."
+        disclaimer = "Guía de fans no oficial alojada en MonsterSurvivors.plus. Sin afiliación con SULU OPPA (SULU KAKA), Toho Company Ltd. ni Roblox Corporation."
+        h_core, h_upd, h_off = "Guías Principales", "Actualizaciones Recientes", "Oficial"
+        status_txt = "Estado: Update 58 activa (regreso el 20 dic · Godzilla 2024)"
+        bottom_note = f"&copy; 2026 {html.escape(pages_data['site_name'])} &middot; Guía no oficial de fans"
+        info_links = f'<a href="/{SLUG}/about/">Acerca de</a><a href="/{SLUG}/contact/">Contacto</a><a href="/privacy-policy/#{SLUG}">Privacidad</a><a href="/#more-games">Más juegos</a>'
+    elif lang == "pt-BR":
+        tagline = "Códigos rastreados da Update 58, tier list da comunidade, farm de Cells e desbloqueios de Kaiju Alpha no Roblox."
+        disclaimer = "Guia não oficial de fãs hospedado em MonsterSurvivors.plus. Sem afiliação com SULU OPPA (SULU KAKA), Toho Company Ltd. ou Roblox Corporation."
+        h_core, h_upd, h_off = "Guias Principais", "Atualizações Recentes", "Oficial"
+        status_txt = "Status: Update 58 ativa (retorno em 20 dez · Godzilla 2024)"
+        bottom_note = f"&copy; 2026 {html.escape(pages_data['site_name'])} &middot; Guia não oficial de fãs"
+        info_links = f'<a href="/{SLUG}/about/">Sobre</a><a href="/{SLUG}/contact/">Contato</a><a href="/privacy-policy/#{SLUG}">Privacidade</a><a href="/#more-games">Mais jogos</a>'
+    else:
+        tagline = pages_data["footer"]["tagline"]
+        disclaimer = pages_data["footer"]["disclaimer"]
+        h_core, h_upd, h_off = "Core Guides", "Recent Updates", "Official"
+        status_txt = f"Status: {pages_data['version_label']}"
+        bottom_note = f"&copy; 2026 {html.escape(pages_data['site_name'])} &middot; Unofficial Fan Guide"
+        info_links = f'<a href="/{SLUG}/about/">About</a><a href="/{SLUG}/contact/">Contact</a><a href="/privacy-policy/#{SLUG}">Privacy</a><a href="/#more-games">More games</a>'
     return f"""<footer class="site-footer" data-reg="ka">
   <div class="ka-wrap">
     <div class="ka-footer-grid">
       <div class="ka-footer-col">
         <h3>{html.escape(pages_data['game'])}</h3>
-        <p>{html.escape(pages_data['footer']['tagline'])}</p>
-        <p class="ka-footer-note">{html.escape(pages_data['footer']['disclaimer'])}</p>
+        <p>{html.escape(tagline)}</p>
+        <p class="ka-footer-note">{html.escape(disclaimer)}</p>
       </div>
       <div class="ka-footer-col">
-        <h3>Core Guides</h3>
+        <h3>{html.escape(h_core)}</h3>
         <ul>{core_links}</ul>
       </div>
       <div class="ka-footer-col">
-        <h3>Recent Updates</h3>
+        <h3>{html.escape(h_upd)}</h3>
         <ul>{upd_links}</ul>
-        <p class="ka-footer-note" style="margin-top:0.5rem;">Status: {html.escape(pages_data['version_label'])}</p>
+        <p class="ka-footer-note" style="margin-top:0.5rem;">{html.escape(status_txt)}</p>
       </div>
       <div class="ka-footer-col">
-        <h3>Official</h3>
+        <h3>{html.escape(h_off)}</h3>
         <ul>
           <li><a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a></li>
         </ul>
       </div>
     </div>
     <div class="ka-footer-bottom">
-      <span>&copy; 2026 {html.escape(pages_data['site_name'])} &middot; Unofficial Fan Guide</span>
-      <div class="ka-footer-info"><a href="/{SLUG}/about/">About</a><a href="/{SLUG}/contact/">Contact</a><a href="/privacy-policy/#{SLUG}">Privacy</a><a href="/#more-games">More games</a></div>
+      <span>{bottom_note}</span>
+      <div class="ka-footer-info">{info_links}</div>
     </div>
   </div>
 </footer>"""
 
 
-def build_breadcrumb(pages_data: dict, page_title: str, page_url: str) -> tuple[str, dict]:
+def build_breadcrumb(pages_data: dict, page_title: str, page_url: str, aria_label: str = "Breadcrumb") -> tuple[str, dict]:
     nav_html = (
-        f'<nav class="ka-breadcrumb" aria-label="Breadcrumb">'
+        f'<nav class="ka-breadcrumb" aria-label="{html.escape(aria_label)}">'
         f'<a href="{pages_data["hub_url"]}">{html.escape(pages_data["game"])}</a>'
         f' <span aria-hidden="true">&rsaquo;</span> '
         f'<span aria-current="page">{html.escape(page_title)}</span>'
@@ -274,7 +330,17 @@ def build_breadcrumb(pages_data: dict, page_title: str, page_url: str) -> tuple[
     return nav_html, ld
 
 
-def build_related(pages_data: dict, related_urls: list[str]) -> str:
+def build_lang_switcher(pages_data: dict, current_url: str, label_prefix: str) -> str:
+    items = []
+    for entry in pages_data.get("codes_hreflang", []):
+        if entry["url"] == current_url:
+            items.append(f'<span class="ka-lang-current" aria-current="page">{html.escape(entry["label"])}</span>')
+        else:
+            items.append(f'<a href="{entry["url"]}" hreflang="{html.escape(entry["lang"])}">{html.escape(entry["label"])}</a>')
+    return f'<nav class="ka-lang-bar" aria-label="{html.escape(label_prefix)}"><span>{html.escape(label_prefix)}:</span>{"".join(items)}</nav>'
+
+
+def build_related(pages_data: dict, related_urls: list[str], heading: str = "Next Steps in Kaiju Alpha", aria_label: str = "Related guides") -> str:
     by_url = {p["url"]: p for p in pages_data["pages"]}
     cards = []
     for u in related_urls:
@@ -284,8 +350,8 @@ def build_related(pages_data: dict, related_urls: list[str]) -> str:
         label = p.get("card_title") or (f"{pages_data['game']} Guide Hub" if u == pages_data["hub_url"] else p["short_title"])
         thumb = img_tag(p["thumb"], "", eager=False)
         cards.append(f'<a class="ka-related-card" href="{u}">{thumb}<span>{html.escape(label)}</span></a>')
-    return f"""<section class="ka-related" aria-label="Related guides">
-  <h2>Next Steps in Kaiju Alpha</h2>
+    return f"""<section class="ka-related" aria-label="{html.escape(aria_label)}">
+  <h2>{html.escape(heading)}</h2>
   <div class="ka-related-grid">{''.join(cards)}</div>
 </section>"""
 
@@ -328,10 +394,23 @@ def render_shell(
     main_html: str,
     json_lds: list[dict],
     include_adsense: bool,
+    lang: str = "en",
+    hreflang_group: list[dict] | None = None,
 ) -> str:
     canonical = f"https://monstersurvivors.plus{url}"
     og_abs = f"https://monstersurvivors.plus{og_image}"
     css_tags = [f'  <link rel="stylesheet" href="{asset_ver(c)}">' for c in extra_css]
+    hreflang_tags = []
+    if hreflang_group:
+        for h in hreflang_group:
+            hreflang_tags.append(
+                f'  <link rel="alternate" hreflang="{html.escape(h["lang"])}" href="https://monstersurvivors.plus{h["url"]}">'
+            )
+        default_url = next((h["url"] for h in hreflang_group if h["lang"] == "en"), hreflang_group[0]["url"])
+        hreflang_tags.append(
+            f'  <link rel="alternate" hreflang="x-default" href="https://monstersurvivors.plus{default_url}">'
+        )
+    hreflang_block = ("\n".join(hreflang_tags) + "\n") if hreflang_tags else ""
     ga_inline = f"window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');"
     adsense_tag = (
         f'  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n'
@@ -342,16 +421,17 @@ def render_shell(
         f'  <script type="application/ld+json">{safe_json_ld(ld)}</script>'
         for ld in json_lds
     )
+    skip_label = "Ir al contenido principal" if lang == "es" else ("Pular para o conteúdo principal" if lang == "pt-BR" else "Skip to main content")
     js_src = asset_ver(f"/assets/{SLUG}/hub.js")
     doc = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{html.escape(lang)}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description)}">
   <link rel="canonical" href="{canonical}">
-  <meta property="og:type" content="website">
+{hreflang_block}  <meta property="og:type" content="website">
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(description)}">
   <meta property="og:url" content="{canonical}">
@@ -364,19 +444,18 @@ def render_shell(
 {ld_tags}
 </head>
 <body class="{body_classes}" data-format="{data_format}">
-  <a class="ka-skip" href="#main-content">Skip to main content</a>
-  {build_header(pages_data, url)}
+  <a class="ka-skip" href="#main-content">{html.escape(skip_label)}</a>
+  {build_header(pages_data, url, lang=lang)}
   <main id="main-content" class="ka-main">
     <div class="ka-wrap">
       {main_html}
     </div>
   </main>
-  {build_footer(pages_data, updates)}
+  {build_footer(pages_data, updates, lang=lang)}
   <script src="{js_src}" defer></script>
 </body>
 </html>
 """
-    # Normalize LF and strip trailing whitespace on every line
     lines = [line.rstrip() for line in doc.replace("\r\n", "\n").split("\n")]
     return "\n".join(lines)
 
@@ -407,7 +486,6 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
 
     hero_img = img_tag(f"/assets/{SLUG}/promo/hero.webp", "Kaiju Alpha key art featuring Burning Godzilla", eager=True)
 
-    # Active codes preview rows
     if active_codes:
         code_rows = []
         for c in active_codes:
@@ -425,7 +503,7 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
             f'<tbody>{"".join(code_rows)}</tbody></table></div>'
         )
     else:
-        codes_preview_table = '<p>No active Kaiju Alpha codes are currently listed. Check the <a href="/kaiju-alpha/codes/">Codes page</a> after the official server reopens.</p>'
+        codes_preview_table = '<p>No active Kaiju Alpha codes are currently listed. Check the <a href="/kaiju-alpha/codes/">Codes page</a> for newly announced Update 58 drops.</p>'
 
     review_banner = (
         f'<p><strong>Review notice:</strong> Code list passed its {review_due[0]} review checkpoint and awaits fresh in-game confirmation.</p>'
@@ -457,11 +535,11 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
     <h1>Kaiju Alpha Guide &amp; Wiki</h1>
     <div class="ka-status-bar">
       <span class="ka-pill">Roblox &middot; Free-to-Play</span>
-      <span class="ka-pill ka-pill-alert">Reported Private Since Dec 3</span>
+      <span class="ka-pill ka-pill-live">Update 58 Live (Returned Dec 20)</span>
       <span class="ka-pill">Updated {html.escape(pages_data['updated'])}</span>
       <span class="ka-pill">Unofficial</span>
     </div>
-    <p class="ka-hero-lead">Tracked code status, {len(roster)}-kaiju community tier list, fast Cell assist farming, Level 200 Skill Points builds, and Monster Zero / Ultima unlock routes.</p>
+    <p class="ka-hero-lead">Official Update 58 return status (Godzilla 2024 &amp; revamped map), tracked codes (EN / ES / PT), {len(roster)}-kaiju community tier list, fast Cell farming, and endgame unlock routes.</p>
     <div class="ka-hero-actions">
       <a class="ka-btn ka-btn-primary" href="/kaiju-alpha/codes/">Check Codes ({len(active_codes)})</a>
       <a class="ka-btn ka-btn-secondary" href="/kaiju-alpha/tier-list/">Open Tier List ({len(roster)})</a>
@@ -474,14 +552,42 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
   {''.join(task_cards)}
 </nav>
 
+<section id="what-happened" class="ka-hub-section">
+  <h2>What Happened to Kaiju Alpha? Official Return Status (Update 58)</h2>
+  <div class="ka-callout">
+    <p><strong>Direct Answer ({html.escape(pages_data['updated'])}):</strong> Yes — Kaiju Alpha is <strong>back online on Roblox</strong>. After SULU OPPA set the original experience to private on <strong>December 3, 2026</strong> to avoid a Toho DMCA copyright strike, the official game reopened on <strong>December 20, 2026</strong> with <strong>Update 58</strong> (adding <strong>Godzilla 2024</strong> and a <strong>revamped map</strong>) while preserving player progress.</p>
+  </div>
+  <div class="ka-table-wrap">
+    <table class="ka-table">
+      <thead><tr><th>Date</th><th>Event</th><th>What It Means for Players</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dec 3, 2026</strong></td><td>Original server set to Private</td><td>SULU OPPA proactively hid the game during a Toho copyright crackdown across Roblox kaiju games so progress would not be deleted.</td></tr>
+        <tr><td><strong>Dec 16-18, 2026</strong></td><td>Return previews &amp; clone surge</td><td>Developers teased map/UI revamps while unverified clones (MSEGI, SEJME) attracted thousands of players searching for the game.</td></tr>
+        <tr><td><strong>Dec 20, 2026</strong></td><td>Official Return (Update 58 Live)</td><td>Reopened on official Place <strong>127403135954624</strong> with <strong>Godzilla 2024</strong> and a <strong>revamped map</strong>. Existing saves stayed intact.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Official Server vs Unverified Clones</h3>
+  <div class="ka-table-wrap">
+    <table class="ka-table">
+      <thead><tr><th>Experience</th><th>Creator Group</th><th>Blue Badge</th><th>Place ID</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Kaiju Alpha (Official)</strong></td><td>SULU OPPA (Group 706620526)</td><td><strong>Yes (Verified)</strong></td><td><code>127403135954624</code></td><td><a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Play official Roblox page</a></td></tr>
+        <tr><td>[Godzilla 2019] Kaiju Alpha</td><td>MSEGI (Group 716241405)</td><td>No</td><td><code>104855309197265</code></td><td>Avoid spending Robux; unofficial reupload</td></tr>
+        <tr><td>[GODZILLA IN HELL] KAIJU ALPHA</td><td>SEJME (Group 922942115)</td><td>No</td><td><code>120579043147386</code></td><td>Avoid; unofficial clone server</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <section class="ka-hub-section">
-  <h2>Community-Reported Server Status &amp; Latest Codes</h2>
+  <h2>Latest Tracked Codes (Update 58)</h2>
   <div class="ka-alert">
-    <p><strong>Community-Reported Status ({html.escape(pages_data['updated'])}):</strong> {html.escape(codes_data['server_status_note'])}</p>
+    <p><strong>Code Status ({html.escape(pages_data['updated'])}):</strong> {html.escape(codes_data['server_status_note'])}</p>
     {review_banner}
   </div>
   {codes_preview_table}
-  <p><a href="/kaiju-alpha/codes/">See full redemption steps, expired codes, and fake server checks &rarr;</a></p>
+  <p><a href="/kaiju-alpha/codes/">See full redemption steps, expired codes, and clone checks &rarr;</a> &middot; <a href="/kaiju-alpha/es/codigos/" hreflang="es">Códigos en Español</a> &middot; <a href="/kaiju-alpha/pt/codigos/" hreflang="pt-BR">Códigos em Português</a></p>
 </section>
 
 <section class="ka-hub-section">
@@ -500,10 +606,12 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
   <div class="ka-group-grid">
     <div class="ka-group-card">
       <h3>Codes &amp; Server Safety</h3>
-      <p>Track active level/Cell boosts, playtime prerequisites, and how to identify the verified SULU OPPA group.</p>
+      <p>Track active level/Cell boosts, playtime prerequisites, and localized code pages in Spanish and Portuguese.</p>
       <ul>
-        <li><a href="/kaiju-alpha/codes/">Kaiju Alpha Codes &amp; Redeem Steps</a></li>
-        <li><a href="/kaiju-alpha/codes/#official-channels">Fake Server Warning (MSEGI / SEJME)</a></li>
+        <li><a href="/kaiju-alpha/codes/">Kaiju Alpha Codes (English)</a></li>
+        <li><a href="/kaiju-alpha/es/codigos/" hreflang="es">Códigos de Kaiju Alpha (Español)</a></li>
+        <li><a href="/kaiju-alpha/pt/codigos/" hreflang="pt-BR">Códigos de Kaiju Alpha (Português)</a></li>
+        <li><a href="/kaiju-alpha/#what-happened">What Happened &amp; Official Place Check</a></li>
       </ul>
     </div>
     <div class="ka-group-card">
@@ -524,7 +632,7 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
     </div>
     <div class="ka-group-card">
       <h3>Official Community</h3>
-      <p>Monitor official return announcements from the verified developer group rather than unofficial reuploads.</p>
+      <p>Check Update 58 patch announcements directly from the blue-verified developer group.</p>
       <ul>
         <li><a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a></li>
       </ul>
@@ -545,13 +653,13 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
         "@type": "WebPage",
         "name": "Kaiju Alpha Guide & Wiki",
         "url": f"https://monstersurvivors.plus/{SLUG}/",
-        "description": f"Kaiju Alpha Roblox guide hub with {len(active_codes)} last-tracked {code_word}, {len(roster)}-kaiju tier list, Cell farming, and Monster Zero skull landmarks.",
+        "description": f"Kaiju Alpha Update 58 Roblox hub: Dec 20 official return status, {len(active_codes)} tracked {code_word}, {len(roster)}-kaiju tier list, Cell farming, and unlocks.",
     }
     return render_shell(
         pages_data=pages_data,
         updates=updates,
         title="Kaiju Alpha Guide & Wiki — Codes, Tier List & Unlocks",
-        description=f"Kaiju Alpha Roblox guide hub: {len(active_codes)} last-tracked {code_word}, Dec 3 private reports, {len(roster)}-kaiju tier list, fast Cell farming, and endgame unlock routes.",
+        description=f"Kaiju Alpha is back with Update 58 (Dec 20): verified Place ID, {len(active_codes)} tracked {code_word}, {len(roster)}-kaiju tier list, fast Cell farming, and unlock routes.",
         url=f"/{SLUG}/",
         og_image=f"/assets/{SLUG}/promo/hero.webp",
         data_format="hub",
@@ -560,6 +668,7 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
         main_html=main_html,
         json_lds=[web_ld, faq_ld],
         include_adsense=True,
+        lang="en",
     )
 
 
@@ -567,7 +676,7 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
     bc_html, bc_ld = build_breadcrumb(pages_data, "Codes", f"/{SLUG}/codes/")
     page_meta = next(p for p in pages_data["pages"] if p["slug"] == "codes")
     code_count_word = "code" if len(active_codes) == 1 else "codes"
-    status_line = f"{len(active_codes)} last-tracked {code_count_word} &middot; updated {pages_data['updated']}"
+    status_line = f"{len(active_codes)} tracked {code_count_word} &middot; Update 58 live &middot; updated {pages_data['updated']}"
     if review_due:
         status_line += f" &middot; Pending live re-check after {review_due[0]}"
 
@@ -592,7 +701,7 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
         active_table = (
             '<div class="ka-table-wrap"><table class="ka-table">'
             '<thead><tr><th>Code</th><th>Reward</th><th>Requirement</th><th>Tracked</th><th>Copy</th></tr></thead>'
-            '<tbody><tr><td colspan="5">No active codes are currently listed. Check back once SULU OPPA reopens the official server.</td></tr></tbody>'
+            '<tbody><tr><td colspan="5">No active codes are currently listed. Check back as SULU OPPA releases new Update 58 milestone codes.</td></tr></tbody>'
             '</table></div>'
         )
 
@@ -610,18 +719,18 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
     if len(active_codes) == 1:
         c = active_codes[0]
         troubleshoot_a = (
-            f"First verify you are not inside an unverified clone server like MSEGI or SEJME. "
+            f"First verify you launched the official blue-verified SULU OPPA game (Place 127403135954624) rather than an unverified clone like MSEGI or SEJME. "
             f"Inside the official server, open Options from the main menu while out of combat and meet the listed requirement for {c['code']} ({c['requirement']})."
         )
     elif active_codes:
         req_parts = "; ".join(f"{c['code']} ({c['requirement']})" for c in active_codes)
         troubleshoot_a = (
-            f"First verify you are not inside an unverified clone server like MSEGI or SEJME. "
+            f"First verify you launched the official blue-verified SULU OPPA game (Place 127403135954624) rather than an unverified clone like MSEGI or SEJME. "
             f"Inside the official server, open Options from the main menu while out of combat and meet each code's requirement: {req_parts}."
         )
     else:
         troubleshoot_a = (
-            "No active codes are currently listed. When new codes drop after the official SULU OPPA server reopens, "
+            "No active codes are currently listed. When new Update 58 milestone codes release on the official SULU OPPA server (Place 127403135954624), "
             "redeem them from the main menu Options panel while out of combat and check any playtime requirement."
         )
 
@@ -635,19 +744,21 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
             "a": "Codes are reported as case-insensitive in the Options menu box, but pasting the exact uppercase string avoids extra spaces or typos.",
         },
         {
-            "q": "When will new Kaiju Alpha codes release?",
-            "a": "New milestone and compensation codes typically drop alongside major updates or after emergency shutdowns. Watch the verified SULU OPPA Roblox group (1.1M+ members) once the reported December 3 privacy lock lifts.",
+            "q": "Did Update 58 add a new Kaiju Alpha code?",
+            "a": "Update 58 brought the official SULU OPPA server back online on December 20, 2026 with Godzilla 2024 and a revamped map, but no separate Update 58 promo code has been confirmed yet. Watch the verified SULU OPPA Roblox group (1.11M+ members) for compensation or milestone drops.",
         },
     ]
     faq_html, faq_ld = build_faq_section(faq_items, "Kaiju Alpha Codes FAQ")
+    lang_bar = build_lang_switcher(pages_data, f"/{SLUG}/codes/", "Language")
 
     main_html = f"""{bc_html}
 <article class="ka-article">
   <h1>Kaiju Alpha Codes (December 2026)</h1>
   <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; {status_line}</p>
+  {lang_bar}
 
-  <div class="ka-alert">
-    <p><strong>Community-Reported Private Status &amp; Clone Warning:</strong> {html.escape(codes_data['server_status_note'])}</p>
+  <div class="ka-callout">
+    <p><strong>Update 58 Live &amp; Clone Warning:</strong> {html.escape(codes_data['server_status_note'])}</p>
   </div>
 
   {active_table}
@@ -655,14 +766,14 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
   <nav class="ka-toc" aria-label="On this page">
     <a href="#how-to-redeem">How to Redeem</a>
     <a href="#expired-codes">Expired Codes ({len(expired_codes)})</a>
-    <a href="#official-channels">Fake Server Check</a>
+    <a href="#official-channels">Official vs Clone Check</a>
     <a href="#faq">Codes FAQ</a>
   </nav>
 
   <h2 id="how-to-redeem">How to Redeem Kaiju Alpha Codes</h2>
   <p>Kaiju Alpha only accepts codes from the main menu while you are out of combat. If you are currently spawned on a map, wait until combat ends or respawn to return to the lobby screen.</p>
   <ol class="ka-steps">
-    <li><strong>Verify the official game:</strong> Confirm the developer group is the blue-verified <strong>SULU OPPA</strong> group before entering codes or buying any pass.</li>
+    <li><strong>Launch the official game:</strong> Open <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Official Kaiju Alpha (Place 127403135954624)</a> by the blue-verified <strong>SULU OPPA</strong> group before entering codes or buying any pass.</li>
     <li><strong>Stay on the Main Menu:</strong> Do not spawn into an active fight; code redemption is locked during combat.</li>
     <li><strong>Open Options:</strong> Click the <strong>Options</strong> button on the left side of the main menu.</li>
     <li><strong>Enter the code:</strong> Scroll to the <strong>Code</strong> input bar beneath Kill Indicator and paste an active code.</li>
@@ -682,9 +793,9 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
     </table>
   </div>
 
-  <h2 id="official-channels">Official Channels &amp; Fake Server Warning</h2>
-  <p>Community wiki pages and creators report that the original Kaiju Alpha was set to private on December 3, 2026 amid Toho copyright takedowns across Roblox Godzilla games, while multiple third-party reuploads appeared in Roblox search results. Clones published under unverified groups such as <strong>MSEGI</strong> (formerly Borderline Citizenship) and <strong>SEJME</strong> are not owned by the blue-verified <strong>SULU OPPA</strong> group (Group ID 706620526).</p>
-  <p>Do not buy gamepasses or expect official save data transfer on clone servers. Track reopening announcements directly on the <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a>.</p>
+  <h2 id="official-channels">Official Server vs Fake Clones</h2>
+  <p>After the December 3 Toho DMCA privacy pause, the official Kaiju Alpha experience reopened on <strong>December 20, 2026</strong> with <strong>Update 58</strong> (Godzilla 2024 and a revamped map). However, unverified copies such as <strong>MSEGI</strong> (<code>[Godzilla 2019] Kaiju Alpha</code>, Place <code>104855309197265</code>) and <strong>SEJME</strong> (Place <code>120579043147386</code>) still appear in Roblox search results.</p>
+  <p>Never buy gamepasses on clone servers or expect save data to transfer. Follow official announcements and new code releases on the <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a>, or read the full <a href="/kaiju-alpha/#what-happened">December 3–20 return timeline</a>.</p>
 
   {faq_html}
   {build_related(pages_data, page_meta['related'])}
@@ -694,7 +805,7 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
         pages_data=pages_data,
         updates=updates,
         title="Kaiju Alpha Codes (December 2026) — Active & Status",
-        description=f"Kaiju Alpha Roblox codes for December 2026: {len(active_codes)} last-tracked level & Cell {code_count_word}, playtime rules, Options redeem steps, and Dec 3 private status reports.",
+        description=f"Kaiju Alpha Roblox codes for Update 58 (December 2026): {len(active_codes)} tracked level & Cell {code_count_word}, playtime rules, Options steps, and official Place ID.",
         url=f"/{SLUG}/codes/",
         og_image=f"/assets/{SLUG}/frames/codes-options-ui.webp",
         data_format="codes",
@@ -703,6 +814,312 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
         main_html=main_html,
         json_lds=[bc_ld, faq_ld],
         include_adsense=True,
+        lang="en",
+        hreflang_group=pages_data.get("codes_hreflang"),
+    )
+
+
+def build_codes_es_page(pages_data: dict, codes_data: dict, active_codes: list[dict], expired_codes: list[dict], review_due: list[str], updates: list[dict]) -> str:
+    url = f"/{SLUG}/es/codigos/"
+    bc_html, bc_ld = build_breadcrumb(pages_data, "Códigos (ES)", url, aria_label="Ruta de navegación")
+    page_meta = next(p for p in pages_data["pages"] if p["slug"] == "es/codigos")
+    count_word = "código rastreado" if len(active_codes) == 1 else "códigos rastreados"
+    status_line = f"{len(active_codes)} {count_word} &middot; Update 58 activa &middot; actualizado {pages_data['updated']}"
+    if review_due:
+        status_line += f" &middot; Revisión en juego pendiente desde {review_due[0]}"
+
+    if active_codes:
+        rows = []
+        for c in active_codes:
+            rew = c.get("reward_summary_es", c["reward_summary"])
+            req = c.get("requirement_es", c["requirement"])
+            rows.append(
+                f'<tr>'
+                f'<td><span class="ka-code-pill">{html.escape(c["code"])}</span></td>'
+                f'<td>{html.escape(rew)}</td>'
+                f'<td>{html.escape(req)}</td>'
+                f'<td>{html.escape(c["added"])}</td>'
+                f'<td><button type="button" class="ka-copy-btn" data-code="{html.escape(c["code"])}" data-copy-label="Copiar" data-copied-label="Copiado" data-manual-label="Copiar manual">Copiar</button></td>'
+                f'</tr>'
+            )
+        active_table = (
+            '<div class="ka-table-wrap"><table class="ka-table">'
+            '<thead><tr><th>Código</th><th>Recompensa</th><th>Requisito</th><th>Fecha</th><th>Copiar</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>'
+        )
+    else:
+        active_table = (
+            '<div class="ka-table-wrap"><table class="ka-table">'
+            '<thead><tr><th>Código</th><th>Recompensa</th><th>Requisito</th><th>Fecha</th><th>Copiar</th></tr></thead>'
+            '<tbody><tr><td colspan="5">No hay códigos activos listados en este momento. Vuelve tras el próximo anuncio oficial de SULU OPPA.</td></tr></tbody>'
+            '</table></div>'
+        )
+
+    exp_rows = "".join(
+        f'<tr><td><span class="ka-code-pill">{html.escape(e["code"])}</span></td>'
+        f'<td>{html.escape(e.get("previous_reward_es", e["previous_reward"]))}</td>'
+        f'<td>{html.escape(e.get("status_es", "Caducado"))}</td></tr>'
+        for e in expired_codes
+    )
+
+    options_img = img_tag(
+        f"/assets/{SLUG}/frames/codes-options-ui.webp",
+        "Menú Options dentro de Kaiju Alpha mostrando la casilla Code en la parte inferior debajo de Kill Indicator",
+        eager=False,
+    )
+
+    if len(active_codes) == 1:
+        c = active_codes[0]
+        troubleshoot_a = (
+            f"Primero comprueba que estás en el servidor oficial del grupo verificado SULU OPPA (Place 127403135954624) y no en un clon como MSEGI o SEJME. "
+            f"Dentro del juego oficial, abre Options desde el menú principal fuera de combate y cumple el requisito de {c['code']} ({c.get('requirement_es', c['requirement'])})."
+        )
+    elif active_codes:
+        req_parts = "; ".join(f"{c['code']} ({c.get('requirement_es', c['requirement'])})" for c in active_codes)
+        troubleshoot_a = (
+            f"Primero comprueba que estás en el servidor oficial del grupo verificado SULU OPPA (Place 127403135954624) y no en una copia falsa como MSEGI o SEJME. "
+            f"Abre Options desde el menú principal sin estar en combate y cumple el tiempo mínimo: {req_parts}."
+        )
+    else:
+        troubleshoot_a = (
+            "Actualmente no hay códigos activos listados. Cuando SULU OPPA publique nuevos códigos de la Update 58 en Place 127403135954624, "
+            "canjéalos desde el botón Options del menú principal fuera de combate."
+        )
+
+    faq_items = [
+        {
+            "q": "¿Por qué no funcionan mis códigos de Kaiju Alpha?",
+            "a": troubleshoot_a,
+        },
+        {
+            "q": "¿Qué pasó con Kaiju Alpha y ya volvió a Roblox?",
+            "a": "SULU OPPA puso Kaiju Alpha en privado el 3 de diciembre de 2026 por la ola de reclamos DMCA de Toho, pero el juego oficial regresó el 20 de diciembre de 2026 con la Update 58 (Godzilla 2024 y mapa renovado) en el Place 127403135954624 conservando el progreso.",
+        },
+        {
+            "q": "¿Los códigos de Kaiju Alpha distinguen mayúsculas y minúsculas?",
+            "a": "La casilla de Options acepta mayúsculas o minúsculas, aunque copiar el texto exacto con el botón Copiar evita espacios sobrantes o errores de escritura.",
+        },
+    ]
+    faq_html, faq_ld = build_faq_section(faq_items, "Preguntas Frecuentes sobre Códigos")
+    lang_bar = build_lang_switcher(pages_data, url, "Idioma")
+
+    main_html = f"""{bc_html}
+<article class="ka-article">
+  <h1>Códigos de Kaiju Alpha (Diciembre 2026)</h1>
+  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; {status_line}</p>
+  {lang_bar}
+
+  <div class="ka-callout">
+    <p><strong>Estado Update 58 y Aviso de Clones:</strong> {html.escape(codes_data['server_status_note_es'])}</p>
+  </div>
+
+  {active_table}
+
+  <nav class="ka-toc" aria-label="En esta página">
+    <a href="#como-canjear">Cómo Canjear</a>
+    <a href="#codigos-caducados">Caducados ({len(expired_codes)})</a>
+    <a href="#servidor-oficial">Servidor Oficial vs Clones</a>
+    <a href="#faq">Preguntas Frecuentes</a>
+  </nav>
+
+  <h2 id="como-canjear">Cómo Canjear Códigos en Kaiju Alpha</h2>
+  <p>Kaiju Alpha solo permite canjear códigos desde el menú principal cuando no estás en combate. Si ya apareciste en el mapa, espera a salir de combate o regresa a la pantalla inicial.</p>
+  <ol class="ka-steps">
+    <li><strong>Abre el juego oficial:</strong> Entra en <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Kaiju Alpha oficial en Roblox (Place 127403135954624)</a> del grupo con insignia azul <strong>SULU OPPA</strong>.</li>
+    <li><strong>Quédate en el menú principal:</strong> No aparezcas en el mapa antes de canjear; el cuadro de códigos se bloquea en combate.</li>
+    <li><strong>Pulsa Options:</strong> Haz clic en el botón <strong>Options</strong> en el lateral izquierdo del menú principal.</li>
+    <li><strong>Escribe o pega el código:</strong> Desplázate hasta la casilla <strong>Code</strong> debajo de Kill Indicator y pega un código de la tabla.</li>
+    <li><strong>Pulsa Enter:</strong> Confirma con la tecla Enter (o el botón de confirmar en móvil/consola) para recibir niveles, Cells y potenciadores.</li>
+  </ol>
+  <figure class="ka-figure">
+    {options_img}
+    <figcaption>El menú Options dentro del juego muestra el campo Code en la parte inferior, justo debajo de Camera Shake, Time Of Day y Kill Indicator.</figcaption>
+  </figure>
+
+  <h2 id="codigos-caducados">Códigos Caducados de Kaiju Alpha</h2>
+  <p>Estos códigos antiguos de eventos, Halloween y compensación ya figuran como caducados en la versión oficial:</p>
+  <div class="ka-table-wrap">
+    <table class="ka-table">
+      <thead><tr><th>Código</th><th>Recompensa Anterior</th><th>Estado</th></tr></thead>
+      <tbody>{exp_rows}</tbody>
+    </table>
+  </div>
+
+  <h2 id="servidor-oficial">Servidor Oficial vs Servidores Falsos</h2>
+  <p>Tras el cierre privado preventivo del 3 de diciembre de 2026 por avisos de derechos de autor de Toho, Kaiju Alpha volvió de forma oficial el <strong>20 de diciembre de 2026</strong> con la <strong>Update 58</strong> (Godzilla 2024 y mapa renovado). Sin embargo, en el buscador de Roblox siguen apareciendo copias no verificadas como <strong>MSEGI</strong> (Place <code>104855309197265</code>) y <strong>SEJME</strong> (Place <code>120579043147386</code>).</p>
+  <p>No compres pases de juego ni esperes recuperar tu progreso en clones. Sigue los avisos reales y futuros códigos directamente en el <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a> o revisa la <a href="/kaiju-alpha/#what-happened">cronología completa del regreso</a>.</p>
+
+  {faq_html}
+  {build_related(pages_data, page_meta['related'], heading="Más Guías de Kaiju Alpha", aria_label="Guías relacionadas")}
+</article>"""
+
+    return render_shell(
+        pages_data=pages_data,
+        updates=updates,
+        title="Códigos de Kaiju Alpha (Diciembre 2026) — Canje y Estado",
+        description=f"Códigos de Kaiju Alpha en Roblox (Update 58, dic 2026): {len(active_codes)} {count_word}, requisitos de tiempo, pasos en Options y enlace oficial.",
+        url=url,
+        og_image=f"/assets/{SLUG}/frames/codes-options-ui.webp",
+        data_format="codes",
+        body_classes="ka-theme ka-guide",
+        extra_css=[f"/assets/{SLUG}/theme.css"],
+        main_html=main_html,
+        json_lds=[bc_ld, faq_ld],
+        include_adsense=True,
+        lang="es",
+        hreflang_group=pages_data.get("codes_hreflang"),
+    )
+
+
+def build_codes_pt_page(pages_data: dict, codes_data: dict, active_codes: list[dict], expired_codes: list[dict], review_due: list[str], updates: list[dict]) -> str:
+    url = f"/{SLUG}/pt/codigos/"
+    bc_html, bc_ld = build_breadcrumb(pages_data, "Códigos (PT)", url, aria_label="Navegação estrutural")
+    page_meta = next(p for p in pages_data["pages"] if p["slug"] == "pt/codigos")
+    count_word = "código rastreado" if len(active_codes) == 1 else "códigos rastreados"
+    status_line = f"{len(active_codes)} {count_word} &middot; Update 58 ativa &middot; atualizado em {pages_data['updated']}"
+    if review_due:
+        status_line += f" &middot; Conferência no jogo pendente desde {review_due[0]}"
+
+    if active_codes:
+        rows = []
+        for c in active_codes:
+            rew = c.get("reward_summary_pt", c["reward_summary"])
+            req = c.get("requirement_pt", c["requirement"])
+            rows.append(
+                f'<tr>'
+                f'<td><span class="ka-code-pill">{html.escape(c["code"])}</span></td>'
+                f'<td>{html.escape(rew)}</td>'
+                f'<td>{html.escape(req)}</td>'
+                f'<td>{html.escape(c["added"])}</td>'
+                f'<td><button type="button" class="ka-copy-btn" data-code="{html.escape(c["code"])}" data-copy-label="Copiar" data-copied-label="Copiado" data-manual-label="Copiar manualmente">Copiar</button></td>'
+                f'</tr>'
+            )
+        active_table = (
+            '<div class="ka-table-wrap"><table class="ka-table">'
+            '<thead><tr><th>Código</th><th>Recompensa</th><th>Requisito</th><th>Data</th><th>Copiar</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>'
+        )
+    else:
+        active_table = (
+            '<div class="ka-table-wrap"><table class="ka-table">'
+            '<thead><tr><th>Código</th><th>Recompensa</th><th>Requisito</th><th>Data</th><th>Copiar</th></tr></thead>'
+            '<tbody><tr><td colspan="5">Nenhum código ativo listado no momento. Volte após o próximo anúncio oficial do grupo SULU OPPA.</td></tr></tbody>'
+            '</table></div>'
+        )
+
+    exp_rows = "".join(
+        f'<tr><td><span class="ka-code-pill">{html.escape(e["code"])}</span></td>'
+        f'<td>{html.escape(e.get("previous_reward_pt", e["previous_reward"]))}</td>'
+        f'<td>{html.escape(e.get("status_pt", "Expirado"))}</td></tr>'
+        for e in expired_codes
+    )
+
+    options_img = img_tag(
+        f"/assets/{SLUG}/frames/codes-options-ui.webp",
+        "Menu Options de Kaiju Alpha exibindo o campo Code na parte inferior abaixo de Kill Indicator",
+        eager=False,
+    )
+
+    if len(active_codes) == 1:
+        c = active_codes[0]
+        troubleshoot_a = (
+            f"Primeiro confirme que você entrou no servidor oficial do grupo verificado SULU OPPA (Place 127403135954624) e não em clones como MSEGI ou SEJME. "
+            f"No jogo oficial, abra Options pelo menu principal fora de combate e cumpra o requisito de {c['code']} ({c.get('requirement_pt', c['requirement'])})."
+        )
+    elif active_codes:
+        req_parts = "; ".join(f"{c['code']} ({c.get('requirement_pt', c['requirement'])})" for c in active_codes)
+        troubleshoot_a = (
+            f"Primeiro confirme que você entrou no servidor oficial do grupo verificado SULU OPPA (Place 127403135954624) e não em clones como MSEGI ou SEJME. "
+            f"Abra Options pelo menu principal fora de combate e cumpra o tempo mínimo: {req_parts}."
+        )
+    else:
+        troubleshoot_a = (
+            "Nenhum código ativo está listado no momento. Quando a equipe SULU OPPA lançar novos códigos da Update 58 no Place 127403135954624, "
+            "faça o resgate em Options no menu principal fora de combate."
+        )
+
+    faq_items = [
+        {
+            "q": "Por que meus códigos de Kaiju Alpha não estão funcionando?",
+            "a": troubleshoot_a,
+        },
+        {
+            "q": "O Kaiju Alpha já voltou no Roblox?",
+            "a": "Sim — após ficar privado em 3 de dezembro de 2026 por conta da onda de DMCA da Toho, o Kaiju Alpha oficial voltou em 20 de dezembro de 2026 com a Update 58 (Godzilla 2024 e mapa reformulado) no Place 127403135954624 mantendo o progresso dos jogadores.",
+        },
+        {
+            "q": "Os códigos de Kaiju Alpha diferenciam maiúsculas e minúsculas?",
+            "a": "O campo em Options não diferencia maiúsculas de minúsculas, mas usar o botão Copiar evita espaços extras e erros de digitação.",
+        },
+    ]
+    faq_html, faq_ld = build_faq_section(faq_items, "Perguntas Frequentes sobre Códigos")
+    lang_bar = build_lang_switcher(pages_data, url, "Idioma")
+
+    main_html = f"""{bc_html}
+<article class="ka-article">
+  <h1>Códigos de Kaiju Alpha (Dezembro 2026)</h1>
+  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; {status_line}</p>
+  {lang_bar}
+
+  <div class="ka-callout">
+    <p><strong>Status Update 58 e Aviso de Clones:</strong> {html.escape(codes_data['server_status_note_pt'])}</p>
+  </div>
+
+  {active_table}
+
+  <nav class="ka-toc" aria-label="Nesta página">
+    <a href="#como-resgatar">Como Resgatar</a>
+    <a href="#codigos-expirados">Expirados ({len(expired_codes)})</a>
+    <a href="#servidor-oficial">Servidor Oficial vs Clones</a>
+    <a href="#faq">Perguntas Frequentes</a>
+  </nav>
+
+  <h2 id="como-resgatar">Como Resgatar Códigos no Kaiju Alpha</h2>
+  <p>O Kaiju Alpha só aceita códigos pelo menu principal enquanto você está fora de combate. Se já estiver no mapa, saia de combate ou volte à tela inicial antes de abrir o painel.</p>
+  <ol class="ka-steps">
+    <li><strong>Abra o jogo oficial:</strong> Entre no <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Kaiju Alpha oficial no Roblox (Place 127403135954624)</a> do grupo com selo azul <strong>SULU OPPA</strong>.</li>
+    <li><strong>Fique no menu principal:</strong> Não entre em combate antes de resgatar; a caixa de códigos fica bloqueada durante lutas.</li>
+    <li><strong>Clique em Options:</strong> Selecione o botão <strong>Options</strong> no lado esquerdo do menu principal.</li>
+    <li><strong>Cole o código:</strong> Role até a caixa <strong>Code</strong> abaixo de Kill Indicator e cole um código da tabela acima.</li>
+    <li><strong>Pressione Enter:</strong> Confirme com Enter (ou confirme no celular/console) para receber níveis, Cells e boosts.</li>
+  </ol>
+  <figure class="ka-figure">
+    {options_img}
+    <figcaption>O menu Options dentro do jogo mostra o campo Code na parte inferior, logo abaixo de Camera Shake, Time Of Day e Kill Indicator.</figcaption>
+  </figure>
+
+  <h2 id="codigos-expirados">Códigos Expirados de Kaiju Alpha</h2>
+  <p>Estes códigos antigos de atualizações, Halloween e compensação constam como expirados na versão oficial:</p>
+  <div class="ka-table-wrap">
+    <table class="ka-table">
+      <thead><tr><th>Código</th><th>Recompensa Anterior</th><th>Status</th></tr></thead>
+      <tbody>{exp_rows}</tbody>
+    </table>
+  </div>
+
+  <h2 id="servidor-oficial">Servidor Oficial vs Clones Falsos</h2>
+  <p>Depois da pausa preventiva em modo privado em 3 de dezembro de 2026 por avisos de DMCA da Toho, o Kaiju Alpha oficial reabriu em <strong>20 de dezembro de 2026</strong> com a <strong>Update 58</strong> (Godzilla 2024 e mapa reformulado). Mesmo assim, cópias sem verificação como <strong>MSEGI</strong> (Place <code>104855309197265</code>) e <strong>SEJME</strong> (Place <code>120579043147386</code>) ainda aparecem na busca do Roblox.</p>
+  <p>Evite gastar Robux em clones, pois seus dados não são transferidos para o servidor oficial. Acompanhe anúncios e novos códigos direto no <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a> ou veja a <a href="/kaiju-alpha/#what-happened">linha do tempo do retorno</a>.</p>
+
+  {faq_html}
+  {build_related(pages_data, page_meta['related'], heading="Mais Guias de Kaiju Alpha", aria_label="Guias relacionados")}
+</article>"""
+
+    return render_shell(
+        pages_data=pages_data,
+        updates=updates,
+        title="Códigos de Kaiju Alpha (Dezembro 2026) — Resgate",
+        description=f"Códigos de Kaiju Alpha no Roblox (Update 58, dez 2026): {len(active_codes)} {count_word}, requisitos de tempo, resgate em Options e link oficial.",
+        url=url,
+        og_image=f"/assets/{SLUG}/frames/codes-options-ui.webp",
+        data_format="codes",
+        body_classes="ka-theme ka-guide",
+        extra_css=[f"/assets/{SLUG}/theme.css"],
+        main_html=main_html,
+        json_lds=[bc_ld, faq_ld],
+        include_adsense=True,
+        lang="pt-BR",
+        hreflang_group=pages_data.get("codes_hreflang"),
     )
 
 
@@ -711,7 +1128,6 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
     page_meta = next(p for p in pages_data["pages"] if p["slug"] == "tier-list")
     roster = roster_data["kaiju"]
 
-    # Tier Grid (S+ to C) above first H2
     tier_rows = []
     for t in roster_data["tiers"]:
         t_id = t["id"]
@@ -731,7 +1147,6 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
         )
     tier_grid_html = f'<div class="tier-grid" aria-label="Kaiju Alpha tier grid">{"".join(tier_rows)}</div>'
 
-    # Full filterable roster table (links point to #profile-{id}, never self-looping to tr#kaiju-{id})
     table_rows = []
     for k in roster:
         t_slug = tier_css_slug(k["tier"])
@@ -750,7 +1165,6 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
             f'</tr>'
         )
 
-    # Profile cards by tier
     profile_blocks = []
     for t in roster_data["tiers"]:
         t_id = t["id"]
@@ -781,12 +1195,12 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
             "a": "Destoroyah Final Form is widely placed first for 1v1 PvP because its grounded Devil's Combo and Satanic Whip execute faster than competing endgames while backing up 8,600 max HP with Oxygen Destroyer.",
         },
         {
-            "q": "Which kaiju is best if you do not want to buy a Robux gamepass?",
-            "a": "Space Godzilla (500,000 Cells) and Shimo (300,000 Cells) offer the strongest Cells-only power spike before committing to Destoroyah Final Form (1.5M) or Godzilla Ultima (2M).",
+            "q": "Where does Update 58's Godzilla 2024 rank?",
+            "a": "Godzilla 2024 arrived with the December 20, 2026 Update 58 return; its final HP ceiling, Cell price, and PvP tier placement will be added once verified post-patch stats settle.",
         },
         {
-            "q": "Why do stats vary between two players using the same kaiju?",
-            "a": "Kaiju Alpha lets players allocate refundable Skill Points into Charge, Regeneration, Damage, and Speed every 5 levels up to Limit Break Level 200, so a Level 200 build greatly outperforms a base Level 100 unlock.",
+            "q": "Which kaiju is best if you do not want to buy a Robux gamepass?",
+            "a": "Space Godzilla (500,000 Cells) and Shimo (300,000 Cells) offer the strongest Cells-only power spike before committing to Destoroyah Final Form (1.5M) or Godzilla Ultima (2M).",
         },
     ]
     faq_html, faq_ld = build_faq_section(faq_items, "Kaiju Alpha Tier List FAQ")
@@ -796,7 +1210,7 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
   <h1>Kaiju Alpha Tier List — Best Kaiju Ranked</h1>
   <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])} &middot; {html.escape(roster_data['ranking_scope'])} &middot; Ranked for PvP, Crowd Clear &amp; Grinding</p>
 
-  <p>Rankings combine community tier lists, creator PvP showcases, and recorded HP, mobility, and unlock costs across {len(roster)} key kaiju. Click any icon in the grid to jump straight to its cost and unlock row.</p>
+  <p>Rankings combine community tier lists, creator PvP showcases, and recorded HP, mobility, and unlock costs across {len(roster)} key kaiju (Update 58's Godzilla 2024 pending placement). Click any icon to jump to its cost row.</p>
 
   {tier_grid_html}
 
@@ -857,6 +1271,7 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
 
   <h2 id="meta-notes">Recent Meta Shifts to Know</h2>
   <ul>
+    <li><strong>Update 58 Return (Dec 20, 2026):</strong> Official servers reopened with <strong>Godzilla 2024</strong> and a revamped map; Godzilla 2024's verified HP and matchup tier will be added once post-launch testing stabilizes.</li>
     <li><strong>Godzilla Ultima Buff (Oct 15, 2026):</strong> Boosted Ultima's already top-end beam DPS, keeping it right behind Destoroyah Final Form for raw endgame impact.</li>
     <li><strong>Godzilla in Hell Tuning (Oct 15-17, 2026):</strong> Broad damage nerfs were reverted after community voting, but the Immortal Apocalypse revive remained capped at one ~1,000 HP trigger instead of two.</li>
     <li><strong>Burning Godzilla Meltdown Adjustment:</strong> Removing healing during Meltdown stopped solo server-wiping loops, though Burning remains firmly in S Tier.</li>
@@ -870,7 +1285,7 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
         pages_data=pages_data,
         updates=updates,
         title="Kaiju Alpha Tier List — Best Kaiju & Unlock Costs",
-        description=f"Kaiju Alpha Roblox tier list ranking {len(roster)} top kaiju from S+ to C with Cell prices, base-to-max HP, flight status, and endgame unlock requirements.",
+        description=f"Kaiju Alpha Roblox tier list ranking {len(roster)} top kaiju from S+ to C with Cell prices, base-to-max HP, flight status, and Update 58 notes.",
         url=f"/{SLUG}/tier-list/",
         og_image=f"/assets/{SLUG}/icons/destoroyah-final-form.webp",
         data_format="tier",
@@ -879,6 +1294,7 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
         main_html=main_html,
         json_lds=[bc_ld, faq_ld],
         include_adsense=True,
+        lang="en",
     )
 
 
@@ -936,12 +1352,12 @@ def build_cells_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
     main_html = f"""{bc_html}
 <article class="ka-article">
   <h1>Kaiju Alpha Cells Farming, Leveling &amp; Skill Points Guide</h1>
-  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])} &middot; Beginner to Level 200 Route</p>
+  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])} &middot; Update 58 Beginner to Level 200 Route</p>
 
   <div class="ka-callout">
     <p><strong>First 30 Minutes Plan:</strong></p>
     <ol class="ka-steps">
-      <li><strong>Join a full server</strong> with a free starter (Godzilla 1954 or Junior).</li>
+      <li><strong>Join a full official server</strong> (Place 127403135954624) with a free starter (Godzilla 1954 or Junior).</li>
       <li><strong>Clear Daily Quests</strong> (building sweeps and timed survival) for early XP.</li>
       <li><strong>Tag brawls for assists</strong>—multi-target damage outpays slow 1v1 duels.</li>
       <li><strong>Unlock Shin Godzilla (13.75k) or Biollante (50k)</strong> for fast AoE farming.</li>
@@ -1020,7 +1436,7 @@ def build_cells_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
         pages_data=pages_data,
         updates=updates,
         title="Kaiju Alpha Cells Farming, Leveling & Skill Points",
-        description="Learn how to farm Cells and XP fast in Kaiju Alpha: assist-tagging strategy, Biollante grinding, Level 200 Limit Break Skill Points builds, and combat controls.",
+        description="Learn how to farm Cells and XP fast in Kaiju Alpha Update 58: assist-tagging strategy, Biollante grinding, Level 200 Skill Points builds, and controls.",
         url=f"/{SLUG}/cells-and-leveling/",
         og_image=f"/assets/{SLUG}/frames/daily-quests-hud.webp",
         data_format="beginner",
@@ -1029,6 +1445,7 @@ def build_cells_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
         main_html=main_html,
         json_lds=[bc_ld, faq_ld],
         include_adsense=True,
+        lang="en",
     )
 
 
@@ -1080,7 +1497,7 @@ def build_unlocks_page(pages_data: dict, roster_data: dict, updates: list[dict])
     faq_items = [
         {
             "q": "How many Monster Zero skull spawn spots exist on the map?",
-            "a": "Community-reported maps track 10 recurring landmark spawn spots across coastal, city, and desert zones. If a server only spawns one active skull at a time, running a flying loop and server hopping is the fastest way to check landmarks; confirm exact skull pickup counts on your in-game Monster Zero unlock panel alongside Level 100 Godzilla 2019 and 400,000 Cells.",
+            "a": "Pre-Update 58 community maps track 10 recurring landmark spawn spots across coastal, city, and desert zones. Because Update 58 revamped the map on December 20, 2026, use a flying loop and server-hop while checking your live Monster Zero unlock panel.",
         },
         {
             "q": "How many Archetypes do you need for Godzilla Ultima?",
@@ -1088,7 +1505,7 @@ def build_unlocks_page(pages_data: dict, roster_data: dict, updates: list[dict])
         },
         {
             "q": "Does Secret Arena Island unlock a secret kaiju?",
-            "a": "As of the pre-December 3 build, Secret Arena Island has no confirmed exclusive unlock or drop mechanic; it serves as a hidden scenic arena featuring two giant statues and a central stone platform.",
+            "a": "No exclusive unlock or drop mechanic has been confirmed on Secret Arena Island; it serves as a hidden scenic arena featuring two giant statues and a central stone platform.",
         },
     ]
     faq_html, faq_ld = build_faq_section(faq_items, "Unlocks & Locations FAQ")
@@ -1096,10 +1513,10 @@ def build_unlocks_page(pages_data: dict, roster_data: dict, updates: list[dict])
     main_html = f"""{bc_html}
 <article class="ka-article">
   <h1>Kaiju Alpha Unlocks, Monster Zero Skulls &amp; Archetype Locations</h1>
-  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])} &middot; Endgame Chains &amp; Map Landmarks</p>
+  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])} &middot; Endgame Chains &amp; Map Landmarks (Update 58 Map Revamp Note)</p>
 
   <div class="ka-callout">
-    <p><strong>Quick Route:</strong> Fly Showa Rodan or Mothra across coastal peaks, Hong Kong ridges, and the Desert arch, then server-hop after each skull or Archetype pickup. Reach Secret Arena Island by flying straight past the Volcano Island directional sign.</p>
+    <p><strong>Quick Route (Update 58 Note):</strong> Fly Showa Rodan or Mothra across coastal peaks, city ridges, and the Desert arch, then server-hop after each skull or Archetype pickup. Note that <strong>Update 58 (Dec 20, 2026) revamped the map</strong>, so verify landmark positions and live unlock counters inside your in-game panel.</p>
   </div>
 
   <figure class="ka-figure">
@@ -1123,7 +1540,7 @@ def build_unlocks_page(pages_data: dict, roster_data: dict, updates: list[dict])
   </div>
 
   <h2 id="monster-zero-skulls">Monster Zero Skull Spawn Landmarks &amp; Server Hopping</h2>
-  <p>Community Wiki entries list <strong>400,000 Cells</strong> and <strong>Level 100 Godzilla 2019</strong> for <strong>Monster Zero (King Ghidorah)</strong>, while community-reported landmark routes also track <strong>10 recurring skull spawn spots</strong> across coastal ruins, Hong Kong mountain ridges, and desert stone arches (10 is the count of recurring spawn landmarks rather than a confirmed 10-skull pickup total—verify the live requirement on your in-game unlock panel when the server reopens).</p>
+  <p>Community Wiki entries list <strong>400,000 Cells</strong> and <strong>Level 100 Godzilla 2019</strong> for <strong>Monster Zero (King Ghidorah)</strong>, while community-reported landmark routes also track <strong>10 recurring skull spawn spots</strong> across coastal ruins, mountain ridges, and desert stone arches (10 is the count of recurring spawn landmarks rather than a confirmed 10-skull pickup total—verify the live requirement on your in-game unlock panel in Update 58).</p>
   <ol class="ka-steps">
     <li><strong>Pick a cheap fast flier:</strong> Showa Rodan (2,250 Cells) or Showa Mothra (3,500 Cells) lets you sweep elevated terrain and islands without getting bogged down in ground PvP.</li>
     <li><strong>Run a fixed landmark loop:</strong> Sweep high-visibility spots in one clockwise loop—start near coastal ruins and city peaks, cross the central wasteland, and finish over the Desert stone arch.</li>
@@ -1163,7 +1580,7 @@ def build_unlocks_page(pages_data: dict, roster_data: dict, updates: list[dict])
         pages_data=pages_data,
         updates=updates,
         title="Kaiju Alpha Unlocks, Monster Zero Skulls & Archetypes",
-        description="Full Kaiju Alpha unlock requirements for Destoroyah, Godzilla Ultima, Space Godzilla, and Monster Zero—plus skull server-hopping routes and Secret Arena Island.",
+        description="Full Kaiju Alpha unlock requirements for Destoroyah, Godzilla Ultima, Space Godzilla, and Monster Zero—plus Update 58 map notes and Secret Arena Island.",
         url=f"/{SLUG}/unlocks-and-locations/",
         og_image=f"/assets/{SLUG}/frames/secret-arena-island.webp",
         data_format="location",
@@ -1172,6 +1589,7 @@ def build_unlocks_page(pages_data: dict, roster_data: dict, updates: list[dict])
         main_html=main_html,
         json_lds=[bc_ld, faq_ld],
         include_adsense=True,
+        lang="en",
     )
 
 
@@ -1179,23 +1597,23 @@ def build_about_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
     main_html = f"""<article class="ka-article">
   <h1>About the Kaiju Alpha Guide Hub</h1>
   <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])}</p>
-  <p>This Kaiju Alpha hub on {html.escape(pages_data['site_name'])} is an unofficial fan reference built to track active code status, fake-server warnings, community tier lists, Cell farming strategies, Skill Points builds, and endgame unlock chains for the Roblox game Kaiju Alpha.</p>
+  <p>This Kaiju Alpha hub on {html.escape(pages_data['site_name'])} is an unofficial fan reference built to track Update 58 server status, official Place ID verification, active code status (in English, Spanish, and Portuguese), community tier lists, Cell farming strategies, Skill Points builds, and endgame unlock chains for the Roblox game Kaiju Alpha.</p>
   <h2>Editorial Independence</h2>
   <p>We are not affiliated with, endorsed by, or sponsored by SULU OPPA (formerly SULU KAKA), Toho Company Ltd., Legendary Entertainment, or Roblox Corporation. All kaiju names, models, and trademarks belong to their respective owners.</p>
   <h2>How Information Is Compiled</h2>
   <ul>
-    <li><strong>Official Roblox Group Verification:</strong> Group ownership, verification badges, and member counts are checked directly against Roblox public APIs to separate the official blue-verified SULU OPPA group from unofficial reuploads like MSEGI and SEJME.</li>
-    <li><strong>Roster Data &amp; Rankings:</strong> Cell costs, base-to-max HP, flight flags, and unlock prerequisites across {len(roster_data['kaiju'])} featured kaiju are compiled from community Wiki records, developer patch notes, and gameplay footage. Entries awaiting official confirmation are labeled Unverified rather than estimated.</li>
-    <li><strong>Regular Status Reviews:</strong> Code entries carry explicit review dates so expired promotions or server lockouts are flagged promptly.</li>
+    <li><strong>Official Roblox Group &amp; Place Verification:</strong> Group ownership, verification badges, and active game entries (Place 127403135954624 under blue-verified Group 706620526) are checked directly against Roblox public APIs to separate the official SULU OPPA game from unofficial reuploads like MSEGI and SEJME.</li>
+    <li><strong>Roster Data &amp; Rankings:</strong> Cell costs, base-to-max HP, flight flags, and unlock prerequisites across {len(roster_data['kaiju'])} featured kaiju are compiled from community Wiki records, developer patch notes, and gameplay footage. Entries awaiting confirmation are labeled Unverified rather than estimated.</li>
+    <li><strong>Regular Status Reviews:</strong> Code entries carry explicit review dates so expired promotions or patch changes are flagged promptly across all supported languages.</li>
   </ul>
   <h2>Hub Coverage &amp; Corrections</h2>
-  <p>This hub covers <a href="/kaiju-alpha/codes/">Codes</a>, <a href="/kaiju-alpha/tier-list/">Tier List</a>, <a href="/kaiju-alpha/cells-and-leveling/">Cells &amp; Leveling</a>, and <a href="/kaiju-alpha/unlocks-and-locations/">Unlocks &amp; Locations</a>. To report a reopening date, new code, or balance change, reach our team on the <a href="/kaiju-alpha/contact/">Contact page</a>.</p>
+  <p>This hub covers <a href="/kaiju-alpha/codes/">Codes</a> (<a href="/kaiju-alpha/es/codigos/" hreflang="es">ES</a> / <a href="/kaiju-alpha/pt/codigos/" hreflang="pt-BR">PT</a>), <a href="/kaiju-alpha/tier-list/">Tier List</a>, <a href="/kaiju-alpha/cells-and-leveling/">Cells &amp; Leveling</a>, and <a href="/kaiju-alpha/unlocks-and-locations/">Unlocks &amp; Locations</a>. To report a new code, Godzilla 2024 stats, or map change, reach our team on the <a href="/kaiju-alpha/contact/">Contact page</a>.</p>
 </article>"""
     return render_shell(
         pages_data=pages_data,
         updates=updates,
         title="About the Kaiju Alpha Guide Hub",
-        description="Learn how MonsterSurvivors.plus compiles Kaiju Alpha codes, server verification alerts, community tier lists, and unlock guides.",
+        description="Learn how MonsterSurvivors.plus compiles Kaiju Alpha Update 58 status, codes, server verification alerts, tier lists, and unlock guides.",
         url=f"/{SLUG}/about/",
         og_image=f"/assets/{SLUG}/promo/hero.webp",
         data_format="other",
@@ -1204,6 +1622,7 @@ def build_about_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
         main_html=main_html,
         json_lds=[],
         include_adsense=False,
+        lang="en",
     )
 
 
@@ -1212,13 +1631,13 @@ def build_contact_page(pages_data: dict, updates: list[dict]) -> str:
     main_html = f"""<article class="ka-article">
   <h1>Contact the Kaiju Alpha Guide Team</h1>
   <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])}</p>
-  <p>Email our editorial team at <a href="mailto:{html.escape(email)}">{html.escape(email)}</a> to report new Kaiju Alpha reopening links, code changes, or stat updates.</p>
+  <p>Email our editorial team at <a href="mailto:{html.escape(email)}">{html.escape(email)}</a> to report new Kaiju Alpha Update 58 codes, Godzilla 2024 stat values, or map corrections.</p>
   <h2>Topics We Handle</h2>
   <ul>
-    <li>Official SULU OPPA server reopening confirmation and verified new Roblox place links.</li>
-    <li>Newly released or expired Kaiju Alpha promo codes and playtime requirements.</li>
-    <li>Balance patches affecting Destoroyah Final Form, Godzilla Ultima, Space Godzilla, Shimo, Monster Zero, or Biollante.</li>
-    <li>Updated Monster Zero skull or Archetype spawn spots after a map revamp.</li>
+    <li>Official SULU OPPA server status changes and verified Roblox place updates.</li>
+    <li>Newly released or expired Kaiju Alpha promo codes and playtime requirements (EN / ES / PT).</li>
+    <li>Balance patches affecting Godzilla 2024, Destoroyah Final Form, Godzilla Ultima, Space Godzilla, Shimo, Monster Zero, or Biollante.</li>
+    <li>Updated Monster Zero skull or Archetype spawn spots on the Update 58 revamped map.</li>
     <li>Screenshot attribution or copyright inquiries.</li>
   </ul>
   <p>As an unofficial fan guide, we cannot restore Roblox accounts, refund Robux spent on clone servers, or modify in-game progress. For account or moderation help, contact SULU OPPA or Roblox Support directly.</p>
@@ -1227,7 +1646,7 @@ def build_contact_page(pages_data: dict, updates: list[dict]) -> str:
         pages_data=pages_data,
         updates=updates,
         title="Contact the Kaiju Alpha Guide Team",
-        description="Contact MonsterSurvivors.plus to report Kaiju Alpha reopening updates, code expirations, tier list balance changes, or corrections.",
+        description="Contact MonsterSurvivors.plus to report Kaiju Alpha Update 58 codes, tier list balance changes, map shifts, or corrections.",
         url=f"/{SLUG}/contact/",
         og_image=f"/assets/{SLUG}/promo/hero.webp",
         data_format="other",
@@ -1236,57 +1655,68 @@ def build_contact_page(pages_data: dict, updates: list[dict]) -> str:
         main_html=main_html,
         json_lds=[],
         include_adsense=False,
+        lang="en",
     )
 
 
 def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> None:
-    """Explicit runtime assertions covering 0/1/2/3 codes, single expiry, review_by, and live-flag off."""
+    """Explicit runtime assertions covering EN/ES/PT 0/1/2/3 codes, single expiry, review_by, live=False, and hreflang."""
     def make_code(name: str, added: str = "2026-12-10", expires_at=None, review_by="2026-12-25"):
         return {
             "code": name,
             "reward_summary": "10x Levels",
+            "reward_summary_es": "10 niveles",
+            "reward_summary_pt": "10 níveis",
             "levels_bonus": 10,
             "cells_bonus": 0,
             "boost_hours": 0,
             "requirement": f"Play 15m for {name}",
+            "requirement_es": f"Jugar 15m para {name}",
+            "requirement_pt": f"Jogar 15m para {name}",
             "added": added,
             "expires_at": expires_at,
             "review_by": review_by,
         }
 
-    # 1. Historical replay before codes added -> 0 active codes + zero stale code names in FAQ/JSON-LD
+    # 1. Historical replay before codes added -> 0 active codes + zero stale code names in EN/ES/PT FAQ/JSON-LD
     act_hist, exp_hist, rev_hist = filter_active_codes(codes_data, parse_iso("2026-11-01T00:00:00Z"))
     if len(act_hist) != 0:
         raise RuntimeError(f"Historical replay test failed: expected 0, got {len(act_hist)}")
-    zero_codes_html = build_codes_page(pages_data, codes_data, act_hist, exp_hist, rev_hist, dynamic_updates(pages_data, act_hist, len(roster_data["kaiju"])))
-    for c in codes_data.get("active_codes", []):
-        if c["code"] in zero_codes_html:
-            raise RuntimeError(f"Stale code {c['code']} leaked into 0-code page/FAQ HTML")
+    upd_0 = dynamic_updates(pages_data, act_hist, len(roster_data["kaiju"]))
+    for builder, label in [(build_codes_page, "EN"), (build_codes_es_page, "ES"), (build_codes_pt_page, "PT")]:
+        z_html = builder(pages_data, codes_data, act_hist, exp_hist, rev_hist, upd_0)
+        for c in codes_data.get("active_codes", []):
+            if c["code"] in z_html:
+                raise RuntimeError(f"Stale code {c['code']} leaked into 0-code {label} HTML")
 
-    # 2. Single active code -> singular grammar, no "Both", no removed code leaked
+    # 2. Single active code -> singular grammar across EN/ES/PT + no removed code leaked
     one_data = dict(codes_data, active_codes=[make_code("SOLOCODE1")])
-    act_1, exp_1, rev_1 = filter_active_codes(one_data, parse_iso("2026-12-18T12:00:00Z"))
+    act_1, exp_1, rev_1 = filter_active_codes(one_data, parse_iso("2026-12-21T12:00:00Z"))
     if len(act_1) != 1:
         raise RuntimeError(f"1-code test failed: got {len(act_1)}")
-    hub_1 = build_hub_page(pages_data, one_data, roster_data, act_1, rev_1, dynamic_updates(pages_data, act_1, len(roster_data["kaiju"])))
-    codes_1 = build_codes_page(pages_data, one_data, act_1, exp_1, rev_1, dynamic_updates(pages_data, act_1, len(roster_data["kaiju"])))
-    if "1 codes" in hub_1 or "1 last-tracked codes" in hub_1 or "Both require" in hub_1:
-        raise RuntimeError("1-code singular grammar regression in Hub HTML/meta/JSON-LD")
-    if "1 last-tracked level &amp; Cell codes" in codes_1 or "1 last-tracked codes" in codes_1 or "1 codes" in codes_1:
-        raise RuntimeError("1-code singular grammar regression in Codes HTML/meta/OG")
-    if "SOLOCODE1" not in codes_1 or "1MILLIONMEMBERS" in codes_1 or "NOLIMITTOTHELARVA" in codes_1:
-        raise RuntimeError("1-code Codes FAQ failed to render dynamically or leaked stale code names")
+    upd_1 = dynamic_updates(pages_data, act_1, len(roster_data["kaiju"]))
+    hub_1 = build_hub_page(pages_data, one_data, roster_data, act_1, rev_1, upd_1)
+    codes_1 = build_codes_page(pages_data, one_data, act_1, exp_1, rev_1, upd_1)
+    es_1 = build_codes_es_page(pages_data, one_data, act_1, exp_1, rev_1, upd_1)
+    pt_1 = build_codes_pt_page(pages_data, one_data, act_1, exp_1, rev_1, upd_1)
+    if "1 codes" in hub_1 or "1 tracked codes" in hub_1 or "1 tracked codes" in codes_1:
+        raise RuntimeError("1-code singular grammar regression in EN Hub/Codes HTML")
+    if "1 códigos rastreados" in es_1 or "1 códigos rastreados" in pt_1:
+        raise RuntimeError("1-code singular grammar regression in ES/PT Codes HTML")
+    for h_doc, tag in [(codes_1, "EN"), (es_1, "ES"), (pt_1, "PT")]:
+        if "SOLOCODE1" not in h_doc or "1MILLIONMEMBERS" in h_doc or "NOLIMITTOTHELARVA" in h_doc:
+            raise RuntimeError(f"1-code {tag} failed to render dynamically or leaked stale code names")
 
     # 3. 3 active codes + single expires_at -> exactly 2 remain active, 1 moves to expired
     three_data = dict(codes_data, active_codes=[
         make_code("CODE_A"),
         make_code("CODE_B"),
-        make_code("CODE_EXP", expires_at="2026-12-17T00:00:00Z"),
+        make_code("CODE_EXP", expires_at="2026-12-20T00:00:00Z"),
     ])
-    act_3, exp_3, _ = filter_active_codes(three_data, parse_iso("2026-12-18T12:00:00Z"))
+    act_3, exp_3, _ = filter_active_codes(three_data, parse_iso("2026-12-21T12:00:00Z"))
     if len(act_3) != 2 or not any(e["code"] == "CODE_EXP" for e in exp_3):
         raise RuntimeError(f"3-code single-expiry test failed: active={len(act_3)}")
-    all3_act, _, _ = filter_active_codes(three_data, parse_iso("2026-12-16T00:00:00Z"))
+    all3_act, _, _ = filter_active_codes(three_data, parse_iso("2026-12-19T00:00:00Z"))
     if len(all3_act) != 3:
         raise RuntimeError(f"3-code pre-expiry test failed: expected 3, got {len(all3_act)}")
 
@@ -1296,22 +1726,41 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     if len(act_rev) != 1 or "2026-12-25" not in rev_due:
         raise RuntimeError(f"Review_by test failed: active={len(act_rev)}, rev_due={rev_due}")
 
-    # 5. code_system_live = False -> 0 active codes + fallback copy + zero stale code leakage
+    # 5. code_system_live = False -> 0 active codes + fallback copy + zero stale code leakage across EN/ES/PT
     off_data = dict(codes_data, code_system_live=False)
-    act_off, exp_off, rev_off = filter_active_codes(off_data, parse_iso("2026-12-18T12:00:00Z"))
+    act_off, exp_off, rev_off = filter_active_codes(off_data, parse_iso("2026-12-21T12:00:00Z"))
     if len(act_off) != 0:
         raise RuntimeError(f"code_system_live=False test failed: got {len(act_off)}")
-    off_html = build_codes_page(pages_data, off_data, act_off, exp_off, rev_off, dynamic_updates(pages_data, act_off, len(roster_data["kaiju"])))
-    if "No active codes are currently listed" not in off_html:
-        raise RuntimeError("Zero-active-codes HTML fallback text missing")
-    for c in codes_data.get("active_codes", []):
-        if c["code"] in off_html:
-            raise RuntimeError(f"Stale code {c['code']} leaked when code_system_live=False")
+    upd_off = dynamic_updates(pages_data, act_off, len(roster_data["kaiju"]))
+    for builder, expect, tag in [
+        (build_codes_page, "No active codes are currently listed", "EN"),
+        (build_codes_es_page, "No hay códigos activos listados", "ES"),
+        (build_codes_pt_page, "Nenhum código ativo listado", "PT"),
+    ]:
+        off_html = builder(pages_data, off_data, act_off, exp_off, rev_off, upd_off)
+        if expect not in off_html:
+            raise RuntimeError(f"Zero-active-codes fallback missing in {tag}")
+        for c in codes_data.get("active_codes", []):
+            if c["code"] in off_html:
+                raise RuntimeError(f"Stale code {c['code']} leaked into {tag} when code_system_live=False")
 
-    # 6. Roster count single-source integrity
+    # 6. Bidirectional hreflang check across EN / ES / PT codes pages
+    for h_doc, expected_lang in [(codes_1, 'lang="en"'), (es_1, 'lang="es"'), (pt_1, 'lang="pt-BR"')]:
+        if expected_lang not in h_doc:
+            raise RuntimeError(f"Missing html {expected_lang}")
+        for req_href in [
+            'hreflang="en" href="https://monstersurvivors.plus/kaiju-alpha/codes/"',
+            'hreflang="es" href="https://monstersurvivors.plus/kaiju-alpha/es/codigos/"',
+            'hreflang="pt-BR" href="https://monstersurvivors.plus/kaiju-alpha/pt/codigos/"',
+            'hreflang="x-default" href="https://monstersurvivors.plus/kaiju-alpha/codes/"',
+        ]:
+            if req_href not in h_doc:
+                raise RuntimeError(f"Missing bidirectional hreflang {req_href} in {expected_lang}")
+
+    # 7. Roster count single-source integrity
     if len(roster_data["kaiju"]) < 10:
         raise RuntimeError("Tier list roster must have at least 10 kaiju")
-    print("SELF_TEST: PASS (0/1/2/3 codes, single expiry, review_by alert, live=False, zero FAQ/JSON-LD leak, roster integrity)")
+    print("SELF_TEST: PASS (EN/ES/PT 0/1/2/3 codes, single expiry, review_by alert, live=False, hreflang triad, stdlib img_dims, roster integrity)")
 
 
 def write_lf(path: Path, text: str) -> None:
@@ -1346,6 +1795,8 @@ def main() -> None:
     outputs = {
         HUB_DIR / "index.html": build_hub_page(pages_data, codes_data, roster_data, active_codes, review_due, updates),
         HUB_DIR / "codes" / "index.html": build_codes_page(pages_data, codes_data, active_codes, expired_codes, review_due, updates),
+        HUB_DIR / "es" / "codigos" / "index.html": build_codes_es_page(pages_data, codes_data, active_codes, expired_codes, review_due, updates),
+        HUB_DIR / "pt" / "codigos" / "index.html": build_codes_pt_page(pages_data, codes_data, active_codes, expired_codes, review_due, updates),
         HUB_DIR / "tier-list" / "index.html": build_tier_list_page(pages_data, roster_data, updates),
         HUB_DIR / "cells-and-leveling" / "index.html": build_cells_page(pages_data, roster_data, updates),
         HUB_DIR / "unlocks-and-locations" / "index.html": build_unlocks_page(pages_data, roster_data, updates),
