@@ -61,8 +61,8 @@ body.mvkr-theme h2 {
   font-size: clamp(1.24rem, 2.2vw, 1.56rem);
 }
 
-body.mvkr-theme a { color: #7dd3fc; text-decoration: underline; text-underline-offset: 3px; }
-body.mvkr-theme a:hover { color: #fde68a; }
+:where(body.mvkr-theme) a { color: #7dd3fc; text-decoration: underline; text-underline-offset: 3px; }
+:where(body.mvkr-theme) a:hover { color: #fde68a; }
 
 .mvkr-skip {
   position: absolute; left: -9999px; top: 0;

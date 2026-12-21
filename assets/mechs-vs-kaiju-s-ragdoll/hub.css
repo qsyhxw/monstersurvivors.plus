@@ -198,6 +198,15 @@ body.mvkr-hub .mvkr-main {
   color: var(--mvkr-gold);
 }
 
+.mvkr-terminal-head a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.mvkr-terminal-head a:hover {
+  text-decoration: underline;
+}
+
 .mvkr-terminal-codes {
   display: grid;
   gap: 7px;
