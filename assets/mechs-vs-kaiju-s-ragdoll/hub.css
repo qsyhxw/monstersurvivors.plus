@@ -1,237 +1,300 @@
-/* Mechs vs Kaiju's Ragdoll — Hub Homepage Layout (F9) */
-
-.mvkr-hero {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 1.25rem;
-  align-items: center;
-  background: linear-gradient(135deg, #131d33 0%, #0d1322 65%, #1c1220 100%);
-  border: 1px solid var(--mvkr-line);
-  border-radius: 14px;
-  padding: 1.25rem;
-  margin-bottom: 1.25rem;
+/* Mechs vs Kaiju's Ragdoll Hub Layout (SOP v3.48 — Full-Bleed Mech Hangar HUD + 4-Unit Mech Bay + Split Command & Codes Deck) */
+body.mvkr-hub .mvkr-main {
+  padding-top: 0;
 }
-.mvkr-hero-badge {
-  display: inline-flex;
+
+.mvkr-hangar {
+  position: relative;
+  overflow: hidden;
+  background: #060e19;
+  border-bottom: 3px solid var(--mvkr-accent);
+  margin-bottom: 24px;
+}
+
+.mvkr-hangar-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 35%;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.mvkr-hangar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(96deg, rgba(5, 12, 22, 0.96) 0%, rgba(8, 19, 34, 0.86) 52%, rgba(20, 9, 18, 0.65) 100%),
+    linear-gradient(180deg, rgba(5, 12, 22, 0.25) 0%, rgba(5, 12, 22, 0.9) 100%);
+  pointer-events: none;
+}
+
+.mvkr-alert-strip {
+  position: relative;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    -45deg,
+    #c81e3a 0px,
+    #c81e3a 10px,
+    #0a121f 10px,
+    #0a121f 20px
+  );
+  height: 7px;
+}
+
+.mvkr-hangar-in {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 430px);
+  gap: 26px;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: #221426;
-  border: 1px solid #f43f5e;
-  color: #fecdd3;
+  padding: 28px 16px 30px;
+}
+
+.mvkr-hud-tag {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.78rem;
   font-weight: 700;
-  margin-bottom: 0.6rem;
+  color: var(--mvkr-ice);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
-.mvkr-hero h1 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(1.55rem, 3vw, 2.25rem);
+
+.mvkr-hud-pill {
+  background: var(--mvkr-accent-strong);
+  color: #ffffff;
+  padding: 2px 9px;
+  border: 1px solid #ff7a8a;
 }
+
+.mvkr-hangar h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+  line-height: 1.08;
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+}
+
 .mvkr-status-bar {
-  margin: 0 0 0.85rem;
+  margin: 0 0 14px;
   font-size: 0.9rem;
   color: var(--mvkr-muted);
 }
+
 .mvkr-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-}
-.mvkr-hero-media {
-  margin: 0;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid var(--mvkr-line);
-  background: #070b13;
-}
-.mvkr-hero-media img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 260px;
-  object-fit: cover;
+  gap: 10px;
 }
 
-/* Task Entry Cards (6 cards, compact 2-col on 390px) */
-.mvkr-task-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.85rem;
-  margin: 0.85rem 0 1.5rem;
+/* Right Mech Bay Panel (Signature Game Feature: Top Deployed Mechs) */
+.mvkr-mech-bay {
+  background: rgba(8, 17, 30, 0.9);
+  border: 2px solid var(--mvkr-ice);
+  padding: 12px;
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.2), 5px 5px 0 #03070e;
 }
-.mvkr-task-card {
+
+.mvkr-bay-head {
   display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.85rem;
-  border-radius: 12px;
-  background: var(--mvkr-surface);
-  border: 1px solid var(--mvkr-line);
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--mvkr-line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--mvkr-gold);
+  text-transform: uppercase;
+}
+
+.mvkr-bay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mvkr-bay-unit {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  background: #102036;
+  border: 1px solid var(--mvkr-line-hi);
   text-decoration: none;
   color: #ffffff;
-  min-height: 84px;
 }
-.mvkr-task-card:hover {
+
+.mvkr-bay-unit:hover {
   border-color: var(--mvkr-gold);
-  color: var(--mvkr-gold);
+  background: #182f4f;
   text-decoration: none;
 }
-.mvkr-task-thumb {
-  width: 56px;
-  height: 56px;
-  border-radius: 8px;
+
+.mvkr-bay-unit img {
+  width: 42px;
+  height: 42px;
   object-fit: cover;
-  border: 1px solid #3b4f75;
+  border: 1px solid var(--mvkr-ice);
   flex-shrink: 0;
 }
-.mvkr-task-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-}
-.mvkr-task-title {
+
+.mvkr-bay-unit strong {
+  display: block;
   font-family: 'Goldman', system-ui, sans-serif;
-  font-size: 0.98rem;
+  font-size: 0.86rem;
   color: #ffffff;
-}
-.mvkr-task-desc {
-  font-size: 0.84rem;
-  color: var(--mvkr-muted);
-  line-height: 1.45;
+  line-height: 1.15;
 }
 
-/* Live Codes Preview Strip */
-.mvkr-preview-box {
-  background: var(--mvkr-surface);
-  border: 1px solid var(--mvkr-line);
-  border-radius: 12px;
-  padding: 1rem 1.15rem;
-  margin: 1.25rem 0 1.75rem;
+.mvkr-bay-unit small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--mvkr-gold);
+  font-weight: 700;
 }
-.mvkr-preview-head {
+
+/* Split Command Console: Left Active Codes Terminal + Right 6 Tactical Modules */
+.mvkr-command-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.32fr);
+  gap: 20px;
+  margin-bottom: 28px;
+  align-items: start;
+}
+
+.mvkr-codes-terminal {
+  background: #0a1524;
+  border: 2px solid var(--mvkr-accent);
+  padding: 16px;
+  box-shadow: 5px 5px 0 #03070e;
+}
+
+.mvkr-terminal-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--mvkr-line);
 }
-.mvkr-preview-head h2 {
+
+.mvkr-terminal-head h2 {
   margin: 0;
-  font-size: 1.2rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.18rem;
+  color: var(--mvkr-gold);
 }
-.mvkr-preview-codes {
+
+.mvkr-terminal-codes {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.65rem;
+  gap: 7px;
+  margin-top: 10px;
 }
+
 .mvkr-mini-code {
   display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.65rem 0.75rem;
-  border-radius: 8px;
-  background: #0d1424;
-  border: 1px solid #2b3c5e;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 10px;
+  background: #060e19;
+  border-left: 3px solid var(--mvkr-gold);
+  border-top: 1px solid var(--mvkr-line);
+  border-right: 1px solid var(--mvkr-line);
+  border-bottom: 1px solid var(--mvkr-line);
 }
+
 .mvkr-mini-code strong {
   color: #fde68a;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
+
 .mvkr-mini-code span {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--mvkr-muted);
+  text-align: right;
 }
+
+.mvkr-tactical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mvkr-task-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 2px;
+  background: var(--mvkr-surface);
+  border: 1.5px solid var(--mvkr-line-hi);
+  text-decoration: none;
+  color: #ffffff;
+  box-shadow: 3px 3px 0 #03070e;
+}
+
+.mvkr-task-card:hover {
+  border-color: var(--mvkr-gold);
+  background: var(--mvkr-surface-2);
+  color: var(--mvkr-gold);
+  text-decoration: none;
+}
+
+.mvkr-task-thumb {
+  width: 50px;
+  height: 50px;
+  border-radius: 2px;
+  object-fit: cover;
+  border: 1.5px solid var(--mvkr-ice);
+  flex-shrink: 0;
+}
+
+.mvkr-task-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.mvkr-task-title { font-family: 'Goldman', system-ui, sans-serif; font-size: 0.94rem; color: #ffffff; line-height: 1.2; }
+.mvkr-task-desc { font-size: 0.81rem; color: var(--mvkr-muted); line-height: 1.38; }
 
 /* Updates list */
-.mvkr-update-list {
-  list-style: none;
-  margin: 0.75rem 0 1.75rem;
-  padding: 0;
-  display: grid;
-  gap: 0.6rem;
-}
+.mvkr-update-list { list-style: none; margin: 0.75rem 0 1.75rem; padding: 0; display: grid; gap: 0.6rem; }
 .mvkr-update-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.65rem;
-  padding: 0.75rem 0.95rem;
-  border-radius: 10px;
-  background: var(--mvkr-surface);
-  border: 1px solid var(--mvkr-line);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.65rem;
+  padding: 0.75rem 0.95rem; border-radius: 2px; background: var(--mvkr-surface);
+  border: 1.5px solid var(--mvkr-line); border-left: 4px solid var(--mvkr-ice);
 }
-.mvkr-update-date {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.82rem;
-  color: #fde68a;
-  white-space: nowrap;
-}
+.mvkr-update-date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; color: #fde68a; white-space: nowrap; }
 
-@media (max-width: 900px) {
-  .mvkr-hero {
-    grid-template-columns: 1fr;
-    padding: 1rem;
-  }
-  .mvkr-task-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .mvkr-preview-codes {
-    grid-template-columns: repeat(2, 1fr);
-  }
+@media (max-width: 960px) {
+  .mvkr-hangar-in { grid-template-columns: 1fr; padding: 18px 16px 20px; gap: 16px; }
+  .mvkr-command-split { grid-template-columns: 1fr; gap: 16px; }
 }
-
 @media (max-width: 600px) {
-  .mvkr-hero {
-    padding: 0.7rem;
-    gap: 0.55rem;
-    margin-bottom: 0.65rem;
-  }
-  .mvkr-hero-badge { margin-bottom: 0.25rem; font-size: 0.72rem; }
-  .mvkr-hero h1 { font-size: 1.28rem; margin-bottom: 0.25rem; }
-  .mvkr-status-bar { font-size: 0.78rem; margin-bottom: 0.45rem; line-height: 1.35; }
-  .mvkr-hero-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.45rem;
-  }
-  .mvkr-hero-actions a {
-    font-size: 0.8rem;
-    padding: 0.4rem 0.5rem;
-    text-align: center;
-  }
-  .mvkr-hero-media img {
-    max-height: 112px;
-  }
-  .mvkr-task-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.45rem;
-    margin: 0.5rem 0 0.75rem;
-  }
-  .mvkr-task-card {
-    padding: 0.42rem 0.48rem;
-    gap: 0.42rem;
-    min-height: 50px;
-    align-items: center;
-  }
-  .mvkr-task-thumb {
-    width: 34px;
-    height: 34px;
-  }
-  .mvkr-task-title {
-    font-size: 0.8rem;
-  }
-  .mvkr-task-desc {
-    display: none;
-  }
-  .mvkr-preview-box {
-    padding: 0.7rem 0.8rem;
-    margin: 0.65rem 0 1rem;
-  }
-  .mvkr-preview-codes {
-    grid-template-columns: 1fr;
-  }
+  .mvkr-hangar { margin-bottom: 14px; }
+  .mvkr-hangar-in { padding: 12px 12px 14px; gap: 10px; }
+  .mvkr-hangar h1 { font-size: 1.38rem; margin-bottom: 6px; }
+  .mvkr-status-bar { font-size: 0.78rem; margin-bottom: 8px; }
+  .mvkr-hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mvkr-hero-actions a { font-size: 0.82rem; padding: 8px 6px; }
+  .mvkr-mech-bay { padding: 8px; }
+  .mvkr-bay-unit { padding: 5px 6px; gap: 6px; }
+  .mvkr-bay-unit img { width: 32px; height: 32px; }
+  .mvkr-bay-unit strong { font-size: 0.78rem; }
+  .mvkr-tactical-grid { gap: 8px; }
+  .mvkr-task-card { padding: 8px; gap: 7px; align-items: center; }
+  .mvkr-task-thumb { width: 34px; height: 34px; }
+  .mvkr-task-title { font-size: 0.82rem; }
+  .mvkr-task-desc { display: none; }
 }

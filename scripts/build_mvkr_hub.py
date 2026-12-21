@@ -354,9 +354,7 @@ def render_shell(
   <a class="mvkr-skip" href="#main-content">Skip to content</a>
   {build_header(pages_data, url_path)}
   <main id="main-content" class="mvkr-main">
-    <div class="mvkr-wrap">
-      {main_html}
-    </div>
+    {main_html if is_hub else f'<div class="mvkr-wrap">{main_html}</div>'}
   </main>
   {build_footer(pages_data, updates)}
   <script src="{hub_js}" defer></script>
@@ -367,10 +365,23 @@ def render_shell(
 
 def build_hub_page(pages_data: dict, codes_data: dict, active_codes: list[dict], updates: list[dict], review_due: list[str] | None = None) -> str:
     p = pages_data["pages"][0]
-    hero_img = img_tag(
+    hero_bg = img_tag(
         f"/assets/{SLUG}/promo/hero.webp",
         "Mechs vs Kaiju's Ragdoll official Christmas Update artwork showing the giant snowman boss and holiday mechs",
+        css_class="mvkr-hangar-bg",
         eager=True,
+    )
+    bay_units = [
+        ("Red Tsunami", "S-Tier Boss DPS", f"/assets/{SLUG}/icons/mech-red-tsunami.webp"),
+        ("Drill Mech", "S-Tier Wave Clear", f"/assets/{SLUG}/icons/mech-drill.webp"),
+        ("Krampus Mech", "S-Tier Limited", f"/assets/{SLUG}/icons/mech-krampus.webp"),
+        ("Hammer Mech", "Top F2P Starter", f"/assets/{SLUG}/icons/mech-hammer.webp"),
+    ]
+    bay_html = "".join(
+        f'<a class="mvkr-bay-unit" href="/{SLUG}/tier-list/">'
+        f'{img_tag(ic, "", eager=True)}'
+        f'<span><strong>{name}</strong><small>{role}</small></span></a>'
+        for name, role, ic in bay_units
     )
     task_cards = []
     for item in pages_data["pages"]:
@@ -423,30 +434,37 @@ def build_hub_page(pages_data: dict, codes_data: dict, active_codes: list[dict],
     )
     faq_html, faq_ld = build_faq_section(dynamic_hub_faq(active_codes))
 
-    main_html = f"""<section class="mvkr-hero">
-  <div>
-    <span class="mvkr-hero-badge">Unofficial Fan Guide &middot; Roblox</span>
-    <h1>Mechs vs Kaiju's Ragdoll Guide &amp; Wiki</h1>
-    <p class="mvkr-status-bar">Platform: Roblox (PC / Mobile / Console) &middot; Free to Play &middot; {html.escape(pages_data['patch'])} &middot; Updated <span style="white-space:nowrap;">{html.escape(pages_data['updated'])}</span></p>
-    <div class="mvkr-hero-actions">
-      <a class="mvkr-btn" href="/mechs-vs-kaiju-s-ragdoll/codes/">{html.escape(cta_codes)}</a>
-      <a class="mvkr-btn-secondary" href="/mechs-vs-kaiju-s-ragdoll/tier-list/">Mech Tier List</a>
+    main_html = f"""<section class="mvkr-hangar">
+  {hero_bg}
+  <div class="mvkr-wrap mvkr-hangar-in">
+    <div>
+      <p class="mvkr-hud-tag"><span class="mvkr-hud-pill">KAIJU ALERT // ROBLOX</span><span>Unofficial Fan Guide &middot; {html.escape(pages_data['patch'])}</span></p>
+      <h1>Mechs vs Kaiju's Ragdoll Guide &amp; Wiki</h1>
+      <p class="mvkr-status-bar">Platform: Roblox (PC / Mobile / Console) &middot; Free to Play &middot; Updated <span style="white-space:nowrap;">{html.escape(pages_data['updated'])}</span></p>
+      <div class="mvkr-hero-actions">
+        <a class="mvkr-btn" href="/mechs-vs-kaiju-s-ragdoll/codes/">{html.escape(cta_codes)}</a>
+        <a class="mvkr-btn-secondary" href="/mechs-vs-kaiju-s-ragdoll/tier-list/">Mech Tier List</a>
+      </div>
+    </div>
+    <div class="mvkr-mech-bay" aria-label="Top deployed S-tier and starter mechs">
+      <div class="mvkr-bay-head"><span>MECH BAY // TOP UNITS</span><span>{len(active_codes)} CODES LIVE</span></div>
+      <div class="mvkr-bay-grid">{bay_html}</div>
     </div>
   </div>
-  <figure class="mvkr-hero-media">{hero_img}</figure>
+  <div class="mvkr-alert-strip" aria-hidden="true"></div>
 </section>
 
-<section aria-label="Core game guides">
-  <div class="mvkr-task-grid">{''.join(task_cards)}</div>
-</section>
-
-<section class="mvkr-preview-box" aria-labelledby="codes-preview-h">
-  <div class="mvkr-preview-head">
-    <h2 id="codes-preview-h">Christmas Update Codes Status</h2>
-    <a href="/mechs-vs-kaiju-s-ragdoll/codes/">Open copy table &amp; redeem steps</a>
+<div class="mvkr-wrap">
+<section class="mvkr-command-split" data-hub-entries aria-label="Active codes terminal and tactical guides">
+  <div class="mvkr-codes-terminal" aria-labelledby="codes-preview-h">
+    <div class="mvkr-terminal-head">
+      <h2 id="codes-preview-h">Active Christmas Codes</h2>
+      <a href="/mechs-vs-kaiju-s-ragdoll/codes/">Copy table &rarr;</a>
+    </div>
+    <p class="mvkr-meta-line" style="margin:0 0 8px;">{html.escape(preview_status)}</p>
+    <div class="mvkr-terminal-codes">{preview_cards}</div>
   </div>
-  <p class="mvkr-meta-line">{html.escape(preview_status)}</p>
-  <div class="mvkr-preview-codes">{preview_cards}</div>
+  <div class="mvkr-tactical-grid" aria-label="Core game guides">{''.join(task_cards)}</div>
 </section>
 
 <section aria-labelledby="latest-updates-h">
@@ -460,7 +478,8 @@ def build_hub_page(pages_data: dict, codes_data: dict, active_codes: list[dict],
   <p>Play the official Roblox experience directly on <a href="{codes_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Roblox</a>, then use the guides above to check active codes, pick the strongest mech for Ravager and Abominable Snowman bosses, and customize mobile controls.</p>
 </section>
 
-{faq_html}"""
+{faq_html}
+</div>"""
 
     web_ld = {
         "@context": "https://schema.org",
