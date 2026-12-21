@@ -160,14 +160,14 @@ def dynamic_hub_faq(active_codes: list[dict], codes_data: dict, roster_count: in
     if len(active_codes) == 1:
         c = active_codes[0]
         q_codes_a = (
-            f"1 tracked code is listed alongside the December 20 Update 58 return: {c['code']} ({c['requirement']}). "
-            f"No separate Update 58 promo code has been confirmed yet, so verify redemption inside the official Place 127403135954624 server."
+            f"1 tracked code is currently listed for Kaiju Alpha Update 58: {c['code']} ({c['requirement']}). "
+            f"Redeem it from the main-menu Options panel inside the official Place 127403135954624 server."
         )
     elif active_codes:
         names = ", ".join(c["code"] for c in active_codes)
         q_codes_a = (
-            f"{len(active_codes)} tracked codes are listed alongside the December 20 Update 58 return: {names}. "
-            f"No separate Update 58 promo code has been confirmed yet; both require playtime thresholds inside the official SULU OPPA server."
+            f"{len(active_codes)} tracked codes are currently listed alongside the December 20 Update 58 return: {names}. "
+            f"Redeem them from the main-menu Options panel inside the official SULU OPPA server (Place 127403135954624) and check any playtime requirement."
         )
     else:
         q_codes_a = "No active codes are currently listed for Kaiju Alpha. Check the Codes page for newly released Update 58 promotions."
@@ -734,6 +734,24 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
             "redeem them from the main menu Options panel while out of combat and check any playtime requirement."
         )
 
+    u58_codes = [c["code"] for c in active_codes if c.get("added", "") >= "2026-12-20"]
+    if len(u58_codes) == 1:
+        u58_faq_a = (
+            f"Yes — following the December 20, 2026 Update 58 return (Godzilla 2024 and revamped map), 1 new code is tracked: {u58_codes[0]}. "
+            f"Redeem it on the verified SULU OPPA server (Place 127403135954624) and watch the official Roblox group (1.11M+ members) for further drops."
+        )
+    elif u58_codes:
+        u58_names = ", ".join(u58_codes)
+        u58_faq_a = (
+            f"Yes — following the December 20, 2026 Update 58 return (Godzilla 2024 and revamped map), {len(u58_codes)} new return codes are tracked: {u58_names}. "
+            f"Redeem them from the main-menu Options panel on the verified SULU OPPA server (Place 127403135954624)."
+        )
+    else:
+        u58_faq_a = (
+            "Update 58 brought the official SULU OPPA server back online on December 20, 2026 with Godzilla 2024 and a revamped map. "
+            "Watch the verified SULU OPPA Roblox group (1.11M+ members) and the active table above for newly announced milestone drops."
+        )
+
     faq_items = [
         {
             "q": "Why are my Kaiju Alpha codes not working?",
@@ -745,7 +763,7 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
         },
         {
             "q": "Did Update 58 add a new Kaiju Alpha code?",
-            "a": "Update 58 brought the official SULU OPPA server back online on December 20, 2026 with Godzilla 2024 and a revamped map, but no separate Update 58 promo code has been confirmed yet. Watch the verified SULU OPPA Roblox group (1.11M+ members) for compensation or milestone drops.",
+            "a": u58_faq_a,
         },
     ]
     faq_html, faq_ld = build_faq_section(faq_items, "Kaiju Alpha Codes FAQ")
@@ -1704,8 +1722,18 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     if "1 códigos rastreados" in es_1 or "1 códigos rastreados" in pt_1:
         raise RuntimeError("1-code singular grammar regression in ES/PT Codes HTML")
     for h_doc, tag in [(codes_1, "EN"), (es_1, "ES"), (pt_1, "PT")]:
-        if "SOLOCODE1" not in h_doc or "1MILLIONMEMBERS" in h_doc or "NOLIMITTOTHELARVA" in h_doc:
-            raise RuntimeError(f"1-code {tag} failed to render dynamically or leaked stale code names")
+        if "SOLOCODE1" not in h_doc:
+            raise RuntimeError(f"1-code {tag} failed to render SOLOCODE1 dynamically")
+        for c in codes_data.get("active_codes", []):
+            if c["code"] in h_doc:
+                raise RuntimeError(f"1-code {tag} leaked stale code {c['code']}")
+
+    # 2b. Mid-timeline replay (2026-12-18) -> keeps pre-U58 codes only, must not leak 2026-12-21 return codes
+    act_mid, _, _ = filter_active_codes(codes_data, parse_iso("2026-12-18T12:00:00Z"))
+    mid_names = {c["code"] for c in act_mid}
+    for c in codes_data.get("active_codes", []):
+        if c.get("added", "") > "2026-12-18" and c["code"] in mid_names:
+            raise RuntimeError(f"Mid-timeline replay leaked future code {c['code']}")
 
     # 3. 3 active codes + single expires_at -> exactly 2 remain active, 1 moves to expired
     three_data = dict(codes_data, active_codes=[

@@ -42,8 +42,9 @@
       "name": "Roblox 官方蓝标群组 SULU OPPA 公开游戏列表 (Kaiju Alpha)",
       "type": "page_hash",
       "url": "https://games.roblox.com/v2/groups/706620526/games?accessFilter=2&limit=10",
-      "min_chars": 20,
-      "note": "官方蓝标群组 SULU OPPA (706620526) 公开体验列表。2026-12-20 已重新公开上架 Update 58（Place 127403135954624），后续若发布 Update 59 或再次下架，指纹会立即变化；收到提醒后核对 Place 状态与最新兑换码。",
+      "extract": "\"data\":\\[(?:\\]|\\{\"id\":\\d+,\"name\":.*?,\"rootPlace\":\\{[^}]+\\})",
+      "min_chars": 8,
+      "note": "官方蓝标群组 SULU OPPA (706620526) 公开体验列表（已通过正则剥离 placeVisits/previousPageCursor 等动态噪声字段，仅监测 data 空/非空及游戏名称、更新描述与 rootPlace）。2026-12-20 已重新公开上架 Update 58（Place 127403135954624），后续若发布 Update 59 或再次下架，指纹会立即变化；收到提醒后核对 Place 状态与最新兑换码。",
       "affected": [
         "/kaiju-alpha/",
         "/kaiju-alpha/codes/",
