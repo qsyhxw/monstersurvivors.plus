@@ -67,6 +67,38 @@
         "/kaiju-alpha/codes/",
         "/kaiju-alpha/tier-list/"
       ]
+    },
+    {
+      "id": "kaiju-omega-group-games",
+      "name": "Roblox 群组 KAIJU OMEGA 公开游戏列表 (Kaiju Omega / Kaiju Infinity)",
+      "type": "page_hash",
+      "url": "https://games.roblox.com/v2/groups/879593332/games?accessFilter=2&limit=10",
+      "extract": "\"data\":\\[(?:\\]|\\{\"id\":\\d+,\"name\":.*?,\"rootPlace\":\\{[^}]+\\})",
+      "min_chars": 8,
+      "note": "官方群组 KAIJU OMEGA (879593332) 公开体验列表（通过正则剥离 placeVisits/previousPageCursor 等动态噪声字段，仅监测 data 空/非空及游戏名称、简介与 rootPlace）。发现改名、新体验上架、简介发布新兑换码或下架私有化时指纹立即变化；收到提醒后按 FACT_CHECK 核实再更新专区。",
+      "affected": [
+        "/kaiju-omega/",
+        "/kaiju-omega/codes/",
+        "/kaiju-omega/kaiju-list/"
+      ]
+    },
+    {
+      "id": "kaiju-omega-universe-meta",
+      "name": "Roblox Kaiju Infinity 官方体验元数据监测 (Universe 10612180512)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10612180512",
+      "fields": [
+        "data.0.name",
+        "data.0.description",
+        "data.0.updated",
+        "data.0.rootPlaceId"
+      ],
+      "note": "仅提取官方 Games API 稳定字段（name/description/updated/rootPlaceId），剔除 playing/visits/favoritedCount 等高频波动计数防止误报。游戏发布新补丁、改名或在简介公布兑换码时立即通知。",
+      "affected": [
+        "/kaiju-omega/",
+        "/kaiju-omega/codes/",
+        "/kaiju-omega/kaiju-list/"
+      ]
     }
   ]
 }
