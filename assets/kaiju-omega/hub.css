@@ -1,0 +1,325 @@
+/* Kaiju Omega Hub — Edge-to-Edge Plasma Horizon & Roster Strip Layout (SOP v3.48 bespoke) */
+
+/* Full-bleed horizon hero (breaks out of boxed container) */
+.ko-horizon {
+  position: relative;
+  width: 100%;
+  border-bottom: 2px solid var(--ko-line);
+  background:
+    linear-gradient(105deg, rgba(11, 9, 18, 0.96) 0%, rgba(18, 12, 31, 0.89) 52%, rgba(28, 13, 38, 0.92) 100%);
+  overflow: hidden;
+}
+.ko-horizon-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.85rem 0 1.5rem;
+}
+.ko-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fde68a;
+  background: rgba(245, 184, 46, 0.14);
+  border: 1px solid rgba(245, 184, 46, 0.48);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+.ko-horizon h1 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  line-height: 1.14;
+}
+.ko-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.7rem;
+  font-size: 0.88rem;
+  color: var(--ko-muted);
+  margin: 0 0 0.8rem;
+}
+.ko-status-line span { white-space: nowrap; }
+.ko-horizon-lead {
+  margin: 0 0 1.05rem;
+  color: var(--ko-ink);
+  max-width: 60ch;
+}
+.ko-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Right floating identity & live-status terminal */
+.ko-terminal {
+  background: rgba(15, 11, 26, 0.92);
+  border: 1.5px solid var(--ko-magenta);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+.ko-terminal-art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 220px;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ko-line);
+}
+.ko-terminal-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ko-terminal-body {
+  padding: 0.85rem 1rem 1rem;
+  display: grid;
+  gap: 0.55rem;
+}
+.ko-terminal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  border-bottom: 1px dashed var(--ko-line);
+  padding-bottom: 0.42rem;
+}
+.ko-terminal-row:last-child { border-bottom: none; padding-bottom: 0; }
+.ko-terminal-label { color: var(--ko-muted); }
+.ko-terminal-val { color: #ffffff; font-weight: 700; text-align: right; }
+.ko-terminal-val-gold { color: #fde68a; }
+
+/* Signature Verified Roster Strip right below hero fold */
+.ko-strip-band {
+  background: #120e1e;
+  border-bottom: 1px solid var(--ko-line);
+  padding: 0.85rem 0;
+}
+.ko-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+.ko-strip-title {
+  font-family: 'Goldman', system-ui, sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fde68a;
+}
+.ko-strip-all {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ko-teal);
+  text-decoration: none;
+}
+.ko-strip-all:hover { color: var(--ko-gold); text-decoration: none; }
+
+.ko-roster-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.ko-fighter-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.48rem;
+  background: var(--ko-surface-2);
+  border: 1px solid var(--ko-line);
+  border-radius: 8px;
+  text-decoration: none;
+  color: #ffffff;
+  min-width: 0;
+  min-height: 54px;
+}
+.ko-fighter-chip:hover {
+  border-color: var(--ko-gold);
+  background: #271e3f;
+  text-decoration: none;
+}
+.ko-fighter-chip img {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--ko-gold);
+  flex-shrink: 0;
+}
+.ko-fighter-chip-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ko-fighter-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ko-fighter-tag {
+  font-size: 0.74rem;
+  color: var(--ko-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Asymmetric Magazine / Tactical Hub Entries (2 wide lead cards + 4 compact grid cards) */
+.ko-hub-section {
+  padding: 1.65rem 0 0.4rem;
+}
+.ko-entries-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.85rem;
+}
+.ko-entry-card {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: var(--ko-surface);
+  border: 1px solid var(--ko-line);
+  border-radius: 10px;
+  padding: 0.95rem;
+  text-decoration: none;
+  color: var(--ko-ink);
+  min-width: 0;
+}
+.ko-entry-card.is-featured {
+  grid-column: span 6;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, #1b142c, #130f20);
+  border-color: rgba(245, 184, 46, 0.52);
+}
+.ko-entry-card:hover {
+  border-color: var(--ko-gold);
+  background: var(--ko-surface-2);
+  text-decoration: none;
+}
+.ko-entry-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  border: 1.5px solid var(--ko-gold);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.ko-entry-card.is-featured .ko-entry-thumb {
+  width: 80px;
+  height: 80px;
+}
+.ko-entry-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.ko-entry-title {
+  font-family: 'Goldman', system-ui, sans-serif;
+  font-size: 1.02rem;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+.ko-entry-desc {
+  font-size: 0.88rem;
+  color: var(--ko-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Live Data Preview Dual Panel */
+.ko-preview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+.ko-preview-panel {
+  background: var(--ko-surface);
+  border: 1px solid var(--ko-line);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  min-width: 0;
+}
+.ko-preview-panel h3 { margin-top: 0; }
+.ko-updates-list {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.ko-updates-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.75rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--ko-surface);
+  border: 1px solid var(--ko-line);
+  border-radius: 8px;
+}
+.ko-update-date {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  color: #fde68a;
+  white-space: nowrap;
+}
+.ko-updates-list a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ko-updates-list a:hover { color: var(--ko-gold); text-decoration: underline; }
+
+/* Responsive Hub Breakpoints */
+@media (max-width: 980px) {
+  .ko-horizon-inner { grid-template-columns: 1fr; padding: 1.35rem 0 1.15rem; }
+  .ko-roster-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ko-entry-card { grid-column: span 6; }
+  .ko-entry-card.is-featured { grid-column: span 12; }
+  .ko-preview-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .ko-horizon-inner { padding: 0.85rem 0 0.85rem; gap: 0.75rem; }
+  .ko-eyebrow { font-size: 0.72rem; padding: 0.18rem 0.52rem; margin-bottom: 0.4rem; }
+  .ko-horizon h1 { font-size: 1.5rem; margin-bottom: 0.35rem; }
+  .ko-status-line { font-size: 0.78rem; gap: 0.2rem 0.45rem; margin-bottom: 0.45rem; }
+  .ko-horizon-lead { font-size: 0.9rem; line-height: 1.48; margin-bottom: 0.65rem; }
+  .ko-hero-actions { gap: 0.45rem; }
+  .ko-hero-actions .ko-btn { flex: 1 1 auto; padding: 0.45rem 0.7rem; font-size: 0.86rem; }
+  .ko-terminal { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: stretch; }
+  .ko-terminal-art { aspect-ratio: auto; max-height: none; height: 100%; border-bottom: none; border-right: 1px solid var(--ko-line); }
+  .ko-terminal-body { padding: 0.5rem 0.65rem; gap: 0.25rem; }
+  .ko-terminal-row { font-size: 0.76rem; padding-bottom: 0.2rem; }
+  .ko-terminal-row:nth-child(n+4) { display: none; }
+  .ko-strip-band { padding: 0.65rem 0; }
+  .ko-roster-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+  .ko-hub-section { padding: 1.1rem 0 0.3rem; }
+  .ko-entry-card,
+  .ko-entry-card.is-featured {
+    grid-column: span 12;
+    flex-direction: row;
+    align-items: center;
+    padding: 0.8rem;
+  }
+  .ko-entry-card.is-featured .ko-entry-thumb,
+  .ko-entry-thumb { width: 56px; height: 56px; }
+}

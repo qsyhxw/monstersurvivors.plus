@@ -1,0 +1,183 @@
+{
+  "game": "Kaiju Omega",
+  "roblox_current_title": "Kaiju Infinity UPDATE!!!",
+  "slug": "kaiju-omega",
+  "hub_url": "/kaiju-omega/",
+  "site_name": "MonsterSurvivors.plus",
+  "brand_subtitle": "Unofficial Kaiju Infinity Hub",
+  "updated": "2026-12-22",
+  "version_label": "Dec 21, 2026 Build · Place 121212383083318",
+  "contact_email": "contact@monstersurvivors.plus",
+  "official_game_url": "https://www.roblox.com/games/121212383083318/Kaiju-Infinity-UPDATE",
+  "official_game_label": "Play Kaiju Infinity (KAIJU OMEGA) on Roblox",
+  "official_group_url": "https://www.roblox.com/communities/879593332/KAIJU-OMEGA",
+  "official_group_label": "KAIJU OMEGA Roblox Group (ID 879593332)",
+  "platform_snapshot": {
+    "sampled_utc": "2026-12-22 01:18 UTC",
+    "visits": 1083687,
+    "favorites": 4199,
+    "approval_pct": 72.7,
+    "max_players": 20,
+    "group_members": 7679,
+    "created": "2026-08-01",
+    "last_updated": "2026-12-21"
+  },
+  "footer": {
+    "tagline": "Verified Kaiju Omega (now Kaiju Infinity UPDATE!!!) code tracker, 15-kaiju roster database, PC/Console/Mobile controls, and Boss Raid G-Coins routes.",
+    "disclaimer": "Unofficial fan guide hosted on MonsterSurvivors.plus. Not affiliated with KAIJU OMEGA (Light Studio Games Group), Toho Company Ltd., Passion Republic Games, or Roblox Corporation."
+  },
+  "pages": [
+    {
+      "slug": "",
+      "url": "/kaiju-omega/",
+      "file": "kaiju-omega/index.html",
+      "short_title": "Home",
+      "title": "Kaiju Omega Guide & Wiki — Codes, Roster & Controls",
+      "format": "hub",
+      "nav": false,
+      "card": false,
+      "footer": false,
+      "plain": false,
+      "thumb": "/assets/kaiju-omega/promo/hero.webp",
+      "updated": "2026-12-22"
+    },
+    {
+      "slug": "codes",
+      "url": "/kaiju-omega/codes/",
+      "file": "kaiju-omega/codes/index.html",
+      "short_title": "Codes",
+      "title": "Kaiju Omega Codes (December 2026) — Status & Kaiju Infinity",
+      "card_title": "Kaiju Omega Codes & Status",
+      "card_desc": "Live official code check for Place 121212383083318, why Kaiju Alpha codes fail here, and free G-Coins alternatives.",
+      "format": "codes",
+      "nav": true,
+      "card": true,
+      "card_featured": true,
+      "card_order": 1,
+      "footer": true,
+      "plain": false,
+      "thumb": "/assets/kaiju-omega/icons/void-ghidorah.webp",
+      "related": [
+        "/kaiju-omega/boss-raid-and-g-coins/",
+        "/kaiju-omega/kaiju-list/",
+        "/kaiju-omega/controls-and-beginner-guide/",
+        "/kaiju-omega/"
+      ],
+      "updated": "2026-12-22"
+    },
+    {
+      "slug": "kaiju-list",
+      "url": "/kaiju-omega/kaiju-list/",
+      "file": "kaiju-omega/kaiju-list/index.html",
+      "short_title": "Kaiju List",
+      "title": "Kaiju Omega Kaiju List — All 15 Verified Fighters & Moves",
+      "card_title": "Verified Kaiju Roster",
+      "card_desc": "Searchable database of 15 gameplay-verified fighters: attack slots, flight controls, roles, and sample max-level stats.",
+      "format": "database",
+      "nav": true,
+      "card": true,
+      "card_featured": true,
+      "card_order": 2,
+      "footer": true,
+      "plain": false,
+      "thumb": "/assets/kaiju-omega/icons/earth-godzilla.webp",
+      "related": [
+        "/kaiju-omega/controls-and-beginner-guide/",
+        "/kaiju-omega/boss-raid-and-g-coins/",
+        "/kaiju-omega/codes/",
+        "/kaiju-omega/"
+      ],
+      "updated": "2026-12-22"
+    },
+    {
+      "slug": "controls-and-beginner-guide",
+      "url": "/kaiju-omega/controls-and-beginner-guide/",
+      "file": "kaiju-omega/controls-and-beginner-guide/index.html",
+      "short_title": "Controls & Guide",
+      "title": "Kaiju Omega Controls & Beginner Guide — PC, Console, Mobile",
+      "card_title": "Controls & First 30 Minutes",
+      "card_desc": "Verified PC, PlayStation, and Mobile buttons, Health/Energy/Ultimate bars, and fastest starter loop to Level 200.",
+      "format": "beginner",
+      "nav": true,
+      "card": true,
+      "card_featured": false,
+      "card_order": 3,
+      "footer": true,
+      "plain": false,
+      "thumb": "/assets/kaiju-omega/icons/ultraman.webp",
+      "related": [
+        "/kaiju-omega/kaiju-list/",
+        "/kaiju-omega/boss-raid-and-g-coins/",
+        "/kaiju-omega/codes/",
+        "/kaiju-omega/"
+      ],
+      "updated": "2026-12-22"
+    },
+    {
+      "slug": "boss-raid-and-g-coins",
+      "url": "/kaiju-omega/boss-raid-and-g-coins/",
+      "file": "kaiju-omega/boss-raid-and-g-coins/index.html",
+      "short_title": "Boss Raid & G-Coins",
+      "title": "Kaiju Omega Boss Raid & G-Coins Guide — Supernova Farming",
+      "card_title": "Boss Raid & G-Coins Farming",
+      "card_desc": "Supernova Boss arena tactics, ground coin pickups, Juggernaut and Last Man Standing rotation, and F2P endgame grind.",
+      "format": "location",
+      "nav": true,
+      "card": true,
+      "card_featured": false,
+      "card_order": 4,
+      "footer": true,
+      "plain": false,
+      "thumb": "/assets/kaiju-omega/icons/supernova-kong.webp",
+      "related": [
+        "/kaiju-omega/kaiju-list/",
+        "/kaiju-omega/controls-and-beginner-guide/",
+        "/kaiju-omega/codes/",
+        "/kaiju-omega/"
+      ],
+      "updated": "2026-12-22"
+    },
+    {
+      "slug": "about",
+      "url": "/kaiju-omega/about/",
+      "file": "kaiju-omega/about/index.html",
+      "short_title": "About",
+      "title": "About the Kaiju Omega Guide Hub",
+      "format": "other",
+      "nav": false,
+      "card": false,
+      "footer": false,
+      "plain": true,
+      "thumb": "/assets/kaiju-omega/promo/icon.webp",
+      "updated": "2026-12-22"
+    },
+    {
+      "slug": "contact",
+      "url": "/kaiju-omega/contact/",
+      "file": "kaiju-omega/contact/index.html",
+      "short_title": "Contact",
+      "title": "Contact the Kaiju Omega Guide Team",
+      "format": "other",
+      "nav": false,
+      "card": false,
+      "footer": false,
+      "plain": true,
+      "thumb": "/assets/kaiju-omega/promo/icon.webp",
+      "updated": "2026-12-22"
+    }
+  ],
+  "extra_hub_cards": [
+    {
+      "title": "Why It's Named Kaiju Infinity",
+      "desc": "How to find the real Place 121212383083318 server under KAIJU OMEGA and avoid confusing it with Kaiju Alpha.",
+      "url": "/kaiju-omega/#name-change",
+      "thumb": "/assets/kaiju-omega/icons/gamera.webp"
+    },
+    {
+      "title": "Flyers & Crossover Movesets",
+      "desc": "Filter directly to Space Flight kaiju and tokusatsu crossovers like Ultraman, Gamera, Omega Man, and Void Ghidorah.",
+      "url": "/kaiju-omega/kaiju-list/?category=Flyers#roster-table",
+      "thumb": "/assets/kaiju-omega/icons/omega-man.webp"
+    }
+  ]
+}

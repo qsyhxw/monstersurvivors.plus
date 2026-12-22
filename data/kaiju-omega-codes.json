@@ -1,0 +1,31 @@
+{
+  "game": "Kaiju Omega",
+  "updated": "2026-12-22",
+  "review_by": "2026-12-29",
+  "code_system_live": false,
+  "status_summary": "As of December 22, 2026, KAIJU OMEGA (Group 879593332) has not published any active promotional codes for Kaiju Infinity UPDATE!!! (Place 121212383083318).",
+  "active_codes": [],
+  "expired_codes": [],
+  "misattributed_codes": [
+    {
+      "code": "RETURN",
+      "actual_game": "Kaiju Alpha (Place 127403135954624)",
+      "why_it_fails": "Belongs to SULU OPPA's Kaiju Alpha Update 58, not Kaiju Omega / Kaiju Infinity."
+    },
+    {
+      "code": "HEREYOURLEVEL",
+      "actual_game": "Kaiju Alpha (Place 127403135954624)",
+      "why_it_fails": "Published for Kaiju Alpha Update 58; rejected or unavailable in Kaiju Infinity."
+    },
+    {
+      "code": "NOLIMITTOTHELARVA",
+      "actual_game": "Kaiju Alpha (Place 127403135954624)",
+      "why_it_fails": "Frequently mislisted on generic code blogs under Kaiju Omega."
+    },
+    {
+      "code": "1MILLIONMEMBERS",
+      "actual_game": "Kaiju Alpha (Place 127403135954624)",
+      "why_it_fails": "Requires joining SULU OPPA (1M+ members); KAIJU OMEGA group currently has 7,679 members."
+    }
+  ]
+}
