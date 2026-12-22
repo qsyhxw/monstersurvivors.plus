@@ -221,6 +221,20 @@ body.ko-theme :focus-visible {
   margin: 0 0 0.5rem;
   font-size: clamp(1.55rem, 3.2vw, 2.25rem);
 }
+.ko-trust-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+.ko-trust-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ko-gold);
+  object-fit: cover;
+  flex-shrink: 0;
+}
 .ko-byline {
   margin: 0 0 1rem;
   font-size: 0.9rem;

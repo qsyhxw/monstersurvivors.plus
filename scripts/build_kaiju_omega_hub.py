@@ -91,7 +91,12 @@ def parse_iso(ts: str) -> dt.datetime:
 
 def filter_active_codes(codes_data: dict, as_of: dt.datetime) -> tuple[list[dict], list[dict], list[str]]:
     active = []
-    expired = list(codes_data.get("expired_codes", []))
+    expired = []
+    for e in codes_data.get("expired_codes", []):
+        e_added = e.get("added")
+        if e_added and parse_iso(e_added) > as_of:
+            continue
+        expired.append(e)
     review_due = []
     top_rb = codes_data.get("review_by")
     if top_rb and parse_iso(top_rb) < as_of:
@@ -103,7 +108,7 @@ def filter_active_codes(codes_data: dict, as_of: dt.datetime) -> tuple[list[dict
         if added and parse_iso(added) > as_of:
             continue
         exp = item.get("expires_at")
-        if exp and parse_iso(exp) < as_of:
+        if exp and parse_iso(exp) <= as_of:
             expired.insert(0, {
                 "code": item["code"],
                 "previous_reward": item.get("reward_summary", "Event reward"),
@@ -145,8 +150,9 @@ def dynamic_hub_faq(active_codes: list[dict], roster_count: int, flyers_count: i
     n = len(active_codes)
     if n == 0:
         codes_ans = (
-            "No active promotional codes are currently published for Kaiju Omega (now titled Kaiju Infinity UPDATE!!! "
-            "under Place ID 121212383083318). Codes such as RETURN or NOLIMITTOTHELARVA belong to Kaiju Alpha and do not work here."
+            "As of December 22, 2026, no active promotional codes are listed in the public Roblox game description "
+            "or KAIJU OMEGA group description (Group ID 879593332) for Kaiju Infinity UPDATE!!! (Place 121212383083318). "
+            "Codes such as RETURN or NOLIMITTOTHELARVA belong to Kaiju Alpha and do not work here."
         )
     elif n == 1:
         c = active_codes[0]
@@ -162,8 +168,8 @@ def dynamic_hub_faq(active_codes: list[dict], roster_count: int, flyers_count: i
         )
     return [
         {
-            "q": "Where did Kaiju Omega go on Roblox? Did it get banned?",
-            "a": "Kaiju Omega was not deleted — the experience by the KAIJU OMEGA group (Group ID 879593332) is live on Roblox under the updated title Kaiju Infinity UPDATE!!! at Place ID 121212383083318. Its fifth official thumbnail still displays the KAIJU OMEGA logo.",
+            "q": "Where can I find Kaiju Omega on Roblox right now?",
+            "a": "As of December 22, 2026, the public experience published by the KAIJU OMEGA group (Group ID 879593332) is live on Roblox under the title Kaiju Infinity UPDATE!!! at Place ID 121212383083318 (Universe 10612180512). Its fifth official thumbnail still displays the KAIJU OMEGA logo.",
             "link_label": "See Place ID check & official group links",
             "link_url": f"/{SLUG}/#name-change",
         },
@@ -175,13 +181,13 @@ def dynamic_hub_faq(active_codes: list[dict], roster_count: int, flyers_count: i
         },
         {
             "q": "Is Kaiju Omega the same game as Kaiju Alpha?",
-            "a": "No. Kaiju Omega (now Kaiju Infinity UPDATE!!!, Place 121212383083318) is run by the KAIJU OMEGA group and uses G-Coins as its currency. Kaiju Alpha (Place 127403135954624) is a separate game by SULU OPPA that uses Cells and has its own promo codes.",
+            "a": "No. Kaiju Omega (currently listed as Kaiju Infinity UPDATE!!!, Place 121212383083318) is run by the KAIJU OMEGA group and uses G-Coins as its currency. Kaiju Alpha (Place 127403135954624) is a separate game by SULU OPPA that uses Cells and has its own promo codes.",
             "link_label": "Check code differences on the Codes page",
             "link_url": f"/{SLUG}/codes/#alpha-vs-omega",
         },
         {
-            "q": "What currency does Kaiju Omega use and how do you farm it fast?",
-            "a": "Kaiju Omega uses G-Coins (displayed in the bottom-left HUD alongside Exp x2 and Coins x2 timers). The fastest bursts come from joining server-wide Boss Raid events such as the Supernova Boss, collecting 25,000 G-Coins ground pickups, and rotating into Juggernaut and Last Man Standing.",
+            "q": "What currency does Kaiju Omega use and how do you farm it?",
+            "a": "Kaiju Omega uses G-Coins (displayed in the bottom-left HUD alongside Exp x2 and Coins x2 timers). High-yield farming focuses on server-wide Boss Raid events (where single-match Supernova Boss footage showed +12,500 raid loot, a +3,500 max-level bonus, and a 25,000 G-Coins pickup prompt) plus Juggernaut and Last Man Standing rotations.",
             "link_label": "Read the Boss Raid & G-Coins farming guide",
             "link_url": f"/{SLUG}/boss-raid-and-g-coins/",
         },
@@ -483,14 +489,15 @@ def build_hub_page(
     else:
         codes_preview_html = (
             f'<p><strong>{html.escape(code_label.capitalize())}</strong>{html.escape(review_note)}. '
-            f'KAIJU OMEGA has not released official promo codes for <strong>{html.escape(pages_data["roblox_current_title"])}</strong> yet. '
-            f'Avoid copying Kaiju Alpha codes (like <code>RETURN</code>) into this game; farm Boss Raid loot for up to 25,000 G-Coins ground drops instead.</p>'
+            f'As of {html.escape(codes_data["updated"])}, no active promo codes are listed in the public Roblox description for '
+            f'<strong>{html.escape(pages_data["roblox_current_title"])}</strong>. '
+            f'Avoid copying Kaiju Alpha codes (like <code>RETURN</code>) into this game; join Boss Raid events instead (recorded single-match loot footage showed a 25,000 G-Coins pickup prompt plus raid payouts).</p>'
             f'<p><a class="ko-btn ko-btn-ghost" href="/{SLUG}/codes/">Open Full Code Status &amp; Check Guide</a></p>'
         )
 
     roster_preview_rows = []
     for k in kaiju_list[:4]:
-        hp_str = f"{k['sample_max_hp']:,}" if k.get("sample_max_hp") is not None else "Unverified"
+        hp_str = f"{k['sample_max_hp']:,}" if k.get("sample_max_hp") is not None else "—"
         fly_str = "Space Fly" if k["can_fly"] else "Ground"
         roster_preview_rows.append(
             f'<tr><td><a href="/{SLUG}/kaiju-list/#profile-{k["id"]}">{html.escape(k["name"])}</a></td>'
@@ -529,13 +536,13 @@ def build_hub_page(
             <span>·</span>
             <span>Free to Play</span>
             <span>·</span>
-            <span>{html.escape(pages_data['version_label'])}</span>
+            <span>Roblox Updated Dec 21, 2026</span>
             <span>·</span>
             <span>Updated {html.escape(pages_data['updated'])}</span>
           </p>
           <p class="ko-horizon-lead">
-            Looking for <strong>Kaiju Omega</strong> on Roblox? The experience by the <strong>KAIJU OMEGA</strong> group is live as
-            <strong>{html.escape(pages_data['roblox_current_title'])}</strong> (Place <code>121212383083318</code>). Track verified code status,
+            Looking for <strong>Kaiju Omega</strong> on Roblox? As of December 22, 2026, the experience by the <strong>KAIJU OMEGA</strong> group is live as
+            <strong>{html.escape(pages_data['roblox_current_title'])}</strong> (Place <code>121212383083318</code>). Track current code status,
             compare {roster_count} gameplay-checked fighters, master PC and PlayStation controls, and farm G-Coins from Boss Raids.
           </p>
           <div class="ko-hero-actions">
@@ -549,9 +556,9 @@ def build_hub_page(
           <div class="ko-terminal-body">
             <div class="ko-terminal-row"><span class="ko-terminal-label">Current Roblox Title</span><span class="ko-terminal-val ko-terminal-val-gold">{html.escape(pages_data['roblox_current_title'])}</span></div>
             <div class="ko-terminal-row"><span class="ko-terminal-label">Official Creator Group</span><span class="ko-terminal-val">KAIJU OMEGA (ID 879593332)</span></div>
-            <div class="ko-terminal-row"><span class="ko-terminal-label">Verified Code Status</span><span class="ko-terminal-val">{html.escape(code_label.capitalize())}</span></div>
+            <div class="ko-terminal-row"><span class="ko-terminal-label">Current Code Status</span><span class="ko-terminal-val">{html.escape(code_label.capitalize())}</span></div>
             <div class="ko-terminal-row"><span class="ko-terminal-label">Main Currency / Cap</span><span class="ko-terminal-val">G-Coins · Max Level 200</span></div>
-            <div class="ko-terminal-row"><span class="ko-terminal-label">Platform Snapshot</span><span class="ko-terminal-val">{snap['visits']:,} visits · {snap['approval_pct']}% rating</span></div>
+            <div class="ko-terminal-row"><span class="ko-terminal-label">API Snapshot ({html.escape(snap['sampled_utc'])})</span><span class="ko-terminal-val">{snap['visits']:,} visits · {snap['approval_pct']}% rating</span></div>
           </div>
         </aside>
       </div>
@@ -604,7 +611,7 @@ def build_hub_page(
       <section class="ko-hub-section" id="name-change">
         <h2>Why Kaiju Omega Is Listed as Kaiju Infinity on Roblox</h2>
         <div class="ko-answer">
-          <p><strong>Direct answer:</strong> Search Roblox for <strong>{html.escape(pages_data['roblox_current_title'])}</strong> published by the group <strong>KAIJU OMEGA</strong> (Group ID <code>879593332</code>, Place ID <code>121212383083318</code>). The creator renamed the experience from Kaiju Omega to Kaiju Infinity while keeping the original Universe (<code>10612180512</code>) and fifth thumbnail bearing the KAIJU OMEGA logo.</p>
+          <p><strong>Direct answer:</strong> Search Roblox for <strong>{html.escape(pages_data['roblox_current_title'])}</strong> published by the group <strong>KAIJU OMEGA</strong> (Group ID <code>879593332</code>, Place ID <code>121212383083318</code>, Universe <code>10612180512</code>). As of December 22, 2026, this is the group's sole public experience; its game icon displays <em>Kaiju Infinity</em> while its fifth official Roblox thumbnail still carries the <em>KAIJU OMEGA</em> logo.</p>
         </div>
         <div class="ko-table-wrap">
           <table class="ko-table">
@@ -677,14 +684,14 @@ def build_codes_page(
     else:
         active_table_body = (
             '<tr><td><span class="ko-code-badge">None active</span></td>'
-            '<td>No official codes published by KAIJU OMEGA yet</td>'
+            '<td>No active promo codes listed in public Roblox descriptions as of check date</td>'
             f'<td>Checked {html.escape(codes_data["updated"])}</td>'
             '<td><a href="#free-g-coins">Farm G-Coins</a></td></tr>'
         )
         lead_answer = (
             f"<strong>No active codes are currently listed for Kaiju Omega (Kaiju Infinity UPDATE!!!).</strong> "
-            f"As of {html.escape(codes_data['updated'])}, the official KAIJU OMEGA Roblox group (ID <code>879593332</code>) "
-            f"and Place <code>121212383083318</code> description list zero active promo codes. Codes like <code>RETURN</code> "
+            f"As of {html.escape(codes_data['updated'])}, the public Roblox game description for Place <code>121212383083318</code> "
+            f"and the KAIJU OMEGA group description (ID <code>879593332</code>) list no active promo codes. Codes like <code>RETURN</code> "
             f"and <code>NOLIMITTOTHELARVA</code> belong to Kaiju Alpha and will not work in Kaiju Infinity."
         )
 
@@ -714,8 +721,8 @@ def build_codes_page(
             "a": "New official codes would be announced inside the KAIJU OMEGA Roblox group (Group ID 879593332) or on the Kaiju Infinity UPDATE!!! game page description (Place 121212383083318).",
         },
         {
-            "q": "What is the fastest free way to get G-Coins without codes?",
-            "a": "Join every Boss Raid event in the circular arena and race to pick up dropped 25,000 G-Coins bundles after defeating the boss, while stacking Juggernaut and Last Man Standing payouts during Coins x2 windows.",
+            "q": "What is a strong free way to earn G-Coins without codes?",
+            "a": "Join server-wide Boss Raid events in the circular arena and collect boss-clear payouts and ground coin pickups, while rotating into Juggernaut and Last Man Standing during Coins x2 windows.",
         },
     ]
 
@@ -786,7 +793,7 @@ def build_codes_page(
       </ol>
       <figure class="ko-figure">
         {frame_hud}
-        <figcaption>Top-left Menu button and settings icons in Kaiju Omega / Kaiju Infinity during a Tokyo-style city match. No standalone promo-code box is active on the combat HUD.</figcaption>
+        <figcaption>In-game city combat HUD showing the top-left Menu button, settings gear icons, bottom skill bar, and Juggernaut countdown timer.</figcaption>
       </figure>
 
       <h2 id="alpha-vs-omega">Codes That Do Not Work Here (Kaiju Alpha Mix-Up)</h2>
@@ -815,7 +822,7 @@ def build_codes_page(
       </div>
 
       <h2 id="free-g-coins">Best Free G-Coins Alternative While 0 Codes Are Active</h2>
-      <p>Because Kaiju Omega runs on <strong>G-Coins</strong> rather than promo-code handouts, active server events outpace typical starter codes. A single cleared Supernova Boss Raid can drop a <strong>+12,500 G-Coins Boss Raid loot</strong> payout plus a <strong>25,000 G-Coins</strong> pick-up bundle on the arena floor, alongside a <strong>+3,500 G-Coins</strong> bonus when fighting on a Level 200 kaiju.</p>
+      <p>Because Kaiju Omega runs on <strong>G-Coins</strong> rather than promo-code handouts, active server events are the main free progression source. In recorded single-match Supernova Boss Raid footage, clearing the boss displayed a <strong>+12,500 G-Coins Boss Raid loot</strong> popup, a <strong>+3,500 G-Coins</strong> max-level bonus, and a <strong>25,000 G-Coins</strong> pick-up prompt on the arena floor (actual payouts may vary by match and patch).</p>
       <figure class="ko-figure">
         {frame_loot}
         <figcaption>Single-match Supernova Boss Raid reward example showing Boss Raid loot, max-level G-Coins bonus, and the 25,000 G-Coins ground pickup.</figcaption>
@@ -857,7 +864,7 @@ def build_roster_page(pages_data: dict, roster_data: dict, updates: list[dict]) 
     profile_cards = []
     for idx, k in enumerate(kaiju):
         hp_num = k["sample_max_hp"] if k.get("sample_max_hp") is not None else -1
-        hp_display = f"{k['sample_max_hp']:,}" if k.get("sample_max_hp") is not None else "Unverified"
+        hp_display = f"{k['sample_max_hp']:,}" if k.get("sample_max_hp") is not None else "—"
         fly_text = "Yes (Space)" if k["can_fly"] else "No"
         fly_attr = "true" if k["can_fly"] else "false"
         thumb = img_tag(k["icon"], "", "ko-entity-thumb", eager=(idx < 6))
@@ -930,7 +937,7 @@ def build_roster_page(pages_data: dict, roster_data: dict, updates: list[dict]) 
       </div>
 
       <div class="ko-answer">
-        <p>Filter all <strong>{total} gameplay-verified Kaiju Omega (Kaiju Infinity) fighters</strong> by category, flight capability ({flyers} Space Flight picks), or attack slot count ({five_slot} five-skill kits). Sample Max HP values reflect single-match Level 200 HUD readings; cells marked <code>Unverified</code> have no confirmed Level 200 reading yet.</p>
+        <p>Filter all <strong>{total} gameplay-verified Kaiju Omega (Kaiju Infinity) fighters</strong> by category or flight capability ({flyers} Space Flight picks), and sort by attack slot count ({five_slot} five-skill kits) or sample Level 200 HP. Cells marked <code>—</code> have no confirmed single-match Level 200 HP reading yet.</p>
       </div>
 
       <section id="roster-table" aria-label="Searchable kaiju roster database">
@@ -1186,12 +1193,12 @@ def build_boss_raid_page(pages_data: dict, updates: list[dict]) -> str:
       </div>
 
       <div class="ko-answer">
-        <p><strong>Fastest G-Coins Route:</strong> Watch the bottom-left event timer for <strong>Boss Raid</strong>, bring a flyer or ranged beam kaiju to survive the circular arena, and grab the <strong>25,000 G-Coins</strong> floor drop when the boss falls.</p>
+        <p><strong>High-Yield Boss Raid Route:</strong> Watch the bottom-left event timer for <strong>Boss Raid</strong>, bring a flyer or ranged beam kaiju to survive the circular arena, and collect boss-clear payouts plus any dropped floor pickup prompt (single-match Supernova footage showed a <strong>25,000 G-Coins</strong> pickup alongside raid loot).</p>
       </div>
 
       <figure class="ko-figure">
         {fig_loot}
-        <figcaption>Single-match Supernova Boss Raid loot: +12,500 raid payout, +3,500 max-level bonus, and 25,000 G-Coins floor pickup.</figcaption>
+        <figcaption>Single-match Supernova Boss Raid victory frame showing +12,500 G-Coins Boss Raid loot, +3,500 max-level bonus, and a 25,000 G-Coins pickup prompt.</figcaption>
       </figure>
 
       <h2 id="supernova-steps">Step-by-Step Supernova Boss Raid Strategy</h2>
@@ -1205,8 +1212,8 @@ def build_boss_raid_page(pages_data: dict, updates: list[dict]) -> str:
         <li><strong>Pre-charge your Ultimate before entering:</strong> Smash nearby buildings while the event countdown drops under 1 minute so you enter the circular Boss Raid arena with <code>100/100</code> purple Ultimate ready.</li>
         <li><strong>Bring mobility or ranged pressure:</strong> Aerial fighters like <a href="/{SLUG}/kaiju-list/#profile-void-ghidorah">Void Ghidorah</a>, <a href="/{SLUG}/kaiju-list/#profile-ultraman">Ultraman</a>, and <a href="/{SLUG}/kaiju-list/#profile-gamera">Gamera</a> — or ranged artillery like <a href="/{SLUG}/kaiju-list/#profile-kiryu">Kiryu</a> — avoid the boss's close-range shockwaves while dealing uninterrupted damage.</li>
         <li><strong>Circle the outer ring during dogpiles:</strong> Supernova Kong cleaves heavily through crowded melee clusters. Rotate around the white arena stairs and unload numbered beam attacks when the boss targets tankier titans.</li>
-        <li><strong>Bring a Level 200 kaiju when farming coins:</strong> Reaching <code>MAX LEVEL</code> converts boss completion EXP into an extra G-Coins payout (shown as <code>+3,500 G-COINS</code> in single-match raid footage).</li>
-        <li><strong>Camp the boss's final 10% HP for the floor drop:</strong> Move toward the center as the boss falls and trigger the <strong>TAP / Pick up</strong> prompt immediately for the 25,000 G-Coins bonus orb.</li>
+        <li><strong>Bring a Level 200 kaiju when farming coins:</strong> In recorded Level 200 raid footage, fighting at <code>MAX LEVEL</code> displayed an extra <code>+3,500 G-COINS</code> completion popup ("Your kaiju is at the highest level!").</li>
+        <li><strong>Watch the boss's final 10% HP for floor pickup prompts:</strong> Move toward the center as the boss falls so you can interact quickly if a G-Coins pickup prompt spawns (shown as <code>TAP 25,000 G-Coins Pick up</code> in single-match footage).</li>
       </ol>
       <figure class="ko-figure">
         {fig_arena}
@@ -1230,12 +1237,12 @@ def build_boss_raid_page(pages_data: dict, updates: list[dict]) -> str:
       </div>
       <figure class="ko-figure">
         {fig_city}
-        <figcaption>Use city-block destruction to refill Ultimate meter and collect steady G-Coins while waiting for the Next: Juggernaut or Boss Raid timer.</figcaption>
+        <figcaption>Downtown city combat frame with Kiryu showing the top-left Menu bar and bottom-left Next: Juggernaut event timer.</figcaption>
       </figure>
 
       <h2 id="f2p-endgame">F2P Grind Path to Void Ghidorah &amp; Earth Godzilla</h2>
       <ol class="ko-steps">
-        <li>Push one dependable starter or crossover fighter to <strong>Level 200</strong> so every Boss Raid triggers max-level G-Coins conversion.</li>
+        <li>Push one dependable starter or crossover fighter to <strong>Level 200</strong> so you can benefit from max-level G-Coins bonuses observed in Boss Raid clears.</li>
         <li>Prioritize servers with active <code>Coins x2</code> and <code>Exp x2</code> timers visible in the lower-left HUD.</li>
         <li>Unlock a <strong>Space Flight</strong> fighter (<a href="/{SLUG}/kaiju-list/#profile-gamera">Gamera</a> or <a href="/{SLUG}/kaiju-list/#profile-ultraman">Ultraman</a>) if you struggle to reach arena drops before faster players.</li>
         <li>Spend accumulated G-Coins on your primary endgame target: choose <a href="/{SLUG}/kaiju-list/#profile-void-ghidorah">Void Ghidorah</a> for aerial control and fast raid rotations, or <a href="/{SLUG}/kaiju-list/#profile-earth-godzilla">Earth Godzilla</a> for raw size and 11,400-HP area dominance.</li>
@@ -1260,9 +1267,12 @@ def build_about_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
   <main id="main-content" class="ko-guide-main">
     <div class="ko-wrap ko-article">
       {render_breadcrumb(pages_data, "About")}
-      <div class="ko-page-head">
-        <h1>About the Kaiju Omega Guide Hub</h1>
-        <p class="ko-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])}</p>
+      <div class="ko-page-head ko-trust-head">
+        {img_tag(f"/assets/{SLUG}/promo/icon.webp", "Kaiju Omega hub icon", "ko-trust-icon", eager=True)}
+        <div>
+          <h1>About the Kaiju Omega Guide Hub</h1>
+          <p class="ko-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])}</p>
+        </div>
       </div>
 
       <div class="ko-answer">
@@ -1295,9 +1305,12 @@ def build_contact_page(pages_data: dict, updates: list[dict]) -> str:
   <main id="main-content" class="ko-guide-main">
     <div class="ko-wrap ko-article">
       {render_breadcrumb(pages_data, "Contact")}
-      <div class="ko-page-head">
-        <h1>Contact the Kaiju Omega Guide Team</h1>
-        <p class="ko-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])}</p>
+      <div class="ko-page-head ko-trust-head">
+        {img_tag(f"/assets/{SLUG}/promo/icon.webp", "Kaiju Omega hub icon", "ko-trust-icon", eager=True)}
+        <div>
+          <h1>Contact the Kaiju Omega Guide Team</h1>
+          <p class="ko-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])}</p>
+        </div>
       </div>
 
       <div class="ko-answer">
@@ -1375,6 +1388,28 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     hub_1 = build_hub_page(pages_data, sim_data, roster_data, act_post, [], upd_post)
     assert_true("1 active code" in hub_1 and "OMEGA_EARLY" in hub_1, "Hub dynamic 1-code rendering failed")
     assert_true("OMEGA_FUTURE" not in hub_1, "Future code leaked into hub")
+
+    # 3b. Exact expiry boundary (as_of == expires_at) -> immediately expired
+    act_exact, exp_exact, _ = filter_active_codes(sim_data, parse_iso("2026-12-21T00:00:00Z"))
+    assert_true(
+        [c["code"] for c in act_exact] == ["OMEGA_EARLY"] and any(e["code"] == "OMEGA_EXP" for e in exp_exact),
+        f"Exact expiry timestamp boundary failed: active={act_exact}, expired={exp_exact}",
+    )
+
+    # 3c. Future archived expired_code (added > as_of) must not leak on historical replay (both live=True and live=False)
+    for live_flag in (True, False):
+        arch_sim = dict(
+            sim_data,
+            code_system_live=live_flag,
+            expired_codes=[{"code": "FUTURE_ARCHIVED", "previous_reward": "5k G-Coins", "added": "2026-12-23", "status": "Expired"}],
+        )
+        act_ar, exp_ar, rev_ar = filter_active_codes(arch_sim, parse_iso("2026-12-22T12:00:00Z"))
+        assert_true(
+            not any(e["code"] == "FUTURE_ARCHIVED" for e in exp_ar),
+            f"Future archived code leaked in filter (live={live_flag})",
+        )
+        h_ar = build_codes_page(pages_data, arch_sim, act_ar, exp_ar, rev_ar, dynamic_updates(pages_data, act_ar, roster_count))
+        assert_true("FUTURE_ARCHIVED" not in h_ar, f"Future archived code leaked into HTML (live={live_flag})")
 
     # 4. Verify live=False drops all synthetic codes cleanly with zero leakage
     off_sim = dict(sim_data, code_system_live=False)
