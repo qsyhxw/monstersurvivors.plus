@@ -163,6 +163,13 @@
         "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
         "kaiju-alpha/unlocks-and-locations/index.html",
+        "kaiju-omega/about/index.html",
+        "kaiju-omega/boss-raid-and-g-coins/index.html",
+        "kaiju-omega/codes/index.html",
+        "kaiju-omega/contact/index.html",
+        "kaiju-omega/controls-and-beginner-guide/index.html",
+        "kaiju-omega/index.html",
+        "kaiju-omega/kaiju-list/index.html",
         "mechs-vs-kaiju-s-ragdoll/about/index.html",
         "mechs-vs-kaiju-s-ragdoll/beginner-guide/index.html",
         "mechs-vs-kaiju-s-ragdoll/codes/index.html",
@@ -289,6 +296,11 @@
         "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
         "kaiju-alpha/unlocks-and-locations/index.html",
+        "kaiju-omega/boss-raid-and-g-coins/index.html",
+        "kaiju-omega/codes/index.html",
+        "kaiju-omega/controls-and-beginner-guide/index.html",
+        "kaiju-omega/index.html",
+        "kaiju-omega/kaiju-list/index.html",
         "mechs-vs-kaiju-s-ragdoll/beginner-guide/index.html",
         "mechs-vs-kaiju-s-ragdoll/codes/index.html",
         "mechs-vs-kaiju-s-ragdoll/index.html",
@@ -323,6 +335,8 @@
         "contact/index.html",
         "kaiju-alpha/about/index.html",
         "kaiju-alpha/contact/index.html",
+        "kaiju-omega/about/index.html",
+        "kaiju-omega/contact/index.html",
         "mechs-vs-kaiju-s-ragdoll/about/index.html",
         "mechs-vs-kaiju-s-ragdoll/contact/index.html",
         "privacy-policy/index.html",
@@ -1176,6 +1190,13 @@
         "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
         "kaiju-alpha/unlocks-and-locations/index.html",
+        "kaiju-omega/about/index.html",
+        "kaiju-omega/boss-raid-and-g-coins/index.html",
+        "kaiju-omega/codes/index.html",
+        "kaiju-omega/contact/index.html",
+        "kaiju-omega/controls-and-beginner-guide/index.html",
+        "kaiju-omega/index.html",
+        "kaiju-omega/kaiju-list/index.html",
         "mechs-vs-kaiju-s-ragdoll/about/index.html",
         "mechs-vs-kaiju-s-ragdoll/beginner-guide/index.html",
         "mechs-vs-kaiju-s-ragdoll/codes/index.html",
@@ -1246,6 +1267,35 @@
         {
           "attrs": {
             "src": "/assets/kaiju-alpha/hub.js?v=a1f7bc88"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "count": 1,
+          "location": "body",
+          "tag": "script"
+        }
+      ]
+    },
+    {
+      "id": "ko-hub-js",
+      "kind": "existing-ui",
+      "enabled": true,
+      "authorization": "2026-12-22 Kaiju Omega GAME_HUB interactive copy/filter/menu script.",
+      "include": [
+        "kaiju-omega/about/index.html",
+        "kaiju-omega/boss-raid-and-g-coins/index.html",
+        "kaiju-omega/codes/index.html",
+        "kaiju-omega/contact/index.html",
+        "kaiju-omega/controls-and-beginner-guide/index.html",
+        "kaiju-omega/index.html",
+        "kaiju-omega/kaiju-list/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "attrs": {
+            "src": "/assets/kaiju-omega/hub.js?v=1a874d5d"
           },
           "boolean_attrs": [
             "defer"
