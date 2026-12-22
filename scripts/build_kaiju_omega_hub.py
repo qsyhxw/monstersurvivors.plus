@@ -132,6 +132,11 @@ def fmt_short_date(iso_ymd: str) -> str:
     return f"{d.strftime('%b')} {d.day}, {d.year}"
 
 
+def fmt_month_year(iso_ymd: str) -> str:
+    d = dt.date.fromisoformat(iso_ymd[:10])
+    return f"{d.strftime('%B')} {d.year}"
+
+
 def active_code_count_label(active_codes: list[dict]) -> str:
     n = len(active_codes)
     if n == 0:
@@ -668,7 +673,8 @@ def build_codes_page(
 ) -> str:
     code_label = active_code_count_label(active_codes)
     n = len(active_codes)
-    title = "Kaiju Omega Codes (December 2026) — Status & Kaiju Infinity"
+    codes_month_year = fmt_month_year(codes_data["updated"])
+    title = f"Kaiju Omega Codes ({codes_month_year}) — Status & Kaiju Infinity"
     desc = (
         f"Kaiju Omega (Kaiju Infinity Place 121212383083318) codes: {code_label} as of "
         f"{codes_data['updated']}. See why Kaiju Alpha codes fail and Boss Raid G-Coins tips."
@@ -768,7 +774,7 @@ def build_codes_page(
     <div class="ko-wrap ko-article">
       {render_breadcrumb(pages_data, "Codes")}
       <div class="ko-page-head">
-        <h1>Kaiju Omega Codes (December 2026)</h1>
+        <h1>Kaiju Omega Codes ({html.escape(codes_month_year)})</h1>
         <p class="ko-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(codes_data['updated'])} · {html.escape(pages_data['version_label'])}</p>
       </div>
 
@@ -1012,7 +1018,7 @@ def build_roster_page(pages_data: dict, roster_data: dict, updates: list[dict]) 
 {render_footer(pages_data, updates)}"""
 
 
-def build_controls_page(pages_data: dict, updates: list[dict]) -> str:
+def build_controls_page(pages_data: dict, codes_data: dict, updates: list[dict]) -> str:
     title = "Kaiju Omega Controls & Beginner Guide — PC, Console, Mobile"
     desc = "Verified Kaiju Omega (Kaiju Infinity) controls for PC, PlayStation, and Mobile, HUD bars (Max Level 200, G-Coins), and your first 30 minutes."
 
@@ -1135,8 +1141,8 @@ def build_controls_page(pages_data: dict, updates: list[dict]) -> str:
       <h2 id="beginner-mistakes">Common Beginner Mistakes to Avoid</h2>
       <ul>
         <li><strong>Buying too many mid-tier kaiju early:</strong> Spreading G-Coins across five low-level monsters slows your reach to Level 200 and delays endgame picks like Void Ghidorah or Earth Godzilla.</li>
-        <li><strong>Ignoring server event countdowns:</strong> City destruction is steady, but a single Boss Raid payout and floor drop equals dozens of minutes of casual smashing.</li>
-        <li><strong>Entering Kaiju Alpha codes:</strong> Kaiju Omega uses G-Coins and has no active promo codes listed in its public Roblox descriptions as of {html.escape(pages_data['updated'])}; always verify on our <a href="/{SLUG}/codes/">Codes status page</a>.</li>
+        <li><strong>Ignoring server event countdowns:</strong> City destruction provides steady downtime G-Coins, while rotating server events such as Boss Raids add lump-sum payouts and pickup prompts (see the <a href="/{SLUG}/boss-raid-and-g-coins/">Boss Raid guide</a> for single-match loot samples).</li>
+        <li><strong>Entering Kaiju Alpha codes:</strong> Kaiju Omega uses G-Coins and has no active promo codes listed in its public Roblox descriptions as of {html.escape(codes_data['updated'])}; always verify on our <a href="/{SLUG}/codes/">Codes status page</a>.</li>
         <li><strong>Fighting giant tanks face-to-face on mobile without Lock-On:</strong> Toggle the right-hand target lock and shield icons so beams track cleanly while strafing.</li>
       </ul>
       <figure class="ko-figure">
@@ -1433,11 +1439,19 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     for leaked in ("OMEGA_EARLY", "OMEGA_EXP", "OMEGA_FUTURE"):
         assert_true(leaked not in h_off, f"Stale code {leaked} leaked when code_system_live=False")
 
-    # 5. Per-section roster count consistency check (meta description, answer, count bar, FAQ)
+    # 5. Per-section roster count consistency & decoupled codes/pages date check
     roster_html = build_roster_page(pages_data, roster_data, upd0)
     assert_true(f"Showing {roster_count} of {roster_count} verified kaiju" in roster_html, "Roster count bar mismatch")
     assert_true(f"All {roster_count} Verified Fighters" in roster_html, "Roster title count mismatch")
     assert_true(f"<strong>{roster_count} gameplay-verified" in roster_html, "Roster answer count mismatch")
+
+    decoupled_pages = dict(pages_data, updated="2027-02-07")
+    decoupled_codes = dict(codes_data, updated="2027-01-03")
+    ctrl_dec = build_controls_page(decoupled_pages, decoupled_codes, upd0)
+    assert_true(
+        "public Roblox descriptions as of 2027-01-03" in ctrl_dec and "public Roblox descriptions as of 2027-02-07" not in ctrl_dec,
+        "Controls page mixed pages_data.updated into codes check date",
+    )
 
     print(
         f"SELF_TEST: PASS (0-code baseline, overdue review_by, historical replay, single expiry, "
@@ -1622,7 +1636,7 @@ def main() -> None:
         HUB_DIR / "index.html": build_hub_page(pages_data, codes_data, roster_data, active_codes, review_due, updates),
         HUB_DIR / "codes" / "index.html": build_codes_page(pages_data, codes_data, active_codes, expired_codes, review_due, updates),
         HUB_DIR / "kaiju-list" / "index.html": build_roster_page(pages_data, roster_data, updates),
-        HUB_DIR / "controls-and-beginner-guide" / "index.html": build_controls_page(pages_data, updates),
+        HUB_DIR / "controls-and-beginner-guide" / "index.html": build_controls_page(pages_data, codes_data, updates),
         HUB_DIR / "boss-raid-and-g-coins" / "index.html": build_boss_raid_page(pages_data, updates),
         HUB_DIR / "about" / "index.html": build_about_page(pages_data, roster_data, updates),
         HUB_DIR / "contact" / "index.html": build_contact_page(pages_data, updates),
