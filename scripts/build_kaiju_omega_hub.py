@@ -161,14 +161,21 @@ def dynamic_updates(pages_data: dict, active_codes: list[dict], roster_count: in
     ]
 
 
-def dynamic_hub_faq(active_codes: list[dict], codes_updated: str, pages_updated: str, roster_count: int, flyers_count: int) -> list[dict]:
+def dynamic_hub_faq(
+    active_codes: list[dict],
+    codes_updated: str,
+    pages_updated: str,
+    roster_count: int,
+    flyers_count: int,
+    roblox_title: str,
+) -> list[dict]:
     n = len(active_codes)
     codes_date_long = fmt_long_date(codes_updated)
     pages_date_long = fmt_long_date(pages_updated)
     if n == 0:
         codes_ans = (
             f"As of {codes_date_long}, no active promotional codes are listed in the public Roblox game description "
-            "or KAIJU OMEGA group description (Group ID 879593332) for Kaiju Infinity UPDATE!!! (Place 121212383083318). "
+            f"or KAIJU OMEGA group description (Group ID 879593332) for {roblox_title} (Place 121212383083318). "
             "Codes such as RETURN or NOLIMITTOTHELARVA belong to Kaiju Alpha and do not work here."
         )
     elif n == 1:
@@ -186,7 +193,7 @@ def dynamic_hub_faq(active_codes: list[dict], codes_updated: str, pages_updated:
     return [
         {
             "q": "Where can I find Kaiju Omega on Roblox right now?",
-            "a": f"As of {pages_date_long}, the public experience published by the KAIJU OMEGA group (Group ID 879593332) is live on Roblox under the title Kaiju Infinity UPDATE!!! at Place ID 121212383083318 (Universe 10612180512). Its fifth official thumbnail still displays the KAIJU OMEGA logo.",
+            "a": f"As of {pages_date_long}, the public experience published by the KAIJU OMEGA group (Group ID 879593332) is live on Roblox under the title {roblox_title} at Place ID 121212383083318 (Universe 10612180512). Its fifth official thumbnail still displays the KAIJU OMEGA logo.",
             "link_label": "See Place ID check & official group links",
             "link_url": f"/{SLUG}/#name-change",
         },
@@ -198,7 +205,7 @@ def dynamic_hub_faq(active_codes: list[dict], codes_updated: str, pages_updated:
         },
         {
             "q": "Is Kaiju Omega the same game as Kaiju Alpha?",
-            "a": "No. Kaiju Omega (currently listed as Kaiju Infinity UPDATE!!!, Place 121212383083318) is run by the KAIJU OMEGA group and uses G-Coins as its currency. Kaiju Alpha (Place 127403135954624) is a separate game by SULU OPPA that uses Cells and has its own promo codes.",
+            "a": f"No. Kaiju Omega (currently listed as {roblox_title}, Place 121212383083318) is run by the KAIJU OMEGA group and uses G-Coins as its currency. Kaiju Alpha (Place 127403135954624) is a separate game by SULU OPPA that uses Cells and has its own promo codes.",
             "link_label": "Check code differences on the Codes page",
             "link_url": f"/{SLUG}/codes/#alpha-vs-omega",
         },
@@ -442,12 +449,13 @@ def build_hub_page(
     snap = pages_data["platform_snapshot"]
     pages_date_long = fmt_long_date(pages_data["updated"])
     roblox_upd_short = fmt_short_date(snap["last_updated"])
-    faq_items = dynamic_hub_faq(active_codes, codes_data["updated"], pages_data["updated"], roster_count, flyers_count)
+    roblox_title = pages_data["roblox_current_title"]
+    faq_items = dynamic_hub_faq(active_codes, codes_data["updated"], pages_data["updated"], roster_count, flyers_count, roblox_title)
 
     title = "Kaiju Omega Guide & Wiki — Codes, Roster & Controls"
     desc = (
-        f"Kaiju Omega (now Kaiju Infinity UPDATE!!!, Place 121212383083318): {code_label}, "
-        f"{roster_count} verified fighters, PC/Console controls, and Boss Raid G-Coins routes."
+        f"Kaiju Omega ({roblox_title}, Place 121212383083318): {code_label}, "
+        f"{roster_count} verified fighters, PC/Console controls & Boss Raid G-Coins."
     )
 
     # Signature 6-fighter strip right below the horizon fold
@@ -687,6 +695,8 @@ def build_codes_page(
             f'<code>{html.escape(review_due[0])}</code> has passed. Confirm new drops in the official KAIJU OMEGA group before redeeming.</div>'
         )
 
+    roblox_title = pages_data["roblox_current_title"]
+    roblox_title_html = html.escape(roblox_title)
     if active_codes:
         rows = []
         for c in active_codes:
@@ -699,7 +709,7 @@ def build_codes_page(
         active_table_body = "".join(rows)
         lead_answer = (
             f"<strong>{n} active Kaiju Omega code{'s are' if n != 1 else ' is'} currently listed</strong> for "
-            f"Kaiju Infinity UPDATE!!! (Place <code>121212383083318</code>), last checked {html.escape(codes_data['updated'])}."
+            f"{roblox_title_html} (Place <code>121212383083318</code>), last checked {html.escape(codes_data['updated'])}."
         )
     else:
         active_table_body = (
@@ -709,7 +719,7 @@ def build_codes_page(
             '<td><a href="#free-g-coins">Farm G-Coins</a></td></tr>'
         )
         lead_answer = (
-            f"<strong>No active codes are currently listed for Kaiju Omega (Kaiju Infinity UPDATE!!!).</strong> "
+            f"<strong>No active codes are currently listed for Kaiju Omega ({roblox_title_html}).</strong> "
             f"As of {html.escape(codes_data['updated'])}, the public Roblox game description for Place <code>121212383083318</code> "
             f"and the KAIJU OMEGA group description (ID <code>879593332</code>) list no active promo codes. Codes like <code>RETURN</code> "
             f"and <code>NOLIMITTOTHELARVA</code> belong to Kaiju Alpha and will not work in Kaiju Infinity."
@@ -734,11 +744,11 @@ def build_codes_page(
     faq_items = [
         {
             "q": "Why are RETURN and NOLIMITTOTHELARVA not working in Kaiju Omega?",
-            "a": "Those codes were published by SULU OPPA for Kaiju Alpha (Place 127403135954624), which is a different Roblox game using Cells. Kaiju Omega runs under KAIJU OMEGA (Place 121212383083318) as Kaiju Infinity UPDATE!!! and does not share Kaiju Alpha's code list.",
+            "a": f"Those codes were published by SULU OPPA for Kaiju Alpha (Place 127403135954624), which is a different Roblox game using Cells. Kaiju Omega runs under KAIJU OMEGA (Place 121212383083318) as {roblox_title} and does not share Kaiju Alpha's code list.",
         },
         {
             "q": "Where can you check for official Kaiju Omega code updates?",
-            "a": "Check the official KAIJU OMEGA Roblox group (Group ID 879593332) and the Kaiju Infinity UPDATE!!! game page description (Place 121212383083318) after major patches to verify whether any official promo codes have been added.",
+            "a": f"Check the official KAIJU OMEGA Roblox group (Group ID 879593332) and the {roblox_title} game page description (Place 121212383083318) after major patches to verify whether any official promo codes have been added.",
         },
         {
             "q": "What is a strong free way to earn G-Coins without codes?",
@@ -851,9 +861,9 @@ def build_codes_page(
 
       <h2 id="multilingual-status">Quick Status in Español, Português &amp; Bahasa Indonesia</h2>
       <ul>
-        <li><strong>Español (Códigos de Kaiju Omega):</strong> Hasta el {html.escape(codes_data['updated'])}, hay <strong>{n} códigos activos</strong> en <em>Kaiju Infinity UPDATE!!!</em> (grupo KAIJU OMEGA, Place <code>121212383083318</code>). Los códigos como <code>RETURN</code> son de <a href="/kaiju-alpha/es/codigos/">Kaiju Alpha</a>.</li>
-        <li><strong>Português (Códigos de Kaiju Omega):</strong> Em {html.escape(codes_data['updated'])}, há <strong>{n} códigos ativos</strong> em <em>Kaiju Infinity UPDATE!!!</em> (Place <code>121212383083318</code>). Se você joga Kaiju Alpha, veja <a href="/kaiju-alpha/pt/codigos/">Códigos de Kaiju Alpha</a>.</li>
-        <li><strong>Bahasa Indonesia (Kode Kaiju Omega):</strong> Per {html.escape(codes_data['updated'])}, belum ada kode aktif resmi untuk <em>Kaiju Infinity UPDATE!!!</em> (grup KAIJU OMEGA). Kumpulkan G-Coins cepat lewat event Boss Raid.</li>
+        <li><strong>Español (Códigos de Kaiju Omega):</strong> Hasta el {html.escape(codes_data['updated'])}, hay <strong>{n} códigos activos</strong> en <em>{roblox_title_html}</em> (grupo KAIJU OMEGA, Place <code>121212383083318</code>). Los códigos como <code>RETURN</code> son de <a href="/kaiju-alpha/es/codigos/">Kaiju Alpha</a>.</li>
+        <li><strong>Português (Códigos de Kaiju Omega):</strong> Em {html.escape(codes_data['updated'])}, há <strong>{n} códigos ativos</strong> em <em>{roblox_title_html}</em> (Place <code>121212383083318</code>). Se você joga Kaiju Alpha, veja <a href="/kaiju-alpha/pt/codigos/">Códigos de Kaiju Alpha</a>.</li>
+        <li><strong>Bahasa Indonesia (Kode Kaiju Omega):</strong> Per {html.escape(codes_data['updated'])}, belum ada kode aktif resmi untuk <em>{roblox_title_html}</em> (grup KAIJU OMEGA). Kumpulkan G-Coins cepat lewat event Boss Raid.</li>
       </ul>
 
       {render_faq_section(faq_items)}
@@ -1076,13 +1086,13 @@ def build_controls_page(pages_data: dict, codes_data: dict, updates: list[dict])
       {render_breadcrumb(pages_data, "Controls & Guide")}
       <div class="ko-page-head">
         <h1>Kaiju Omega Controls &amp; Beginner Guide</h1>
-        <p class="ko-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])} · {html.escape(pages_data['version_label'])}</p>
+        <p class="ko-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['pages'][3]['updated'])} · {html.escape(pages_data['version_label'])}</p>
       </div>
 
       <div class="ko-answer">
         <p><strong>First 30 Minutes Action Plan:</strong></p>
         <ol class="ko-steps">
-          <li>Join <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Kaiju Infinity UPDATE!!!</a> (Place <code>121212383083318</code> by KAIJU OMEGA).</li>
+          <li>Join <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['roblox_current_title'])}</a> (Place <code>121212383083318</code> by KAIJU OMEGA).</li>
           <li>Spawn on <a href="/{SLUG}/kaiju-list/#profile-godzilla-2019">Godzilla 2019</a> or <a href="/{SLUG}/kaiju-list/#profile-kiryu">Kiryu</a> and smash downtown blocks for early G-Coins.</li>
           <li>Manage Energy (blue) and trigger Ultimate (<code>G</code> / <code>L2</code>) at <code>100/100</code>.</li>
           <li>Drop city farming immediately when bottom-left <strong>Boss Raid</strong> or <strong>Juggernaut</strong> starts.</li>
@@ -1209,7 +1219,7 @@ def build_boss_raid_page(pages_data: dict, updates: list[dict]) -> str:
       {render_breadcrumb(pages_data, "Boss Raid & G-Coins")}
       <div class="ko-page-head">
         <h1>Kaiju Omega Boss Raid &amp; G-Coins Farming Guide</h1>
-        <p class="ko-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])} · {html.escape(pages_data['version_label'])}</p>
+        <p class="ko-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['pages'][4]['updated'])} · {html.escape(pages_data['version_label'])}</p>
       </div>
 
       <div class="ko-answer">
@@ -1291,7 +1301,7 @@ def build_about_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
         {img_tag(f"/assets/{SLUG}/promo/icon.webp", "Kaiju Omega hub icon", "ko-trust-icon", eager=True)}
         <div>
           <h1>About the Kaiju Omega Guide Hub</h1>
-          <p class="ko-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])}</p>
+          <p class="ko-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['pages'][5]['updated'])}</p>
         </div>
       </div>
 
@@ -1329,7 +1339,7 @@ def build_contact_page(pages_data: dict, updates: list[dict]) -> str:
         {img_tag(f"/assets/{SLUG}/promo/icon.webp", "Kaiju Omega hub icon", "ko-trust-icon", eager=True)}
         <div>
           <h1>Contact the Kaiju Omega Guide Team</h1>
-          <p class="ko-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])}</p>
+          <p class="ko-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['pages'][6]['updated'])}</p>
         </div>
       </div>
 
@@ -1371,17 +1381,19 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
         }
 
     # 1. Production 0-code state (code_system_live=False)
-    act0, exp0, rev0 = filter_active_codes(codes_data, parse_iso("2026-12-22T12:00:00Z"))
+    baseline_as_of = parse_iso(codes_data["updated"] + "T12:00:00Z")
+    act0, exp0, rev0 = filter_active_codes(codes_data, baseline_as_of)
     assert_true(len(act0) == 0, f"Expected 0 active codes in baseline, got {len(act0)}")
-    assert_true(len(rev0) == 0, f"Expected 0 overdue review_by on 2026-12-22, got {rev0}")
+    assert_true(len(rev0) == 0, f"Expected 0 overdue review_by on {codes_data['updated']}, got {rev0}")
     upd0 = dynamic_updates(pages_data, act0, roster_count)
     h0 = build_codes_page(pages_data, codes_data, act0, exp0, rev0, upd0)
     assert_true("No active codes are currently listed" in h0, "0-code fallback missing")
     assert_true("0 active codes" in h0, "0 active codes count missing")
 
-    # 2. Overdue review_by test (2027-01-02 > 2026-12-29)
+    # 2. Overdue review_by test (2027-01-02 > review_by)
     act_rev, exp_rev, rev_due = filter_active_codes(codes_data, parse_iso("2027-01-02T00:00:00Z"))
-    assert_true("2026-12-29" in rev_due, f"Overdue review_by failed: {rev_due}")
+    expected_rb = codes_data["review_by"]
+    assert_true(expected_rb in rev_due, f"Overdue review_by failed: expected {expected_rb} in {rev_due}")
     h_rev = build_codes_page(pages_data, codes_data, act_rev, exp_rev, rev_due, dynamic_updates(pages_data, act_rev, roster_count))
     assert_true("Re-verification notice" in h_rev, "Overdue review banner missing")
 
@@ -1452,6 +1464,18 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
         "public Roblox descriptions as of 2027-01-03" in ctrl_dec and "public Roblox descriptions as of 2027-02-07" not in ctrl_dec,
         "Controls page mixed pages_data.updated into codes check date",
     )
+
+    # 6. Dynamic roblox_current_title propagation mutation test (no hardcoded stale title)
+    mut_title = "Kaiju Infinity SYNTHETIC TEST TITLE"
+    mut_pages = dict(pages_data, roblox_current_title=mut_title)
+    for page_name, rendered in (
+        ("hub", build_hub_page(mut_pages, codes_data, roster_data, act0, [], upd0)),
+        ("codes", build_codes_page(mut_pages, codes_data, act0, exp0, [], upd0)),
+        ("controls", build_controls_page(mut_pages, codes_data, upd0)),
+        ("about", build_about_page(mut_pages, roster_data, upd0)),
+    ):
+        assert_true(mut_title in rendered, f"Dynamic roblox_current_title missing on {page_name}")
+        assert_true("Kaiju Infinity UPDATE!!!" not in rendered, f"Stale hardcoded title leaked on {page_name}")
 
     print(
         f"SELF_TEST: PASS (0-code baseline, overdue review_by, historical replay, single expiry, "
