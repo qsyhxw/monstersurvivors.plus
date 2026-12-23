@@ -1,11 +1,11 @@
 {
   "game": "Kaiju Alpha",
   "slug": "kaiju-alpha",
-  "updated": "2026-12-18",
+  "updated": "2026-12-23",
   "files": [
     {
       "asset": "assets/kaiju-alpha/frames/codes-options-ui.webp",
-      "status": "active",
+      "status": "retired",
       "source_url": "https://www.youtube.com/watch?v=xXcLuyxVnXo",
       "source_page": "https://www.youtube.com/watch?v=xXcLuyxVnXo",
       "creator": "CHALLS (YouTube gameplay frame hq2)",
@@ -19,7 +19,8 @@
       "height": 270,
       "bytes": 9546,
       "file": "/assets/kaiju-alpha/frames/codes-options-ui.webp",
-      "origin_url": "https://www.youtube.com/watch?v=xXcLuyxVnXo"
+      "origin_url": "https://www.youtube.com/watch?v=xXcLuyxVnXo",
+      "retired_note": "Replaced by Update 58 SETTINGS UI frame (update58-settings-ui.webp) on 2026-12-23"
     },
     {
       "asset": "assets/kaiju-alpha/frames/daily-quests-hud.webp",
@@ -77,6 +78,26 @@
       "origin_url": "https://www.youtube.com/watch?v=FwUJQ5vdkP4"
     },
     {
+      "asset": "assets/kaiju-alpha/frames/godzilla-2024-stats-ui.webp",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=0jaWudsNB78&t=130s",
+      "source_page": "https://www.youtube.com/watch?v=0jaWudsNB78",
+      "creator": "Silent (YouTube gameplay frame 2:10)",
+      "downloaded": "2026-12-23",
+      "used_on": [
+        "/kaiju-alpha/updates-and-schedule/",
+        "/kaiju-alpha/boss-guide/",
+        "/kaiju-alpha/cells-and-leveling/"
+      ],
+      "path": "assets/kaiju-alpha/frames/godzilla-2024-stats-ui.webp",
+      "sha256": "1b51045a141bf72f2da97b6d7c1d999e390a8eb742fe52395426a873041866f3",
+      "width": 960,
+      "height": 540,
+      "bytes": 36082,
+      "file": "/assets/kaiju-alpha/frames/godzilla-2024-stats-ui.webp",
+      "origin_url": "https://www.youtube.com/watch?v=0jaWudsNB78&t=130s"
+    },
+    {
       "asset": "assets/kaiju-alpha/frames/secret-arena-island.webp",
       "status": "active",
       "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/d/d9/The_Secret_arena.png/revision/latest?cb=20260721053941",
@@ -114,7 +135,7 @@
     },
     {
       "asset": "assets/kaiju-alpha/frames/skill-points-ui.webp",
-      "status": "active",
+      "status": "retired",
       "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/f/f4/RobloxScreenShot20220709_212338340.png/revision/latest?cb=20220710165723",
       "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Skill_Points",
       "creator": "Roblox Kaiju Alpha Wiki contributors (in-game screenshot)",
@@ -128,7 +149,103 @@
       "height": 508,
       "bytes": 21746,
       "file": "/assets/kaiju-alpha/frames/skill-points-ui.webp",
-      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/f/f4/RobloxScreenShot20220709_212338340.png/revision/latest?cb=20220710165723"
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/f/f4/RobloxScreenShot20220709_212338340.png/revision/latest?cb=20220710165723",
+      "retired_note": "Replaced by Update 58 5-stat STATS UI frame (godzilla-2024-stats-ui.webp) on 2026-12-23"
+    },
+    {
+      "asset": "assets/kaiju-alpha/frames/thermo-tower-supercharge.webp",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=coM6QuBCtMk&t=235s",
+      "source_page": "https://www.youtube.com/watch?v=coM6QuBCtMk",
+      "creator": "Fera (YouTube gameplay frame 3:55)",
+      "downloaded": "2026-12-23",
+      "used_on": [
+        "/kaiju-alpha/unlocks-and-locations/"
+      ],
+      "path": "assets/kaiju-alpha/frames/thermo-tower-supercharge.webp",
+      "sha256": "258866898b209462e9a95ddf686476388a617d4804497cd8fe32a5179826369a",
+      "width": 960,
+      "height": 540,
+      "bytes": 71566,
+      "file": "/assets/kaiju-alpha/frames/thermo-tower-supercharge.webp",
+      "origin_url": "https://www.youtube.com/watch?v=coM6QuBCtMk&t=235s"
+    },
+    {
+      "asset": "assets/kaiju-alpha/frames/tiamat-absorbing-interrupt.webp",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=FQrlTIKCCIw&t=102s",
+      "source_page": "https://www.youtube.com/watch?v=FQrlTIKCCIw",
+      "creator": "Nerdious Momentos (YouTube gameplay frame 1:42)",
+      "downloaded": "2026-12-23",
+      "used_on": [
+        "/kaiju-alpha/boss-guide/"
+      ],
+      "path": "assets/kaiju-alpha/frames/tiamat-absorbing-interrupt.webp",
+      "sha256": "5bf66212a39d272495d8447b714b180c2bc6e02e7127533055d885957e19032f",
+      "width": 960,
+      "height": 540,
+      "bytes": 25934,
+      "file": "/assets/kaiju-alpha/frames/tiamat-absorbing-interrupt.webp",
+      "origin_url": "https://www.youtube.com/watch?v=FQrlTIKCCIw&t=102s"
+    },
+    {
+      "asset": "assets/kaiju-alpha/frames/tiamat-boss-fight.webp",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=FQrlTIKCCIw&t=18s",
+      "source_page": "https://www.youtube.com/watch?v=FQrlTIKCCIw",
+      "creator": "Nerdious Momentos (YouTube gameplay frame 0:18)",
+      "downloaded": "2026-12-23",
+      "used_on": [
+        "/kaiju-alpha/boss-guide/",
+        "/kaiju-alpha/"
+      ],
+      "path": "assets/kaiju-alpha/frames/tiamat-boss-fight.webp",
+      "sha256": "56880a68665ab634cfb259d984d77258a87b3ca403f20bbd79c9723191499309",
+      "width": 960,
+      "height": 540,
+      "bytes": 24768,
+      "file": "/assets/kaiju-alpha/frames/tiamat-boss-fight.webp",
+      "origin_url": "https://www.youtube.com/watch?v=FQrlTIKCCIw&t=18s"
+    },
+    {
+      "asset": "assets/kaiju-alpha/frames/tiamat-red-circle.webp",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=FQrlTIKCCIw&t=185s",
+      "source_page": "https://www.youtube.com/watch?v=FQrlTIKCCIw",
+      "creator": "Nerdious Momentos (YouTube gameplay frame 3:05)",
+      "downloaded": "2026-12-23",
+      "used_on": [
+        "/kaiju-alpha/boss-guide/"
+      ],
+      "path": "assets/kaiju-alpha/frames/tiamat-red-circle.webp",
+      "sha256": "c55ecb9746f7feb0e65e25c677b342c8411745c772d2060077f72162bd5568b5",
+      "width": 960,
+      "height": 540,
+      "bytes": 26564,
+      "file": "/assets/kaiju-alpha/frames/tiamat-red-circle.webp",
+      "origin_url": "https://www.youtube.com/watch?v=FQrlTIKCCIw&t=185s"
+    },
+    {
+      "asset": "assets/kaiju-alpha/frames/update58-settings-ui.webp",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=0jaWudsNB78&t=30s",
+      "source_page": "https://www.youtube.com/watch?v=0jaWudsNB78",
+      "creator": "Silent (YouTube gameplay frame 0:30)",
+      "downloaded": "2026-12-23",
+      "used_on": [
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/es/codigos/",
+        "/kaiju-alpha/pt/codigos/",
+        "/kaiju-alpha/updates-and-schedule/",
+        "/kaiju-alpha/"
+      ],
+      "path": "assets/kaiju-alpha/frames/update58-settings-ui.webp",
+      "sha256": "4a0fc53088c54807432d232f5e21abde515782930b96be84791b4fc9a90799e4",
+      "width": 960,
+      "height": 540,
+      "bytes": 38028,
+      "file": "/assets/kaiju-alpha/frames/update58-settings-ui.webp",
+      "origin_url": "https://www.youtube.com/watch?v=0jaWudsNB78&t=30s"
     },
     {
       "asset": "assets/kaiju-alpha/icons/biollante.webp",
@@ -286,6 +403,27 @@
       "bytes": 4442,
       "file": "/assets/kaiju-alpha/icons/godzilla-2021.webp",
       "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/a/a4/2021GojiKAAAA.png/revision/latest?cb=20261009070537"
+    },
+    {
+      "asset": "assets/kaiju-alpha/icons/godzilla-2024.webp",
+      "status": "active",
+      "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/b/b1/Goji2024KA.png/revision/latest?cb=20261221081005",
+      "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Godzilla_2024",
+      "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
+      "downloaded": "2026-12-23",
+      "used_on": [
+        "/kaiju-alpha/",
+        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/unlocks-and-locations/",
+        "/kaiju-alpha/updates-and-schedule/"
+      ],
+      "path": "assets/kaiju-alpha/icons/godzilla-2024.webp",
+      "sha256": "5fe7cc4d1020f606fb6185babc5b2ba59940a447ff28cfc7551c7c61ca67cf9b",
+      "width": 192,
+      "height": 192,
+      "bytes": 3500,
+      "file": "/assets/kaiju-alpha/icons/godzilla-2024.webp",
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/b/b1/Goji2024KA.png/revision/latest?cb=20261221081005"
     },
     {
       "asset": "assets/kaiju-alpha/icons/godzilla-in-hell.webp",

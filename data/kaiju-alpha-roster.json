@@ -1,7 +1,7 @@
 {
   "game": "Kaiju Alpha",
-  "updated": "2026-12-21",
-  "ranking_scope": "Community Rankings (Pre-U58 Baseline)",
+  "updated": "2026-12-23",
+  "ranking_scope": "Community Rankings (Update 58 Baseline)",
   "tiers": [
     {"id": "S+", "label": "S+ Tier", "desc": "Dominant endgame apex titans with unmatched burst, survivability, or map control."},
     {"id": "S", "label": "S Tier", "desc": "Elite PvP and crowd-clearing fighters that compete with top unlocks and gamepasses."},
@@ -60,6 +60,23 @@
       "tags": ["tier-splus", "era-heisei", "fly", "endgame"],
       "icon": "/assets/kaiju-alpha/icons/space-godzilla.webp",
       "summary": "Cheaper than Destoroyah or Ultima yet capable of 4,650 max Detonate burst inside Crystal Garden. Pull enemies in with Telekinetic Assault, but track Photon Shield cooldowns because the shield is unavailable while Crystal Garden is active."
+    },
+    {
+      "id": "godzilla-2024",
+      "name": "Godzilla 2024",
+      "tier": "S",
+      "era": "MonsterVerse",
+      "can_fly": false,
+      "cost_type": "Cells",
+      "cost_cells": 400000,
+      "cost_display": "400,000 Cells",
+      "hp_base": 5250,
+      "hp_max": 7150,
+      "unlock_req": "Community-reported: Lv.100 Godzilla 2014, 2019 & 2021 (50 kills each) + Lv.50 Scylla (100 kills)",
+      "best_role": "Update 58 All-Rounder & Supercharged Burst",
+      "tags": ["tier-s", "era-monsterverse", "endgame"],
+      "icon": "/assets/kaiju-alpha/icons/godzilla-2024.webp",
+      "summary": "Headline Update 58 addition with 5,250 to 7,150 HP, 14-17 Speed, 100-200 Energy, and 2%-7%/s Regen (Limit Break: 750,000 Cells or 400 Robux). At Level 50, destroying an industrial Thermo Tower charges the V Supercharged form for nuclear-pulse burst."
     },
     {
       "id": "burning-godzilla",

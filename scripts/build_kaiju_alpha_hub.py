@@ -43,11 +43,9 @@ def img_dims(web_path: str) -> tuple[int, int]:
     if not p.exists():
         raise FileNotFoundError(f"Missing referenced image asset: {p}")
     data = p.read_bytes()
-    # PNG
     if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
         w, h = struct.unpack(">II", data[16:24])
         return int(w), int(h)
-    # WebP (RIFF....WEBP)
     if data[:4] == b"RIFF" and data[8:12] == b"WEBP" and len(data) >= 30:
         chunk = data[12:16]
         if chunk == b"VP8X" and len(data) >= 30:
@@ -101,7 +99,7 @@ def filter_active_codes(codes_data: dict, as_of: dt.datetime) -> tuple[list[dict
         if added and parse_iso(added) > as_of:
             continue
         exp = item.get("expires_at")
-        if exp and parse_iso(exp) < as_of:
+        if exp and parse_iso(exp) <= as_of:
             expired.insert(0, {
                 "code": item["code"],
                 "previous_reward": item["reward_summary"],
@@ -142,17 +140,18 @@ def format_fly(val) -> str:
     return "Unverified"
 
 
-def dynamic_updates(pages_data: dict, active_codes: list[dict], roster_count: int) -> list[dict]:
+def dynamic_updates(pages_data: dict, codes_data: dict, active_codes: list[dict], roster_count: int) -> list[dict]:
     if len(active_codes) == 1:
-        code_title = "Update 58 Live + 1 Tracked Code & Official Place Check"
+        code_title = "Update 58 Codes Check: 1 Tracked Working Code (EN / ES / PT)"
     elif active_codes:
-        code_title = f"Update 58 Live + {len(active_codes)} Tracked Codes (EN / ES / PT)"
+        code_title = f"Update 58 Codes Check: {len(active_codes)} Working Codes & Playtime Gates"
     else:
-        code_title = "Update 58 Live — Codes Status Checked (0 Active)"
+        code_title = "Update 58 Codes Check: 0 Active Codes Currently Listed"
     return [
-        {"date": pages_data["updated"], "title": code_title, "url": f"/{SLUG}/codes/"},
-        {"date": pages_data["updated"], "title": "What Happened to Kaiju Alpha & Dec 20 Update 58 Return", "url": f"/{SLUG}/#what-happened"},
-        {"date": pages_data["updated"], "title": f"Community Tier List Across {roster_count} Featured Kaiju", "url": f"/{SLUG}/tier-list/"},
+        {"date": codes_data["updated"], "title": code_title, "url": f"/{SLUG}/codes/"},
+        {"date": pages_data["updated"], "title": "Tiamat Boss Fight Guide (84,000 HP, Lobby Entry & Interrupt Loop)", "url": f"/{SLUG}/boss-guide/"},
+        {"date": pages_data["updated"], "title": "Update Schedule, Patch 58 Full Changelog & Update 59 Leaks", "url": f"/{SLUG}/updates-and-schedule/"},
+        {"date": pages_data["updated"], "title": f"Community Tier List Updated to {roster_count} Kaiju (Godzilla 2024 Added)", "url": f"/{SLUG}/tier-list/"},
     ]
 
 
@@ -160,52 +159,58 @@ def dynamic_hub_faq(active_codes: list[dict], codes_data: dict, roster_count: in
     if len(active_codes) == 1:
         c = active_codes[0]
         q_codes_a = (
-            f"1 tracked code is currently listed for Kaiju Alpha Update 58: {c['code']} ({c['requirement']}). "
-            f"Redeem it from the main-menu Options panel inside the official Place 127403135954624 server."
+            f"1 tracked code is currently listed as of {codes_data['updated']}: {c['code']} ({c['requirement']}). "
+            f"Redeem it from the main-menu OPTION > SETTINGS panel inside the official Place 127403135954624 server."
         )
     elif active_codes:
         names = ", ".join(c["code"] for c in active_codes)
         q_codes_a = (
-            f"{len(active_codes)} tracked codes are currently listed alongside the December 20 Update 58 return: {names}. "
-            f"Redeem them from the main-menu Options panel inside the official SULU OPPA server (Place 127403135954624) and check any playtime requirement."
+            f"{len(active_codes)} tracked codes are listed as of {codes_data['updated']}: {names}. "
+            f"Redeem them via main-menu OPTION > SETTINGS inside the verified SULU OPPA server (Place 127403135954624)."
         )
     else:
-        q_codes_a = "No active codes are currently listed for Kaiju Alpha. Check the Codes page for newly released Update 58 promotions."
+        q_codes_a = f"No active codes are currently listed as of {codes_data['updated']}. Check the Codes page for newly released Update 58 promotions."
     return [
         {
             "q": "What happened to Kaiju Alpha on Roblox?",
-            "a": "On December 3, 2026, the blue-verified SULU OPPA team set the original Kaiju Alpha experience to private as a precaution during a Toho DMCA copyright takedown wave across Roblox kaiju games. Unverified clones such as MSEGI and SEJME appeared while the original game was offline.",
+            "a": "On December 3, 2026, the original Kaiju Alpha experience was set to private during a community-reported Toho DMCA takedown wave. It reopened on December 20, 2026 on Place 127403135954624 with Update 58 (community records note that most saves carried over, though some Level 100–199 slots saw level rollbacks). Public unauthenticated checks on December 23 returned Title-Unavailable / content-restricted, so check live access while logged into Roblox.",
             "link_label": "See full timeline & official vs clone check",
             "link_url": f"/{SLUG}/#what-happened",
         },
         {
-            "q": "When is Kaiju Alpha coming back? Is it back now?",
-            "a": "Yes — the official Kaiju Alpha returned to public access on December 20, 2026 under the blue-verified SULU OPPA group (Place ID 127403135954624) with Update 58, adding Godzilla 2024 and a revamped map while keeping existing player progress.",
-            "link_label": "Check Update 58 return details",
-            "link_url": f"/{SLUG}/#what-happened",
+            "q": "Does Kaiju Alpha have an update schedule?",
+            "a": "No. SULU OPPA does not follow a fixed weekly release calendar; updates drop when ready (often on weekends or milestone dates) and overwrite the official Roblox game description. The latest recorded build is Update 58 (December 20, 2026).",
+            "link_label": "Read the Update Schedule & Patch 58 log",
+            "link_url": f"/{SLUG}/updates-and-schedule/",
         },
         {
-            "q": "What are the latest Kaiju Alpha codes?",
+            "q": "How do you fight and beat the Tiamat Boss in Kaiju Alpha?",
+            "a": "Click the BOSS (Boss kaiju) button beside SPAWN in the character lobby and hit JOIN. The fight locks you to Godzilla 2024 with unlimited respawns against an 84,000 HP Tiamat—hold the center, use skills 1 and 2, and save 70+ Stamina to leap in with 3 Atomic Leap (30) plus 5 Nuclear Ray (40) during ABSORBING (or walk closer with 40–65 Stamina before firing 5).",
+            "link_label": "Open the Tiamat Boss Fight Guide",
+            "link_url": f"/{SLUG}/boss-guide/",
+        },
+        {
+            "q": "What Kaiju Alpha codes still work right now?",
             "a": q_codes_a,
             "link_label": "Open the Codes page",
             "link_url": f"/{SLUG}/codes/",
         },
         {
             "q": "What is the strongest kaiju in Kaiju Alpha?",
-            "a": f"Across our {roster_count}-kaiju community tier list, Destoroyah Final Form leads 1v1 PvP with fast grounded combos and 8,600 max HP, while Godzilla Ultima (up to 9,100 HP) and Space Godzilla dominate ranged beam and area burst fights. Update 58's new Godzilla 2024 awaits full meta placement.",
+            "a": f"Across our {roster_count}-kaiju Update 58 community tier list, Destoroyah Final Form leads 1v1 PvP with 8,600 max HP and fast grounded combos, while Godzilla Ultima (up to 9,100 HP) and Space Godzilla dominate ranged beam and trap fights. Update 58's Godzilla 2024 enters S Tier with 5,250 to 7,150 HP and a Level 50 Supercharged form.",
             "link_label": "View the full Kaiju Tier List",
             "link_url": f"/{SLUG}/tier-list/",
         },
         {
-            "q": "How do you farm Cells fast in Kaiju Alpha?",
-            "a": "Join populated servers and use wide area-of-effect or beam attacks to tag multiple players for assist payouts rather than chasing slow solo duels. Biollante (50,000 Cells) is the top early-to-mid grinder thanks to its 360-degree Tendril Whip.",
-            "link_label": "Open the Cells & Leveling guide",
+            "q": "How do you farm Cells and allocate Skill Points in Update 58?",
+            "a": "Join populated servers and tag multi-kaiju brawls with AoE attacks (Biollante or Shin Godzilla) for fast assist payouts. Update 58 expanded Skill Points to 5 stats (Health, Strength, Speed, Regen, Energy, max 10 each) with 40 total points at Level 200 Limit Break.",
+            "link_label": "Open the Cells, Leveling & Builds guide",
             "link_url": f"/{SLUG}/cells-and-leveling/",
         },
         {
-            "q": "How do you unlock Monster Zero and Godzilla Ultima?",
-            "a": "Community Wiki records list Level 100 Godzilla 2019 and 400,000 Cells for Monster Zero, while video guides also track 10 map skull spawn landmarks. Godzilla Ultima requires 2,000,000 Cells, 10 Archetypes, and Level 100 plus 100 kills each on Aquatilis, Amphibia, Terrestris, and Jet Jaguar Beta.",
-            "link_label": "See all unlock requirements",
+            "q": "How do you unlock Godzilla 2024 and activate its V Supercharged mode?",
+            "a": "Community records list 400,000 Cells plus Level 100 on Godzilla 2014, 2019, and 2021 (50 kills each) and Level 50 Scylla (100 kills) for Godzilla 2024. Once it reaches Level 50, destroy an industrial Thermo Tower and stand near the burning wreckage to absorb Supercharger Energy, then press V with 50 Stamina.",
+            "link_label": "See all unlock requirements & Thermo Tower steps",
             "link_url": f"/{SLUG}/unlocks-and-locations/",
         },
     ]
@@ -259,17 +264,17 @@ def build_footer(pages_data: dict, updates: list[dict], lang: str = "en") -> str
         for u in updates
     )
     if lang == "es":
-        tagline = "Códigos actualizados de Update 58, tier list comunitaria, farmeo de Cells y desbloqueos de Kaiju Alpha en Roblox."
+        tagline = "Códigos activos de Update 58, guía del jefe Tiamat, calendario de parches, tier list comunitaria y farmeo de Cells para Kaiju Alpha en Roblox."
         disclaimer = "Guía de fans no oficial alojada en MonsterSurvivors.plus. Sin afiliación con SULU OPPA (SULU KAKA), Toho Company Ltd. ni Roblox Corporation."
         h_core, h_upd, h_off = "Guías Principales", "Actualizaciones Recientes", "Oficial"
-        status_txt = "Estado: Update 58 activa (regreso el 20 dic · Godzilla 2024)"
+        status_txt = "Estado: Update 58 (reabierto 20 dic · revisa acceso oficial)"
         bottom_note = f"&copy; 2026 {html.escape(pages_data['site_name'])} &middot; Guía no oficial de fans"
         info_links = f'<a href="/{SLUG}/about/">Acerca de</a><a href="/{SLUG}/contact/">Contacto</a><a href="/privacy-policy/#{SLUG}">Privacidad</a><a href="/#more-games">Más juegos</a>'
     elif lang == "pt-BR":
-        tagline = "Códigos rastreados da Update 58, tier list da comunidade, farm de Cells e desbloqueios de Kaiju Alpha no Roblox."
+        tagline = "Códigos rastreados da Update 58, guia do chefe Tiamat, calendário de atualizações, tier list da comunidade e farm de Cells para Kaiju Alpha no Roblox."
         disclaimer = "Guia não oficial de fãs hospedado em MonsterSurvivors.plus. Sem afiliação com SULU OPPA (SULU KAKA), Toho Company Ltd. ou Roblox Corporation."
         h_core, h_upd, h_off = "Guias Principais", "Atualizações Recentes", "Oficial"
-        status_txt = "Status: Update 58 ativa (retorno em 20 dez · Godzilla 2024)"
+        status_txt = "Status: Update 58 (reabriu 20 dez · confira acesso oficial)"
         bottom_note = f"&copy; 2026 {html.escape(pages_data['site_name'])} &middot; Guia não oficial de fãs"
         info_links = f'<a href="/{SLUG}/about/">Sobre</a><a href="/{SLUG}/contact/">Contato</a><a href="/privacy-policy/#{SLUG}">Privacidade</a><a href="/#more-games">Mais jogos</a>'
     else:
@@ -535,35 +540,36 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
     <h1>Kaiju Alpha Guide &amp; Wiki</h1>
     <div class="ka-status-bar">
       <span class="ka-pill">Roblox &middot; Free-to-Play</span>
-      <span class="ka-pill ka-pill-live">Update 58 Live (Returned Dec 20)</span>
+      <span class="ka-pill ka-pill-live">Update 58 (Dec 23 Access Check)</span>
       <span class="ka-pill">Updated {html.escape(pages_data['updated'])}</span>
       <span class="ka-pill">Unofficial</span>
     </div>
-    <p class="ka-hero-lead">Official Update 58 return status (Godzilla 2024 &amp; revamped map), tracked codes (EN / ES / PT), {len(roster)}-kaiju community tier list, fast Cell farming, and endgame unlock routes.</p>
+    <p class="ka-hero-lead">Tracked Update 58 codes (EN / ES / PT), Tiamat Boss Fight strategy, update schedule &amp; changelog, {len(roster)}-kaiju tier list, 5-stat Skill Points builds, and unlock routes.</p>
     <div class="ka-hero-actions">
       <a class="ka-btn ka-btn-primary" href="/kaiju-alpha/codes/">Check Codes ({len(active_codes)})</a>
-      <a class="ka-btn ka-btn-secondary" href="/kaiju-alpha/tier-list/">Open Tier List ({len(roster)})</a>
+      <a class="ka-btn ka-btn-secondary" href="/kaiju-alpha/boss-guide/">Tiamat Boss Guide</a>
     </div>
   </div>
   <figure class="ka-hero-media">{hero_img}</figure>
 </section>
 
-<nav class="ka-task-grid" aria-label="Core Kaiju Alpha tasks">
+<nav class="ka-task-grid" data-hub-entries="true" aria-label="Core Kaiju Alpha tasks">
   {''.join(task_cards)}
 </nav>
 
 <section id="what-happened" class="ka-hub-section">
-  <h2>What Happened to Kaiju Alpha? Official Return Status (Update 58)</h2>
+  <h2>What Happened to Kaiju Alpha? Official Status &amp; Timeline (Update 58)</h2>
   <div class="ka-callout">
-    <p><strong>Direct Answer ({html.escape(pages_data['updated'])}):</strong> Yes — Kaiju Alpha is <strong>back online on Roblox</strong>. After SULU OPPA set the original experience to private on <strong>December 3, 2026</strong> to avoid a Toho DMCA copyright strike, the official game reopened on <strong>December 20, 2026</strong> with <strong>Update 58</strong> (adding <strong>Godzilla 2024</strong> and a <strong>revamped map</strong>) while preserving player progress.</p>
+    <p><strong>Direct Answer ({html.escape(pages_data['updated'])}):</strong> After being set to private on <strong>December 3, 2026</strong> during a community-reported Toho DMCA takedown wave, official Kaiju Alpha (Place <strong>127403135954624</strong>) reopened on <strong>December 20, 2026</strong> with <strong>Update 58</strong> (adding <strong>Godzilla 2024</strong>, the <strong>Tiamat Boss Fight</strong>, a <strong>new UI</strong>, and a <strong>revamped map</strong>; community records note that most saves carried over, though some Level 100–199 slots saw level rollbacks). On <strong>December 23, 2026</strong>, unauthenticated public checks on Roblox returned <code>Title-Unavailable</code> / content-restricted while the verified SULU OPPA group still lists Update 58—open the official place link while logged in to confirm live access in your region. <a href="/kaiju-alpha/updates-and-schedule/">Read the full Update 58 log &amp; update schedule &rarr;</a></p>
   </div>
   <div class="ka-table-wrap">
     <table class="ka-table">
       <thead><tr><th>Date</th><th>Event</th><th>What It Means for Players</th></tr></thead>
       <tbody>
-        <tr><td><strong>Dec 3, 2026</strong></td><td>Original server set to Private</td><td>SULU OPPA proactively hid the game during a Toho copyright crackdown across Roblox kaiju games so progress would not be deleted.</td></tr>
-        <tr><td><strong>Dec 16-18, 2026</strong></td><td>Return previews &amp; clone surge</td><td>Developers teased map/UI revamps while unverified clones (MSEGI, SEJME) attracted thousands of players searching for the game.</td></tr>
-        <tr><td><strong>Dec 20, 2026</strong></td><td>Official Return (Update 58 Live)</td><td>Reopened on official Place <strong>127403135954624</strong> with <strong>Godzilla 2024</strong> and a <strong>revamped map</strong>. Existing saves stayed intact.</td></tr>
+        <tr><td><strong>Dec 3, 2026</strong></td><td>Original server set to Private</td><td>Community records link the privacy pause to a Toho copyright crackdown across Roblox kaiju games.</td></tr>
+        <tr><td><strong>Dec 16-18, 2026</strong></td><td>Return previews &amp; clone surge</td><td>Teasers showed map and UI revamps while unverified clones (MSEGI, SEJME) attracted thousands of players searching for the game.</td></tr>
+        <tr><td><strong>Dec 20, 2026</strong></td><td>Official Return (Update 58)</td><td>Reopened on official Place <strong>127403135954624</strong> with <strong>Godzilla 2024</strong>, <strong>Tiamat Boss Fight</strong>, new 5-stat UI, and level-bug compensation codes.</td></tr>
+        <tr><td><strong>Dec 23, 2026</strong></td><td>Public Access Check (<code>Title-Unavailable</code>)</td><td>Unauthenticated public Roblox page and universe checks returned <code>Title-Unavailable</code> / content-restricted even though SULU OPPA's group listing still displays Update 58; check availability while signed into Roblox.</td></tr>
       </tbody>
     </table>
   </div>
@@ -583,16 +589,16 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
 <section class="ka-hub-section">
   <h2>Latest Tracked Codes (Update 58)</h2>
   <div class="ka-alert">
-    <p><strong>Code Status ({html.escape(pages_data['updated'])}):</strong> {html.escape(codes_data['server_status_note'])}</p>
+    <p><strong>Code Status ({html.escape(codes_data['updated'])}):</strong> {html.escape(codes_data['server_status_note'])}</p>
     {review_banner}
   </div>
   {codes_preview_table}
-  <p><a href="/kaiju-alpha/codes/">See full redemption steps, expired codes, and clone checks &rarr;</a> &middot; <a href="/kaiju-alpha/es/codigos/" hreflang="es">Códigos en Español</a> &middot; <a href="/kaiju-alpha/pt/codigos/" hreflang="pt-BR">Códigos em Português</a></p>
+  <p><a href="/kaiju-alpha/codes/">See full redemption steps, November–December working check, and clone checks &rarr;</a> &middot; <a href="/kaiju-alpha/es/codigos/" hreflang="es">Códigos en Español</a> &middot; <a href="/kaiju-alpha/pt/codigos/" hreflang="pt-BR">Códigos em Português</a></p>
 </section>
 
 <section class="ka-hub-section">
   <h2>Current S+ Tier Apex Kaiju</h2>
-  <p>Community-reported endgame leaders from our <a href="/kaiju-alpha/tier-list/?filter=tier-splus#roster-table">filtered S+ Tier roster</a>:</p>
+  <p>Community-reported endgame leaders from our <a href="/kaiju-alpha/tier-list/?filter=tier-splus#roster-table">filtered S+ Tier roster</a> (now covering {len(roster)} kaiju including Update 58's <a href="/kaiju-alpha/tier-list/#kaiju-godzilla-2024">Godzilla 2024</a>):</p>
   <div class="ka-profile-grid">{''.join(splus_cards)}</div>
 </section>
 
@@ -606,7 +612,7 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
   <div class="ka-group-grid">
     <div class="ka-group-card">
       <h3>Codes &amp; Server Safety</h3>
-      <p>Track active level/Cell boosts, playtime prerequisites, and localized code pages in Spanish and Portuguese.</p>
+      <p>Track active level/Cell boosts, verified playtime gates, and localized code pages in Spanish and Portuguese.</p>
       <ul>
         <li><a href="/kaiju-alpha/codes/">Kaiju Alpha Codes (English)</a></li>
         <li><a href="/kaiju-alpha/es/codigos/" hreflang="es">Códigos de Kaiju Alpha (Español)</a></li>
@@ -615,25 +621,26 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
       </ul>
     </div>
     <div class="ka-group-card">
-      <h3>Meta &amp; Progression</h3>
-      <p>Compare all {len(roster)} featured kaiju by Cells, HP, and era, then grind faster with assist farming and Skill Points.</p>
+      <h3>Update 58, Schedule &amp; Bosses</h3>
+      <p>Check patch cadence, full Update 58 changes, Evolved Godzilla teasers, and how to defeat the 84,000 HP Tiamat Boss.</p>
+      <ul>
+        <li><a href="/kaiju-alpha/updates-and-schedule/">Update Schedule, Patch 58 Log &amp; Leaks</a></li>
+        <li><a href="/kaiju-alpha/boss-guide/">Tiamat Boss Fight &amp; Location Guide</a></li>
+      </ul>
+    </div>
+    <div class="ka-group-card">
+      <h3>Meta, Cells &amp; 5-Stat Builds</h3>
+      <p>Compare all {len(roster)} featured kaiju by Cells, HP, and era, then optimize Update 58's 40-point Skill builds.</p>
       <ul>
         <li><a href="/kaiju-alpha/tier-list/">Kaiju Tier List &amp; Unlock Costs</a></li>
-        <li><a href="/kaiju-alpha/cells-and-leveling/">Fast Cells Farming &amp; Skill Points</a></li>
+        <li><a href="/kaiju-alpha/cells-and-leveling/">Fast Cells Farming &amp; 5-Stat Skill Builds</a></li>
       </ul>
     </div>
     <div class="ka-group-card">
-      <h3>Endgame Unlocks &amp; Map Secrets</h3>
-      <p>Follow exact level, kill, skull, and Archetype requirements for endgame titans and hidden islands.</p>
+      <h3>Endgame Unlocks &amp; Official Group</h3>
+      <p>Follow exact prerequisites for Godzilla 2024, Thermo Tower Supercharge, Monster Zero skulls, and Ultima Archetypes.</p>
       <ul>
-        <li><a href="/kaiju-alpha/unlocks-and-locations/">Endgame Unlock Requirements Table</a></li>
-        <li><a href="/kaiju-alpha/unlocks-and-locations/#secret-arena-island">Secret Arena Island &amp; Skull Routes</a></li>
-      </ul>
-    </div>
-    <div class="ka-group-card">
-      <h3>Official Community</h3>
-      <p>Check Update 58 patch announcements directly from the blue-verified developer group.</p>
-      <ul>
+        <li><a href="/kaiju-alpha/unlocks-and-locations/">Endgame Unlocks, Skulls &amp; Thermo Towers</a></li>
         <li><a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a></li>
       </ul>
     </div>
@@ -642,7 +649,7 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
 
 <section class="ka-hub-section">
   <h2>About Kaiju Alpha on Roblox</h2>
-  <p>Kaiju Alpha is a Roblox giant-monster arena brawler created by SULU OPPA (formerly SULU KAKA) where players unlock Showa, Heisei, Millennium, Reiwa, MonsterVerse, and comic-era kaiju using Cells, kills, and map collectibles. Combat runs on skills 1 through 5 plus stationary roar (R), moving roar (T), and block (F), with every 5 levels awarding a refundable Skill Point up to Limit Break Level 200.</p>
+  <p>Kaiju Alpha is a Roblox giant-monster arena brawler created by SULU OPPA (formerly SULU KAKA) where players unlock Showa, Heisei, Millennium, Reiwa, MonsterVerse, and comic-era kaiju using Cells, kills, and map collectibles. Combat runs on skills 1 through 5 plus stationary roar (R), moving roar (T), Sprint (Shift), and Godzilla 2024's Level 50 Supercharged mode (V), with Limit Break Level 200 awarding 40 refundable Skill Points across five core stats.</p>
 </section>
 
 {faq_html}"""
@@ -653,13 +660,13 @@ def build_hub_page(pages_data: dict, codes_data: dict, roster_data: dict, active
         "@type": "WebPage",
         "name": "Kaiju Alpha Guide & Wiki",
         "url": f"https://monstersurvivors.plus/{SLUG}/",
-        "description": f"Kaiju Alpha Update 58 Roblox hub: Dec 20 official return status, {len(active_codes)} tracked {code_word}, {len(roster)}-kaiju tier list, Cell farming, and unlocks.",
+        "description": f"Kaiju Alpha Update 58 Roblox hub: {len(active_codes)} tracked {code_word}, Tiamat Boss Guide, update schedule, {len(roster)}-kaiju tier list, Cell farming, and unlocks.",
     }
     return render_shell(
         pages_data=pages_data,
         updates=updates,
         title="Kaiju Alpha Guide & Wiki — Codes, Tier List & Unlocks",
-        description=f"Kaiju Alpha is back with Update 58 (Dec 20): verified Place ID, {len(active_codes)} tracked {code_word}, {len(roster)}-kaiju tier list, fast Cell farming, and unlock routes.",
+        description=f"Kaiju Alpha Update 58 guide: {len(active_codes)} working {code_word}, Tiamat Boss Fight strategy, update schedule, {len(roster)}-kaiju tier list, and unlocks.",
         url=f"/{SLUG}/",
         og_image=f"/assets/{SLUG}/promo/hero.webp",
         data_format="hub",
@@ -676,7 +683,7 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
     bc_html, bc_ld = build_breadcrumb(pages_data, "Codes", f"/{SLUG}/codes/")
     page_meta = next(p for p in pages_data["pages"] if p["slug"] == "codes")
     code_count_word = "code" if len(active_codes) == 1 else "codes"
-    status_line = f"{len(active_codes)} tracked {code_count_word} &middot; Update 58 live &middot; updated {pages_data['updated']}"
+    status_line = f"{len(active_codes)} tracked {code_count_word} &middot; Update 58 (check official access) &middot; updated {codes_data['updated']}"
     if review_due:
         status_line += f" &middot; Pending live re-check after {review_due[0]}"
 
@@ -710,9 +717,9 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
         for e in expired_codes
     )
 
-    options_img = img_tag(
-        f"/assets/{SLUG}/frames/codes-options-ui.webp",
-        "Kaiju Alpha in-game Options menu displaying Camera Shake, Time Of Day, Kill Indicator, and the Code text box at the bottom",
+    settings_img = img_tag(
+        f"/assets/{SLUG}/frames/update58-settings-ui.webp",
+        "Kaiju Alpha Update 58 Settings menu showing GUI STYLE Classic and New toggles above the CODE input field and yellow REDEEM button",
         eager=False,
     )
 
@@ -720,54 +727,87 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
         c = active_codes[0]
         troubleshoot_a = (
             f"First verify you launched the official blue-verified SULU OPPA game (Place 127403135954624) rather than an unverified clone like MSEGI or SEJME. "
-            f"Inside the official server, open Options from the main menu while out of combat and meet the listed requirement for {c['code']} ({c['requirement']})."
+            f"Inside the official server, open OPTION > SETTINGS from the main menu while out of combat and meet the listed requirement for {c['code']} ({c['requirement']})."
         )
     elif active_codes:
         req_parts = "; ".join(f"{c['code']} ({c['requirement']})" for c in active_codes)
         troubleshoot_a = (
             f"First verify you launched the official blue-verified SULU OPPA game (Place 127403135954624) rather than an unverified clone like MSEGI or SEJME. "
-            f"Inside the official server, open Options from the main menu while out of combat and meet each code's requirement: {req_parts}."
+            f"Inside the official server, open OPTION > SETTINGS from the main menu while out of combat and meet each code's playtime gate: {req_parts}."
         )
     else:
         troubleshoot_a = (
             "No active codes are currently listed. When new Update 58 milestone codes release on the official SULU OPPA server (Place 127403135954624), "
-            "redeem them from the main menu Options panel while out of combat and check any playtime requirement."
+            "redeem them via OPTION > SETTINGS from the main menu while out of combat."
         )
 
+    surviving_pre_u58 = [c["code"] for c in active_codes if c.get("added", "") < "2026-12-20"]
     u58_codes = [c["code"] for c in active_codes if c.get("added", "") >= "2026-12-20"]
+    if surviving_pre_u58 and u58_codes:
+        nov_faq_a = (
+            f"Most November and Halloween 2026 codes (such as HAPPYHALLOWEEN, PRIME, and SINGULARITY) are expired. "
+            f"However, surviving pre-Update 58 codes ({', '.join(surviving_pre_u58)}) remain tracked alongside Update 58's newer drops ({', '.join(u58_codes)}) as of {codes_data['updated']}."
+        )
+    elif u58_codes:
+        nov_faq_a = (
+            f"Older November and Halloween 2026 codes (HAPPYHALLOWEEN, PRIME, SINGULARITY) have expired. "
+            f"Use the newer Update 58 codes ({', '.join(u58_codes)}) tracked in the active table above."
+        )
+    elif surviving_pre_u58:
+        nov_faq_a = (
+            f"Halloween and early November codes (HAPPYHALLOWEEN, PRIME, SINGULARITY) have expired, while {', '.join(surviving_pre_u58)} remain listed in the active table above."
+        )
+    else:
+        nov_faq_a = "Older November and Halloween 2026 codes (HAPPYHALLOWEEN, PRIME, SINGULARITY) are expired, and no active codes are currently listed."
+
     if len(u58_codes) == 1:
         u58_faq_a = (
-            f"Yes — following the December 20, 2026 Update 58 return (Godzilla 2024 and revamped map), 1 new code is tracked: {u58_codes[0]}. "
-            f"Redeem it on the verified SULU OPPA server (Place 127403135954624) and watch the official Roblox group (1.11M+ members) for further drops."
+            f"Yes — following the December 20, 2026 Update 58 return (Godzilla 2024, Tiamat Boss, and revamped map), 1 new code is tracked: {u58_codes[0]}. "
+            f"Redeem it via OPTION > SETTINGS on Place 127403135954624."
         )
     elif u58_codes:
         u58_names = ", ".join(u58_codes)
         u58_faq_a = (
-            f"Yes — following the December 20, 2026 Update 58 return (Godzilla 2024 and revamped map), {len(u58_codes)} new return codes are tracked: {u58_names}. "
-            f"Redeem them from the main-menu Options panel on the verified SULU OPPA server (Place 127403135954624)."
+            f"Yes — following the December 20, 2026 Update 58 return, {len(u58_codes)} new codes are tracked: {u58_names}. "
+            f"Redeem them via OPTION > SETTINGS on the verified SULU OPPA server (Place 127403135954624)."
         )
     else:
         u58_faq_a = (
-            "Update 58 brought the official SULU OPPA server back online on December 20, 2026 with Godzilla 2024 and a revamped map. "
-            "Watch the verified SULU OPPA Roblox group (1.11M+ members) and the active table above for newly announced milestone drops."
+            "Update 58 brought the official SULU OPPA server back online on December 20, 2026 with Godzilla 2024 and the Tiamat Boss Fight. "
+            "Watch the verified SULU OPPA Roblox group (1.14M+ members) and the active table above for newly announced milestone drops."
         )
 
     faq_items = [
+        {
+            "q": "Which November 2026 Kaiju Alpha codes still work?",
+            "a": nov_faq_a,
+        },
         {
             "q": "Why are my Kaiju Alpha codes not working?",
             "a": troubleshoot_a,
         },
         {
-            "q": "Are Kaiju Alpha codes case-sensitive?",
-            "a": "Codes are reported as case-insensitive in the Options menu box, but pasting the exact uppercase string avoids extra spaces or typos.",
+            "q": "Did Update 58 add new Kaiju Alpha codes?",
+            "a": u58_faq_a,
         },
         {
-            "q": "Did Update 58 add a new Kaiju Alpha code?",
-            "a": u58_faq_a,
+            "q": "Are Kaiju Alpha codes case-sensitive?",
+            "a": "Codes are reported as case-insensitive in the Settings code box, but pasting the exact uppercase string avoids extra spaces or typos.",
         },
     ]
     faq_html, faq_ld = build_faq_section(faq_items, "Kaiju Alpha Codes FAQ")
     lang_bar = build_lang_switcher(pages_data, f"/{SLUG}/codes/", "Language")
+
+    if active_codes:
+        still_work_summary = (
+            f"<strong>November to December Status:</strong> If you are searching for <em>November 2026 codes</em> or <em>codes that still work</em>, "
+            f"older Halloween and early November drops (<code>HAPPYHALLOWEEN</code>, <code>PRIME</code>, <code>SINGULARITY</code>, <code>SRRYFORBUGGUYS</code>) are retired. "
+            f"Focus on the <strong>{len(active_codes)} active {code_count_word}</strong> in the table above—every active code enforces an in-game session playtime timer (10 to 60 minutes) and displays a red countdown like <em>Play 8 more minutes</em> if entered early."
+        )
+    else:
+        still_work_summary = (
+            "<strong>November to December Status:</strong> Older November and Halloween 2026 codes are retired, and no active codes are currently listed."
+        )
 
     main_html = f"""{bc_html}
 <article class="ka-article">
@@ -776,34 +816,39 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
   {lang_bar}
 
   <div class="ka-callout">
-    <p><strong>Update 58 Live &amp; Clone Warning:</strong> {html.escape(codes_data['server_status_note'])}</p>
+    <p><strong>Update 58 Status &amp; Clone Warning:</strong> {html.escape(codes_data['server_status_note'])}</p>
   </div>
 
   {active_table}
 
   <nav class="ka-toc" aria-label="On this page">
-    <a href="#how-to-redeem">How to Redeem</a>
+    <a href="#still-working-check">Nov–Dec Working Check</a>
+    <a href="#how-to-redeem">How to Redeem (Update 58 UI)</a>
     <a href="#expired-codes">Expired Codes ({len(expired_codes)})</a>
     <a href="#official-channels">Official vs Clone Check</a>
     <a href="#faq">Codes FAQ</a>
   </nav>
 
-  <h2 id="how-to-redeem">How to Redeem Kaiju Alpha Codes</h2>
-  <p>Kaiju Alpha only accepts codes from the main menu while you are out of combat. If you are currently spawned on a map, wait until combat ends or respawn to return to the lobby screen.</p>
+  <h2 id="still-working-check">Which Codes Still Work (November &rarr; December 2026)</h2>
+  <p>{still_work_summary}</p>
+  <p>If your kaiju lost levels during the December 20 Update 58 return bug (affecting some Level 100–199 slots), claim the compensation drops at the top of the table once you hit the required playtime. See the full <a href="/kaiju-alpha/updates-and-schedule/#update-58">Update 58 patch notes &amp; level-bug breakdown</a>.</p>
+
+  <h2 id="how-to-redeem">How to Redeem Codes in the Update 58 Settings Menu</h2>
+  <p>Update 58 redesigned the main menu with a new dark-and-gold <strong>SETTINGS</strong> modal and a dedicated yellow <strong>REDEEM</strong> button. Codes still require you to stay on the main menu out of combat.</p>
   <ol class="ka-steps">
-    <li><strong>Launch the official game:</strong> Open <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Official Kaiju Alpha (Place 127403135954624)</a> by the blue-verified <strong>SULU OPPA</strong> group before entering codes or buying any pass.</li>
-    <li><strong>Stay on the Main Menu:</strong> Do not spawn into an active fight; code redemption is locked during combat.</li>
-    <li><strong>Open Options:</strong> Click the <strong>Options</strong> button on the left side of the main menu.</li>
-    <li><strong>Enter the code:</strong> Scroll to the <strong>Code</strong> input bar beneath Kill Indicator and paste an active code.</li>
-    <li><strong>Press Enter:</strong> Hit Enter on your keyboard (or confirm on mobile/console) to claim levels, Cells, and boosts.</li>
+    <li><strong>Launch the official game:</strong> Open <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Official Kaiju Alpha (Place 127403135954624)</a> by the blue-verified <strong>SULU OPPA</strong> group.</li>
+    <li><strong>Stay on the Main Menu:</strong> Do not spawn into combat; redemption is locked while fighting.</li>
+    <li><strong>Open OPTION &rarr; SETTINGS:</strong> Click the <strong>OPTION</strong> card on the right side of the new Update 58 main menu (or switch <strong>GUI STYLE</strong> to <strong>CLASSIC</strong> if you prefer the old left-sidebar Options panel).</li>
+    <li><strong>Paste into CODE:</strong> Scroll to the bottom <strong>CODE</strong> input box beneath Weather and paste an active code from the table above.</li>
+    <li><strong>Click REDEEM:</strong> Press the yellow <strong>REDEEM</strong> button (or hit Enter in Classic GUI) to claim your levels, Cells, or boosts.</li>
   </ol>
   <figure class="ka-figure">
-    {options_img}
-    <figcaption>The in-game Options menu shows the Code input field at the bottom beneath Camera Shake, Time Of Day, and Kill Indicator.</figcaption>
+    {settings_img}
+    <figcaption>The Update 58 SETTINGS menu shows the GUI STYLE toggle (CLASSIC / NEW) directly above Weather and the CODE + REDEEM bar at the bottom.</figcaption>
   </figure>
 
   <h2 id="expired-codes">Expired Kaiju Alpha Codes</h2>
-  <p>These older update, Halloween, and bug-compensation codes are reported expired on the official build:</p>
+  <p>These older Halloween, November, and early bug-compensation codes are reported expired on the official build:</p>
   <div class="ka-table-wrap">
     <table class="ka-table">
       <thead><tr><th>Code</th><th>Previous Reward</th><th>Status</th></tr></thead>
@@ -812,8 +857,8 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
   </div>
 
   <h2 id="official-channels">Official Server vs Fake Clones</h2>
-  <p>After the December 3 Toho DMCA privacy pause, the official Kaiju Alpha experience reopened on <strong>December 20, 2026</strong> with <strong>Update 58</strong> (Godzilla 2024 and a revamped map). However, unverified copies such as <strong>MSEGI</strong> (<code>[Godzilla 2019] Kaiju Alpha</code>, Place <code>104855309197265</code>) and <strong>SEJME</strong> (Place <code>120579043147386</code>) still appear in Roblox search results.</p>
-  <p>Never buy gamepasses on clone servers or expect save data to transfer. Follow official announcements and new code releases on the <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a>, or read the full <a href="/kaiju-alpha/#what-happened">December 3–20 return timeline</a>.</p>
+  <p>Official Kaiju Alpha reopened on <strong>December 20, 2026</strong> with <strong>Update 58</strong> (Godzilla 2024, Tiamat Boss Fight, and revamped map), though public unauthenticated Roblox checks on December 23 returned <code>Title-Unavailable</code> / content-restricted. Always verify availability while signed into Roblox on official Place <code>127403135954624</code> rather than switching to unverified copies like <strong>MSEGI</strong> (Place <code>104855309197265</code>) or <strong>SEJME</strong> (Place <code>120579043147386</code>).</p>
+  <p>Track future drops on the <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a>, or check our <a href="/kaiju-alpha/updates-and-schedule/">Update Schedule &amp; Patch 58 Log</a>.</p>
 
   {faq_html}
   {build_related(pages_data, page_meta['related'])}
@@ -823,9 +868,9 @@ def build_codes_page(pages_data: dict, codes_data: dict, active_codes: list[dict
         pages_data=pages_data,
         updates=updates,
         title="Kaiju Alpha Codes (December 2026) — Active & Status",
-        description=f"Kaiju Alpha Roblox codes for Update 58 (December 2026): {len(active_codes)} tracked level & Cell {code_count_word}, playtime rules, Options steps, and official Place ID.",
+        description=f"Kaiju Alpha Roblox codes that still work (Nov–Dec 2026, Update 58): {len(active_codes)} tracked {code_count_word}, verified 10m–60m playtime gates, and new Settings UI steps.",
         url=f"/{SLUG}/codes/",
-        og_image=f"/assets/{SLUG}/frames/codes-options-ui.webp",
+        og_image=f"/assets/{SLUG}/frames/update58-settings-ui.webp",
         data_format="codes",
         body_classes="ka-theme ka-guide",
         extra_css=[f"/assets/{SLUG}/theme.css"],
@@ -842,7 +887,7 @@ def build_codes_es_page(pages_data: dict, codes_data: dict, active_codes: list[d
     bc_html, bc_ld = build_breadcrumb(pages_data, "Códigos (ES)", url, aria_label="Ruta de navegación")
     page_meta = next(p for p in pages_data["pages"] if p["slug"] == "es/codigos")
     count_word = "código rastreado" if len(active_codes) == 1 else "códigos rastreados"
-    status_line = f"{len(active_codes)} {count_word} &middot; Update 58 activa &middot; actualizado {pages_data['updated']}"
+    status_line = f"{len(active_codes)} {count_word} &middot; Update 58 (revisa acceso oficial) &middot; revisado {codes_data['updated']}"
     if review_due:
         status_line += f" &middot; Revisión en juego pendiente desde {review_due[0]}"
 
@@ -880,9 +925,9 @@ def build_codes_es_page(pages_data: dict, codes_data: dict, active_codes: list[d
         for e in expired_codes
     )
 
-    options_img = img_tag(
-        f"/assets/{SLUG}/frames/codes-options-ui.webp",
-        "Menú Options dentro de Kaiju Alpha mostrando la casilla Code en la parte inferior debajo de Kill Indicator",
+    settings_img = img_tag(
+        f"/assets/{SLUG}/frames/update58-settings-ui.webp",
+        "Menú Settings de la Update 58 en Kaiju Alpha mostrando el selector GUI STYLE y la barra CODE con botón REDEEM",
         eager=False,
     )
 
@@ -890,18 +935,18 @@ def build_codes_es_page(pages_data: dict, codes_data: dict, active_codes: list[d
         c = active_codes[0]
         troubleshoot_a = (
             f"Primero comprueba que estás en el servidor oficial del grupo verificado SULU OPPA (Place 127403135954624) y no en un clon como MSEGI o SEJME. "
-            f"Dentro del juego oficial, abre Options desde el menú principal fuera de combate y cumple el requisito de {c['code']} ({c.get('requirement_es', c['requirement'])})."
+            f"Abre OPTION > SETTINGS desde el menú principal fuera de combate y cumple el requisito de {c['code']} ({c.get('requirement_es', c['requirement'])})."
         )
     elif active_codes:
         req_parts = "; ".join(f"{c['code']} ({c.get('requirement_es', c['requirement'])})" for c in active_codes)
         troubleshoot_a = (
             f"Primero comprueba que estás en el servidor oficial del grupo verificado SULU OPPA (Place 127403135954624) y no en una copia falsa como MSEGI o SEJME. "
-            f"Abre Options desde el menú principal sin estar en combate y cumple el tiempo mínimo: {req_parts}."
+            f"Abre OPTION > SETTINGS desde el menú principal sin estar en combate y cumple el tiempo mínimo: {req_parts}."
         )
     else:
         troubleshoot_a = (
             "Actualmente no hay códigos activos listados. Cuando SULU OPPA publique nuevos códigos de la Update 58 en Place 127403135954624, "
-            "canjéalos desde el botón Options del menú principal fuera de combate."
+            "canjéalos desde OPTION > SETTINGS en el menú principal fuera de combate."
         )
 
     faq_items = [
@@ -910,12 +955,12 @@ def build_codes_es_page(pages_data: dict, codes_data: dict, active_codes: list[d
             "a": troubleshoot_a,
         },
         {
-            "q": "¿Qué pasó con Kaiju Alpha y ya volvió a Roblox?",
-            "a": "SULU OPPA puso Kaiju Alpha en privado el 3 de diciembre de 2026 por la ola de reclamos DMCA de Toho, pero el juego oficial regresó el 20 de diciembre de 2026 con la Update 58 (Godzilla 2024 y mapa renovado) en el Place 127403135954624 conservando el progreso.",
+            "q": "¿Qué códigos de noviembre 2026 siguen funcionando?",
+            "a": "Los códigos de Halloween y principios de noviembre como HAPPYHALLOWEEN, PRIME y SINGULARITY ya caducaron; usa únicamente los códigos activos mostrados en la tabla superior tras cumplir sus 10 a 60 minutos de juego.",
         },
         {
-            "q": "¿Los códigos de Kaiju Alpha distinguen mayúsculas y minúsculas?",
-            "a": "La casilla de Options acepta mayúsculas o minúsculas, aunque copiar el texto exacto con el botón Copiar evita espacios sobrantes o errores de escritura.",
+            "q": "¿Cómo volver a la interfaz clásica tras la Update 58?",
+            "a": "Abre OPTION > SETTINGS en el menú principal, busca la fila GUI STYLE encima de Weather y cambia de NEW a CLASSIC para restaurar el HUD clásico.",
         },
     ]
     faq_html, faq_ld = build_faq_section(faq_items, "Preguntas Frecuentes sobre Códigos")
@@ -940,22 +985,22 @@ def build_codes_es_page(pages_data: dict, codes_data: dict, active_codes: list[d
     <a href="#faq">Preguntas Frecuentes</a>
   </nav>
 
-  <h2 id="como-canjear">Cómo Canjear Códigos en Kaiju Alpha</h2>
-  <p>Kaiju Alpha solo permite canjear códigos desde el menú principal cuando no estás en combate. Si ya apareciste en el mapa, espera a salir de combate o regresa a la pantalla inicial.</p>
+  <h2 id="como-canjear">Cómo Canjear Códigos en la Update 58</h2>
+  <p>La Update 58 estrenó un panel <strong>SETTINGS</strong> con botón amarillo <strong>REDEEM</strong>. Solo puedes canjear códigos desde el menú principal mientras estás fuera de combate.</p>
   <ol class="ka-steps">
     <li><strong>Abre el juego oficial:</strong> Entra en <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Kaiju Alpha oficial en Roblox (Place 127403135954624)</a> del grupo con insignia azul <strong>SULU OPPA</strong>.</li>
     <li><strong>Quédate en el menú principal:</strong> No aparezcas en el mapa antes de canjear; el cuadro de códigos se bloquea en combate.</li>
-    <li><strong>Pulsa Options:</strong> Haz clic en el botón <strong>Options</strong> en el lateral izquierdo del menú principal.</li>
-    <li><strong>Escribe o pega el código:</strong> Desplázate hasta la casilla <strong>Code</strong> debajo de Kill Indicator y pega un código de la tabla.</li>
-    <li><strong>Pulsa Enter:</strong> Confirma con la tecla Enter (o el botón de confirmar en móvil/consola) para recibir niveles, Cells y potenciadores.</li>
+    <li><strong>Pulsa OPTION &rarr; SETTINGS:</strong> Haz clic en la tarjeta <strong>OPTION</strong> a la derecha (en <strong>GUI STYLE</strong> puedes cambiar entre NEW y CLASSIC).</li>
+    <li><strong>Pega el código en CODE:</strong> Desplázate hasta la barra inferior <strong>CODE</strong> debajo de Weather y pega un código de la tabla.</li>
+    <li><strong>Pulsa REDEEM:</strong> Haz clic en el botón amarillo <strong>REDEEM</strong> (o pulsa Enter en el HUD clásico) para recibir niveles, Cells y potenciadores.</li>
   </ol>
   <figure class="ka-figure">
-    {options_img}
-    <figcaption>El menú Options dentro del juego muestra el campo Code en la parte inferior, justo debajo de Camera Shake, Time Of Day y Kill Indicator.</figcaption>
+    {settings_img}
+    <figcaption>El nuevo menú SETTINGS de la Update 58 muestra el selector GUI STYLE (CLASSIC / NEW) y la barra CODE con botón REDEEM en la parte inferior.</figcaption>
   </figure>
 
   <h2 id="codigos-caducados">Códigos Caducados de Kaiju Alpha</h2>
-  <p>Estos códigos antiguos de eventos, Halloween y compensación ya figuran como caducados en la versión oficial:</p>
+  <p>Estos códigos antiguos de eventos, Halloween y noviembre ya figuran como caducados en la versión oficial:</p>
   <div class="ka-table-wrap">
     <table class="ka-table">
       <thead><tr><th>Código</th><th>Recompensa Anterior</th><th>Estado</th></tr></thead>
@@ -964,8 +1009,8 @@ def build_codes_es_page(pages_data: dict, codes_data: dict, active_codes: list[d
   </div>
 
   <h2 id="servidor-oficial">Servidor Oficial vs Servidores Falsos</h2>
-  <p>Tras el cierre privado preventivo del 3 de diciembre de 2026 por avisos de derechos de autor de Toho, Kaiju Alpha volvió de forma oficial el <strong>20 de diciembre de 2026</strong> con la <strong>Update 58</strong> (Godzilla 2024 y mapa renovado). Sin embargo, en el buscador de Roblox siguen apareciendo copias no verificadas como <strong>MSEGI</strong> (Place <code>104855309197265</code>) y <strong>SEJME</strong> (Place <code>120579043147386</code>).</p>
-  <p>No compres pases de juego ni esperes recuperar tu progreso en clones. Sigue los avisos reales y futuros códigos directamente en el <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a> o revisa la <a href="/kaiju-alpha/#what-happened">cronología completa del regreso</a>.</p>
+  <p>Kaiju Alpha volvió oficialmente el <strong>20 de diciembre de 2026</strong> con la <strong>Update 58</strong> (Godzilla 2024, jefe Tiamat y mapa renovado). Evita copias no verificadas como <strong>MSEGI</strong> (Place <code>104855309197265</code>) y <strong>SEJME</strong> (Place <code>120579043147386</code>).</p>
+  <p>Sigue los anuncios reales en el <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a> o revisa la <a href="/kaiju-alpha/updates-and-schedule/">guía de parches y calendario Update 58</a>.</p>
 
   {faq_html}
   {build_related(pages_data, page_meta['related'], heading="Más Guías de Kaiju Alpha", aria_label="Guías relacionadas")}
@@ -975,9 +1020,9 @@ def build_codes_es_page(pages_data: dict, codes_data: dict, active_codes: list[d
         pages_data=pages_data,
         updates=updates,
         title="Códigos de Kaiju Alpha (Diciembre 2026) — Canje y Estado",
-        description=f"Códigos de Kaiju Alpha en Roblox (Update 58, dic 2026): {len(active_codes)} {count_word}, requisitos de tiempo, pasos en Options y enlace oficial.",
+        description=f"Códigos de Kaiju Alpha en Roblox (Update 58, dic 2026): {len(active_codes)} {count_word}, requisitos de tiempo confirmados, pasos en Settings y enlace oficial.",
         url=url,
-        og_image=f"/assets/{SLUG}/frames/codes-options-ui.webp",
+        og_image=f"/assets/{SLUG}/frames/update58-settings-ui.webp",
         data_format="codes",
         body_classes="ka-theme ka-guide",
         extra_css=[f"/assets/{SLUG}/theme.css"],
@@ -994,7 +1039,7 @@ def build_codes_pt_page(pages_data: dict, codes_data: dict, active_codes: list[d
     bc_html, bc_ld = build_breadcrumb(pages_data, "Códigos (PT)", url, aria_label="Navegação estrutural")
     page_meta = next(p for p in pages_data["pages"] if p["slug"] == "pt/codigos")
     count_word = "código rastreado" if len(active_codes) == 1 else "códigos rastreados"
-    status_line = f"{len(active_codes)} {count_word} &middot; Update 58 ativa &middot; atualizado em {pages_data['updated']}"
+    status_line = f"{len(active_codes)} {count_word} &middot; Update 58 (confira acesso oficial) &middot; conferido em {codes_data['updated']}"
     if review_due:
         status_line += f" &middot; Conferência no jogo pendente desde {review_due[0]}"
 
@@ -1032,9 +1077,9 @@ def build_codes_pt_page(pages_data: dict, codes_data: dict, active_codes: list[d
         for e in expired_codes
     )
 
-    options_img = img_tag(
-        f"/assets/{SLUG}/frames/codes-options-ui.webp",
-        "Menu Options de Kaiju Alpha exibindo o campo Code na parte inferior abaixo de Kill Indicator",
+    settings_img = img_tag(
+        f"/assets/{SLUG}/frames/update58-settings-ui.webp",
+        "Menu Settings da Update 58 em Kaiju Alpha mostrando o seletor GUI STYLE e o campo CODE com botão REDEEM",
         eager=False,
     )
 
@@ -1042,18 +1087,18 @@ def build_codes_pt_page(pages_data: dict, codes_data: dict, active_codes: list[d
         c = active_codes[0]
         troubleshoot_a = (
             f"Primeiro confirme que você entrou no servidor oficial do grupo verificado SULU OPPA (Place 127403135954624) e não em clones como MSEGI ou SEJME. "
-            f"No jogo oficial, abra Options pelo menu principal fora de combate e cumpra o requisito de {c['code']} ({c.get('requirement_pt', c['requirement'])})."
+            f"Abra OPTION > SETTINGS no menu principal fora de combate e cumpra o requisito de {c['code']} ({c.get('requirement_pt', c['requirement'])})."
         )
     elif active_codes:
         req_parts = "; ".join(f"{c['code']} ({c.get('requirement_pt', c['requirement'])})" for c in active_codes)
         troubleshoot_a = (
             f"Primeiro confirme que você entrou no servidor oficial do grupo verificado SULU OPPA (Place 127403135954624) e não em clones como MSEGI ou SEJME. "
-            f"Abra Options pelo menu principal fora de combate e cumpra o tempo mínimo: {req_parts}."
+            f"Abra OPTION > SETTINGS no menu principal fora de combate e cumpra o tempo mínimo: {req_parts}."
         )
     else:
         troubleshoot_a = (
             "Nenhum código ativo está listado no momento. Quando a equipe SULU OPPA lançar novos códigos da Update 58 no Place 127403135954624, "
-            "faça o resgate em Options no menu principal fora de combate."
+            "faça o resgate em OPTION > SETTINGS no menu principal fora de combate."
         )
 
     faq_items = [
@@ -1062,12 +1107,12 @@ def build_codes_pt_page(pages_data: dict, codes_data: dict, active_codes: list[d
             "a": troubleshoot_a,
         },
         {
-            "q": "O Kaiju Alpha já voltou no Roblox?",
-            "a": "Sim — após ficar privado em 3 de dezembro de 2026 por conta da onda de DMCA da Toho, o Kaiju Alpha oficial voltou em 20 de dezembro de 2026 com a Update 58 (Godzilla 2024 e mapa reformulado) no Place 127403135954624 mantendo o progresso dos jogadores.",
+            "q": "Quais códigos de novembro de 2026 ainda funcionam?",
+            "a": "Códigos antigos de Halloween e início de novembro como HAPPYHALLOWEEN, PRIME e SINGULARITY já expiraram; use apenas os códigos ativos da tabela acima após cumprir o tempo mínimo de 10 a 60 minutos.",
         },
         {
-            "q": "Os códigos de Kaiju Alpha diferenciam maiúsculas e minúsculas?",
-            "a": "O campo em Options não diferencia maiúsculas de minúsculas, mas usar o botão Copiar evita espaços extras e erros de digitação.",
+            "q": "Como voltar para a interface clássica na Update 58?",
+            "a": "Abra OPTION > SETTINGS no menu principal, localize a opção GUI STYLE acima de Weather e alterne de NEW para CLASSIC para restaurar o HUD clássico.",
         },
     ]
     faq_html, faq_ld = build_faq_section(faq_items, "Perguntas Frequentes sobre Códigos")
@@ -1092,22 +1137,22 @@ def build_codes_pt_page(pages_data: dict, codes_data: dict, active_codes: list[d
     <a href="#faq">Perguntas Frequentes</a>
   </nav>
 
-  <h2 id="como-resgatar">Como Resgatar Códigos no Kaiju Alpha</h2>
-  <p>O Kaiju Alpha só aceita códigos pelo menu principal enquanto você está fora de combate. Se já estiver no mapa, saia de combate ou volte à tela inicial antes de abrir o painel.</p>
+  <h2 id="como-resgatar">Como Resgatar Códigos na Update 58</h2>
+  <p>A Update 58 trouxe o novo painel <strong>SETTINGS</strong> com botão amarelo <strong>REDEEM</strong>. Os códigos só podem ser resgatados pelo menu principal fora de combate.</p>
   <ol class="ka-steps">
     <li><strong>Abra o jogo oficial:</strong> Entre no <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Kaiju Alpha oficial no Roblox (Place 127403135954624)</a> do grupo com selo azul <strong>SULU OPPA</strong>.</li>
     <li><strong>Fique no menu principal:</strong> Não entre em combate antes de resgatar; a caixa de códigos fica bloqueada durante lutas.</li>
-    <li><strong>Clique em Options:</strong> Selecione o botão <strong>Options</strong> no lado esquerdo do menu principal.</li>
-    <li><strong>Cole o código:</strong> Role até a caixa <strong>Code</strong> abaixo de Kill Indicator e cole um código da tabela acima.</li>
-    <li><strong>Pressione Enter:</strong> Confirme com Enter (ou confirme no celular/console) para receber níveis, Cells e boosts.</li>
+    <li><strong>Clique em OPTION &rarr; SETTINGS:</strong> Selecione o cartão <strong>OPTION</strong> à direita (em <strong>GUI STYLE</strong> você pode voltar ao visual CLASSIC).</li>
+    <li><strong>Cole o código em CODE:</strong> Role até a caixa inferior <strong>CODE</strong> abaixo de Weather e cole um código da tabela acima.</li>
+    <li><strong>Clique em REDEEM:</strong> Pressione o botão amarelo <strong>REDEEM</strong> (ou Enter no HUD clássico) para receber níveis, Cells e boosts.</li>
   </ol>
   <figure class="ka-figure">
-    {options_img}
-    <figcaption>O menu Options dentro do jogo mostra o campo Code na parte inferior, logo abaixo de Camera Shake, Time Of Day e Kill Indicator.</figcaption>
+    {settings_img}
+    <figcaption>O menu SETTINGS da Update 58 mostra a troca de GUI STYLE (CLASSIC / NEW) e a barra CODE com botão REDEEM na parte inferior.</figcaption>
   </figure>
 
   <h2 id="codigos-expirados">Códigos Expirados de Kaiju Alpha</h2>
-  <p>Estes códigos antigos de atualizações, Halloween e compensação constam como expirados na versão oficial:</p>
+  <p>Estes códigos antigos de atualizações, Halloween e novembro constam como expirados na versão oficial:</p>
   <div class="ka-table-wrap">
     <table class="ka-table">
       <thead><tr><th>Código</th><th>Recompensa Anterior</th><th>Status</th></tr></thead>
@@ -1116,8 +1161,8 @@ def build_codes_pt_page(pages_data: dict, codes_data: dict, active_codes: list[d
   </div>
 
   <h2 id="servidor-oficial">Servidor Oficial vs Clones Falsos</h2>
-  <p>Depois da pausa preventiva em modo privado em 3 de dezembro de 2026 por avisos de DMCA da Toho, o Kaiju Alpha oficial reabriu em <strong>20 de dezembro de 2026</strong> com a <strong>Update 58</strong> (Godzilla 2024 e mapa reformulado). Mesmo assim, cópias sem verificação como <strong>MSEGI</strong> (Place <code>104855309197265</code>) e <strong>SEJME</strong> (Place <code>120579043147386</code>) ainda aparecem na busca do Roblox.</p>
-  <p>Evite gastar Robux em clones, pois seus dados não são transferidos para o servidor oficial. Acompanhe anúncios e novos códigos direto no <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a> ou veja a <a href="/kaiju-alpha/#what-happened">linha do tempo do retorno</a>.</p>
+  <p>O Kaiju Alpha oficial reabriu em <strong>20 de dezembro de 2026</strong> com a <strong>Update 58</strong> (Godzilla 2024, chefe Tiamat e mapa reformulado). Evite cópias não verificadas como <strong>MSEGI</strong> (Place <code>104855309197265</code>) e <strong>SEJME</strong> (Place <code>120579043147386</code>).</p>
+  <p>Acompanhe novidades direto no <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a> ou veja o <a href="/kaiju-alpha/updates-and-schedule/">registro da Update 58 e calendário</a>.</p>
 
   {faq_html}
   {build_related(pages_data, page_meta['related'], heading="Mais Guias de Kaiju Alpha", aria_label="Guias relacionados")}
@@ -1127,9 +1172,9 @@ def build_codes_pt_page(pages_data: dict, codes_data: dict, active_codes: list[d
         pages_data=pages_data,
         updates=updates,
         title="Códigos de Kaiju Alpha (Dezembro 2026) — Resgate",
-        description=f"Códigos de Kaiju Alpha no Roblox (Update 58, dez 2026): {len(active_codes)} {count_word}, requisitos de tempo, resgate em Options e link oficial.",
+        description=f"Códigos de Kaiju Alpha no Roblox (Update 58, dez 2026): {len(active_codes)} {count_word}, tempo mínimo confirmado, resgate em Settings e link oficial.",
         url=url,
-        og_image=f"/assets/{SLUG}/frames/codes-options-ui.webp",
+        og_image=f"/assets/{SLUG}/frames/update58-settings-ui.webp",
         data_format="codes",
         body_classes="ka-theme ka-guide",
         extra_css=[f"/assets/{SLUG}/theme.css"],
@@ -1138,6 +1183,285 @@ def build_codes_pt_page(pages_data: dict, codes_data: dict, active_codes: list[d
         include_adsense=True,
         lang="pt-BR",
         hreflang_group=pages_data.get("codes_hreflang"),
+    )
+
+
+def build_updates_page(pages_data: dict, codes_data: dict, active_codes: list[dict], updates: list[dict]) -> str:
+    url = f"/{SLUG}/updates-and-schedule/"
+    bc_html, bc_ld = build_breadcrumb(pages_data, "Updates & Schedule", url)
+    page_meta = next(p for p in pages_data["pages"] if p["slug"] == "updates-and-schedule")
+
+    settings_img = img_tag(
+        f"/assets/{SLUG}/frames/update58-settings-ui.webp",
+        "Kaiju Alpha Update 58 redesigned Settings menu displaying Fast Mode, GUI Style Classic and New toggles, Weather selector, and Code Redeem bar",
+        eager=True,
+    )
+    stats_img = img_tag(
+        f"/assets/{SLUG}/frames/godzilla-2024-stats-ui.webp",
+        "Kaiju Alpha Update 58 character lobby showing Godzilla 2024, five-stat Skill Points panel, Limit Break pricing, and BOSS, SPAWN, and RANK buttons",
+        eager=False,
+    )
+
+    code_names = ", ".join(c["code"] for c in active_codes) if active_codes else "none currently listed"
+    faq_items = [
+        {
+            "q": "Does Kaiju Alpha have a fixed update schedule?",
+            "a": "No. SULU OPPA releases updates whenever content and testing are ready rather than on a fixed weekly timer. Major patches frequently land on weekends (such as Update 58 on Sunday, December 20, 2026).",
+        },
+        {
+            "q": "Is there a Kaiju Alpha update today?",
+            "a": f"As of {pages_data['updated']}, no Update 59 has launched; the latest recorded build on SULU OPPA's group listing is Update 58 (released December 20, 2026). Note that public unauthenticated Roblox checks on December 23 returned Title-Unavailable / content-restricted, so confirm live server access while signed into Roblox.",
+        },
+        {
+            "q": "When is Evolved Godzilla or Update 59 coming out?",
+            "a": "No official release date has been published for Update 59 or Evolved Godzilla. Update 58 added pre-evolved Godzilla 2024 (with a Level 50 Supercharged form) and the open-ended Tiamat Boss Fight while community teasers continue to point toward Evolved Godzilla in a future patch.",
+        },
+        {
+            "q": "How do you switch back to the Classic UI after Update 58?",
+            "a": "Open OPTION > SETTINGS from the main menu, find the GUI STYLE row above Weather, and click CLASSIC to switch away from the new Update 58 HUD.",
+        },
+    ]
+    faq_html, faq_ld = build_faq_section(faq_items, "Update Schedule & Leaks FAQ")
+
+    main_html = f"""{bc_html}
+<article class="ka-article">
+  <h1>Kaiju Alpha Update Schedule, Patch 58 Log &amp; Leaks</h1>
+  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])} &middot; Latest Build: Update 58 (Place 127403135954624 &middot; Dec 23 Access Check)</p>
+
+  <div class="ka-callout">
+    <p><strong>Quick Answer ({html.escape(pages_data['updated'])}):</strong> Kaiju Alpha has <strong>no fixed weekly update schedule</strong>—SULU OPPA drops patches on irregular milestone windows (often weekends) and overwrites the official Roblox description when live. The latest recorded patch is <strong>Update 58</strong> (December 20, 2026), adding <strong>Godzilla 2024</strong>, the <strong>Tiamat Boss Fight</strong>, a revamped map, and a 5-stat UI overhaul. Public unauthenticated Roblox checks on December 23 returned <code>Title-Unavailable</code> / content-restricted, so check live access while logged into Roblox.</p>
+  </div>
+
+  <div class="ka-table-wrap">
+    <table class="ka-table">
+      <thead><tr><th>Tracker Field</th><th>Observed Status ({html.escape(pages_data['updated'])})</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Latest Recorded Patch</strong></td><td>Update 58 (Reopened December 20, 2026; no Update 59 posted)</td></tr>
+        <tr><td><strong>Official Place Access</strong></td><td>Public unauthenticated checks returned <code>Title-Unavailable</code> / content-restricted on Dec 23 while SULU OPPA's group still lists Update 58; verify while logged into Roblox</td></tr>
+        <tr><td><strong>Update Schedule</strong></td><td>Unscheduled / irregular; major drops often land on weekends or holiday events</td></tr>
+        <tr><td><strong>Official Experience</strong></td><td><a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Kaiju Alpha (Place 127403135954624)</a> &middot; SULU OPPA (1.14M+ members)</td></tr>
+        <tr><td><strong>Tracked Working Codes</strong></td><td>{len(active_codes)} active as of {html.escape(codes_data['updated'])} ({html.escape(code_names)}) &mdash; <a href="/kaiju-alpha/codes/">copy &amp; check timers</a></td></tr>
+        <tr><td><strong>Next Patch (Update 59)</strong></td><td>Release date unannounced; community teasers focus on Evolved Godzilla &amp; kaiju remodels</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="ka-toc" aria-label="On this page">
+    <a href="#update-58">Update 58 Patch Notes</a>
+    <a href="#update-schedule">Update Schedule &amp; Tracking</a>
+    <a href="#update-log">Recent Update History</a>
+    <a href="#leaks-and-next">Update 59 &amp; Evolved Godzilla Leaks</a>
+    <a href="#faq">Updates FAQ</a>
+  </nav>
+
+  <h2 id="update-58">Update 58 Full Changes (December 20, 2026)</h2>
+  <p>Update 58 followed the December 3 privacy pause (attributed in community records to a Toho DMCA wave) and introduced the largest mechanical and visual refresh since the May 2026 relaunch:</p>
+  <ul>
+    <li><strong>Godzilla 2024 Added:</strong> MonsterVerse titan with 5,250 to 7,150 HP, 14–17 Speed, 750,000 Cells (or 400 Robux) Limit Break, and a Level 50 <strong>V Supercharged</strong> mode charged at destroyed industrial Thermo Towers. <a href="/kaiju-alpha/unlocks-and-locations/#godzilla-2024-supercharged">See unlock &amp; Thermo Tower steps &rarr;</a></li>
+    <li><strong>Tiamat Boss Fight:</strong> Open-ended lobby boss event (<code>Event Ends: UNLIMITED</code>, no listed end timer) accessed via the <strong>BOSS (Boss kaiju)</strong> button beside SPAWN. Features an 84,000 HP Tiamat encounter locked to Godzilla 2024 with unlimited respawns. <a href="/kaiju-alpha/boss-guide/">Read the full Tiamat Boss strategy &rarr;</a></li>
+    <li><strong>Revamped Map &amp; New UI:</strong> Overhauled lobby, Settings modal (with a direct <strong>REDEEM</strong> button and <strong>GUI STYLE: CLASSIC / NEW</strong> toggle), and updated coastal/industrial zones.</li>
+    <li><strong>5-Stat Skill Points Overhaul:</strong> Expanded character upgrades from 4 bars to 5 stats (<strong>Health, Strength, Speed, Regen, Energy</strong>, max Lv.10 each). Level 200 Limit Break grants 40 total Skill Points, requiring deliberate builds. <a href="/kaiju-alpha/cells-and-leveling/#skill-points">See 40-point build presets &rarr;</a></li>
+    <li><strong>Return Level-Loss Bug &amp; Compensation:</strong> Several players saw Level 100–199 kaiju drop back to Level 100 on reopening (Level 200 slots stayed intact); developers issued level compensation codes on the <a href="/kaiju-alpha/codes/">Codes page</a>.</li>
+  </ul>
+  <figure class="ka-figure">
+    {settings_img}
+    <figcaption>Update 58's redesigned SETTINGS panel adds the GUI STYLE toggle (CLASSIC / NEW) so returning players can restore the classic HUD anytime.</figcaption>
+  </figure>
+
+  <h2 id="update-schedule">Kaiju Alpha Update Schedule: When Do Updates Drop?</h2>
+  <p>Unlike weekly simulator games with countdown timers, <strong>SULU OPPA does not publish a fixed update calendar</strong>. Instead, patches follow three observable patterns:</p>
+  <ol class="ka-steps">
+    <li><strong>Weekend &amp; Holiday Windows:</strong> Major content drops—including the October Halloween event and the December 20 Update 58 comeback—typically go live on Friday–Sunday windows when Roblox player concurrency peaks.</li>
+    <li><strong>Live Description Overwrites:</strong> Because the developer edits the Roblox game description in place (currently reading <code>Update 58 / Added Godzilla 2024 / Revamp map</code>), checking the official place page is the fastest way to confirm whether a patch shipped today.</li>
+    <li><strong>Official Group Announcements:</strong> Watch the <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a> for verified server notices—never trust countdown timers on clone servers like MSEGI or SEJME.</li>
+  </ol>
+  <figure class="ka-figure">
+    {stats_img}
+    <figcaption>The Update 58 lobby places the BOSS, SPAWN, and RANK launch buttons below the kaiju preview alongside the new five-stat upgrade panel.</figcaption>
+  </figure>
+
+  <h2 id="update-log">Recent Kaiju Alpha Update Log</h2>
+  <div class="ka-table-wrap">
+    <table class="ka-table">
+      <thead><tr><th>Date</th><th>Milestone / Patch</th><th>Key Recorded Changes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dec 23, 2026</strong></td><td>Public Access Check</td><td>Unauthenticated public Roblox page and universe checks returned <code>Title-Unavailable</code> / content-restricted while SULU OPPA's group listing still shows Update 58.</td></tr>
+        <tr><td><strong>Dec 20, 2026</strong></td><td><strong>Update 58 (Return)</strong></td><td>Reopened public access on Place 127403135954624; added Godzilla 2024, Tiamat Boss Fight, revamped map, 5-stat UI, and Classic GUI toggle.</td></tr>
+        <tr><td><strong>Dec 3, 2026</strong></td><td>Privacy Pause (Community-Reported DMCA)</td><td>Temporarily set to private during a community-reported Toho copyright wave across Roblox kaiju games.</td></tr>
+        <tr><td><strong>Oct–Nov 2026</strong></td><td>Halloween Event</td><td>Introduced Godzilla in Hell (Lv.100 Battlepass), Shin Eva Godzilla (3,000 Tokens), and the limited-time Shin Eva Boss.</td></tr>
+        <tr><td><strong>Oct 15–17, 2026</strong></td><td>Balance Tuning</td><td>Buffed Godzilla Ultima beam output; tuned Godzilla in Hell's Immortal Apocalypse passive to a single ~1,000 HP revive after community vote.</td></tr>
+        <tr><td><strong>May 27, 2026</strong></td><td>Modern Relaunch</td><td>Re-released under the current SULU OPPA framework that powers the modern Showa through MonsterVerse eras.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="leaks-and-next">Update 59 &amp; Evolved Godzilla Leaks: Confirmed vs Unconfirmed</h2>
+  <p>Players searching for <em>Kaiju Alpha update leaks</em> mostly want to know when <strong>Evolved Godzilla</strong> (pink dorsal form) and upcoming remodels arrive. Separate confirmed in-game signals from unverified rumors before grinding:</p>
+  <div class="ka-table-wrap">
+    <table class="ka-table">
+      <thead><tr><th>Topic</th><th>Current Status</th><th>What to Prep Now</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Evolved Godzilla</strong></td><td>Community-teased next step after Update 58's pre-evolved Godzilla 2024 &amp; Tiamat Boss</td><td>Unlock Godzilla 2024, level it to 50+ (or 100), and clear Tiamat once so you are ready if a kill flag carries over.</td></tr>
+        <tr><td><strong>Kaiju Remodels &amp; Resounds</strong></td><td>Ongoing rollouts (e.g., Showa/MonsterVerse roar updates and visual refreshes previewed in Dec 2026)</td><td>Expect cosmetic and audio upgrades without resetting owned kaiju unlocks.</td></tr>
+        <tr><td><strong>Exact Update 59 Date</strong></td><td>Unannounced (no official countdown or fixed release date)</td><td>Ignore third-party countdown timers; verify directly on Place 127403135954624 or the verified SULU OPPA group.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  {faq_html}
+  {build_related(pages_data, page_meta['related'])}
+</article>"""
+
+    return render_shell(
+        pages_data=pages_data,
+        updates=updates,
+        title="Kaiju Alpha Update Schedule, Update 58 Log & Leaks",
+        description="Kaiju Alpha update schedule and Update 58 patch log (Dec 2026): Godzilla 2024, Tiamat Boss, Classic UI toggle, level-bug fixes, and Update 59 leaks.",
+        url=url,
+        og_image=f"/assets/{SLUG}/frames/update58-settings-ui.webp",
+        data_format="other",
+        body_classes="ka-theme ka-guide",
+        extra_css=[f"/assets/{SLUG}/theme.css"],
+        main_html=main_html,
+        json_lds=[bc_ld, faq_ld],
+        include_adsense=True,
+        lang="en",
+    )
+
+
+def build_boss_guide_page(pages_data: dict, updates: list[dict]) -> str:
+    url = f"/{SLUG}/boss-guide/"
+    bc_html, bc_ld = build_breadcrumb(pages_data, "Boss Guide", url)
+    page_meta = next(p for p in pages_data["pages"] if p["slug"] == "boss-guide")
+
+    tiamat_img = img_tag(
+        f"/assets/{SLUG}/frames/tiamat-boss-fight.webp",
+        "Kaiju Alpha Tiamat Boss Fight HUD showing BOSS TIAMAT at 82,620 of 84,000 HP, Godzilla 2024 at 5,250 HP, and full skills 1 through 5",
+        eager=True,
+    )
+    lobby_img = img_tag(
+        f"/assets/{SLUG}/frames/godzilla-2024-stats-ui.webp",
+        "Kaiju Alpha lobby screen showing the BOSS (Boss kaiju) button positioned to the left of the golden SPAWN button",
+        eager=False,
+    )
+    red_img = img_tag(
+        f"/assets/{SLUG}/frames/tiamat-red-circle.webp",
+        "Tiamat Boss arena showing the wide glowing red attack zone across the harbor while Godzilla 2024 deals 275 damage during the ATTACKING phase",
+        eager=False,
+    )
+    absorb_img = img_tag(
+        f"/assets/{SLUG}/frames/tiamat-absorbing-interrupt.webp",
+        "Godzilla 2024 firing 5 Nuclear Ray into lightning-wrapped Tiamat during the ABSORBING heal phase to stun and cancel health recovery",
+        eager=False,
+    )
+
+    faq_items = [
+        {
+            "q": "Where is the boss portal or boss location in Kaiju Alpha?",
+            "a": "You do not need to hunt for an open-world portal for Tiamat. Open the character selection lobby, click the BOSS (Boss kaiju) button immediately left of SPAWN, and press JOIN on the TIAMAT: Boss Fight banner.",
+        },
+        {
+            "q": "Can you use your own Level 200 kaiju in the Tiamat Boss Fight?",
+            "a": "No. Entering the Tiamat Boss Fight forces you to play as Godzilla 2024 (default base 5,250 HP) regardless of which kaiju you own, and grants unlimited respawns so you can finish solo.",
+        },
+        {
+            "q": "How do you stop Tiamat from healing in Kaiju Alpha?",
+            "a": "Keep at least 70 Stamina if you plan to close distance with 3 Atomic Leap (30 Stamina) and immediately fire 5 Nuclear Ray (40 Stamina) when her bar switches to ABSORBING. If you only have 40–65 Stamina, skip the leap, reposition on foot or wait briefly, and fire 5 Nuclear Ray directly so you do not run dry before stunning her.",
+        },
+    ]
+    faq_html, faq_ld = build_faq_section(faq_items, "Kaiju Alpha Boss Fight FAQ")
+
+    main_html = f"""{bc_html}
+<article class="ka-article">
+  <h1>Kaiju Alpha Tiamat Boss Fight &amp; Location Guide</h1>
+  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])} &middot; Update 58 Open-Ended Boss Event (84,000 HP &middot; Event Ends: UNLIMITED)</p>
+
+  <div class="ka-callout">
+    <p><strong>Quick Loop:</strong> Click <strong>BOSS (Boss kaiju)</strong> beside SPAWN in the lobby and hit <strong>JOIN</strong>. You play as <strong>Godzilla 2024</strong> with unlimited respawns against an <strong>84,000 HP Tiamat</strong>—hold center, spam skills <strong>1 &amp; 2</strong>, and save <strong>70+ Stamina</strong> for <strong>3 Atomic Leap (30)</strong> + <strong>5 Nuclear Ray (40)</strong> (or close in on foot with <strong>40+ Stamina</strong>) to stun her <strong>ABSORBING</strong> heal.</p>
+  </div>
+
+  <figure class="ka-figure">
+    {tiamat_img}
+    <figcaption>The Tiamat Boss Fight displays an 84,000 HP boss bar at the top and equips you with Godzilla 2024's full moveset (skills 1–5) on the bottom left.</figcaption>
+  </figure>
+
+  <h2 id="boss-location">Where to Find the Boss Fight (No Map Portal Needed)</h2>
+  <nav class="ka-toc" aria-label="On this page">
+    <a href="#boss-location">Boss Location &amp; Entry</a>
+    <a href="#tiamat-moveset">G24 Stamina Costs &amp; Boss Phases</a>
+    <a href="#how-to-beat-tiamat">6-Step Winning Strategy</a>
+    <a href="#rewards-and-past-bosses">Rewards &amp; Past Bosses</a>
+    <a href="#faq">Boss FAQ</a>
+  </nav>
+  <p>Older event guides required searching the open map for boss portals, but Update 58 moved the <strong>Tiamat Boss Fight</strong> directly into the lobby launch bar with an <code>Event Ends: UNLIMITED</code> duration:</p>
+  <ol class="ka-steps">
+    <li><strong>Join the official server:</strong> Launch <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Official Kaiju Alpha (Place 127403135954624)</a> and click <strong>PLAY</strong> from the main menu.</li>
+    <li><strong>Click BOSS (Boss kaiju):</strong> At the bottom center of the character selection lobby, click the <strong>BOSS</strong> button immediately to the left of the gold <strong>SPAWN</strong> button.</li>
+    <li><strong>Press JOIN:</strong> On the <em>TIAMAT: Boss Fight</em> event screen, click <strong>JOIN</strong> to teleport directly into the harbor boss arena.</li>
+  </ol>
+  <figure class="ka-figure">
+    {lobby_img}
+    <figcaption>Select BOSS (Boss kaiju) directly beside SPAWN in the Update 58 lobby to open the Tiamat Boss Fight screen.</figcaption>
+  </figure>
+
+  <h2 id="tiamat-moveset">Godzilla 2024 Boss Moveset &amp; Stamina Costs</h2>
+  <p>You cannot swap kaiju inside the arena—every player fights as <strong>Godzilla 2024</strong> (5,250 base HP, 100 Stamina). Managing Stamina is the entire fight because letting Stamina drop below 40 prevents you from interrupting Tiamat's heal:</p>
+  <div class="ka-table-wrap">
+    <table class="ka-table">
+      <thead><tr><th>Key</th><th>Skill Name</th><th>Stamina Cost</th><th>Role in Tiamat Boss Fight</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td>Monarch's Claws</td><td><strong>5 STA</strong></td><td>Primary spam attack; ultra-low cost keeps your Stamina above 40 while chipping HP steadily.</td></tr>
+        <tr><td><strong>2</strong></td><td>Apex Tail Slam</td><td><strong>15 STA</strong></td><td>Secondary melee damage paired with skill 1 whenever Tiamat surfaces near you.</td></tr>
+        <tr><td><strong>3</strong></td><td>Atomic Leap</td><td><strong>30 STA</strong></td><td>Gap closer and ledge hop—essential for climbing onto harbor walls or rushing Tiamat when she teleports to heal.</td></tr>
+        <tr><td><strong>4</strong></td><td>Titan's Whip</td><td><strong>25 STA</strong></td><td>Save for moments right before an intentional death reset; avoid spamming while healthy.</td></tr>
+        <tr><td><strong>5</strong></td><td>Nuclear Ray</td><td><strong>40 STA</strong></td><td><strong>Mandatory heal interrupt.</strong> Fire at close-to-mid range during <code>ABSORBING</code> to stun Tiamat and cancel healing.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="how-to-beat-tiamat">How to Beat Tiamat Boss Fast (6-Step Strategy)</h2>
+  <p>Even with clean execution, solo creator runs through Tiamat's <strong>84,000 HP</strong> pool typically take roughly <strong>10 to 20 minutes</strong> depending on heal-interrupt timing. Follow this exact loop to avoid missed stuns:</p>
+  <ol class="ka-steps">
+    <li><strong>Hold the center of the harbor:</strong> Never chase Tiamat to the far map edges. Tiamat automatically teleports back to your position during <code>ATTACKING</code>, and staying centered cuts travel time to every random heal spot.</li>
+    <li><strong>Stick to skills 1 and 2 during normal combat:</strong> Spam <strong>1 Monarch's Claws (5 STA)</strong> and weave in <strong>2 Apex Tail Slam (15 STA)</strong> so your Stamina stays near <strong>70+</strong> (enough for both a 30-STA leap and a 40-STA beam) or at least <strong>40+</strong> if you plan to beam without leaping.</li>
+    <li><strong>Attack inside the red circle immediately:</strong> When the glowing red danger zone appears across the harbor, start swinging right away—hits register on Tiamat even before her model fully surfaces.</li>
+    <li><strong>Watch for the 80% HP heal trigger (<code>ABSORBING</code>):</strong> Starting around 80% HP, Tiamat teleports to a random edge energy node and her top status bar flips to <strong>ABSORBING</strong>.</li>
+    <li><strong>Check Stamina before leaping and firing 5 Nuclear Ray:</strong> With <strong>70+ Stamina</strong>, use <strong>3 Atomic Leap (30 STA)</strong> to close distance and immediately fire <strong>5 Nuclear Ray (40 STA)</strong> to stun Tiamat. If you only have <strong>40–65 Stamina</strong>, walk or lightly reposition first instead of leaping so you still have 40 Stamina left to fire the beam at close-to-mid range.</li>
+    <li><strong>Use unlimited respawns to reset Stamina and position:</strong> If your HP is low or your Stamina is drained right after interrupting a heal, dump skills 3–4 and let Tiamat finish you. Respawning instantly restores full 5,250 HP, full 100 Stamina, and centers your position for the next cycle.</li>
+  </ol>
+  <figure class="ka-figure">
+    {red_img}
+    <figcaption>During the ATTACKING phase, melee attacks still connect on Tiamat inside the glowing red harbor radius.</figcaption>
+  </figure>
+  <figure class="ka-figure">
+    {absorb_img}
+    <figcaption>When the top boss status changes to ABSORBING, dash closer and hit Tiamat with 5 Nuclear Ray to stun her and stop health regeneration.</figcaption>
+  </figure>
+
+  <h2 id="rewards-and-past-bosses">Tiamat Boss Rewards &amp; Past Event Bosses</h2>
+  <ul>
+    <li><strong>Tiamat Clear Outcome (Update 58 Launch Footage):</strong> In Update 58 launch gameplay clears, defeating Tiamat drops her into the harbor and returns the player to the main game without a separate kaiju unlock popup. Community discussions expect the boss to tie into future <strong>Evolved Godzilla</strong> progression, but check your in-game reward screen for any post-patch changes.</li>
+    <li><strong>Previous Event Bosses (Shin Eva / Halloween):</strong> Older search terms like <em>Shin Eva boss</em> and <em>Halloween boss</em> refer to the limited-time October–November 2026 Halloween event (which paired with the 3,000-Token Shin Eva Godzilla shop unlock and Lv.100 Godzilla in Hell Battlepass). That event boss is no longer active in Update 58.</li>
+  </ul>
+
+  {faq_html}
+  {build_related(pages_data, page_meta['related'])}
+</article>"""
+
+    return render_shell(
+        pages_data=pages_data,
+        updates=updates,
+        title="Kaiju Alpha Boss Guide — How to Beat Tiamat Boss",
+        description="Beat the 84,000 HP Tiamat Boss in Kaiju Alpha Update 58: lobby BOSS button entry, Godzilla 2024 stamina costs, ABSORBING heal interrupt, and fast solo loop.",
+        url=url,
+        og_image=f"/assets/{SLUG}/frames/tiamat-boss-fight.webp",
+        data_format="location",
+        body_classes="ka-theme ka-guide",
+        extra_css=[f"/assets/{SLUG}/theme.css"],
+        main_html=main_html,
+        json_lds=[bc_ld, faq_ld],
+        include_adsense=True,
+        lang="en",
     )
 
 
@@ -1214,11 +1538,11 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
         },
         {
             "q": "Where does Update 58's Godzilla 2024 rank?",
-            "a": "Godzilla 2024 arrived with the December 20, 2026 Update 58 return; its final HP ceiling, Cell price, and PvP tier placement will be added once verified post-patch stats settle.",
+            "a": "Godzilla 2024 enters S Tier in Update 58 with 5,250 to 7,150 HP, 14–17 Speed, 100–200 Energy, 2%–7%/s Regen, and a Level 50 Supercharged V mode powered by destroyed industrial Thermo Towers.",
         },
         {
             "q": "Which kaiju is best if you do not want to buy a Robux gamepass?",
-            "a": "Space Godzilla (500,000 Cells) and Shimo (300,000 Cells) offer the strongest Cells-only power spike before committing to Destoroyah Final Form (1.5M) or Godzilla Ultima (2M).",
+            "a": "Space Godzilla (500,000 Cells), Godzilla 2024 (400,000 Cells), and Shimo (300,000 Cells) offer the strongest Cells-only power spikes before committing to Destoroyah Final Form (1.5M) or Godzilla Ultima (2M).",
         },
     ]
     faq_html, faq_ld = build_faq_section(faq_items, "Kaiju Alpha Tier List FAQ")
@@ -1226,9 +1550,9 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
     main_html = f"""{bc_html}
 <article class="ka-article">
   <h1>Kaiju Alpha Tier List — Best Kaiju Ranked</h1>
-  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])} &middot; {html.escape(roster_data['ranking_scope'])} &middot; Ranked for PvP, Crowd Clear &amp; Grinding</p>
+  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])} &middot; {html.escape(roster_data['ranking_scope'])} &middot; {len(roster)} Featured Kaiju</p>
 
-  <p>Rankings combine community tier lists, creator PvP showcases, and recorded HP, mobility, and unlock costs across {len(roster)} key kaiju (Update 58's Godzilla 2024 pending placement). Click any icon to jump to its cost row.</p>
+  <p>Rankings combine community tier lists, creator PvP showcases, and recorded HP, mobility, and unlock costs across {len(roster)} key kaiju—now updated with <strong>Update 58's Godzilla 2024</strong>. Click any icon to jump to its cost row.</p>
 
   {tier_grid_html}
 
@@ -1245,6 +1569,7 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
       <tbody>
         <tr><td><strong>1v1 PvP Duels</strong></td><td>Destoroyah Final Form, Godzilla in Hell</td><td>Fast grounded melee chains, strong burst beams, and high kill conversion</td><td>Destoroyah requires 1.5M Cells + two Lv.100 forms; GIH is event-locked</td></tr>
         <tr><td><strong>Ranged Beam &amp; Traps</strong></td><td>Godzilla Ultima, Space Godzilla</td><td>9,100 max HP beam DPS (Ultima) or 4,650 Detonate Crystal Garden traps (SpaceG)</td><td>Ultima has slow 5-10 movement; SpaceG loses Photon Shield during Garden</td></tr>
+        <tr><td><strong>Update 58 All-Rounder</strong></td><td>Godzilla 2024</td><td>5,250–7,150 HP, 14–17 Speed, fast 5-STA claw combos, and Level 50 Supercharged V burst</td><td>Requires destroying an industrial Thermo Tower to charge Supercharged mode</td></tr>
         <tr><td><strong>Fast Cell Grinding</strong></td><td>Biollante, Shin Godzilla</td><td>Biollante's 360-degree Tendril Whip and Shin's Back Beams farm assists effortlessly</td><td>Biollante moves slowly on land (6 run speed) if focused by fliers</td></tr>
         <tr><td><strong>Aerial Harassment</strong></td><td>Monster Zero, Space Godzilla</td><td>Monster Zero hits 32-40 fly speed with 7-8% regen scaling for hit-and-run fights</td><td>Requires Lv.100 Godzilla 2019 and 400k Cells (community guides also note skull collection)</td></tr>
         <tr><td><strong>Free Starter</strong></td><td>Godzilla 1954, Godzilla Junior</td><td>Zero Cell cost and feeds directly into Godzilla Minus One or Heisei Godzilla</td><td>Outscaled quickly once servers fill with Level 150-200 endgames</td></tr>
@@ -1289,7 +1614,7 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
 
   <h2 id="meta-notes">Recent Meta Shifts to Know</h2>
   <ul>
-    <li><strong>Update 58 Return (Dec 20, 2026):</strong> Official servers reopened with <strong>Godzilla 2024</strong> and a revamped map; Godzilla 2024's verified HP and matchup tier will be added once post-launch testing stabilizes.</li>
+    <li><strong>Update 58 Return (Dec 20, 2026):</strong> Added <strong>Godzilla 2024</strong> (5,250–7,150 HP, 14–17 Speed, 750,000 Cells Limit Break, Level 50 Supercharged V mode), the open-ended <a href="/kaiju-alpha/boss-guide/">Tiamat Boss Fight</a>, and a 5-stat Skill Points system (40 points at Level 200).</li>
     <li><strong>Godzilla Ultima Buff (Oct 15, 2026):</strong> Boosted Ultima's already top-end beam DPS, keeping it right behind Destoroyah Final Form for raw endgame impact.</li>
     <li><strong>Godzilla in Hell Tuning (Oct 15-17, 2026):</strong> Broad damage nerfs were reverted after community voting, but the Immortal Apocalypse revive remained capped at one ~1,000 HP trigger instead of two.</li>
     <li><strong>Burning Godzilla Meltdown Adjustment:</strong> Removing healing during Meltdown stopped solo server-wiping loops, though Burning remains firmly in S Tier.</li>
@@ -1303,7 +1628,7 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
         pages_data=pages_data,
         updates=updates,
         title="Kaiju Alpha Tier List — Best Kaiju & Unlock Costs",
-        description=f"Kaiju Alpha Roblox tier list ranking {len(roster)} top kaiju from S+ to C with Cell prices, base-to-max HP, flight status, and Update 58 notes.",
+        description=f"Kaiju Alpha Roblox tier list ranking {len(roster)} top kaiju from S+ to C—including Update 58 Godzilla 2024—with Cell prices, HP, and unlock chains.",
         url=f"/{SLUG}/tier-list/",
         og_image=f"/assets/{SLUG}/icons/destoroyah-final-form.webp",
         data_format="tier",
@@ -1317,7 +1642,7 @@ def build_tier_list_page(pages_data: dict, roster_data: dict, updates: list[dict
 
 
 def build_cells_page(pages_data: dict, roster_data: dict, updates: list[dict]) -> str:
-    bc_html, bc_ld = build_breadcrumb(pages_data, "Cells & Leveling", f"/{SLUG}/cells-and-leveling/")
+    bc_html, bc_ld = build_breadcrumb(pages_data, "Cells & Builds", f"/{SLUG}/cells-and-leveling/")
     page_meta = next(p for p in pages_data["pages"] if p["slug"] == "cells-and-leveling")
     by_id = {k["id"]: k for k in roster_data["kaiju"]}
 
@@ -1326,9 +1651,9 @@ def build_cells_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
         "Kaiju Alpha gameplay screen showing the Daily Quests panel on the right, bottom level progress bar, and skills 1 through 5",
         eager=True,
     )
-    sp_img = img_tag(
-        f"/assets/{SLUG}/frames/skill-points-ui.webp",
-        "Kaiju Alpha Skill Points upgrade screen displaying four stat bars with plus and minus controls and a 20-point base cap note",
+    stats_img = img_tag(
+        f"/assets/{SLUG}/frames/godzilla-2024-stats-ui.webp",
+        "Kaiju Alpha Update 58 Skill Points panel showing five upgradeable stats (Health, Strength, Speed, Regen, Energy) up to level 10 each and Limit Break options",
         eager=False,
     )
     combat_img = img_tag(
@@ -1357,20 +1682,20 @@ def build_cells_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
             "a": "Join a high-population server and hit multiple fighting kaiju with AoE or beam attacks to stack assist rewards, while completing Daily Quests and redeeming active Cell boost codes.",
         },
         {
-            "q": "Can you reset Skill Points in Kaiju Alpha?",
-            "a": "Yes. You can retract and reallocate your Skill Points between Charge, Regeneration, Damage, and Speed at any time from the Skill Points menu.",
+            "q": "Can you max all five stats at Level 200 in Update 58?",
+            "a": "No. Update 58 expanded the STATS panel to 5 attributes (Health, Strength, Speed, Regen, Energy) with 10 levels each (50 total slots), while Level 200 Limit Break grants 40 Skill Points—so you max 4 stats or split points by playstyle.",
         },
         {
-            "q": "How do you level a kaiju past Level 100?",
-            "a": "Use Cells to Limit Break the kaiju, raising its level cap from 100 to 200. Past Level 100, every 5 levels still awards 1 Skill Point until all four stats are maxed.",
+            "q": "How much does Limit Break cost and can you reset Skill Points?",
+            "a": "Limit Break raises your kaiju cap from Level 100 to 200 (for example, Godzilla 2024 costs 750,000 Cells or 400 Robux to Limit Break). You can retract and reallocate Skill Points anytime using the minus controls in the STATS panel.",
         },
     ]
-    faq_html, faq_ld = build_faq_section(faq_items, "Cells & Leveling FAQ")
+    faq_html, faq_ld = build_faq_section(faq_items, "Cells, Builds & Leveling FAQ")
 
     main_html = f"""{bc_html}
 <article class="ka-article">
-  <h1>Kaiju Alpha Cells Farming, Leveling &amp; Skill Points Guide</h1>
-  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])} &middot; Update 58 Beginner to Level 200 Route</p>
+  <h1>Kaiju Alpha Cells Farming, Leveling &amp; Skill Points Builds</h1>
+  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])} &middot; Update 58 Beginner to Level 200 5-Stat Build Route</p>
 
   <div class="ka-callout">
     <p><strong>First 30 Minutes Plan:</strong></p>
@@ -1379,8 +1704,8 @@ def build_cells_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
       <li><strong>Clear Daily Quests</strong> (building sweeps and timed survival) for early XP.</li>
       <li><strong>Tag brawls for assists</strong>—multi-target damage outpays slow 1v1 duels.</li>
       <li><strong>Unlock Shin Godzilla (13.75k) or Biollante (50k)</strong> for fast AoE farming.</li>
-      <li><strong>Redeem playtime codes</strong> at 30 and 60 minutes via main-menu Options.</li>
-      <li><strong>Invest Skill Points</strong> into Damage and Charge every 5 levels.</li>
+      <li><strong>Redeem playtime codes</strong> at 10, 30, and 60 minutes via main-menu OPTION &rarr; SETTINGS.</li>
+      <li><strong>Allocate Skill Points</strong> into Health, Strength, and Regen every 5 levels in the Update 58 STATS panel.</li>
     </ol>
   </div>
 
@@ -1388,7 +1713,7 @@ def build_cells_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
   <nav class="ka-toc" aria-label="On this page">
     <a href="#cells-farming">Fast Cell Farming</a>
     <a href="#best-grinders">Best Grinding Kaiju</a>
-    <a href="#skill-points">Skill Points &amp; Limit Break</a>
+    <a href="#skill-points">5-Stat Skill Builds (Lv.200)</a>
     <a href="#controls">Controls Reference</a>
   </nav>
   <figure class="ka-figure">
@@ -1402,7 +1727,7 @@ def build_cells_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
       <tbody>
         <tr><td><strong>Crowded Server Assist Tagging</strong></td><td>You own any AoE or beam kaiju</td><td>Join near-full servers, wait for a central brawl, sweep wide attacks across 3+ kaiju, then disengage to stay alive while assists pay out.</td></tr>
         <tr><td><strong>Daily Quests + Building Sweeps</strong></td><td>Fresh account / low-level prereq kaiju</td><td>Combine city destruction quests with beam/melee damage quests so building sweeps fund your first 50,000 Cells without feeding endgame players.</td></tr>
-        <tr><td><strong>Double Weekend &amp; Code Boosts</strong></td><td>Grinding 100-kill or Lv.100 prereqs</td><td>Save multi-hour EXP and Cell boosts (such as 1MILLIONMEMBERS) for heavy prerequisites like Destoroyah Aggregate, Heisei Godzilla, or Godzilla 2019.</td></tr>
+        <tr><td><strong>Double Weekend &amp; Code Boosts</strong></td><td>Grinding 100-kill or Lv.100 prereqs</td><td>Save multi-hour EXP and Cell boosts (such as 1MILLIONMEMBERS) for heavy prerequisites like Destoroyah Aggregate, Scylla, or Godzilla 2019.</td></tr>
       </tbody>
     </table>
   </div>
@@ -1416,19 +1741,19 @@ def build_cells_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
     <figcaption>Open coastal brawls are where wide-radius attacks can tag multiple opponents before disengaging.</figcaption>
   </figure>
 
-  <h2 id="skill-points">Skill Points &amp; Level 200 Limit Break</h2>
-  <p>Every 5 levels awards 1 Skill Point (20 points at Level 100). Spending Cells to <strong>Limit Break</strong> lifts the cap to Level 200 and continues awarding 1 Skill Point every 5 levels so a Level 200 kaiju can max every stat bar. Points can be retracted and reassigned anytime.</p>
+  <h2 id="skill-points">Update 58 5-Stat Skill Points Builds &amp; Limit Break</h2>
+  <p>Update 58 rebuilt the character <strong>STATS</strong> panel around <strong>5 upgradeable stats</strong> (<code>HEALTH</code>, <code>STRENGTH</code>, <code>SPEED</code>, <code>REGEN</code>, <code>ENERGY</code>), each capped at <strong>LV 10 / 10</strong> (50 total upgrade slots). Because every 5 levels awards 1 Skill Point (<strong>20 points at Level 100</strong>; <strong>40 points at Level 200 Limit Break</strong>—for example, Godzilla 2024 Limit Break costs 750,000 Cells or 400 Robux), you cannot max all five bars at once. Points can be freely retracted and reallocated anytime with the minus buttons.</p>
   <figure class="ka-figure">
-    {sp_img}
-    <figcaption>The Skill Points panel upgrades Charge, Regeneration, Damage, and Speed using the plus and minus controls, with full free respecs.</figcaption>
+    {stats_img}
+    <figcaption>The Update 58 STATS tab displays all five stat tracks (Health, Strength, Speed, Regen, Energy) up to LV 10/10 plus Limit Break costs in Cells or Robux.</figcaption>
   </figure>
   <div class="ka-table-wrap">
     <table class="ka-table">
-      <thead><tr><th>Playstyle</th><th>Priority Order (Level 1-100)</th><th>Why It Works</th></tr></thead>
+      <thead><tr><th>Build / Kaiju Archetype</th><th>Level 100 (20 pts)</th><th>Level 200 Limit Break (40 pts)</th><th>Why This Split Wins</th></tr></thead>
       <tbody>
-        <tr><td><strong>Cells &amp; XP Farming (Biollante / Shin)</strong></td><td>Damage &rarr; Charge &rarr; Regeneration &rarr; Speed</td><td>Higher Damage and faster Energy Charge maximize beam and AoE uptime during crowded fights.</td></tr>
-        <tr><td><strong>PvP Brawlers (Destoroyah / Burning)</strong></td><td>Damage &rarr; Regeneration &rarr; Speed &rarr; Charge</td><td>Sustained trades and quick gap-closing matter more than spamming long-cooldown beams.</td></tr>
-        <tr><td><strong>Aerial Skirmishers (Monster Zero / SpaceG)</strong></td><td>Speed &rarr; Charge &rarr; Damage &rarr; Regeneration</td><td>Controls engagement distance and lets you escape grounded burst combos cleanly.</td></tr>
+        <tr><td><strong>PvP Bruisers (Godzilla 2024 / Destoroyah / Burning)</strong></td><td>10 Health, 10 Strength</td><td>10 Health, 10 Strength, 10 Regen, 10 Speed (0 Energy)</td><td>Maximizes duel survivability (e.g., 7,150 HP &amp; 7%/s Regen on G24) while low-cost melee combos keep Energy pressure manageable.</td></tr>
+        <tr><td><strong>Beam &amp; AoE Grinders (Biollante / Shin / Ultima)</strong></td><td>10 Strength, 10 Energy</td><td>10 Strength, 10 Energy, 10 Health, 10 Regen (0 Speed)</td><td>Larger Energy pools fuel constant Tendril Whip, Back Beam, and Atomic Breath uptime during crowded server brawls.</td></tr>
+        <tr><td><strong>Aerial Skirmishers (Monster Zero / Space Godzilla)</strong></td><td>10 Speed, 10 Strength</td><td>10 Speed, 10 Strength, 10 Energy, 10 Regen (0 Health)</td><td>Dictates engagement distance in the air while faster Regen and Energy sustain hit-and-run beam pressure.</td></tr>
       </tbody>
     </table>
   </div>
@@ -1438,8 +1763,10 @@ def build_cells_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
     <table class="ka-table">
       <thead><tr><th>Input (PC)</th><th>Action</th><th>Combat Rule</th></tr></thead>
       <tbody>
-        <tr><td><strong>1, 2, 3, 4</strong></td><td>Skills / Attacks 1 through 4</td><td>Tap on-screen bottom buttons on mobile; combine short cooldown melee before beam finishers.</td></tr>
-        <tr><td><strong>5</strong></td><td>Ultimate Ability / Special</td><td>High energy drain or gauge requirement (for example, Ultima's 200-gauge Red Mist storm or SpaceG's Crystal Garden swap).</td></tr>
+        <tr><td><strong>1, 2, 3, 4</strong></td><td>Skills / Attacks 1 through 4</td><td>Tap on-screen bottom buttons on mobile; weave low-cost skills 1–2 before heavy finishers.</td></tr>
+        <tr><td><strong>5</strong></td><td>Ultimate / Beam Ability</td><td>High stamina or gauge cost (e.g., Godzilla 2024's 40-STA Nuclear Ray, Ultima's Red Mist storm, or SpaceG's Crystal Garden).</td></tr>
+        <tr><td><strong>V</strong></td><td>Supercharged Mode (Godzilla 2024, Lv.50+)</td><td>Costs 50 Stamina after destroying an industrial Thermo Tower and absorbing energy near the wreckage. <a href="/kaiju-alpha/unlocks-and-locations/#godzilla-2024-supercharged">See Thermo Tower steps</a>.</td></tr>
+        <tr><td><strong>Shift</strong></td><td>Sprint</td><td>Repositions quickly on land or water; avoid burning all Stamina before a beam interrupt.</td></tr>
         <tr><td><strong>R / T</strong></td><td>Roar 1 (Stationary) / Roar 2 (Moving)</td><td><strong>Attacks are locked during a roar animation</strong>—avoid roaring mid-duel.</td></tr>
         <tr><td><strong>F</strong></td><td>Block</td><td>Mitigates telegraphed burst hits when you cannot sprint or fly out of range.</td></tr>
       </tbody>
@@ -1454,7 +1781,7 @@ def build_cells_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
         pages_data=pages_data,
         updates=updates,
         title="Kaiju Alpha Cells Farming, Leveling & Skill Points",
-        description="Learn how to farm Cells and XP fast in Kaiju Alpha Update 58: assist-tagging strategy, Biollante grinding, Level 200 Skill Points builds, and controls.",
+        description="Learn how to farm Cells fast in Kaiju Alpha Update 58: assist tagging, Biollante grinding, 5-stat 40-point Skill builds, Limit Break, and V controls.",
         url=f"/{SLUG}/cells-and-leveling/",
         og_image=f"/assets/{SLUG}/frames/daily-quests-hud.webp",
         data_format="beginner",
@@ -1477,6 +1804,11 @@ def build_unlocks_page(pages_data: dict, roster_data: dict, updates: list[dict])
         "Flying kaiju patrolling the Desert stone arch landmark during a Monster Zero skull location run in Kaiju Alpha",
         eager=True,
     )
+    thermo_img = img_tag(
+        f"/assets/{SLUG}/frames/thermo-tower-supercharge.webp",
+        "Godzilla 2024 standing beside burning destroyed industrial Thermo Towers with glowing absorption icons floating above the wreckage",
+        eager=False,
+    )
     shore_img = img_tag(
         f"/assets/{SLUG}/frames/secret-sign-volcano.webp",
         "Mothra hovering over the Volcano Island shoreline with a wooden left-pointing directional sign visible on the sandy ridge beside the water",
@@ -1489,6 +1821,7 @@ def build_unlocks_page(pages_data: dict, roster_data: dict, updates: list[dict])
     )
 
     unlock_rows_data = [
+        ("godzilla-2024", "400,000 Cells", "Community-reported: Lv.100 Godzilla 2014, 2019 & 2021 (50 kills each) + Lv.50 Scylla (100 kills)"),
         ("destoroyah-final-form", "1,500,000 Cells", "Lv.100 Destoroyah Aggregate (100 kills) + Lv.100 Destoroyah Flying Form (100 kills)"),
         ("godzilla-ultima", "2,000,000 Cells", "Lv.100 & 100 kills each on Aquatilis, Amphibia, Terrestris, Jet Jaguar Beta + 10 Archetypes"),
         ("space-godzilla", "500,000 Cells", "Lv.100 Heisei Godzilla + Lv.75 Biollante + Lv.25 Godzilla Junior"),
@@ -1514,6 +1847,10 @@ def build_unlocks_page(pages_data: dict, roster_data: dict, updates: list[dict])
 
     faq_items = [
         {
+            "q": "How do you activate Godzilla 2024's V Supercharged mode?",
+            "a": "Level Godzilla 2024 to at least Level 50, walk into an industrial area on the map, destroy a Thermo Tower, and stand beside the burning wreckage when the floating power icon appears. Press V with at least 50 Stamina to absorb energy and trigger Supercharged mode.",
+        },
+        {
             "q": "How many Monster Zero skull spawn spots exist on the map?",
             "a": "Pre-Update 58 community maps track 10 recurring landmark spawn spots across coastal, city, and desert zones. Because Update 58 revamped the map on December 20, 2026, use a flying loop and server-hop while checking your live Monster Zero unlock panel.",
         },
@@ -1530,11 +1867,11 @@ def build_unlocks_page(pages_data: dict, roster_data: dict, updates: list[dict])
 
     main_html = f"""{bc_html}
 <article class="ka-article">
-  <h1>Kaiju Alpha Unlocks, Monster Zero Skulls &amp; Archetype Locations</h1>
-  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])} &middot; Endgame Chains &amp; Map Landmarks (Update 58 Map Revamp Note)</p>
+  <h1>Kaiju Alpha Unlocks, Godzilla 2024 &amp; Map Locations</h1>
+  <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])} &middot; Update 58 Endgame Chains, Thermo Towers &amp; Landmarks</p>
 
   <div class="ka-callout">
-    <p><strong>Quick Route (Update 58 Note):</strong> Fly Showa Rodan or Mothra across coastal peaks, city ridges, and the Desert arch, then server-hop after each skull or Archetype pickup. Note that <strong>Update 58 (Dec 20, 2026) revamped the map</strong>, so verify landmark positions and live unlock counters inside your in-game panel.</p>
+    <p><strong>Quick Route (Update 58):</strong> Fly Showa Rodan or Mothra across coastal peaks, city ridges, and the Desert arch for skulls and Archetypes, or head to industrial Thermo Towers to charge <strong>Godzilla 2024's Level 50 Supercharged (V)</strong> form. Looking for the <strong>Tiamat Boss</strong>? Enter directly from the lobby via our <a href="/kaiju-alpha/boss-guide/">Tiamat Boss Guide</a>.</p>
   </div>
 
   <figure class="ka-figure">
@@ -1545,17 +1882,31 @@ def build_unlocks_page(pages_data: dict, roster_data: dict, updates: list[dict])
   <h2 id="endgame-unlocks">Endgame Kaiju Unlock Requirements</h2>
   <nav class="ka-toc" aria-label="On this page">
     <a href="#endgame-unlocks">Endgame Unlock Table</a>
+    <a href="#godzilla-2024-supercharged">Godzilla 2024 &amp; Thermo Towers</a>
     <a href="#monster-zero-skulls">Monster Zero Skulls</a>
     <a href="#ultima-archetypes">Ultima Archetypes</a>
     <a href="#secret-arena-island">Secret Arena Island</a>
   </nav>
-  <p>Plan prerequisite chains before spending Cells so you avoid leveling dead-end picks. Space Godzilla and Shimo provide the fastest endgame payoff per hour, while Destoroyah Final Form and Godzilla Ultima require multi-character Level 100 and 100-kill grinds.</p>
+  <p>Plan prerequisite chains before spending Cells so you avoid leveling dead-end picks. Space Godzilla, Shimo, and Godzilla 2024 deliver fast endgame value, while Destoroyah Final Form and Godzilla Ultima require multi-character Level 100 and 100-kill grinds.</p>
   <div class="ka-table-wrap">
     <table class="ka-table">
       <thead><tr><th>Kaiju</th><th>Cell / Event Cost</th><th>Prerequisites (Community-Reported)</th></tr></thead>
       <tbody>{''.join(u_rows)}</tbody>
     </table>
   </div>
+
+  <h2 id="godzilla-2024-supercharged">Godzilla 2024 Unlock &amp; Thermo Tower Supercharged (V)</h2>
+  <p>Community Wiki entries list <strong>400,000 Cells</strong> plus <strong>Level 100 Godzilla 2014, 2019, and 2021 (50 kills each)</strong> and <strong>Level 50 Scylla (100 kills)</strong> for Update 58's <strong>Godzilla 2024</strong> (veteran accounts with maxed MonsterVerse trees may find it immediately unlocked). Reaching <strong>Level 50</strong> unlocks the <strong>V Supercharged</strong> transformation, which cannot be pressed randomly—attempting it displays the system prompt <em>Destroy a Thermo tower and stand near its wreckage to absorb power</em>:</p>
+  <ol class="ka-steps">
+    <li><strong>Reach Level 50 on Godzilla 2024:</strong> Use active <a href="/kaiju-alpha/codes/">level codes</a> or crowded server assist tagging to clear Level 50 quickly.</li>
+    <li><strong>Head to an industrial zone:</strong> Look for tall cylindrical power/Thermo Towers clustered among factory buildings on the revamped map.</li>
+    <li><strong>Destroy the Thermo Tower:</strong> Smash the tower structure until flames and glowing circular energy icons appear above the burning rubble.</li>
+    <li><strong>Stand near the wreckage &amp; press V (50 Stamina):</strong> Absorb energy into your Supercharger Energy gauge (up to 350) to enter Supercharged mode with enhanced nuclear-pulse burst.</li>
+  </ol>
+  <figure class="ka-figure">
+    {thermo_img}
+    <figcaption>Stand beside destroyed industrial Thermo Towers when the glowing energy icons appear above the flames, then press V (Level 50+, 50 Stamina) to charge Supercharged mode.</figcaption>
+  </figure>
 
   <h2 id="monster-zero-skulls">Monster Zero Skull Spawn Landmarks &amp; Server Hopping</h2>
   <p>Community Wiki entries list <strong>400,000 Cells</strong> and <strong>Level 100 Godzilla 2019</strong> for <strong>Monster Zero (King Ghidorah)</strong>, while community-reported landmark routes also track <strong>10 recurring skull spawn spots</strong> across coastal ruins, mountain ridges, and desert stone arches (10 is the count of recurring spawn landmarks rather than a confirmed 10-skull pickup total—verify the live requirement on your in-game unlock panel in Update 58).</p>
@@ -1598,7 +1949,7 @@ def build_unlocks_page(pages_data: dict, roster_data: dict, updates: list[dict])
         pages_data=pages_data,
         updates=updates,
         title="Kaiju Alpha Unlocks, Monster Zero Skulls & Archetypes",
-        description="Full Kaiju Alpha unlock requirements for Destoroyah, Godzilla Ultima, Space Godzilla, and Monster Zero—plus Update 58 map notes and Secret Arena Island.",
+        description="Full Kaiju Alpha unlock requirements for Godzilla 2024 (plus Thermo Tower Supercharged V), Destoroyah, Ultima, and Monster Zero—plus Secret Arena Island.",
         url=f"/{SLUG}/unlocks-and-locations/",
         og_image=f"/assets/{SLUG}/frames/secret-arena-island.webp",
         data_format="location",
@@ -1615,23 +1966,23 @@ def build_about_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
     main_html = f"""<article class="ka-article">
   <h1>About the Kaiju Alpha Guide Hub</h1>
   <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])}</p>
-  <p>This Kaiju Alpha hub on {html.escape(pages_data['site_name'])} is an unofficial fan reference built to track Update 58 server status, official Place ID verification, active code status (in English, Spanish, and Portuguese), community tier lists, Cell farming strategies, Skill Points builds, and endgame unlock chains for the Roblox game Kaiju Alpha.</p>
+  <p>This Kaiju Alpha hub on {html.escape(pages_data['site_name'])} is an unofficial fan reference built to track Update 58 server status, official Place ID verification, active code status (in English, Spanish, and Portuguese), Tiamat Boss Fight strategy, update schedules, community tier lists, Cell farming, 5-stat Skill Points builds, and endgame unlock chains for the Roblox game Kaiju Alpha.</p>
   <h2>Editorial Independence</h2>
   <p>We are not affiliated with, endorsed by, or sponsored by SULU OPPA (formerly SULU KAKA), Toho Company Ltd., Legendary Entertainment, or Roblox Corporation. All kaiju names, models, and trademarks belong to their respective owners.</p>
   <h2>How Information Is Compiled</h2>
   <ul>
     <li><strong>Official Roblox Group &amp; Place Verification:</strong> Group ownership, verification badges, and active game entries (Place 127403135954624 under blue-verified Group 706620526) are checked directly against Roblox public APIs to separate the official SULU OPPA game from unofficial reuploads like MSEGI and SEJME.</li>
-    <li><strong>Roster Data &amp; Rankings:</strong> Cell costs, base-to-max HP, flight flags, and unlock prerequisites across {len(roster_data['kaiju'])} featured kaiju are compiled from community Wiki records, developer patch notes, and gameplay footage. Entries awaiting confirmation are labeled Unverified rather than estimated.</li>
+    <li><strong>Roster Data &amp; Boss Mechanics:</strong> Cell costs, base-to-max HP, stamina costs, 5-stat upgrades, and unlock prerequisites across {len(roster_data['kaiju'])} featured kaiju are compiled from in-game HUD captures, community Wiki records, and gameplay showcases. Entries awaiting confirmation are labeled Unverified rather than estimated.</li>
     <li><strong>Regular Status Reviews:</strong> Code entries carry explicit review dates so expired promotions or patch changes are flagged promptly across all supported languages.</li>
   </ul>
   <h2>Hub Coverage &amp; Corrections</h2>
-  <p>This hub covers <a href="/kaiju-alpha/codes/">Codes</a> (<a href="/kaiju-alpha/es/codigos/" hreflang="es">ES</a> / <a href="/kaiju-alpha/pt/codigos/" hreflang="pt-BR">PT</a>), <a href="/kaiju-alpha/tier-list/">Tier List</a>, <a href="/kaiju-alpha/cells-and-leveling/">Cells &amp; Leveling</a>, and <a href="/kaiju-alpha/unlocks-and-locations/">Unlocks &amp; Locations</a>. To report a new code, Godzilla 2024 stats, or map change, reach our team on the <a href="/kaiju-alpha/contact/">Contact page</a>.</p>
+  <p>This hub covers <a href="/kaiju-alpha/codes/">Codes</a> (<a href="/kaiju-alpha/es/codigos/" hreflang="es">ES</a> / <a href="/kaiju-alpha/pt/codigos/" hreflang="pt-BR">PT</a>), <a href="/kaiju-alpha/tier-list/">Tier List</a>, <a href="/kaiju-alpha/boss-guide/">Tiamat Boss Guide</a>, <a href="/kaiju-alpha/updates-and-schedule/">Updates &amp; Schedule</a>, <a href="/kaiju-alpha/cells-and-leveling/">Cells &amp; Builds</a>, and <a href="/kaiju-alpha/unlocks-and-locations/">Unlocks &amp; Locations</a>. To report a new code, balance shift, or map change, reach our team on the <a href="/kaiju-alpha/contact/">Contact page</a>.</p>
 </article>"""
     return render_shell(
         pages_data=pages_data,
         updates=updates,
         title="About the Kaiju Alpha Guide Hub",
-        description="Learn how MonsterSurvivors.plus compiles Kaiju Alpha Update 58 status, codes, server verification alerts, tier lists, and unlock guides.",
+        description="Learn how MonsterSurvivors.plus compiles Kaiju Alpha Update 58 status, codes, Tiamat Boss strategy, tier lists, and unlock guides.",
         url=f"/{SLUG}/about/",
         og_image=f"/assets/{SLUG}/promo/hero.webp",
         data_format="other",
@@ -1649,13 +2000,13 @@ def build_contact_page(pages_data: dict, updates: list[dict]) -> str:
     main_html = f"""<article class="ka-article">
   <h1>Contact the Kaiju Alpha Guide Team</h1>
   <p class="ka-meta-line">{html.escape(pages_data['site_name'])} &middot; Updated {html.escape(pages_data['updated'])}</p>
-  <p>Email our editorial team at <a href="mailto:{html.escape(email)}">{html.escape(email)}</a> to report new Kaiju Alpha Update 58 codes, Godzilla 2024 stat values, or map corrections.</p>
+  <p>Email our editorial team at <a href="mailto:{html.escape(email)}">{html.escape(email)}</a> to report new Kaiju Alpha Update 58/59 codes, Tiamat Boss reward updates, Godzilla 2024 balance tweaks, or map corrections.</p>
   <h2>Topics We Handle</h2>
   <ul>
-    <li>Official SULU OPPA server status changes and verified Roblox place updates.</li>
+    <li>Official SULU OPPA server status changes, Update 59 patch notes, and verified Roblox place updates.</li>
     <li>Newly released or expired Kaiju Alpha promo codes and playtime requirements (EN / ES / PT).</li>
-    <li>Balance patches affecting Godzilla 2024, Destoroyah Final Form, Godzilla Ultima, Space Godzilla, Shimo, Monster Zero, or Biollante.</li>
-    <li>Updated Monster Zero skull or Archetype spawn spots on the Update 58 revamped map.</li>
+    <li>Tiamat Boss Fight reward changes, Evolved Godzilla unlocks, and 5-stat Skill Point balancing.</li>
+    <li>Updated Monster Zero skull, Archetype, or Thermo Tower locations on the Update 58 revamped map.</li>
     <li>Screenshot attribution or copyright inquiries.</li>
   </ul>
   <p>As an unofficial fan guide, we cannot restore Roblox accounts, refund Robux spent on clone servers, or modify in-game progress. For account or moderation help, contact SULU OPPA or Roblox Support directly.</p>
@@ -1664,7 +2015,7 @@ def build_contact_page(pages_data: dict, updates: list[dict]) -> str:
         pages_data=pages_data,
         updates=updates,
         title="Contact the Kaiju Alpha Guide Team",
-        description="Contact MonsterSurvivors.plus to report Kaiju Alpha Update 58 codes, tier list balance changes, map shifts, or corrections.",
+        description="Contact MonsterSurvivors.plus to report Kaiju Alpha codes, Update 58/59 patch changes, Tiamat Boss updates, or corrections.",
         url=f"/{SLUG}/contact/",
         og_image=f"/assets/{SLUG}/promo/hero.webp",
         data_format="other",
@@ -1678,8 +2029,8 @@ def build_contact_page(pages_data: dict, updates: list[dict]) -> str:
 
 
 def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> None:
-    """Explicit runtime assertions covering EN/ES/PT 0/1/2/3 codes, single expiry, review_by, live=False, and hreflang."""
-    def make_code(name: str, added: str = "2026-12-10", expires_at=None, review_by="2026-12-25"):
+    """Explicit runtime assertions covering EN/ES/PT 0/1/2/3 codes, exact expiry, review_by, live=False, date decoupling, hreflang, and new pages."""
+    def make_code(name: str, added: str = "2026-12-10", expires_at=None, review_by="2026-12-30"):
         return {
             "code": name,
             "reward_summary": "10x Levels",
@@ -1696,11 +2047,11 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
             "review_by": review_by,
         }
 
-    # 1. Historical replay before codes added -> 0 active codes + zero stale code names in EN/ES/PT FAQ/JSON-LD
+    # 1. Historical replay before codes added -> 0 active codes + zero stale code names in EN/ES/PT
     act_hist, exp_hist, rev_hist = filter_active_codes(codes_data, parse_iso("2026-11-01T00:00:00Z"))
     if len(act_hist) != 0:
         raise RuntimeError(f"Historical replay test failed: expected 0, got {len(act_hist)}")
-    upd_0 = dynamic_updates(pages_data, act_hist, len(roster_data["kaiju"]))
+    upd_0 = dynamic_updates(pages_data, codes_data, act_hist, len(roster_data["kaiju"]))
     for builder, label in [(build_codes_page, "EN"), (build_codes_es_page, "ES"), (build_codes_pt_page, "PT")]:
         z_html = builder(pages_data, codes_data, act_hist, exp_hist, rev_hist, upd_0)
         for c in codes_data.get("active_codes", []):
@@ -1709,15 +2060,15 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
 
     # 2. Single active code -> singular grammar across EN/ES/PT + no removed code leaked
     one_data = dict(codes_data, active_codes=[make_code("SOLOCODE1")])
-    act_1, exp_1, rev_1 = filter_active_codes(one_data, parse_iso("2026-12-21T12:00:00Z"))
+    act_1, exp_1, rev_1 = filter_active_codes(one_data, parse_iso("2026-12-23T12:00:00Z"))
     if len(act_1) != 1:
         raise RuntimeError(f"1-code test failed: got {len(act_1)}")
-    upd_1 = dynamic_updates(pages_data, act_1, len(roster_data["kaiju"]))
+    upd_1 = dynamic_updates(pages_data, one_data, act_1, len(roster_data["kaiju"]))
     hub_1 = build_hub_page(pages_data, one_data, roster_data, act_1, rev_1, upd_1)
     codes_1 = build_codes_page(pages_data, one_data, act_1, exp_1, rev_1, upd_1)
     es_1 = build_codes_es_page(pages_data, one_data, act_1, exp_1, rev_1, upd_1)
     pt_1 = build_codes_pt_page(pages_data, one_data, act_1, exp_1, rev_1, upd_1)
-    if "1 codes" in hub_1 or "1 tracked codes" in hub_1 or "1 tracked codes" in codes_1:
+    if "1 codes" in hub_1 or "1 tracked codes" in hub_1 or "1 tracked codes" in codes_1 or "1 active codes" in codes_1:
         raise RuntimeError("1-code singular grammar regression in EN Hub/Codes HTML")
     if "1 códigos rastreados" in es_1 or "1 códigos rastreados" in pt_1:
         raise RuntimeError("1-code singular grammar regression in ES/PT Codes HTML")
@@ -1728,38 +2079,38 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
             if c["code"] in h_doc:
                 raise RuntimeError(f"1-code {tag} leaked stale code {c['code']}")
 
-    # 2b. Mid-timeline replay (2026-12-18) -> keeps pre-U58 codes only, must not leak 2026-12-21 return codes
+    # 2b. Mid-timeline replay (2026-12-18) -> keeps pre-U58 codes only
     act_mid, _, _ = filter_active_codes(codes_data, parse_iso("2026-12-18T12:00:00Z"))
     mid_names = {c["code"] for c in act_mid}
     for c in codes_data.get("active_codes", []):
         if c.get("added", "") > "2026-12-18" and c["code"] in mid_names:
             raise RuntimeError(f"Mid-timeline replay leaked future code {c['code']}")
 
-    # 3. 3 active codes + single expires_at -> exactly 2 remain active, 1 moves to expired
+    # 3. Exact boundary expiry (expires_at == as_of -> expired immediately)
     three_data = dict(codes_data, active_codes=[
         make_code("CODE_A"),
         make_code("CODE_B"),
         make_code("CODE_EXP", expires_at="2026-12-20T00:00:00Z"),
     ])
-    act_3, exp_3, _ = filter_active_codes(three_data, parse_iso("2026-12-21T12:00:00Z"))
-    if len(act_3) != 2 or not any(e["code"] == "CODE_EXP" for e in exp_3):
-        raise RuntimeError(f"3-code single-expiry test failed: active={len(act_3)}")
-    all3_act, _, _ = filter_active_codes(three_data, parse_iso("2026-12-19T00:00:00Z"))
+    act_exact, exp_exact, _ = filter_active_codes(three_data, parse_iso("2026-12-20T00:00:00Z"))
+    if len(act_exact) != 2 or not any(e["code"] == "CODE_EXP" for e in exp_exact):
+        raise RuntimeError(f"Exact-boundary expiry test failed: active={len(act_exact)}")
+    all3_act, _, _ = filter_active_codes(three_data, parse_iso("2026-12-19T23:59:59Z"))
     if len(all3_act) != 3:
-        raise RuntimeError(f"3-code pre-expiry test failed: expected 3, got {len(all3_act)}")
+        raise RuntimeError(f"Pre-expiry 3-code test failed: expected 3, got {len(all3_act)}")
 
-    # 4. Past review_by -> triggers review_due warning while retaining active fixture count
-    rev_fixture = dict(codes_data, active_codes=[make_code("REV_TEST", review_by="2026-12-25")])
-    act_rev, _, rev_due = filter_active_codes(rev_fixture, parse_iso("2026-12-28T00:00:00Z"))
-    if len(act_rev) != 1 or "2026-12-25" not in rev_due:
+    # 4. Past review_by -> triggers review_due warning while retaining active count
+    rev_fixture = dict(codes_data, active_codes=[make_code("REV_TEST", review_by="2026-12-30")])
+    act_rev, _, rev_due = filter_active_codes(rev_fixture, parse_iso("2027-01-02T00:00:00Z"))
+    if len(act_rev) != 1 or "2026-12-30" not in rev_due:
         raise RuntimeError(f"Review_by test failed: active={len(act_rev)}, rev_due={rev_due}")
 
-    # 5. code_system_live = False -> 0 active codes + fallback copy + zero stale code leakage across EN/ES/PT
+    # 5. code_system_live = False -> 0 active codes + fallback copy + zero stale leakage
     off_data = dict(codes_data, code_system_live=False)
-    act_off, exp_off, rev_off = filter_active_codes(off_data, parse_iso("2026-12-21T12:00:00Z"))
+    act_off, exp_off, rev_off = filter_active_codes(off_data, parse_iso("2026-12-23T12:00:00Z"))
     if len(act_off) != 0:
         raise RuntimeError(f"code_system_live=False test failed: got {len(act_off)}")
-    upd_off = dynamic_updates(pages_data, act_off, len(roster_data["kaiju"]))
+    upd_off = dynamic_updates(pages_data, off_data, act_off, len(roster_data["kaiju"]))
     for builder, expect, tag in [
         (build_codes_page, "No active codes are currently listed", "EN"),
         (build_codes_es_page, "No hay códigos activos listados", "ES"),
@@ -1772,7 +2123,15 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
             if c["code"] in off_html:
                 raise RuntimeError(f"Stale code {c['code']} leaked into {tag} when code_system_live=False")
 
-    # 6. Bidirectional hreflang check across EN / ES / PT codes pages
+    # 6. Date decoupling: codes_data.updated differs from pages_data.updated
+    decoupled_codes = dict(codes_data, updated="2026-12-29")
+    upd_dec = dynamic_updates(pages_data, decoupled_codes, act_1, len(roster_data["kaiju"]))
+    c_dec = build_codes_page(pages_data, decoupled_codes, act_1, exp_1, rev_1, upd_dec)
+    u_dec = build_updates_page(pages_data, decoupled_codes, act_1, upd_dec)
+    if "updated 2026-12-29" not in c_dec or "as of 2026-12-29" not in u_dec:
+        raise RuntimeError("Date decoupling test failed: codes check date did not track codes_data.updated")
+
+    # 7. Bidirectional hreflang check across EN / ES / PT codes pages
     for h_doc, expected_lang in [(codes_1, 'lang="en"'), (es_1, 'lang="es"'), (pt_1, 'lang="pt-BR"')]:
         if expected_lang not in h_doc:
             raise RuntimeError(f"Missing html {expected_lang}")
@@ -1785,10 +2144,14 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
             if req_href not in h_doc:
                 raise RuntimeError(f"Missing bidirectional hreflang {req_href} in {expected_lang}")
 
-    # 7. Roster count single-source integrity
-    if len(roster_data["kaiju"]) < 10:
-        raise RuntimeError("Tier list roster must have at least 10 kaiju")
-    print("SELF_TEST: PASS (EN/ES/PT 0/1/2/3 codes, single expiry, review_by alert, live=False, hreflang triad, stdlib img_dims, roster integrity)")
+    # 8. Roster integrity & new pages smoke assertions
+    if len(roster_data["kaiju"]) < 19 or not any(k["id"] == "godzilla-2024" for k in roster_data["kaiju"]):
+        raise RuntimeError("Roster must include Godzilla 2024 (19+ kaiju)")
+    boss_html = build_boss_guide_page(pages_data, upd_1)
+    if "84,000" not in boss_html or "ABSORBING" not in boss_html or "Monarch's Claws" not in boss_html:
+        raise RuntimeError("Boss guide missing verified Tiamat/G24 combat data")
+
+    print("SELF_TEST: PASS (EN/ES/PT 0/1/2/3 codes, exact-boundary expiry, review_by, live=False, date decoupling, hreflang triad, 19-kaiju roster, boss & updates pages)")
 
 
 def write_lf(path: Path, text: str) -> None:
@@ -1800,7 +2163,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--as-of", default=None, help="ISO timestamp for code filtering")
     ap.add_argument("--as-of-updated", action="store_true", help="Anchor clock to data updated date (CI zero-drift)")
-    ap.add_argument("--self-test", action="store_true", help="Run 3-tier memory regression tests")
+    ap.add_argument("--self-test", action="store_true", help="Run memory regression tests")
     args = ap.parse_args()
 
     pages_data = load_json(f"{SLUG}-pages.json")
@@ -1818,13 +2181,15 @@ def main() -> None:
         as_of = dt.datetime.now(dt.timezone.utc)
 
     active_codes, expired_codes, review_due = filter_active_codes(codes_data, as_of)
-    updates = dynamic_updates(pages_data, active_codes, len(roster_data["kaiju"]))
+    updates = dynamic_updates(pages_data, codes_data, active_codes, len(roster_data["kaiju"]))
 
     outputs = {
         HUB_DIR / "index.html": build_hub_page(pages_data, codes_data, roster_data, active_codes, review_due, updates),
         HUB_DIR / "codes" / "index.html": build_codes_page(pages_data, codes_data, active_codes, expired_codes, review_due, updates),
         HUB_DIR / "es" / "codigos" / "index.html": build_codes_es_page(pages_data, codes_data, active_codes, expired_codes, review_due, updates),
         HUB_DIR / "pt" / "codigos" / "index.html": build_codes_pt_page(pages_data, codes_data, active_codes, expired_codes, review_due, updates),
+        HUB_DIR / "updates-and-schedule" / "index.html": build_updates_page(pages_data, codes_data, active_codes, updates),
+        HUB_DIR / "boss-guide" / "index.html": build_boss_guide_page(pages_data, updates),
         HUB_DIR / "tier-list" / "index.html": build_tier_list_page(pages_data, roster_data, updates),
         HUB_DIR / "cells-and-leveling" / "index.html": build_cells_page(pages_data, roster_data, updates),
         HUB_DIR / "unlocks-and-locations" / "index.html": build_unlocks_page(pages_data, roster_data, updates),

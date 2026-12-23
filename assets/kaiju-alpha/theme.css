@@ -194,8 +194,8 @@ body.ka-theme .ka-nav a[aria-current="page"] {
   color: var(--ka-muted);
   margin: 0 0 0.75rem;
 }
-.ka-breadcrumb a { text-decoration: none; }
-.ka-breadcrumb a:hover { text-decoration: underline; }
+body.ka-theme .ka-breadcrumb a { text-decoration: none; }
+body.ka-theme .ka-breadcrumb a:hover { text-decoration: underline; }
 
 .ka-article {
   max-width: 960px;
