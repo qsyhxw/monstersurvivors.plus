@@ -155,6 +155,7 @@
         "jp/guides/kouryaku.html",
         "jp/guides/saikyou/index.html",
         "kaiju-alpha/about/index.html",
+        "kaiju-alpha/boss-guide/index.html",
         "kaiju-alpha/cells-and-leveling/index.html",
         "kaiju-alpha/codes/index.html",
         "kaiju-alpha/contact/index.html",
@@ -163,6 +164,7 @@
         "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
         "kaiju-alpha/unlocks-and-locations/index.html",
+        "kaiju-alpha/updates-and-schedule/index.html",
         "kaiju-omega/about/index.html",
         "kaiju-omega/boss-raid-and-g-coins/index.html",
         "kaiju-omega/codes/index.html",
@@ -289,6 +291,7 @@
         "jp/codes/index.html",
         "jp/guides/kouryaku.html",
         "jp/guides/saikyou/index.html",
+        "kaiju-alpha/boss-guide/index.html",
         "kaiju-alpha/cells-and-leveling/index.html",
         "kaiju-alpha/codes/index.html",
         "kaiju-alpha/es/codigos/index.html",
@@ -296,6 +299,7 @@
         "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
         "kaiju-alpha/unlocks-and-locations/index.html",
+        "kaiju-alpha/updates-and-schedule/index.html",
         "kaiju-omega/boss-raid-and-g-coins/index.html",
         "kaiju-omega/codes/index.html",
         "kaiju-omega/controls-and-beginner-guide/index.html",
@@ -1182,6 +1186,7 @@
       "authorization": "2026-12-17 Mechs vs Kaiju's Ragdoll GAME_HUB; inherits existing GA4 G-511JG9F2HD.",
       "include": [
         "kaiju-alpha/about/index.html",
+        "kaiju-alpha/boss-guide/index.html",
         "kaiju-alpha/cells-and-leveling/index.html",
         "kaiju-alpha/codes/index.html",
         "kaiju-alpha/contact/index.html",
@@ -1190,6 +1195,7 @@
         "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
         "kaiju-alpha/unlocks-and-locations/index.html",
+        "kaiju-alpha/updates-and-schedule/index.html",
         "kaiju-omega/about/index.html",
         "kaiju-omega/boss-raid-and-g-coins/index.html",
         "kaiju-omega/codes/index.html",
@@ -1253,6 +1259,7 @@
       "authorization": "2026-12-18 Kaiju Alpha GAME_HUB interactive copy/filter/menu script.",
       "include": [
         "kaiju-alpha/about/index.html",
+        "kaiju-alpha/boss-guide/index.html",
         "kaiju-alpha/cells-and-leveling/index.html",
         "kaiju-alpha/codes/index.html",
         "kaiju-alpha/contact/index.html",
@@ -1260,7 +1267,8 @@
         "kaiju-alpha/index.html",
         "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
-        "kaiju-alpha/unlocks-and-locations/index.html"
+        "kaiju-alpha/unlocks-and-locations/index.html",
+        "kaiju-alpha/updates-and-schedule/index.html"
       ],
       "exclude": [],
       "checks": [
