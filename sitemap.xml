@@ -588,4 +588,52 @@
         <changefreq>monthly</changefreq>
         <priority>0.4</priority>
     </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters-2/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters-2/tier-list/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters-2/jaegers/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters-2/codes/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters-2/contracts-and-mythics/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters-2/controls-and-beginner-guide/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters-2/about/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters-2/contact/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
 </urlset>

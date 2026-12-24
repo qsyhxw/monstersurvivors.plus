@@ -204,7 +204,15 @@
         "weapons-database/steel-sword/index.html",
         "weapons-database/wooden-wand/index.html",
         "wiki/index.html",
-        "zh/guides/gonglue.html"
+        "zh/guides/gonglue.html",
+        "full-metal-kaiju-hunters-2/about/index.html",
+        "full-metal-kaiju-hunters-2/codes/index.html",
+        "full-metal-kaiju-hunters-2/contact/index.html",
+        "full-metal-kaiju-hunters-2/contracts-and-mythics/index.html",
+        "full-metal-kaiju-hunters-2/controls-and-beginner-guide/index.html",
+        "full-metal-kaiju-hunters-2/index.html",
+        "full-metal-kaiju-hunters-2/jaegers/index.html",
+        "full-metal-kaiju-hunters-2/tier-list/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -332,7 +340,13 @@
         "weapons-database/steel-sword/index.html",
         "weapons-database/wooden-wand/index.html",
         "wiki/index.html",
-        "zh/guides/gonglue.html"
+        "zh/guides/gonglue.html",
+        "full-metal-kaiju-hunters-2/codes/index.html",
+        "full-metal-kaiju-hunters-2/contracts-and-mythics/index.html",
+        "full-metal-kaiju-hunters-2/controls-and-beginner-guide/index.html",
+        "full-metal-kaiju-hunters-2/index.html",
+        "full-metal-kaiju-hunters-2/jaegers/index.html",
+        "full-metal-kaiju-hunters-2/tier-list/index.html"
       ],
       "exclude": [
         "404.html",
@@ -344,7 +358,9 @@
         "mechs-vs-kaiju-s-ragdoll/about/index.html",
         "mechs-vs-kaiju-s-ragdoll/contact/index.html",
         "privacy-policy/index.html",
-        "terms/index.html"
+        "terms/index.html",
+        "full-metal-kaiju-hunters-2/about/index.html",
+        "full-metal-kaiju-hunters-2/contact/index.html"
       ],
       "checks": [
         {
@@ -1209,7 +1225,15 @@
         "mechs-vs-kaiju-s-ragdoll/contact/index.html",
         "mechs-vs-kaiju-s-ragdoll/index.html",
         "mechs-vs-kaiju-s-ragdoll/tier-list/index.html",
-        "mechs-vs-kaiju-s-ragdoll/updates-and-bosses/index.html"
+        "mechs-vs-kaiju-s-ragdoll/updates-and-bosses/index.html",
+        "full-metal-kaiju-hunters-2/about/index.html",
+        "full-metal-kaiju-hunters-2/codes/index.html",
+        "full-metal-kaiju-hunters-2/contact/index.html",
+        "full-metal-kaiju-hunters-2/contracts-and-mythics/index.html",
+        "full-metal-kaiju-hunters-2/controls-and-beginner-guide/index.html",
+        "full-metal-kaiju-hunters-2/index.html",
+        "full-metal-kaiju-hunters-2/jaegers/index.html",
+        "full-metal-kaiju-hunters-2/tier-list/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -1304,6 +1328,36 @@
         {
           "attrs": {
             "src": "/assets/kaiju-omega/hub.js?v=1a874d5d"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "count": 1,
+          "location": "body",
+          "tag": "script"
+        }
+      ]
+    },
+    {
+      "id": "fmkh2-hub-js",
+      "kind": "existing-ui",
+      "enabled": true,
+      "authorization": "2026-12-24 Full Metal Kaiju Hunters 2 GAME_HUB interactive copy/filter/menu script.",
+      "include": [
+        "full-metal-kaiju-hunters-2/about/index.html",
+        "full-metal-kaiju-hunters-2/codes/index.html",
+        "full-metal-kaiju-hunters-2/contact/index.html",
+        "full-metal-kaiju-hunters-2/contracts-and-mythics/index.html",
+        "full-metal-kaiju-hunters-2/controls-and-beginner-guide/index.html",
+        "full-metal-kaiju-hunters-2/index.html",
+        "full-metal-kaiju-hunters-2/jaegers/index.html",
+        "full-metal-kaiju-hunters-2/tier-list/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "attrs": {
+            "src": "/assets/full-metal-kaiju-hunters-2/hub.js?v=f868386c"
           },
           "boolean_attrs": [
             "defer"

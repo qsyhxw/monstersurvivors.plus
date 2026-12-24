@@ -1,0 +1,528 @@
+{
+  "game": "Full Metal Kaiju Hunters 2",
+  "slug": "full-metal-kaiju-hunters-2",
+  "updated": "2026-12-24",
+  "files": [
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/promo/hero.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/promo/hero.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/promo/hero.webp",
+      "status": "active",
+      "role": "promo",
+      "width": 768,
+      "height": 432,
+      "bytes": 39754,
+      "sha256": "91df201f42a932eecde6c29508a80b1c8cb7f00d13fab1227fbbf9f5bbe762f7",
+      "origin_url": "https://www.roblox.com/games/822864576/Full-Metal-Kaiju-Hunters-2",
+      "creator": "Jordans_Tragedy (Roblox official media #3 - Night-Vision Striker Eureka)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/promo/hero-tacit.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/promo/hero-tacit.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/promo/hero-tacit.webp",
+      "status": "active",
+      "role": "promo",
+      "width": 768,
+      "height": 432,
+      "bytes": 32856,
+      "sha256": "9033f5464bb4c3c749151bbbc8d160fa3c488b13a6223b0072134b82b2fd535d",
+      "origin_url": "https://www.roblox.com/games/822864576/Full-Metal-Kaiju-Hunters-2",
+      "creator": "Jordans_Tragedy (Roblox official media #2 - Tacit Ronin)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/promo/hero-ajax.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/promo/hero-ajax.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/promo/hero-ajax.webp",
+      "status": "active",
+      "role": "promo",
+      "width": 768,
+      "height": 432,
+      "bytes": 24738,
+      "sha256": "82af4a741e8b94431ce66b8774197790be4ce79f8801b143add97785a8a0a4df",
+      "origin_url": "https://www.roblox.com/games/822864576/Full-Metal-Kaiju-Hunters-2",
+      "creator": "Jordans_Tragedy (Roblox official media #1 - November Ajax)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/promo/icon.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/promo/icon.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/promo/icon.webp",
+      "status": "active",
+      "role": "promo",
+      "width": 256,
+      "height": 256,
+      "bytes": 8896,
+      "sha256": "3d0d6354d607c4ed3737dcea7899700f819c65212cdfc2cbc72d33461c246c33",
+      "origin_url": "https://www.roblox.com/games/822864576/Full-Metal-Kaiju-Hunters-2",
+      "creator": "Jordans_Tragedy (Roblox official 512x512 game icon)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/",
+        "/full-metal-kaiju-hunters-2/about/",
+        "/full-metal-kaiju-hunters-2/contact/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/icons/striker-eureka.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/icons/striker-eureka.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/icons/striker-eureka.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 5016,
+      "sha256": "602cb62064ede8cb38d4ca71dbb9570d0411adee20c18c815086c3a102f00e70",
+      "origin_url": "https://www.youtube.com/watch?v=zYaVhtwhUis",
+      "creator": "LostAkaan (Striker Eureka gameplay)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/tier-list/",
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/icons/crimson-typhoon.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/icons/crimson-typhoon.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/icons/crimson-typhoon.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 8184,
+      "sha256": "21a5935c926bf6956dafef14231d68e211eb8178d59219641655fc32f9fdd50b",
+      "origin_url": "https://www.youtube.com/watch?v=uqgHOFzEUT0",
+      "creator": "Warlord Fright (Crimson Typhoon gameplay)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/tier-list/",
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/icons/cherno-alpha.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/icons/cherno-alpha.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/icons/cherno-alpha.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 5584,
+      "sha256": "71beb38257ff21901d32d31d9f53bc636f3be6395e22b9b8826170ab055be4fb",
+      "origin_url": "https://www.youtube.com/watch?v=SB4H3Du6QdA",
+      "creator": "LostAkaan (Cherno Alpha gameplay)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/tier-list/",
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/icons/apex.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/icons/apex.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/icons/apex.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 9252,
+      "sha256": "3861f58c15892c56b32d3dbe3319b5b7b21669298610495f7f83a61ef01d0676",
+      "origin_url": "https://www.youtube.com/watch?v=Q-oR8mEsDqI",
+      "creator": "LostAkaan (Apex Hybrid gameplay)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/tier-list/",
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/icons/gipsy-danger.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/icons/gipsy-danger.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/icons/gipsy-danger.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 9370,
+      "sha256": "42d9664b8156b161b81d4f69026c211f55c3e0ef930de898a0d29a7f6ceb34d3",
+      "origin_url": "https://www.youtube.com/watch?v=VsEBXJDUoaY",
+      "creator": "LostAkaan (Gipsy Danger gameplay)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/tier-list/",
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/icons/saber-athena.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/icons/saber-athena.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/icons/saber-athena.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 4314,
+      "sha256": "62472f74bda2187a7a39154f09b7cf18287a44535e78c88d2443b4d8e3f9e76e",
+      "origin_url": "https://www.youtube.com/watch?v=A_qJ0DW3I98",
+      "creator": "MBCB (Saber Athena gameplay)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/tier-list/",
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/icons/november-ajax.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/icons/november-ajax.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/icons/november-ajax.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 7644,
+      "sha256": "696dcc481b276fc6cf5170e087cd545ede435baece7cb9fb34b5431788dda96c",
+      "origin_url": "https://www.roblox.com/games/822864576/Full-Metal-Kaiju-Hunters-2",
+      "creator": "Jordans_Tragedy (November Ajax official icon)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/tier-list/",
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/icons/tacit-ronin.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/icons/tacit-ronin.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/icons/tacit-ronin.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 8882,
+      "sha256": "2f5c35c495aaaaeb12228a7220d79eddc6d6460d8a5e3831d8a8b3573bea99c0",
+      "origin_url": "https://www.roblox.com/games/822864576/Full-Metal-Kaiju-Hunters-2",
+      "creator": "Jordans_Tragedy (Tacit Ronin official media #2)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/tier-list/",
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/icons/brawler-yukon.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/icons/brawler-yukon.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/icons/brawler-yukon.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 7976,
+      "sha256": "a2d2057ff1b2283a48705d93dd5b317a281fe30a80185ba563898513bd76f44d",
+      "origin_url": "https://www.youtube.com/watch?v=7kTX6C6zwbw",
+      "creator": "Gameing_Time (Mark-1 Jaeger drop gameplay)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/tier-list/",
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/icons/romeo-blue.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/icons/romeo-blue.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/icons/romeo-blue.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 3078,
+      "sha256": "057237e50779cdbec3558fbd7e7d94fd231bca93d8136e8f7644996905a5f314",
+      "origin_url": "https://www.youtube.com/watch?v=ScUU340R0mc",
+      "creator": "Endless_k (Supply shop Romeo Blue tile)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/tier-list/",
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/icons/coyote-tango.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/icons/coyote-tango.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/icons/coyote-tango.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 2732,
+      "sha256": "99054a0186d3b9e25bae75b931171a9773a29cda9c039c792901a634e4ba738e",
+      "origin_url": "https://www.youtube.com/watch?v=ScUU340R0mc",
+      "creator": "Endless_k (Supply shop Coyote Tango tile)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/tier-list/",
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/icons/horizon-brave.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/icons/horizon-brave.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/icons/horizon-brave.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 5274,
+      "sha256": "af9eca264931231b9a40ecc6cf35aba7a3da8521b3f7f22c62842750802ff489",
+      "origin_url": "https://www.youtube.com/watch?v=OMczdnagBoY",
+      "creator": "FalCaz (Heavy Jaeger squad gameplay)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/tier-list/",
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/frames/garrison-mythic-reroll.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/frames/garrison-mythic-reroll.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/frames/garrison-mythic-reroll.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 879,
+      "height": 494,
+      "bytes": 28440,
+      "sha256": "caaf811cc402f2c5e11b94c4f5711f867079c1f9e5b4277bcb30142cb6981df3",
+      "origin_url": "https://www.youtube.com/watch?v=pio7qFEKPxo",
+      "creator": "LostAkaan @ 0:10",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/contracts-and-mythics/",
+        "/full-metal-kaiju-hunters-2/codes/"
+      ],
+      "note": "STORE > GARRISON co-pilot recruit screen showing Mythic Dominic Ramirez, Legendary Jin-Woo Yoon, and 2,500 Credits / 50 Tickets reroll buttons"
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/frames/supply-jaegers-shop.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/frames/supply-jaegers-shop.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/frames/supply-jaegers-shop.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 880,
+      "height": 459,
+      "bytes": 23014,
+      "sha256": "80f1fe2bb1a414bde03e203e1a6fe52223ae57765b2b2fc6b1cb55068576c077",
+      "origin_url": "https://www.youtube.com/watch?v=ScUU340R0mc",
+      "creator": "Endless_k @ 0:15",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/contracts-and-mythics/"
+      ],
+      "note": "SUPPLY shop showing Tacit Ronin, Romeo Blue, Horizon Brave, Coyote Tango, Bunker Buster (1,500), Vehicles, and CAT V Slattern alert banner"
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/frames/missions-globe-front.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/frames/missions-globe-front.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/frames/missions-globe-front.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 880,
+      "height": 459,
+      "bytes": 44476,
+      "sha256": "8c93085fb0aca27f570e24254cc3036025cd889dec33e88fdc0362c62d9a95cf",
+      "origin_url": "https://www.youtube.com/watch?v=ScUU340R0mc",
+      "creator": "Endless_k @ 0:45",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/contracts-and-mythics/",
+        "/full-metal-kaiju-hunters-2/controls-and-beginner-guide/"
+      ],
+      "note": "MISSIONS holographic globe with Los Angeles sector, SCUD Escort / K-Day / Extermination / Kaiju Duel modes, and Easy-Extreme difficulty toggles"
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/frames/duel-cash-route.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/frames/duel-cash-route.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/frames/duel-cash-route.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 880,
+      "height": 395,
+      "bytes": 29820,
+      "sha256": "729211d634ab0883c2acc4a855fec7a23b458095c0cc41f88681ea8ee02f2790",
+      "origin_url": "https://www.youtube.com/watch?v=3bX4-7-1ImU",
+      "creator": "steve @ 0:45",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/contracts-and-mythics/",
+        "/full-metal-kaiju-hunters-2/codes/"
+      ],
+      "note": "KAIJU DUEL 1-Jaeger briefing screen showing Knifehead threat, Form Squad button, and top-right Credits/Tokens/Tickets currencies"
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/frames/striker-combat-hud.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/frames/striker-combat-hud.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/frames/striker-combat-hud.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 960,
+      "height": 504,
+      "bytes": 28332,
+      "sha256": "c6123225ec81564e7646bde615574835bd31a1e537b526d45fa5af10dbf74636",
+      "origin_url": "https://www.youtube.com/watch?v=zYaVhtwhUis",
+      "creator": "LostAkaan @ 0:10",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/controls-and-beginner-guide/",
+        "/full-metal-kaiju-hunters-2/jaegers/"
+      ],
+      "note": "Striker Eureka PC combat HUD showing 5-part limb wireframe, Hull/Energy/Poise/Guard bars, Z/X call-ins, 1-3 weapons, LMB/RMB/R Salvo"
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/frames/crimson-upgrade-tree.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/frames/crimson-upgrade-tree.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/frames/crimson-upgrade-tree.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 880,
+      "height": 377,
+      "bytes": 23940,
+      "sha256": "196fa5523553c1a592ac1be7f6883b27e3b7a3eeb5240086607440a786a867c1",
+      "origin_url": "https://www.youtube.com/watch?v=DRPFQikjOxA",
+      "creator": "MBCB @ 0:20",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/controls-and-beginner-guide/",
+        "/full-metal-kaiju-hunters-2/tier-list/"
+      ],
+      "note": "Crimson Typhoon Jaeger Bay UPGRADE TREE (18/18 nodes) and 3-crew panel showing 1093 Hull, 430 Guard, 245 MPH"
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/frames/cherno-mastery-panel.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/frames/cherno-mastery-panel.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/frames/cherno-mastery-panel.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 880,
+      "height": 377,
+      "bytes": 18996,
+      "sha256": "e987bc996bf91a1fbf60b80e0c0103de6c68fc452fca88b4774cd4ef95f1e718",
+      "origin_url": "https://www.youtube.com/watch?v=imV9APwv4PI",
+      "creator": "MBCB @ 0:25",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/controls-and-beginner-guide/",
+        "/full-metal-kaiju-hunters-2/tier-list/"
+      ],
+      "note": "Cherno Alpha MASTERY UPGRADES 48/48 panel showing all 8 upgradeable stats and 1850 Hull / 1000 Guard sample stats"
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/frames/leatherback-emp-offline.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/frames/leatherback-emp-offline.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/frames/leatherback-emp-offline.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 480,
+      "height": 279,
+      "bytes": 15262,
+      "sha256": "e930ed15cd2f6aa0dc1bcffd76019977c06d49a6012680019426e97fd7c7616d",
+      "origin_url": "https://www.youtube.com/watch?v=A0PWdI2RD98",
+      "creator": "FalCaz (Leatherback boss guide)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/controls-and-beginner-guide/"
+      ],
+      "note": "In-game Leatherback EMP warning banner: SYSTEMS OFFLINE — EMP INTERFERENCE DETECTED — CONTROL BUS RECOVERY / 4.2s"
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/frames/otachi-mobile-hud.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/frames/otachi-mobile-hud.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/frames/otachi-mobile-hud.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 480,
+      "height": 270,
+      "bytes": 24086,
+      "sha256": "f528168e563acccedbd148dfd127e1599c8b3c34e8e844ea5bd8892ed690b6b8",
+      "origin_url": "https://www.youtube.com/watch?v=wcsAXwihyEs",
+      "creator": "FalCaz (Otachi boss guide)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/controls-and-beginner-guide/"
+      ],
+      "note": "Mobile touch controls layout (LOCK, GUARD, DODGE, STING BLADES) during airborne Otachi boss encounter"
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/frames/apex-red-hud.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/frames/apex-red-hud.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/frames/apex-red-hud.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 480,
+      "height": 252,
+      "bytes": 19406,
+      "sha256": "5871e7b67f84c6964ab5ddf9e15210127447ce6e2dea3f00e381ffcca97e5807",
+      "origin_url": "https://www.youtube.com/watch?v=Q-oR8mEsDqI",
+      "creator": "LostAkaan (Apex guide)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/jaegers/",
+        "/full-metal-kaiju-hunters-2/tier-list/"
+      ],
+      "note": "Apex Jaeger-Kaiju hybrid combat frame displaying unique crimson HUD bars and top-right red radar"
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters-2/frames/cherno-knifehead-duel.webp",
+      "path": "assets/full-metal-kaiju-hunters-2/frames/cherno-knifehead-duel.webp",
+      "asset": "assets/full-metal-kaiju-hunters-2/frames/cherno-knifehead-duel.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 480,
+      "height": 252,
+      "bytes": 21890,
+      "sha256": "a26c06a2db63891f585e92db6e60babcafeae85908309aa0e0b83a6b7cb7034f",
+      "origin_url": "https://www.youtube.com/watch?v=SB4H3Du6QdA",
+      "creator": "LostAkaan (Cherno Alpha guide)",
+      "downloaded": "2026-12-24",
+      "used_on": [
+        "/full-metal-kaiju-hunters-2/tier-list/",
+        "/full-metal-kaiju-hunters-2/"
+      ],
+      "note": "Cherno Alpha brawling Knifehead in coastal arena with boss health bar and live PC HUD"
+    }
+  ]
+}

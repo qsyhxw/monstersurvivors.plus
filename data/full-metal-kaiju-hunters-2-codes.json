@@ -1,0 +1,34 @@
+{
+  "game": "Full Metal Kaiju Hunters 2",
+  "slug": "full-metal-kaiju-hunters-2",
+  "updated": "2026-12-24",
+  "review_by": "2026-12-31",
+  "code_system_live": false,
+  "status_note": "Verified against the public Roblox experience page (Place 822864576, description: \"alpha\") and Tragic Works group (ID 14133367). No public promo codes are active in the Alpha build yet.",
+  "official_channels": [
+    {
+      "name": "Official FMKH 2 Discord (Tragic Works)",
+      "url": "https://discord.gg/tragicworks",
+      "note": "Primary channel for Alpha patch notes, sneak peeks, and future milestone code announcements."
+    },
+    {
+      "name": "Roblox Experience Page (Place 822864576)",
+      "url": "https://www.roblox.com/games/822864576/Full-Metal-Kaiju-Hunters-2",
+      "note": "Check the description box whenever the developer pushes a major update."
+    }
+  ],
+  "active_codes": [],
+  "expired_codes": [],
+  "cross_game_warnings": [
+    {
+      "code": "RETURN / NOLIMITTOTHELARVA",
+      "actual_game": "Kaiju Alpha",
+      "why_fails": "Belongs to Kaiju Alpha (Place 127403135954624) and does not work in Full Metal Kaiju Hunters 2."
+    },
+    {
+      "code": "MECH2026 / RAGDOLL",
+      "actual_game": "Other Roblox mech titles",
+      "why_fails": "Unrelated mech wave games; FMKH 2 Alpha does not currently distribute currency via third-party code lists."
+    }
+  ]
+}
