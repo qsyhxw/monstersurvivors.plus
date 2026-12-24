@@ -80,11 +80,11 @@ def safe_json_ld(obj: dict) -> str:
 
 
 def parse_utc(ts: str) -> dt.datetime:
-    """Normalize ISO date or timestamp into UTC datetime for drift-free comparison."""
+    """Normalize ISO date or timestamp (supporting T, t, or space separator and Z/z) into UTC datetime."""
     s = ts.strip()
-    if len(s) == 10 and s[4] == "-" and s[7] == "-":
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
         s = s + "T00:00:00+00:00"
-    elif s.endswith("Z"):
+    elif s.endswith(("Z", "z")):
         s = s[:-1] + "+00:00"
     d = dt.datetime.fromisoformat(s)
     if d.tzinfo is None:
@@ -99,10 +99,11 @@ def utc_cal_date(ts_or_dt) -> dt.date:
 
 
 def is_added_after(added: str, as_of_utc: dt.datetime) -> bool:
-    """Compare timestamped `added` at full UTC instant precision; date-only `added` by UTC calendar day."""
-    if "T" in added:
-        return parse_utc(added) > as_of_utc
-    return utc_cal_date(added) > as_of_utc.date()
+    """Only pure YYYY-MM-DD uses UTC calendar day; any timestamp (T/t/space) compares full UTC instant."""
+    s = added.strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        return utc_cal_date(s) > as_of_utc.date()
+    return parse_utc(s) > as_of_utc
 
 
 def fmt_n(text: str, n: int) -> str:
@@ -1595,11 +1596,13 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
     assert_true([c["code"] for c in a_utc] == ["FMKH_EARLY"] == [c["code"] for c in a_p8], "Cross-timezone instant drift")
     assert_true(any(e["code"] == "FMKH_EXP" for e in e_utc) and any(e["code"] == "FMKH_EXP" for e in e_p8), "Exact expiry boundary failed")
 
-    # Same-day timestamped added must NOT leak 6 hours early at 12:00Z, and MUST appear at 18:00Z
-    a_pre_late, _, _ = filter_active_codes(sim, parse_utc("2026-12-24T12:00:00Z"))
-    assert_true("FMKH_SAMEDAY_LATE" not in {c["code"] for c in a_pre_late}, "Same-day timestamped added leaked early")
-    a_at_late, _, _ = filter_active_codes(sim, parse_utc("2026-12-24T18:00:00Z"))
-    assert_true("FMKH_SAMEDAY_LATE" in {c["code"] for c in a_at_late}, "Same-day timestamped added missing at exact release instant")
+    # Same-day timestamped added (T, lowercase t, and space separators) must NOT leak 6h early at 12:00Z, and MUST appear at 18:00Z
+    for sep_sample in ("2026-12-24T18:00:00Z", "2026-12-24t18:00:00Z", "2026-12-24 18:00:00Z"):
+        sim_sep = dict(codes_data, code_system_live=True, active_codes=[make_code("FMKH_SEP", added=sep_sample)])
+        a_pre, _, _ = filter_active_codes(sim_sep, parse_utc("2026-12-24T12:00:00Z"))
+        assert_true("FMKH_SEP" not in {c["code"] for c in a_pre}, f"Timestamped added leaked early for {sep_sample}")
+        a_at, _, _ = filter_active_codes(sim_sep, parse_utc("2026-12-24T18:00:00Z"))
+        assert_true("FMKH_SEP" in {c["code"] for c in a_at}, f"Timestamped added missing at exact instant for {sep_sample}")
 
     # 3. Historical replay on 2026-12-22 + 1-active-code farming copy mutation (B01)
     t_hist = parse_utc("2026-12-22T12:00:00Z")
