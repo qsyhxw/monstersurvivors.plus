@@ -1475,7 +1475,8 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
         ("about", build_about_page(mut_pages, roster_data, upd0)),
     ):
         assert_true(mut_title in rendered, f"Dynamic roblox_current_title missing on {page_name}")
-        assert_true("Kaiju Infinity UPDATE!!!" not in rendered, f"Stale hardcoded title leaked on {page_name}")
+        for stale in ("Kaiju Infinity UPDATE!!!", "Kaiju Infinity ADMIN ABUSE!!!"):
+            assert_true(stale not in rendered, f"Stale hardcoded title '{stale}' leaked on {page_name}")
 
     print(
         f"SELF_TEST: PASS (0-code baseline, overdue review_by, historical replay, single expiry, "
@@ -1513,17 +1514,23 @@ def sync_shared_files(pages_data: dict, roster_data: dict, active_codes: list[di
     cfg = json.loads(raw_cfg.decode("utf-8"))
     hub_js_src = asset_ver(f"/assets/{SLUG}/hub.js")
 
-    def clean_ko(arr: list[str]) -> list[str]:
-        return [x for x in arr if not x.startswith(f"{SLUG}/")]
+    def replace_ko_inplace(arr: list[str], new_items: list[str]) -> list[str]:
+        first_idx = next((i for i, x in enumerate(arr) if x.startswith(f"{SLUG}/")), None)
+        cleaned = [x for x in arr if not x.startswith(f"{SLUG}/")]
+        if first_idx is None:
+            return cleaned + new_items
+        return cleaned[:first_idx] + new_items + cleaned[first_idx:]
 
     found_ko_js = False
     for entry in cfg.get("integrations", []):
         eid = entry.get("id")
         if eid in {"analytics-1", "mvkr-ga-inline"}:
-            entry["include"] = sorted(set(clean_ko(entry.get("include", [])) + all_files))
+            inc = entry.get("include", [])
+            if "**/*.html" not in inc:
+                entry["include"] = replace_ko_inplace(inc, all_files)
         elif eid == "adsense-3":
-            entry["include"] = sorted(set(clean_ko(entry.get("include", [])) + content_files))
-            entry["exclude"] = sorted(set(clean_ko(entry.get("exclude", [])) + trust_files))
+            entry["include"] = replace_ko_inplace(entry.get("include", []), content_files)
+            entry["exclude"] = replace_ko_inplace(entry.get("exclude", []), trust_files)
         elif eid == "ko-hub-js":
             found_ko_js = True
             entry["include"] = all_files
@@ -1553,16 +1560,13 @@ def sync_shared_files(pages_data: dict, roster_data: dict, active_codes: list[di
         })
     write_preserving_eol(cfg_path, json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", cfg_crlf)
 
-    # 2. sitemap.xml
+    # 2. sitemap.xml (in-place order-preserving update)
     sm_path = ROOT / "sitemap.xml"
     raw_sm = sm_path.read_bytes()
     sm_crlf = b"\r\n" in raw_sm
     sm_text = raw_sm.decode("utf-8").replace("\r\n", "\n")
-    # Remove any existing kaiju-omega url blocks
-    sm_text = re.sub(
+    ko_url_pat = re.compile(
         r"\n?[ \t]*<url>\s*<loc>https://monstersurvivors\.plus/kaiju-omega/[^<]*</loc>.*?</url>",
-        "",
-        sm_text,
         flags=re.S,
     )
     ko_blocks = []
@@ -1577,7 +1581,15 @@ def sync_shared_files(pages_data: dict, roster_data: dict, active_codes: list[di
             f"        <priority>{prio}</priority>\n"
             f"    </url>"
         )
-    sm_text = sm_text.replace("</urlset>", "\n".join(ko_blocks) + "\n</urlset>", 1)
+    replacement_block = "\n".join(ko_blocks)
+    first_match = ko_url_pat.search(sm_text)
+    if first_match:
+        prefix = "\n" if first_match.group(0).startswith("\n") else ""
+        start = first_match.start()
+        sm_no_ko = ko_url_pat.sub("", sm_text)
+        sm_text = sm_no_ko[:start] + prefix + replacement_block + sm_no_ko[start:]
+    else:
+        sm_text = sm_text.replace("</urlset>", replacement_block + "\n</urlset>", 1)
     write_preserving_eol(sm_path, sm_text, sm_crlf)
 
     # 3. index.html (#more-games card)
