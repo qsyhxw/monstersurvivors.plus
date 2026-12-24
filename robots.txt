@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://monstersurvivors.plus/sitemap.xml
+Sitemap: https://monstersurvivors.plus/sitemap-recent.xml
+Sitemap: https://monstersurvivors.plus/feed.xml
