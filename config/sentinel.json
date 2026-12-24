@@ -99,6 +99,24 @@
         "/kaiju-omega/codes/",
         "/kaiju-omega/kaiju-list/"
       ]
+    },
+    {
+      "id": "fmkh2-universe-meta",
+      "name": "Roblox Full Metal Kaiju Hunters 2 官方体验元数据监测 (Universe 342897443)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=342897443",
+      "fields": [
+        "data.0.name",
+        "data.0.description",
+        "data.0.updated",
+        "data.0.rootPlaceId"
+      ],
+      "note": "仅提取官方 Games API 稳定字段（name/description/updated/rootPlaceId），剥离 playing/visits/favoritedCount 等动态计数。体验推送新 Alpha/Beta 补丁、改名或在简介新增兑换码时自动告警。",
+      "affected": [
+        "/full-metal-kaiju-hunters-2/",
+        "/full-metal-kaiju-hunters-2/codes/",
+        "/full-metal-kaiju-hunters-2/jaegers/"
+      ]
     }
   ]
 }

@@ -244,3 +244,22 @@
 5. 保持 `/guides/upgrades` 聚焦升级优先级、资源分配和 Gilded Cores 关系。
 6. 在日文页之间维持“攻略 → 最强/代码”和“最强 → 武器/英雄/装备”的清晰链路。
 7. 在没有新的 Query + Page 证据前，不要批量创建泛化的同义词页面。
+
+## 10. Full Metal Kaiju Hunters 2 游戏专区上线、验收状态与版本哨兵（2026-12-24 首发）
+
+- 首次上线日期：`2026-12-24`｜首发页面提交：`3b505c0`（`d202b94..3b505c0`）｜生成源：`scripts/build_fmkh2_hub.py --as-of-updated --self-test --sync-shared`（纯 Python 标准库零第三方依赖）＋`data/full-metal-kaiju-hunters-2-{pages,codes,jaegers,media-manifest}.json`（12 台实机核实 Jaeger、27 项现役 WebP）。
+- 视觉方向（设计参考卡）：Shatterdome Tactical Steel & Caution Yellow（深海军钢蓝 `#070f18` + 警戒黄 `#facc15` + 雷达冰青 `#38bdf8` + 夜视绿 Striker Eureka 主视觉），破盒全宽通栏 Hero + 6 台人气 Jaeger 实体直选条 + 非均等指挥台拼版，彻底区隔于同站 `/kaiju-omega/`、`/kaiju-alpha/` 与竞品浅米白模板壳。
+- 版本哨兵（`config/sentinel.json`）：已直建 `fmkh2-universe-meta`（`DETECT_ONLY`，每日 UTC `17 2 * * *` 监测 Roblox Games API `universeIds=342897443` 稳定字段 `name/description/updated/rootPlaceId`，不自动改页）。
+- 线上 64 位字节总口径（`模板/live_verify.py`）：`8/10` 可索引页（7 个专区页 + 根首页 `/`）与 `9/9` 关键静态资源原始响应 64 位 SHA-256 逐字节一致；`2/10` 含邮箱页（`/full-metal-kaiju-hunters-2/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `10/10` PASS；`2/2` 真实 404、`5/5` 内部隔离路径、`sitemap.xml`（含 8 条专区 URL）与 `/ads.txt` 均通过（详见 `_private/full-metal-kaiju-hunters-2/live-verify-final.json`）；本机 Codex 独立只读交叉复审 R3 终局签核 `PASS_WITH_ADVISORIES`（`_private/full-metal-kaiju-hunters-2/codex-signoff-r3.md`）。
+
+| 独立 URL | 本地 QA | 线上 64 位验收 | 提交号 | 诚实保留项 |
+| --- | --- | --- | --- | --- |
+| `/full-metal-kaiju-hunters-2/` | PASS（0 BLOCK / 0 image findings） | 原始响应 64 位一致 | `3b505c0` | 广告真实填充 `NOT_CHECKED`；`review_by: 2026-12-31` |
+| `/full-metal-kaiju-hunters-2/tier-list/` | PASS（0 BLOCK / 0 image findings） | 原始响应 64 位一致 | `3b505c0` | 12 台 Jaeger 社区综合排名口径已前置标注；广告填充 `NOT_CHECKED` |
+| `/full-metal-kaiju-hunters-2/jaegers/` | PASS（0 BLOCK / T1–T4 交互 PASS） | 原始响应 64 位一致 | `3b505c0` | 3 台实测面板数值明标为升级实机样本；广告填充 `NOT_CHECKED` |
+| `/full-metal-kaiju-hunters-2/codes/` | PASS（0 BLOCK / 0 image findings） | 原始响应 64 位一致 | `3b505c0` | 截至 2026-12-24 公开 Roblox 描述 `alpha` 无活跃码；OS 剪贴板写入 `NOT_CHECKED` |
+| `/full-metal-kaiju-hunters-2/contracts-and-mythics/` | PASS（0 BLOCK / 0 image findings） | 原始响应 64 位一致 | `3b505c0` | Garrison 2,500 Credits / 50 Tickets 与 8 被动来自 2026-12 实机截帧；广告填充 `NOT_CHECKED` |
+| `/full-metal-kaiju-hunters-2/controls-and-beginner-guide/` | PASS（0 BLOCK / 1 非阻断 WARN / 0 image findings） | 原始响应 64 位一致 | `3b505c0` | PC/Mobile 键位与 Leatherback 4.2s EMP 来自实机 HUD 截帧；广告填充 `NOT_CHECKED` |
+| `/full-metal-kaiju-hunters-2/about/` | PASS（0 AdSense / 0 findings） | 原始响应 64 位一致 | `3b505c0` | 无广告信任页 |
+| `/full-metal-kaiju-hunters-2/contact/` | PASS（0 AdSense / 0 findings） | CF 邮箱混淆解码后 64 位一致 | `3b505c0` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
+| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `3b505c0` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
