@@ -98,6 +98,17 @@ def utc_cal_date(ts_or_dt) -> dt.date:
     return parse_utc(ts_or_dt).date()
 
 
+def is_added_after(added: str, as_of_utc: dt.datetime) -> bool:
+    """Compare timestamped `added` at full UTC instant precision; date-only `added` by UTC calendar day."""
+    if "T" in added:
+        return parse_utc(added) > as_of_utc
+    return utc_cal_date(added) > as_of_utc.date()
+
+
+def fmt_n(text: str, n: int) -> str:
+    return text.replace("{N}", str(n))
+
+
 def filter_active_codes(codes_data: dict, as_of: dt.datetime) -> tuple[list[dict], list[dict], list[str]]:
     as_of_utc = as_of.astimezone(dt.timezone.utc)
     as_of_day = as_of_utc.date()
@@ -107,7 +118,7 @@ def filter_active_codes(codes_data: dict, as_of: dt.datetime) -> tuple[list[dict
 
     for e in codes_data.get("expired_codes", []):
         e_added = e.get("added")
-        if e_added and utc_cal_date(e_added) > as_of_day:
+        if e_added and is_added_after(e_added, as_of_utc):
             continue
         expired.append(e)
 
@@ -120,7 +131,7 @@ def filter_active_codes(codes_data: dict, as_of: dt.datetime) -> tuple[list[dict
 
     for item in codes_data.get("active_codes", []):
         added = item.get("added")
-        if added and utc_cal_date(added) > as_of_day:
+        if added and is_added_after(added, as_of_utc):
             continue
         exp = item.get("expires_at")
         if exp and parse_utc(exp) <= as_of_utc:
@@ -221,7 +232,7 @@ def dynamic_hub_faq(
         {
             "q": "What is the best Jaeger in Full Metal Kaiju Hunters 2?",
             "a": f"Across all {jaeger_count} verified Jaegers in our database, Striker Eureka, Crimson Typhoon, Cherno Alpha, and Apex lead the S-tier for endgame solo and boss runs, while Brawler Yukon is the safest starter pick for early cash farming.",
-            "link_label": "See the full 12-Jaeger Tier List",
+            "link_label": f"See the full {jaeger_count}-Jaeger Tier List",
             "link_url": f"/{SLUG}/tier-list/",
         },
         {
@@ -378,15 +389,15 @@ def render_faq_section(items: list[dict], heading: str = "Frequently Asked Quest
     )
 
 
-def render_related(pages_data: dict, urls: list[str]) -> str:
+def render_related(pages_data: dict, urls: list[str], jaeger_count: int) -> str:
     by_url = {p["url"]: p for p in pages_data["pages"]}
     cards = []
     for u in urls:
         p = by_url.get(u)
         if not p:
             continue
-        title = p.get("card_title") or p.get("short_title") or p["title"]
-        desc = p.get("card_desc") or f"Return to the {pages_data['game']} tactical overview."
+        title = fmt_n(p.get("card_title") or p.get("short_title") or p["title"], jaeger_count)
+        desc = fmt_n(p.get("card_desc") or f"Return to the {pages_data['game']} tactical overview.", jaeger_count)
         thumb = img_tag(p["thumb"], "", "", eager=False)
         cards.append(
             f'          <a class="fm-related-card" href="{p["url"]}">'
@@ -404,7 +415,7 @@ def render_related(pages_data: dict, urls: list[str]) -> str:
     )
 
 
-def render_footer(pages_data: dict, updates: list[dict]) -> str:
+def render_footer(pages_data: dict, updates: list[dict], jaeger_count: int) -> str:
     guide_links = []
     for p in pages_data["pages"]:
         if p.get("footer"):
@@ -414,11 +425,12 @@ def render_footer(pages_data: dict, updates: list[dict]) -> str:
         for u in updates[:3]
     ]
     hub_js = asset_ver(f"/assets/{SLUG}/hub.js")
+    tagline = fmt_n(pages_data["footer"]["tagline"], jaeger_count)
     return f"""  <footer class="site-footer" data-reg>
     <div class="footer-grid">
       <div class="footer-brand">
         <strong>{html.escape(pages_data['game'])} Hub</strong>
-        <p>{html.escape(pages_data['footer']['tagline'])}</p>
+        <p>{html.escape(tagline)}</p>
         <p>{html.escape(pages_data['footer']['disclaimer'])}</p>
       </div>
       <div class="footer-col">
@@ -510,19 +522,19 @@ def build_hub_page(
         lead_html.append(
             f'<a class="fm-lead-card" href="{p["url"]}">'
             f'{img_tag(p["thumb"], "", "", eager=False)}'
-            f'<div><span class="fm-badge fm-badge-s">{html.escape(p["short_title"])}</span><h3>{html.escape(p["card_title"])}</h3><p>{html.escape(p["card_desc"])}</p></div>'
+            f'<div><span class="fm-badge fm-badge-s">{html.escape(p["short_title"])}</span><h3>{html.escape(fmt_n(p["card_title"], jaeger_count))}</h3><p>{html.escape(fmt_n(p["card_desc"], jaeger_count))}</p></div>'
             f'</a>'
         )
 
     stack_html = []
     for p in stack_cards:
-        desc_line = p["card_desc"]
+        desc_line = fmt_n(p["card_desc"], jaeger_count)
         if p["slug"] == "codes":
             desc_line = f"{code_lbl.capitalize()} as of {fmt_short_date(state_ymd)} (Place 822864576), official Discord tracker, and fastest Credit/Ticket routes."
         stack_html.append(
             f'<a class="fm-stack-card" href="{p["url"]}">'
             f'{img_tag(p["thumb"], "", "", eager=False)}'
-            f'<div><h3>{html.escape(p["card_title"])}</h3><p>{html.escape(desc_line)}</p></div>'
+            f'<div><h3>{html.escape(fmt_n(p["card_title"], jaeger_count))}</h3><p>{html.escape(desc_line)}</p></div>'
             f'</a>'
         )
     for ex in pages_data.get("extra_hub_cards", []):
@@ -679,7 +691,7 @@ def build_hub_page(
       </div>
     </section>
   </main>
-{render_footer(pages_data, updates)}"""
+{render_footer(pages_data, updates, jaeger_count)}"""
 
 
 def build_codes_page(
@@ -690,6 +702,7 @@ def build_codes_page(
     review_due: list[str],
     as_of: dt.datetime,
     updates: list[dict],
+    jaeger_count: int,
 ) -> str:
     n = len(active_codes)
     code_lbl = active_code_count_label(active_codes)
@@ -775,6 +788,17 @@ def build_codes_page(
     fig_duel = img_tag(f"/assets/{SLUG}/frames/duel-cash-route.webp", "Full Metal Kaiju Hunters 2 Kaiju Duel briefing showing Credits, Tokens, and Tickets currencies at top right", "", eager=False)
     fig_garrison = img_tag(f"/assets/{SLUG}/frames/garrison-mythic-reroll.webp", "STORE > GARRISON interface showing Credits and 50 Tickets reroll costs", "", eager=False)
 
+    if n == 0:
+        free_currency_intro = (
+            "While Alpha has no active promo codes, you can steadily stockpile all three top-right currencies "
+            "(<strong>Credits</strong>, <strong>Upgrade/Mastery Tokens</strong>, and <strong>Tickets</strong>) through two reliable loops:"
+        )
+    else:
+        free_currency_intro = (
+            f"Beyond redeeming the {n} active promo code(s) listed above, your fastest repeatable income for "
+            "<strong>Credits</strong>, <strong>Upgrade/Mastery Tokens</strong>, and <strong>Tickets</strong> comes from two reliable loops:"
+        )
+
     return f"""{head}
 <body class="fmkh2-theme fmkh2-guide" data-format="codes">
 {render_header(pages_data, f"/{SLUG}/codes/")}
@@ -819,7 +843,7 @@ def build_codes_page(
       </ol>
 
       <h2 id="free-currency">Best Free Credit &amp; Ticket Alternatives Right Now</h2>
-      <p>While Alpha has no active promo codes, you can steadily stockpile all three top-right currencies (<strong>Credits</strong>, <strong>Upgrade/Mastery Tokens</strong>, and <strong>Tickets</strong>) through two reliable loops:</p>
+      <p>{free_currency_intro}</p>
       <ul>
         <li><strong>Hard Kaiju Duel Farming:</strong> Open <code>MISSIONS</code>, choose a <code>1 Jaeger Drop Team</code> Kaiju Duel (such as Knifehead), and set difficulty to <strong>Hard</strong> for the fastest solo clear-to-payout cycle.</li>
         <li><strong>Quests &amp; Contracts:</strong> Always check the top-right <code>QUESTS</code> button and the <code>CONTRACTS</code> menu before deploying so mission kills progress multiple payouts at once. See our full <a href="/{SLUG}/contracts-and-mythics/">Contracts &amp; Mythics Farming Guide</a>.</li>
@@ -852,10 +876,10 @@ def build_codes_page(
       <p>New Alpha milestone announcements and patch notes are posted directly in the <a href="{pages_data['official_discord_url']}" target="_blank" rel="noopener noreferrer">official Tragic Works Discord server</a>. Avoid third-party "code generators" or Roblox executor scripts.</p>
 
 {render_faq_section(faq_items)}
-{render_related(pages_data, pages_data["pages"][3]["related"])}
+{render_related(pages_data, pages_data["pages"][3]["related"], jaeger_count)}
     </div>
   </main>
-{render_footer(pages_data, updates)}"""
+{render_footer(pages_data, updates, jaeger_count)}"""
 
 
 def build_tier_list_page(pages_data: dict, jaegers_data: dict, updates: list[dict]) -> str:
@@ -1007,10 +1031,10 @@ def build_tier_list_page(pages_data: dict, jaegers_data: dict, updates: list[dic
       <p>Full Metal Kaiju Hunters 2 is actively patched in Alpha (latest Roblox update: <strong>{html.escape(fmt_long_date(pages_data['platform_snapshot']['last_updated']))}</strong>). Recent Crimson Typhoon updates pushed its 18-node tree and parry reliability into S-tier, while Leatherback's 4.2-second EMP shutdown raised the practical value of Nuclear Jaegers like Cherno Alpha and Gipsy Danger.</p>
 
 {render_faq_section(faq_items)}
-{render_related(pages_data, pages_data["pages"][1]["related"])}
+{render_related(pages_data, pages_data["pages"][1]["related"], n)}
     </div>
   </main>
-{render_footer(pages_data, updates)}"""
+{render_footer(pages_data, updates, n)}"""
 
 
 def build_jaegers_page(pages_data: dict, jaegers_data: dict, updates: list[dict]) -> str:
@@ -1018,7 +1042,7 @@ def build_jaegers_page(pages_data: dict, jaegers_data: dict, updates: list[dict]
     n = len(jaegers)
     nuclear_n = sum(1 for j in jaegers if j["power_group"] == "Nuclear")
 
-    title = pages_data["pages"][2]["title"]
+    title = fmt_n(pages_data["pages"][2]["title"], n)
     desc = (
         f"Searchable FMKH 2 Jaegers database of all {n} verified mechs: "
         "Striker Eureka, Apex, Cherno Alpha, Gipsy Danger, Crimson Typhoon, and Saber Athena."
@@ -1035,7 +1059,8 @@ def build_jaegers_page(pages_data: dict, jaegers_data: dict, updates: list[dict]
         rows_html.append(
             f'            <tr data-slug="{j["slug"]}" data-name="{html.escape(j["name"])}" '
             f'data-tier="{j["tier"]}" data-tier-rank="{j["tier_rank"]}" '
-            f'data-mark-num="{j["mark_num"]}" data-power="{html.escape(j["power_group"])}">\n'
+            f'data-mark-num="{j["mark_num"]}" data-power="{html.escape(j["power_group"])}" '
+            f'data-weapons="{html.escape(" | ".join(j["weapons"]))}">\n'
             f'              <td><a class="fm-entity-cell" href="#profile-{j["slug"]}">{img_tag(j["icon"], "", "fm-cell-icon", eager=False)}<span>{html.escape(j["name"])}</span></a></td>\n'
             f'              <td><span class="fm-badge fm-badge-{j["tier"].lower()}">{j["tier"]}-Tier</span></td>\n'
             f'              <td>{html.escape(j["mark"])}</td>\n'
@@ -1179,14 +1204,15 @@ def build_jaegers_page(pages_data: dict, jaegers_data: dict, updates: list[dict]
       </div>
 
 {render_faq_section(faq_items)}
-{render_related(pages_data, pages_data["pages"][2]["related"])}
+{render_related(pages_data, pages_data["pages"][2]["related"], n)}
     </div>
   </main>
-{render_footer(pages_data, updates)}"""
+{render_footer(pages_data, updates, n)}"""
 
 
 def build_contracts_mythics_page(pages_data: dict, jaegers_data: dict, updates: list[dict]) -> str:
     passives = jaegers_data["copilot_passives"]
+    jaeger_count = len(jaegers_data["jaegers"])
     title = pages_data["pages"][4]["title"]
     desc = (
         "FMKH 2 Contracts & Mythics guide: Garrison co-pilot rerolls (2,500 Credits / 50 Tickets), "
@@ -1296,15 +1322,16 @@ def build_contracts_mythics_page(pages_data: dict, jaegers_data: dict, updates: 
       </figure>
 
 {render_faq_section(faq_items)}
-{render_related(pages_data, pages_data["pages"][4]["related"])}
+{render_related(pages_data, pages_data["pages"][4]["related"], jaeger_count)}
     </div>
   </main>
-{render_footer(pages_data, updates)}"""
+{render_footer(pages_data, updates, jaeger_count)}"""
 
 
 def build_controls_beginner_page(pages_data: dict, jaegers_data: dict, codes_data: dict, updates: list[dict]) -> str:
     mastery = jaegers_data["mastery_stats"]
     bosses = jaegers_data["bosses"]
+    jaeger_count = len(jaegers_data["jaegers"])
     title = pages_data["pages"][5]["title"]
     desc = (
         "FMKH 2 controls & beginner guide: PC/Mobile buttons, 5-part limb HUD, "
@@ -1441,10 +1468,10 @@ def build_controls_beginner_page(pages_data: dict, jaegers_data: dict, codes_dat
       </figure>
 
 {render_faq_section(faq_items)}
-{render_related(pages_data, pages_data["pages"][5]["related"])}
+{render_related(pages_data, pages_data["pages"][5]["related"], jaeger_count)}
     </div>
   </main>
-{render_footer(pages_data, updates)}"""
+{render_footer(pages_data, updates, jaeger_count)}"""
 
 
 def build_about_page(pages_data: dict, jaegers_data: dict, updates: list[dict]) -> str:
@@ -1482,10 +1509,10 @@ def build_about_page(pages_data: dict, jaegers_data: dict, updates: list[dict]) 
       <p>This hub covers the <a href="/{SLUG}/tier-list/">Jaeger Tier List</a>, <a href="/{SLUG}/jaegers/">{n}-Jaeger Database</a>, <a href="/{SLUG}/codes/">Live Code Status</a>, <a href="/{SLUG}/contracts-and-mythics/">Contracts &amp; Mythics Farming</a>, and <a href="/{SLUG}/controls-and-beginner-guide/">Controls, Upgrades &amp; Boss Tactics</a>. Because FMKH 2 is actively patched in Alpha, submit new codes, Jaeger balance adjustments, or corrections through our <a href="/{SLUG}/contact/">Contact page</a>.</p>
     </div>
   </main>
-{render_footer(pages_data, updates)}"""
+{render_footer(pages_data, updates, n)}"""
 
 
-def build_contact_page(pages_data: dict, updates: list[dict]) -> str:
+def build_contact_page(pages_data: dict, updates: list[dict], jaeger_count: int) -> str:
     email = pages_data["contact_email"]
     title = "Contact the FMKH 2 Team — MonsterSurvivors.plus"
     desc = "Report new Full Metal Kaiju Hunters 2 Alpha promo codes, Jaeger stat changes, or patch updates to MonsterSurvivors.plus."
@@ -1520,7 +1547,7 @@ def build_contact_page(pages_data: dict, updates: list[dict]) -> str:
       <p>We cannot restore Roblox accounts, refund Credits or Tickets, or resolve in-game moderation tickets. For direct developer support, visit the official <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">Tragic Works Roblox Group</a> or <a href="{pages_data['official_discord_url']}" target="_blank" rel="noopener noreferrer">official Discord server</a>.</p>
     </div>
   </main>
-{render_footer(pages_data, updates)}"""
+{render_footer(pages_data, updates, jaeger_count)}"""
 
 
 def assert_true(cond: bool, msg: str) -> None:
@@ -1548,16 +1575,18 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
     assert_true(len(act0) == 0, f"Expected 0 active codes, got {len(act0)}")
     assert_true(len(rev0) == 0, f"Expected 0 overdue review_by on 2026-12-24, got {rev0}")
     upd0 = dynamic_updates(pages_data, act0, jaeger_count)
-    h0 = build_codes_page(pages_data, codes_data, act0, exp0, rev0, t_base, upd0)
+    h0 = build_codes_page(pages_data, codes_data, act0, exp0, rev0, t_base, upd0, jaeger_count)
     assert_true("No active codes are currently listed" in h0 and "0 active codes" in h0, "0-code fallback missing")
+    assert_true("While Alpha has no active promo codes" in h0, "0-code farming intro missing")
 
-    # 2. Cross-timezone equivalent instant test (2026-12-25T00:30:00+08:00 == 2026-12-24T16:30:00Z)
+    # 2. Cross-timezone equivalent instant test + same-day timestamped added boundary (B02)
     sim = dict(
         codes_data,
         code_system_live=True,
         active_codes=[
             make_code("FMKH_EARLY", added="2026-12-20"),
             make_code("FMKH_EXP", added="2026-12-21", expires_at="2026-12-24T16:30:00Z"),
+            make_code("FMKH_SAMEDAY_LATE", added="2026-12-24T18:00:00Z"),
             make_code("FMKH_FUTURE", added="2026-12-28"),
         ],
     )
@@ -1566,34 +1595,43 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
     assert_true([c["code"] for c in a_utc] == ["FMKH_EARLY"] == [c["code"] for c in a_p8], "Cross-timezone instant drift")
     assert_true(any(e["code"] == "FMKH_EXP" for e in e_utc) and any(e["code"] == "FMKH_EXP" for e in e_p8), "Exact expiry boundary failed")
 
-    # 3. Historical replay on 2026-12-22: EARLY + EXP active, FUTURE hidden, state date decoupled from updated
+    # Same-day timestamped added must NOT leak 6 hours early at 12:00Z, and MUST appear at 18:00Z
+    a_pre_late, _, _ = filter_active_codes(sim, parse_utc("2026-12-24T12:00:00Z"))
+    assert_true("FMKH_SAMEDAY_LATE" not in {c["code"] for c in a_pre_late}, "Same-day timestamped added leaked early")
+    a_at_late, _, _ = filter_active_codes(sim, parse_utc("2026-12-24T18:00:00Z"))
+    assert_true("FMKH_SAMEDAY_LATE" in {c["code"] for c in a_at_late}, "Same-day timestamped added missing at exact release instant")
+
+    # 3. Historical replay on 2026-12-22 + 1-active-code farming copy mutation (B01)
     t_hist = parse_utc("2026-12-22T12:00:00Z")
     a_hist, e_hist, r_hist = filter_active_codes(sim, t_hist)
     assert_true({c["code"] for c in a_hist} == {"FMKH_EARLY", "FMKH_EXP"}, f"Historical replay active mismatch: {a_hist}")
-    h_hist = build_codes_page(pages_data, sim, a_hist, e_hist, r_hist, t_hist, dynamic_updates(pages_data, a_hist, jaeger_count))
-    assert_true("FMKH_FUTURE" not in h_hist, "Future code leaked into historical replay")
+    h_hist = build_codes_page(pages_data, sim, a_hist, e_hist, r_hist, t_hist, dynamic_updates(pages_data, a_hist, jaeger_count), jaeger_count)
+    assert_true("FMKH_FUTURE" not in h_hist and "FMKH_SAMEDAY_LATE" not in h_hist, "Future code leaked into historical replay")
     assert_true("status date: December 22, 2026; verified December 24, 2026" in h_hist, "Historical replay date decoupling failed")
+    assert_true("While Alpha has no active promo codes" not in h_hist, "Stale 0-code farming copy leaked into active-codes page")
+    assert_true("Beyond redeeming the 2 active promo code(s)" in h_hist, "Active-codes farming copy missing")
 
     # 4. Overdue review_by test
     t_over = parse_utc("2027-01-05T00:00:00Z")
     a_ov, e_ov, r_ov = filter_active_codes(codes_data, t_over)
     assert_true("2026-12-31" in r_ov, f"Overdue review_by missed: {r_ov}")
-    h_ov = build_codes_page(pages_data, codes_data, a_ov, e_ov, r_ov, t_over, upd0)
+    h_ov = build_codes_page(pages_data, codes_data, a_ov, e_ov, r_ov, t_over, upd0, jaeger_count)
     assert_true("Re-verification notice" in h_ov, "Overdue review banner missing")
 
     # 5. live=False zero-leakage test
     sim_off = dict(sim, code_system_live=False)
     a_off, e_off, r_off = filter_active_codes(sim_off, t_base)
-    h_off = build_codes_page(pages_data, sim_off, a_off, e_off, r_off, t_base, upd0)
-    for leaked in ("FMKH_EARLY", "FMKH_EXP", "FMKH_FUTURE"):
+    h_off = build_codes_page(pages_data, sim_off, a_off, e_off, r_off, t_base, upd0, jaeger_count)
+    for leaked in ("FMKH_EARLY", "FMKH_EXP", "FMKH_SAMEDAY_LATE", "FMKH_FUTURE"):
         assert_true(leaked not in h_off, f"Stale code {leaked} leaked when code_system_live=False")
 
-    # 6. Single-source-of-truth delete-1 mutation test with per-section assertions (meta, .fm-answer, count bar, #faq)
+    # 6. Single-source-of-truth delete-1 mutation test across Database, Hub cards, FAQ & Footer (B01)
     mut_jaegers = copy.deepcopy(jaegers_data)
     mut_jaegers["jaegers"].pop()
     m_n = len(mut_jaegers["jaegers"])
     assert_true(m_n == jaeger_count - 1, "Mutation did not reduce jaeger count by 1")
-    mut_db = build_jaegers_page(pages_data, mut_jaegers, dynamic_updates(pages_data, act0, m_n))
+    mut_upd = dynamic_updates(pages_data, act0, m_n)
+    mut_db = build_jaegers_page(pages_data, mut_jaegers, mut_upd)
     meta_m = re.search(r'<meta name="description" content="([^"]+)"', mut_db)
     ans_m = re.search(r'<div class="fm-answer">(.*?)</div>', mut_db, re.S)
     cnt_m = re.search(r'<p id="fm-jaeger-count"[^>]*>(.*?)</p>', mut_db, re.S)
@@ -1603,6 +1641,15 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
     assert_true(cnt_m and f"Showing {m_n} of {m_n} verified Jaegers" in cnt_m.group(1), "Mutation count bar mismatch")
     assert_true(faq_m and f"tracks {m_n} gameplay-verified Jaegers" in faq_m.group(1), "Mutation FAQ count mismatch")
 
+    mut_hub = build_hub_page(pages_data, codes_data, mut_jaegers, act0, t_base, mut_upd)
+    hub_cards_m = re.search(r'<div class="fm-deck-grid"[^>]*>(.*?)</div>\s*</div>\s*</section>', mut_hub, re.S)
+    hub_faq_m = re.search(r'<section id="faq">(.*?)</section>', mut_hub, re.S)
+    hub_footer_m = re.search(r'<footer class="site-footer"[^>]*>(.*?)</footer>', mut_hub, re.S)
+    assert_true(hub_cards_m and f"All {m_n} Jaegers Database" in hub_cards_m.group(1) and f"all {m_n} Jaegers" in hub_cards_m.group(1), "Hub cards delete-1 count mismatch")
+    assert_true(hub_faq_m and f"See the full {m_n}-Jaeger Tier List" in hub_faq_m.group(1), "Hub FAQ link delete-1 count mismatch")
+    assert_true(hub_footer_m and f"{m_n}-Jaeger tier list &amp; database" in hub_footer_m.group(1), "Hub footer tagline delete-1 count mismatch")
+    assert_true(f"{jaeger_count}-Jaeger" not in mut_hub and f"All {jaeger_count} Jaegers" not in mut_hub, "Stale pre-mutation Jaeger count leaked in Hub")
+
     # 7. Cross-page codes_data.updated vs pages_data.updated decoupling
     dec_pages = dict(pages_data, updated="2027-03-10")
     dec_codes = dict(codes_data, updated="2027-02-02")
@@ -1610,8 +1657,9 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
     assert_true("status date: 2027-02-02" in ctrl_dec and "status date: 2027-03-10" not in ctrl_dec, "Controls mixed pages_data.updated into codes date")
 
     print(
-        f"SELF_TEST: PASS (0-code baseline, cross-TZ UTC, historical replay, overdue review_by, "
-        f"live=False zero-leakage, delete-1 mutation {jaeger_count}->{m_n} per-section, date decoupling)"
+        f"SELF_TEST: PASS (0-code baseline, cross-TZ UTC, same-day timestamped added, historical replay, "
+        f"active-code copy switch, overdue review_by, live=False zero-leakage, "
+        f"delete-1 mutation {jaeger_count}->{m_n} across DB/Hub/Cards/FAQ/Footer, date decoupling)"
     )
 
 
@@ -1798,18 +1846,19 @@ def main() -> None:
     else:
         as_of = dt.datetime.now(dt.timezone.utc)
 
+    jaeger_count = len(jaegers_data["jaegers"])
     active_codes, expired_codes, review_due = filter_active_codes(codes_data, as_of)
-    updates = dynamic_updates(pages_data, active_codes, len(jaegers_data["jaegers"]))
+    updates = dynamic_updates(pages_data, active_codes, jaeger_count)
 
     outputs = {
         HUB_DIR / "index.html": build_hub_page(pages_data, codes_data, jaegers_data, active_codes, as_of, updates),
         HUB_DIR / "tier-list" / "index.html": build_tier_list_page(pages_data, jaegers_data, updates),
         HUB_DIR / "jaegers" / "index.html": build_jaegers_page(pages_data, jaegers_data, updates),
-        HUB_DIR / "codes" / "index.html": build_codes_page(pages_data, codes_data, active_codes, expired_codes, review_due, as_of, updates),
+        HUB_DIR / "codes" / "index.html": build_codes_page(pages_data, codes_data, active_codes, expired_codes, review_due, as_of, updates, jaeger_count),
         HUB_DIR / "contracts-and-mythics" / "index.html": build_contracts_mythics_page(pages_data, jaegers_data, updates),
         HUB_DIR / "controls-and-beginner-guide" / "index.html": build_controls_beginner_page(pages_data, jaegers_data, codes_data, updates),
         HUB_DIR / "about" / "index.html": build_about_page(pages_data, jaegers_data, updates),
-        HUB_DIR / "contact" / "index.html": build_contact_page(pages_data, updates),
+        HUB_DIR / "contact" / "index.html": build_contact_page(pages_data, updates, jaeger_count),
     }
 
     for out_path, content in outputs.items():

@@ -1,5 +1,23 @@
 # PAGE_ROADMAP
 
+## 2026-12-24 Full Metal Kaiju Hunters 2 GAME_HUB（`/full-metal-kaiju-hunters-2/`）
+
+- 承载与决策：主力老站游戏分区优先模式，独立站 NO GO（Trends 0.012），老站 `monstersurvivors.plus` 题材强相关（承接 Roblox Kaiju/Mechs 受众）且满足 6 个独立合格意图，建 `GAME_HUB`（6 内容页 + 2 专区信任页 = 8 页，零第三方依赖生成源 `scripts/build_fmkh2_hub.py --as-of-updated --self-test --sync-shared` + `data/full-metal-kaiju-hunters-2-*.json`）。
+- 视觉与主题：Shatterdome Tactical Steel & Caution Yellow（深海军钢蓝 `#070f18` + 警戒黄 `#facc15` + 雷达冰青 `#38bdf8` + 夜视绿 Striker Eureka 主视觉），与同站 `/kaiju-omega/`、`/kaiju-alpha/` 视觉与版式彻底区隔；27 张核验素材（4 官方图 + 12 机甲图标 + 11 实机截帧）全部入库 `data/full-metal-kaiju-hunters-2-media-manifest.json`。
+- 版本哨兵：符合 05 §2.9.1 自动直建档（`GAME_HUB` + `FAST` + Roblox Games API `universeIds=342897443` 稳定字段 + 仓库已有 `version-sentinel.yml`），待 `PUBLISHED` 后同会话直挂 `DETECT_ONLY` 哨兵。
+- 复查触发：2026-12-31（Codes `review_by` 与 H 层 7 天在线复查）；上线后第 21–28 天（2027-01-14～01-21）GSC 复盘。
+
+| 日期 | 独立 URL | 做了什么 | 格式/增量 | 核对结果（03 §5） | 交付状态 | 下次触发 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | `/full-metal-kaiju-hunters-2/` | 建 FMKH 2 专区首页（破盒通栏 Hero + 6 机甲直选条 + 非均等指挥台 + 6 题 FAQ） | F9 hub / C+B+E | 内容自查 PASS｜F9｜首屏含状态/指标/CTA/6 机甲直选条｜C+B+E｜FMKH-01~15｜27 现役素材清单校验 0 BLOCK｜content_gate 0 BLOCK + image_audit 1440/390 0 findings｜双端截图实看 PASS；广告填充 NOT_CHECKED | LOCAL_OK | 2026-12-31 / 哨兵触发 |
+| 2026-12-24 | `/full-metal-kaiju-hunters-2/tier-list/` | 建 12 台 Jaeger 社区综合 S–C 强度排行与按目标推荐表 | F3 tier / C+B+E | 内容自查 PASS｜F3｜首屏 12 机甲 S–C 网格与社区综合口径前置｜C+B+E｜FMKH-13,15｜12 机甲实机图标 + 2 战斗帧｜content_gate 0 BLOCK + image_audit 0 findings｜双端截图实看 PASS | LOCAL_OK | 机甲平衡补丁 |
+| 2026-12-24 | `/full-metal-kaiju-hunters-2/jaegers/` | 建全量 12 台 Jaeger 可筛选/搜索（含武器检索）/深链图鉴库与 12 张详情卡 | F4 database / C+B | 内容自查 PASS｜F4｜首屏筛选芯片/搜索栏/12 行带头像表｜C+B｜FMKH-09,13｜12 图标 + 1 Supply 帧｜content_gate 0 BLOCK + image_audit 0 findings + Playwright T1–T4 交互回归（含武器检索与隐藏锚点解锁）PASS | LOCAL_OK | 新机甲实装 |
+| 2026-12-24 | `/full-metal-kaiju-hunters-2/codes/` | 建 FMKH 2 双时钟动态 Codes 追踪页（截至 2026-12-24 诚实 0 活跃码 + 刷币替代） | F1 codes / C+E | 内容自查 PASS｜F1｜首屏动态码表与诚实 0 码结论｜C+E｜FMKH-05,07,10｜2 实机 UI 帧｜content_gate 0 BLOCK + image_audit 0 findings｜hub.js 剪贴板失败兜底静态/模拟 PASS（OS 剪贴板写入 NOT_CHECKED） | LOCAL_OK | 2026-12-31 (`review_by`) |
+| 2026-12-24 | `/full-metal-kaiju-hunters-2/contracts-and-mythics/` | 建 Contracts、Garrison Mythic 副驾招募（2,500 Credits / 50 Tickets）与 8 被动及 Hard Duel 刷钱指南 | F5 location / B+C+E | 内容自查 PASS｜F5｜首屏直接路线 + Garrison Mythic 实机截帧｜B+C+E｜FMKH-06~08,10｜3 实机 UI 帧｜content_gate 0 BLOCK + image_audit 0 findings｜双端截图实看 PASS | LOCAL_OK | 经济/副驾补丁 |
+| 2026-12-24 | `/full-metal-kaiju-hunters-2/controls-and-beginner-guide/` | 建 PC/Mobile 实机键位、5 部位断肢 HUD、48 点 Mastery 8 属性与 Leatherback EMP/Otachi Boss 对策 | F8 beginner / B+E | 内容自查 PASS｜F8｜首屏前 30 分钟摘要与 6 步清单｜B+E｜FMKH-11,12,14｜5 实机 HUD/Boss 帧｜content_gate 0 BLOCK（1 Advisory WARN：清单位于首个 H2 下方以保手机 844px 首屏）+ image_audit 0 findings｜双端截图实看 PASS | LOCAL_OK | 按键或新 Boss 补丁 |
+| 2026-12-24 | `/full-metal-kaiju-hunters-2/about/` | 建专区独立 About 信任页（无广告，含核验方法与跨游戏实体边界） | other / 信任页 | 内容自查 PASS｜plain 信任页｜0 AdSense（check_integrations 108 页 PASS）｜image_audit 0 findings｜双端截图含深色 4 栏页脚实看 PASS | LOCAL_OK | 架构变更 |
+| 2026-12-24 | `/full-metal-kaiju-hunters-2/contact/` | 建专区独立 Contact 信任页（无广告，统一 `contact@monstersurvivors.plus`） | other / 信任页 | 内容自查 PASS｜plain 信任页｜0 AdSense（check_integrations 108 页 PASS）｜image_audit 0 findings | LOCAL_OK | 联系方式变更 |
+
 ## 2026-10-29 月度复盘
 
 - 本轮5内容页：best-weapons、tier-list、best-gear-set、guides版本事实纠正；knight实体区分与无证数值撤下；推荐页首屏加强武器排序入口。详情及逐页03自查见 TRAFFIC_REVIEW_2026-10.md。标题/H1/URL保持；Knight description/Schema按00 §5A事实纠错例外处理。

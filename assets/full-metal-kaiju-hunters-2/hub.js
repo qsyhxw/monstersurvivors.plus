@@ -111,9 +111,11 @@
     var exactSlug = "";
 
     function rowSearchText(tr) {
-      return Array.prototype.map.call(tr.cells, function (td) {
+      var cells = Array.prototype.map.call(tr.cells, function (td) {
         return (td.textContent || "").trim();
-      }).join(" ").toLowerCase();
+      }).join(" ");
+      var weapons = tr.getAttribute("data-weapons") || "";
+      return (cells + " " + weapons).toLowerCase();
     }
 
     function updateTierChips() {

@@ -571,6 +571,11 @@ code {
   font-size: 0.93rem;
 }
 
+.fm-filter-field input::placeholder {
+  color: #9fb5ce;
+  opacity: 1;
+}
+
 .fm-chip-row {
   display: flex;
   flex-wrap: wrap;
