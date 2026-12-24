@@ -11,6 +11,7 @@
       "authorization": "2026-10-29 user integration preservation; SITE_PROFILE section 7. Existing inline code reviewed as GA initialization, Tailwind theme or navigation/UI. Exact pre-work paths and fingerprints retained.",
       "include": [
         "404.html",
+        "about/index.html",
         "best-builds/index.html",
         "codes/index.html",
         "contact/index.html",
@@ -244,7 +245,10 @@
       ],
       "exclude": [
         "404.html",
+        "about/index.html",
         "contact/index.html",
+        "full-metal-kaiju-hunters-2/about/index.html",
+        "full-metal-kaiju-hunters-2/contact/index.html",
         "kaiju-alpha/about/index.html",
         "kaiju-alpha/contact/index.html",
         "kaiju-omega/about/index.html",
@@ -252,9 +256,7 @@
         "mechs-vs-kaiju-s-ragdoll/about/index.html",
         "mechs-vs-kaiju-s-ragdoll/contact/index.html",
         "privacy-policy/index.html",
-        "terms/index.html",
-        "full-metal-kaiju-hunters-2/about/index.html",
-        "full-metal-kaiju-hunters-2/contact/index.html"
+        "terms/index.html"
       ],
       "checks": [
         {
@@ -481,6 +483,7 @@
       "enabled": true,
       "authorization": "2026-10-29 user integration preservation; SITE_PROFILE section 7. Existing inline code reviewed as GA initialization, Tailwind theme or navigation/UI. Exact pre-work paths and fingerprints retained.",
       "include": [
+        "about/index.html",
         "contact/index.html",
         "guides/bosses/index.html",
         "guides/crashing-fix/index.html",
@@ -531,6 +534,7 @@
       "enabled": true,
       "authorization": "2026-10-29 user integration preservation; SITE_PROFILE section 7. Existing inline code reviewed as GA initialization, Tailwind theme or navigation/UI. Exact pre-work paths and fingerprints retained.",
       "include": [
+        "about/index.html",
         "contact/index.html",
         "privacy-policy/index.html",
         "terms/index.html"
