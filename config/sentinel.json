@@ -90,10 +90,9 @@
       "fields": [
         "data.0.name",
         "data.0.description",
-        "data.0.updated",
         "data.0.rootPlaceId"
       ],
-      "note": "仅提取官方 Games API 稳定字段（name/description/updated/rootPlaceId），剔除 playing/visits/favoritedCount 等高频波动计数防止误报。游戏发布新补丁、改名或在简介公布兑换码时立即通知。",
+      "note": "仅提取官方 Games API 稳定字段（name/description/rootPlaceId），剔除 playing/visits/favoritedCount 及毫秒级 data.0.updated（2026-12-25 降噪：避免开发者同日多次保存触发无实质内容变化的重复告警）。游戏改名、切换体验入口或在简介公布兑换码/补丁说明时立即通知。",
       "affected": [
         "/kaiju-omega/",
         "/kaiju-omega/codes/",
