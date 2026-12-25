@@ -447,16 +447,18 @@ def build_hub_page(
             secondary_cards.append(card_html)
 
     titan_names_csv = ", ".join(t["name"] for t in titans)
+    has_argo = any(t["id"] == "uss-argo" for t in titans)
+    argo_note = " for unlocking U.S.S. Argo" if has_argo else " for select special units"
     if is_live and n_act > 0:
         plural_is = "is 1 active public promo code" if n_act == 1 else f"are {n_act} active public promo codes"
-        hub_code_faq = f"Yes. There {plural_is} listed on our Codes page (verified {codes_data['updated']}). Player reports also note restricted special giveaway codes for the U.S.S. Argo vehicle."
-        hub_code_preview = f"<strong>{n_act} active public code{'s' if n_act != 1 else ''}</strong> {'is' if n_act == 1 else 'are'} currently listed for Kaiju Impact (Place 98078100735527). Visit the Codes page to copy active rewards and review player-reported U.S.S. Argo code notes."
+        hub_code_faq = f"Yes. There {plural_is} listed on our Codes page (verified {codes_data['updated']}). Player reports also note restricted special giveaway codes{argo_note}."
+        hub_code_preview = f"<strong>{n_act} active public code{'s' if n_act != 1 else ''}</strong> {'is' if n_act == 1 else 'are'} currently listed for Kaiju Impact (Place 98078100735527). Visit the Codes page to copy active rewards and review player-reported special code notes."
     elif is_live:
-        hub_code_faq = f"The public promo code menu is enabled, with 0 active public promo codes running ({codes_data['updated']}). Player reports note restricted special creator codes for unlocking U.S.S. Argo."
-        hub_code_preview = f"The promo code system is enabled, with <strong>0 active public codes</strong> running ({codes_data['updated']}). Check the Codes page for player-reported U.S.S. Argo code notes and fast G-Cells farming."
+        hub_code_faq = f"The public promo code menu is enabled, with 0 active public promo codes running ({codes_data['updated']}). Player reports note restricted special creator codes{argo_note}."
+        hub_code_preview = f"The promo code system is enabled, with <strong>0 active public codes</strong> running ({codes_data['updated']}). Check the Codes page for player-reported special code notes and fast G-Cells farming."
     else:
-        hub_code_faq = f"As of {codes_data['updated']}, no verifiable public promo codes were found during the 500 Robux Early Access Beta. Creator footage reports restricted special giveaway codes for unlocking U.S.S. Argo, and Kaiju Alpha codes such as RETURN do not work here."
-        hub_code_preview = f"<strong>0 verifiable public codes</strong> during Early Access Beta (verified {codes_data['updated']}). Do not waste time on Kaiju Alpha codes like <code>RETURN</code>—use our Codes page to track public drops and player-reported U.S.S. Argo code notes."
+        hub_code_faq = f"As of {codes_data['updated']}, no verifiable public promo codes were found during the 500 Robux Early Access Beta. Creator footage reports restricted special giveaway codes{argo_note}, and Kaiju Alpha codes such as RETURN do not work here."
+        hub_code_preview = f"<strong>0 verifiable public codes</strong> during Early Access Beta (verified {codes_data['updated']}). Do not waste time on Kaiju Alpha codes like <code>RETURN</code>—use our Codes page to track public drops and player-reported special code notes."
 
     faqs = [
         {
@@ -1679,9 +1681,10 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     rel_no_argo = build_release_data_page(pages_data, mut_argo, zero_fixture, act0, mut_u)
     ctrl_no_argo = build_controls_page(pages_data, mut_argo, zero_fixture, act0, mut_u)
     assert_true("U.S.S. Argo" not in re.search(r'<section id="faq"[^>]*>(.*?)</section>', db_no_argo, re.S).group(1), "Deleted Argo remained in Roster FAQ")
+    assert_true("U.S.S. Argo" not in re.search(r'<section id="faq"[^>]*>(.*?)</section>', hub_no_argo, re.S).group(1), "Deleted Argo remained anywhere in Hub FAQ")
+    hub_faq_ld = re.search(r'<script type="application/ld\+json">(\{"@context":"https://schema\.org","@type":"FAQPage".*?)</script>', hub_no_argo, re.S)
+    assert_true(hub_faq_ld and "U.S.S. Argo" not in hub_faq_ld.group(1), "Deleted Argo remained in Hub FAQPage JSON-LD")
     assert_true(f"tracks {len(mut_argo['titans'])} gameplay-observed Monsterverse entities (" in hub_no_argo, "Hub FAQ entity count did not update on Argo deletion")
-    hub_roster_q = re.search(r'How many Monsterverse Titans and entities are verified in this archive\?</h3>\s*<p>(.*?)</p>', hub_no_argo, re.S)
-    assert_true(hub_roster_q and "U.S.S. Argo" not in hub_roster_q.group(1), "Deleted Argo remained in Hub roster FAQ answer")
     for pname, phtml in (("Hub", hub_no_argo), ("Codes", codes_no_argo), ("Tier", tier_no_argo), ("Release", rel_no_argo), ("Controls", ctrl_no_argo)):
         card_m = re.search(r'All 9 Verified Titans &amp; Skills.*?(?:</p>|</span>)', phtml, re.S)
         assert_true(card_m and "U.S.S. Argo" not in card_m.group(0) and "MUTOs" not in card_m.group(0), f"Stale entity leaked into {pname} roster card")
