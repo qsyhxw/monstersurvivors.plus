@@ -1824,12 +1824,13 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
     assert_true("1 active promo code(s) listed" in hub_b02 and "0 active promo codes" not in hub_b02, "B02 Hub FAQ conflict")
     assert_true(
         "in-game promo code system is live" in codes_b02
+        and "no redemption input" not in codes_b02
         and "does not have an active promo code redemption box" not in codes_b02
         and "no promo code redemption button exists" not in codes_b02
         and "no promo code input field" not in codes_b02
         and "currently only <strong>Barracks" not in codes_b02
         and "Open the in-game promo code button" in codes_b02,
-        "B02 Codes live=True+1active body/steps/caption/FAQ conflict",
+        "B02 Codes live=True+1active body/steps/caption/FAQ/warnings conflict",
     )
     assert_true("Yes—1 active promo code(s) are currently listed" in ctrl_b02 and "No active codes are listed" not in ctrl_b02, "B02 Controls FAQ conflict")
 
@@ -1844,12 +1845,13 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
     )
     assert_true(
         "promo code system is enabled" in codes_z
+        and "no redemption input" not in codes_z
         and "no promo code input field" not in codes_z
         and "does not have an active promo code redemption box" not in codes_z
         and "currently only <strong>Barracks" not in codes_z
         and "paste an active code from the table above" not in codes_z
         and "once a new milestone drop goes live (0 active codes are currently running)" in codes_z,
-        "B02 Codes live=True+0active FAQ/steps/answer conflict",
+        "B02 Codes live=True+0active FAQ/steps/answer/warnings conflict",
     )
 
     # 6. Delete-1 Jaeger & Material mutation assertions across blocks (incl. Ragnarok recipe summary A02)
