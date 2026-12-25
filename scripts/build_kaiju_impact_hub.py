@@ -298,7 +298,16 @@ def render_faq_section(faqs: list[dict]) -> str:
     )
 
 
-def render_related(pages_data: dict, current_page: dict, titan_count: int, map_count: int, code_status: str) -> str:
+def format_titan_preview(titans: list[dict], limit: int = 5) -> str:
+    names = [t["name"] for t in titans[:limit]]
+    if len(titans) > limit:
+        return ", ".join(names) + ", and more"
+    if len(names) <= 1:
+        return "".join(names)
+    return ", ".join(names[:-1]) + f", and {names[-1]}"
+
+
+def render_related(pages_data: dict, current_page: dict, titan_count: int, map_count: int, code_status: str, titan_preview: str) -> str:
     cards = []
     for p in pages_data["pages"]:
         if p.get("plain") or p["slug"] == "" or p["url"] == current_page["url"]:
@@ -309,6 +318,7 @@ def render_related(pages_data: dict, current_page: dict, titan_count: int, map_c
             .replace("{N}", str(titan_count))
             .replace("{M}", str(map_count))
             .replace("{CODE_STATUS}", code_status)
+            .replace("{TITAN_PREVIEW}", titan_preview)
         )
         thumb = img_tag(p["thumb"], f"{ct} icon")
         cards.append(
@@ -410,6 +420,7 @@ def build_hub_page(
             f'        </a>'
         )
 
+    titan_preview = format_titan_preview(titans)
     featured_cards = []
     secondary_cards = []
     for p in pages_data["pages"]:
@@ -421,6 +432,7 @@ def build_hub_page(
             .replace("{N}", str(n))
             .replace("{M}", str(m_count))
             .replace("{CODE_STATUS}", code_status)
+            .replace("{TITAN_PREVIEW}", titan_preview)
         )
         hot_cls = " ki-task-card-hot" if p["slug"] == "codes" else ""
         card_html = (
@@ -586,6 +598,7 @@ def build_hub_page(
 def build_codes_page(
     pages_data: dict,
     codes_data: dict,
+    roster_data: dict,
     active_codes: list[dict],
     expired_codes: list[dict],
     review_due: list[str],
@@ -612,7 +625,12 @@ def build_codes_page(
 
     if is_live and active_codes:
         plural_is = "is 1 active public promo code" if n_act == 1 else f"are {n_act} active public promo codes"
-        answer_note = f"The public promo code system is active in Kaiju Impact (Place 98078100735527). Copy any of the {n_act} active code{'s' if n_act != 1 else ''} below and redeem them in-game."
+        copy_line = (
+            "Copy the active code below and redeem it in-game."
+            if n_act == 1
+            else f"Copy any of the {n_act} active codes below and redeem them in-game."
+        )
+        answer_note = f"The public promo code system is active in Kaiju Impact (Place 98078100735527). {copy_line}"
         rows = "".join(
             f'<tr><td><code data-code-text>{html.escape(c["code"])}</code></td>'
             f'<td>{html.escape(c["reward_summary"])}</td>'
@@ -792,7 +810,7 @@ def build_codes_page(
       </div>
 
       {render_faq_section(faqs)}
-      {render_related(pages_data, page_obj, titan_count, map_count, code_status)}
+      {render_related(pages_data, page_obj, titan_count, map_count, code_status, format_titan_preview(roster_data["titans"]))}
     </div>
   </main>
 {render_footer(pages_data, updates, titan_count, map_count)}"""
@@ -811,9 +829,10 @@ def build_roster_page(
     n = len(titans)
     m_count = len(roster_data["maps"])
     code_status = active_code_status_short(codes_data, active_codes)
+    titan_preview = format_titan_preview(titans, limit=3)
 
     title = f"Kaiju Impact All {n} Titans & Roster — Skills & HUD"
-    desc = f"Filter & sort all {n} verified Kaiju Impact Titans: Godzilla 2019, Monster Zero, Kong 2021, Mechagodzilla, Thermonuclear, MUTOs & U.S.S. Argo."
+    desc = f"Filter & sort all {n} verified Kaiju Impact entities ({titan_preview}) with HUD skills & 4th gauges."
 
     cards_html = []
     for t in titans:
@@ -977,7 +996,7 @@ def build_roster_page(
       </figure>
 
       {render_faq_section(faqs)}
-      {render_related(pages_data, page_obj, n, m_count, code_status)}
+      {render_related(pages_data, page_obj, n, m_count, code_status, format_titan_preview(titans))}
     </div>
   </main>
 {render_footer(pages_data, updates, n, m_count)}"""
@@ -1141,7 +1160,7 @@ def build_tier_list_page(
       </figure>
 
       {render_faq_section(faqs)}
-      {render_related(pages_data, page_obj, n, m_count, code_status)}
+      {render_related(pages_data, page_obj, n, m_count, code_status, format_titan_preview(titans))}
     </div>
   </main>
 {render_footer(pages_data, updates, n, m_count)}"""
@@ -1163,9 +1182,14 @@ def build_release_data_page(
     is_live = bool(codes_data.get("code_system_live", False))
     n_act = len(active_codes)
     wait_codes_clause = (
-        f"or want to start using the {n_act} active public promo code{'s' if n_act != 1 else ''} on a free account"
+        "or prefer starting free in mid-January (check live code availability at launch, as active Early Access codes can expire early)"
         if (is_live and n_act > 0)
         else "or are waiting for potential public launch codes and broader beta polish"
+    )
+    buy_codes_clause = (
+        f" want to claim the {n_act} currently active Early Access promo code{'s' if n_act != 1 else ''} before expiry,"
+        if (is_live and n_act > 0)
+        else ""
     )
 
     title = "Kaiju Impact Free Release Date, 500 Robux & KU Data"
@@ -1289,7 +1313,7 @@ def build_release_data_page(
 
       <h2 id="buy-or-wait">Should You Buy 500 Robux Early Access or Wait Until Mid-January?</h2>
       <ul>
-        <li><strong>Pay 500 Robux now if:</strong> You have a veteran <em>Kaiju Universe</em> Monsterverse account, want a head start leveling Godzilla (2019) / Monster Zero / Kong past Level 100 before free launch lobbies flood in, and do not mind active Beta balance tweaks.</li>
+        <li><strong>Pay 500 Robux now if:</strong> You have a veteran <em>Kaiju Universe</em> Monsterverse account,{html.escape(buy_codes_clause)} want a head start leveling Godzilla (2019) / Monster Zero / Kong past Level 100 before free launch lobbies flood in, and do not mind active Beta balance tweaks.</li>
         <li><strong>Wait ~3 weeks for Mid-January free launch if:</strong> You are short on Robux, starting on a fresh account, {html.escape(wait_codes_clause)}. You lose no confirmed permanent exclusivity by waiting unless a beta-only cosmetic is announced later.</li>
       </ul>
       <div class="ki-info-strip">
@@ -1300,7 +1324,7 @@ def build_release_data_page(
       <p>Kaiju Impact launches through the standard Roblox client, though official Early Access notes do not yet publish a detailed per-device or console controller matrix—verify live device eligibility on the Roblox page before purchasing 500 Robux access. If your device stutters when a Titan dies nearby, players report opening <strong>MENU &rarr; Settings</strong> and enabling <strong>Disable Impact Frames</strong> to reduce kill-flash frame drops.</p>
 
       {render_faq_section(faqs)}
-      {render_related(pages_data, page_obj, n, m_count, code_status)}
+      {render_related(pages_data, page_obj, n, m_count, code_status, format_titan_preview(roster_data["titans"]))}
     </div>
   </main>
 {render_footer(pages_data, updates, n, m_count)}"""
@@ -1446,7 +1470,7 @@ def build_controls_page(
       </ol>
 
       {render_faq_section(faqs)}
-      {render_related(pages_data, page_obj, n, m_count, code_status)}
+      {render_related(pages_data, page_obj, n, m_count, code_status, format_titan_preview(roster_data["titans"]))}
     </div>
   </main>
 {render_footer(pages_data, updates, n, m_count)}"""
@@ -1561,7 +1585,7 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     live_act, live_exp, live_rev = filter_active_codes(codes_data, t_base)
     live_upd = dynamic_updates(pages_data, codes_data, live_act, n, m_count)
     _ = build_hub_page(pages_data, codes_data, roster_data, live_act, t_base, live_upd)
-    _ = build_codes_page(pages_data, codes_data, live_act, live_exp, live_rev, t_base, live_upd, n, m_count)
+    _ = build_codes_page(pages_data, codes_data, roster_data, live_act, live_exp, live_rev, t_base, live_upd, n, m_count)
     _ = build_release_data_page(pages_data, roster_data, codes_data, live_act, live_upd)
 
     # 2. Cross-TZ UTC & same-day timestamped added/expires_at check
@@ -1586,7 +1610,7 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     t_over = parse_utc("2027-01-05T00:00:00Z")
     a_ov, e_ov, r_ov = filter_active_codes(zero_fixture, t_over)
     assert_true("2027-01-01" in r_ov, f"Overdue review_by not flagged: {r_ov}")
-    h_ov = build_codes_page(pages_data, zero_fixture, a_ov, e_ov, r_ov, t_over, upd0, n, m_count)
+    h_ov = build_codes_page(pages_data, zero_fixture, roster_data, a_ov, e_ov, r_ov, t_over, upd0, n, m_count)
     assert_true("Scheduled re-check notice" in h_ov, "Overdue review banner missing")
 
     # 4. Archived future & dateless zero-leakage (both live=False and live=True)
@@ -1602,28 +1626,28 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     for live_flag in (False, True):
         sc = dict(sim_arch, code_system_live=live_flag)
         aa, ee, rr = filter_active_codes(sc, t_base)
-        hh = build_codes_page(pages_data, sc, aa, ee, rr, t_base, upd0, n, m_count)
+        hh = build_codes_page(pages_data, sc, roster_data, aa, ee, rr, t_base, upd0, n, m_count)
         assert_true("ARCH_PAST" in hh, f"Past archived code missing (live={live_flag})")
         assert_true("ARCH_FUTURE_ADD" not in hh and "ARCH_FUTURE_EXP" not in hh and "ARCH_NO_DATE" not in hh, f"Future/undated archived code leaked (live={live_flag})")
 
-    # 5. Full 3-state consistency check across Hub, Codes, Controls, Release
-    sim_one = dict(zero_fixture, code_system_live=True, active_codes=[make_code("LAUNCH100", added="2026-12-25T10:00:00Z")])
+    # 5. Full 3-state consistency check across Hub, Codes, Controls, Release (including short-lived expiring code)
+    sim_one = dict(zero_fixture, code_system_live=True, active_codes=[make_code("LAUNCH100", added="2026-12-25T10:00:00Z", expires_at="2026-12-26T00:00:00Z")])
     a_one, e_one, r_one = filter_active_codes(sim_one, t_base)
     u_one = dynamic_updates(pages_data, sim_one, a_one, n, m_count)
     hub_one = build_hub_page(pages_data, sim_one, roster_data, a_one, t_base, u_one)
-    codes_one = build_codes_page(pages_data, sim_one, a_one, e_one, r_one, t_base, u_one, n, m_count)
+    codes_one = build_codes_page(pages_data, sim_one, roster_data, a_one, e_one, r_one, t_base, u_one, n, m_count)
     ctrl_one = build_controls_page(pages_data, roster_data, sim_one, a_one, u_one)
     rel_one = build_release_data_page(pages_data, roster_data, sim_one, a_one, u_one)
     assert_true("There is 1 active public promo code listed" in hub_one and "0 verifiable public codes" not in hub_one, "3-state Hub 1-active conflict")
-    assert_true("LAUNCH100" in codes_one and "public promo code system is active" in codes_one and "0 active public promo codes" not in codes_one, "3-state Codes 1-active conflict")
+    assert_true("LAUNCH100" in codes_one and "Copy the active code below and redeem it in-game." in codes_one and "Copy any of the 1 active" not in codes_one, "3-state Codes 1-active grammar/content conflict")
     assert_true("Yes—1 active public promo code is" in ctrl_one and "0 public promo codes are active" not in ctrl_one, "3-state Controls 1-active conflict")
-    assert_true("using the 1 active public promo code on a free account" in rel_one and "waiting for potential public launch codes" not in rel_one, "3-state Release 1-active conflict")
+    assert_true("active Early Access codes can expire early" in rel_one and "using the 1 active public promo code on a free account" not in rel_one, "3-state Release short-lived code warning conflict")
 
     sim_zero = dict(zero_fixture, code_system_live=True, active_codes=[])
     a_z, e_z, r_z = filter_active_codes(sim_zero, t_base)
     u_z = dynamic_updates(pages_data, sim_zero, a_z, n, m_count)
     hub_z = build_hub_page(pages_data, sim_zero, roster_data, a_z, t_base, u_z)
-    codes_z = build_codes_page(pages_data, sim_zero, a_z, e_z, r_z, t_base, u_z, n, m_count)
+    codes_z = build_codes_page(pages_data, sim_zero, roster_data, a_z, e_z, r_z, t_base, u_z, n, m_count)
     assert_true("promo code menu is enabled" in hub_z, "3-state Hub live+0 conflict")
     assert_true("public code redemption menu is live" in codes_z and "paste an active public code from the table above" not in codes_z, "3-state Codes live+0 conflict")
 
@@ -1645,15 +1669,22 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     assert_true(db_faq_m and removed_titan["name"] not in db_faq_m.group(1), "Deleted titan remained in Roster FAQ")
     assert_true(hub_faq_m and removed_titan["name"] not in hub_faq_m.group(1), "Deleted titan remained in Hub FAQ")
 
-    # Also test deleting U.S.S. Argo removes it from dynamic Hub & Roster FAQ lists
+    # Also test deleting U.S.S. Argo removes it from dynamic Hub & Roster FAQ lists AND cross-page roster card descriptions
     mut_argo = copy.deepcopy(roster_data)
     mut_argo["titans"] = [t for t in mut_argo["titans"] if t["id"] != "uss-argo"]
     db_no_argo = build_roster_page(pages_data, mut_argo, zero_fixture, act0, mut_u)
     hub_no_argo = build_hub_page(pages_data, zero_fixture, mut_argo, act0, t_base, mut_u)
+    codes_no_argo = build_codes_page(pages_data, zero_fixture, mut_argo, act0, exp0, rev0, t_base, mut_u, len(mut_argo["titans"]), m_count)
+    tier_no_argo = build_tier_list_page(pages_data, mut_argo, zero_fixture, act0, mut_u)
+    rel_no_argo = build_release_data_page(pages_data, mut_argo, zero_fixture, act0, mut_u)
+    ctrl_no_argo = build_controls_page(pages_data, mut_argo, zero_fixture, act0, mut_u)
     assert_true("U.S.S. Argo" not in re.search(r'<section id="faq"[^>]*>(.*?)</section>', db_no_argo, re.S).group(1), "Deleted Argo remained in Roster FAQ")
     assert_true(f"tracks {len(mut_argo['titans'])} gameplay-observed Monsterverse entities (" in hub_no_argo, "Hub FAQ entity count did not update on Argo deletion")
     hub_roster_q = re.search(r'How many Monsterverse Titans and entities are verified in this archive\?</h3>\s*<p>(.*?)</p>', hub_no_argo, re.S)
     assert_true(hub_roster_q and "U.S.S. Argo" not in hub_roster_q.group(1), "Deleted Argo remained in Hub roster FAQ answer")
+    for pname, phtml in (("Hub", hub_no_argo), ("Codes", codes_no_argo), ("Tier", tier_no_argo), ("Release", rel_no_argo), ("Controls", ctrl_no_argo)):
+        card_m = re.search(r'All 9 Verified Titans &amp; Skills.*?(?:</p>|</span>)', phtml, re.S)
+        assert_true(card_m and "U.S.S. Argo" not in card_m.group(0) and "MUTOs" not in card_m.group(0), f"Stale entity leaked into {pname} roster card")
 
     # 7. Date decoupling check (codes_data.updated vs pages_data.updated)
     dec_p = dict(pages_data, updated="2027-02-18")
@@ -1888,7 +1919,7 @@ def main() -> None:
 
     outputs = {
         HUB_DIR / "index.html": build_hub_page(pages_data, codes_data, roster_data, active_codes, as_of, updates),
-        HUB_DIR / "codes" / "index.html": build_codes_page(pages_data, codes_data, active_codes, expired_codes, review_due, as_of, updates, n, m_count),
+        HUB_DIR / "codes" / "index.html": build_codes_page(pages_data, codes_data, roster_data, active_codes, expired_codes, review_due, as_of, updates, n, m_count),
         HUB_DIR / "titans-roster" / "index.html": build_roster_page(pages_data, roster_data, codes_data, active_codes, updates),
         HUB_DIR / "tier-list" / "index.html": build_tier_list_page(pages_data, roster_data, codes_data, active_codes, updates),
         HUB_DIR / "release-date-and-data-transfer" / "index.html": build_release_data_page(pages_data, roster_data, codes_data, active_codes, updates),

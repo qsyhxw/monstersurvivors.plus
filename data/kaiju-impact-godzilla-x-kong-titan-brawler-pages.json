@@ -71,7 +71,7 @@
       "short_title": "Titans Roster",
       "title": "Kaiju Impact All Kaiju & Titans Roster — Skills & HUD",
       "card_title": "All {N} Verified Titans & Skills",
-      "card_desc": "Filterable Monsterverse roster covering Godzilla (2019), Monster Zero, Kong (2021), Mechagodzilla, Thermonuclear, MUTOs, Rodan, Mothra, and U.S.S. Argo.",
+      "card_desc": "Filterable Monsterverse roster covering {TITAN_PREVIEW} ({N} verified entities) with HUD skills and 4th gauges.",
       "format": "database",
       "section": "Titans & Meta",
       "nav": true,
