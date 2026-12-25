@@ -245,7 +245,81 @@
 6. 在日文页之间维持“攻略 → 最强/代码”和“最强 → 武器/英雄/装备”的清晰链路。
 7. 在没有新的 Query + Page 证据前，不要批量创建泛化的同义词页面。
 
-## 10. Full Metal Kaiju Hunters 2 游戏专区上线、验收状态与版本哨兵（2026-12-24 首发）
+## 10. 内容自动化（2026-12-06 启用）
+
+- 仓库与分支：`qsyhxw/monstersurvivors.plus`（`main`），只读通知不改页面；工作流：`.github/workflows/version-sentinel.yml`；脚本：`scripts/site_watch.py`；配置：`config/sentinel.json`。
+- 通知渠道：GitHub Issue（标签 `auto-sentinel`）+ Gmail 汇总（`GMAIL_USERNAME` / `GMAIL_APP_PASSWORD` / `PATCH_ALERT_EMAIL`，由站主在仓库 Secrets 配置）。
+- 暂停方式：删除或注释 `.github/workflows/version-sentinel.yml` 中的 `schedule` 块，保留 `workflow_dispatch`。
+
+| 候选ID | 来源 | 模式 | 频率（UTC） | 标签 | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| `MS-SENTINEL-IOS` | iTunes Lookup API（`id=6463493974`，VOODOO `games.rivvy.monstersurvivors`） | `DETECT_ONLY` | 每日 1 次（`17 2 * * *`） | `auto-sentinel` | 已启用（含 Gmail 通知） |
+| `MS-SENTINEL-GP` | Google Play 商店页 `Updated on`（`games.rivvy.monstersurvivors`） | `DETECT_ONLY` | 每日 1 次（`17 2 * * *`） | `auto-sentinel` | 已启用（含 Gmail 通知） |
+| `KA-SENTINEL-GAMES` | Roblox 官方蓝标群组 `SULU OPPA` (`706620526`) 公开游戏列表指纹 | `DETECT_ONLY` | 每日 1 次（`17 2 * * *`） | `auto-sentinel` | 2026-12-18 启用（`runs/50242520342`，基线 Issue `#3`） |
+| `KA-SENTINEL-WIKI` | Fandom `Kaiju_Alpha` 主条目修订号与时间戳 | `DETECT_ONLY` | 每日 1 次（`17 2 * * *`） | `auto-sentinel` | 2026-12-18 启用（`runs/50242520342`，基线 Issue `#4`） |
+| `KO-SENTINEL-GAMES` | Roblox 群组 `KAIJU OMEGA` (`879593332`) 公开体验列表指纹（剥离动态计数/游标） | `DETECT_ONLY` | 每日 1 次（`17 2 * * *`） | `auto-sentinel` | 2026-12-22 启用（`runs/50955365948`，基线 Issue `#8`） |
+| `KO-SENTINEL-META` | Roblox Games API (`universeIds=10612180512`) 稳定字段（`name/description/rootPlaceId`，2026-12-25 降噪剔除毫秒级 `updated`） | `DETECT_ONLY` | 每日 1 次（`17 2 * * *`） | `auto-sentinel` | 2026-12-22 启用，2026-12-25 降噪（`748ccf0`，基线 `#22`，云端实测 `runs/51762218425` PASS） |
+| `KI-SENTINEL-META` | Roblox Games API (`universeIds=10792666023`) 稳定字段（`name/description/price/updated/rootPlaceId`） | `DETECT_ONLY` | 每日 1 次（`17 2 * * *`） | `auto-sentinel` | 2026-12-25 启用（`runs/51727601021`，监测 500 Robux 免费转正与更新） |
+| `KI-SENTINEL-GAMES` | Roblox 群组 `Kaiju Impact` (`755497094`) 公开体验列表指纹（剥离动态计数/游标） | `DETECT_ONLY` | 每日 1 次（`17 2 * * *`） | `auto-sentinel` | 2026-12-25 启用（`runs/51727601021`） |
+| `MS-COMP-WATCH` | 同行 sitemap（实测候选体量过小或过重） | `DEFER` | — | — | 暂不建（待指定同行域名再评估） |
+
+## 11. Kaiju Alpha 游戏专区上线与验收状态（2026-12-18 首发，2026-12-23 /buquan 扩增至 11 页）
+
+- 首次上线日期：`2026-12-18`｜最新补全上线：`2026-12-23`｜当前线上提交：`1b27f5d`（`f1a0643..1b27f5d`）｜生成源：`scripts/build_kaiju_alpha_hub.py --as-of-updated --self-test`（纯 Python 标准库零第三方依赖）＋`data/kaiju-alpha-{pages,codes,roster,media-manifest}.json`（19 只怪兽、32 现役 WebP / 2 退役）。
+- 线上 64 位字节总口径（`1b27f5d`，`模板/live_verify.py`）：`11/13` 受检页面（10/11 专区页 + 根首页 `/`）与 `12/12` 关键静态资源及 `sitemap.xml`（94 locs）原始响应 64 位 SHA-256 逐字节一致；`2/13` 含邮箱页（`/kaiju-alpha/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `13/13` PASS（详见 `_private/kaiju-alpha-buquan-20261223/live-verify-final.json`）；本机 Codex 独立只读交叉复审三轮终局签核 `PASS`（`_private/kaiju-alpha-buquan-20261223/codex-signoff-r3.md`）。
+- 专区三向对等 `hreflang` 组（仅限 100% 等价的兑换码页）：`en` → `/kaiju-alpha/codes/`、`es` → `/kaiju-alpha/es/codigos/`、`pt-BR` → `/kaiju-alpha/pt/codigos/`、`x-default` → `/kaiju-alpha/codes/`。
+
+| 独立 URL | 本地 QA | 线上 64 位验收 | 提交号 | 诚实保留项 |
+| --- | --- | --- | --- | --- |
+| `/kaiju-alpha/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 12-23 官方 Place `127403135954624` 公开未登录页返回 `Title-Unavailable` 已如实披露；广告真实填充 `NOT_CHECKED` |
+| `/kaiju-alpha/codes/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 4 码（10m/30m/60m/30m）含 `review_by: 2026-12-30`；未测 OS 剪贴板写入 |
+| `/kaiju-alpha/es/codigos/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 西语 F1 兑换码页（4 码同步）；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/pt/codigos/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 巴葡 F1 兑换码页（4 码同步）；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/updates-and-schedule/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | Update 59 无官宣发布日；如实披露 12-23 公开页受限状态；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/boss-guide/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 10–20 分钟与无弹窗掉落限定为 Update 58 首发实录观察；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/tier-list/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 19 只怪兽社区综合排名（含 Godzilla 2024）；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/cells-and-leveling/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | Update 58 5 维 40 点加点改版已同步；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/unlocks-and-locations/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | Godzilla 2024 前置标明社区报告；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/about/` | PASS（无广告 / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 无广告信任页 |
+| `/kaiju-alpha/contact/` | PASS（无广告 / 0 findings） | CF 邮箱混淆解码后 64 位一致 | `1b27f5d` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
+| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `1b27f5d` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
+
+## 12. Kaiju Omega 游戏专区上线与验收状态（2026-12-22 首发，2026-12-25 事件同步，现名 Kaiju Infinity G24 UPDATE 3 hours）
+
+- 首次上线日期：`2026-12-22`｜最新维护同步：`2026-12-25`（哨兵 Issue `#17`/`#18`）｜当前线上提交：`916b896`｜生成源：`scripts/build_kaiju_omega_hub.py --as-of-updated --self-test --sync-shared`（纯 Python 标准库零第三方依赖）＋`data/kaiju-omega-{pages,codes,roster,media-manifest}.json`。
+- 视觉方向（设计参考卡）：Obsidian Plasma & Molten Gold（黑曜石曜紫暗底 `#0b0912` + 熔岩金 `#f5b82e` + 进化品红 `#e855c5` + 极光冰青 `#5eead4`），全宽通栏双轴 Hero + 6 怪兽实机直选条 + 2 宽幅头条 & 4 紧凑任务卡非均等拼版，彻底区隔于同站 `/kaiju-alpha/` 与 `/mechs-vs-kaiju-s-ragdoll/`。
+- 线上 64 位字节总口径（`916b896`）：`7/9` 受检页面（6 个专区页 + 根首页 `/`）与 `9/9` 关键静态资源及 `sitemap.xml` 原始响应 64 位 SHA-256 逐字节一致；`2/9` 含邮箱页（`/kaiju-omega/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `9/9` PASS（详见 `_private/kaiju-omega/live-verify-final.json`）；首发本机 Codex 独立只读交叉复审终局签核 `PASS_WITH_ADVISORIES`（`_private/kaiju-omega/codex-signoff-r3.md`）。
+
+| 独立 URL | 本地 QA | 线上 64 位验收 | 提交号 | 诚实保留项 |
+| --- | --- | --- | --- | --- |
+| `/kaiju-omega/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `916b896` | 广告真实填充 `NOT_CHECKED`；`review_by: 2027-01-01` |
+| `/kaiju-omega/codes/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `916b896` | 截至 2026-12-25 公开 Roblox 描述无活跃码；广告填充 `NOT_CHECKED` |
+| `/kaiju-omega/kaiju-list/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `916b896` | 15 只实机核实怪兽，3 条单场 Level 200 HP 示例其余以 `—` 标示；广告填充 `NOT_CHECKED` |
+| `/kaiju-omega/controls-and-beginner-guide/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `916b896` | 三端键位来自实机 HUD 截帧；广告填充 `NOT_CHECKED` |
+| `/kaiju-omega/boss-raid-and-g-coins/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `916b896` | Boss Raid 掉落数字标明为单场实机示例；广告填充 `NOT_CHECKED` |
+| `/kaiju-omega/about/` | PASS（无广告） | 原始响应 64 位一致 | `916b896` | 无广告信任页 |
+| `/kaiju-omega/contact/` | PASS（无广告） | CF 邮箱混淆解码后 64 位一致 | `916b896` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
+| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `916b896` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
+
+## 13. Kaiju Impact: Godzilla x Kong Titan Brawler 游戏专区上线与验收状态（2026-12-25 首发，8 页 GAME_HUB）
+
+- 首次上线日期：`2026-12-25`｜当前线上提交：`bf2f7bf`（专区主发布 `4a3e22a` + 索引自动刷新 `b2c93eb` + 哨兵追加 `bf2f7bf`）｜生成源：`scripts/build_kaiju_impact_hub.py --as-of-updated --self-test --sync-shared --sync-manifest`（纯 Python 标准库零第三方依赖）＋`data/kaiju-impact-godzilla-x-kong-titan-brawler-{pages,codes,roster,media-manifest}.json`（10 实机观察实体、6 实机地图、24 现役 WebP / 0 冗余）。
+- 视觉方向（四维视觉基准）：Monarch Tactical Dossier（浅冷石板白底 `#f1f5f9` / `#ffffff` + 深炭战术顶栏 `#0d1520` + 哥斯拉核能深青 `#0369a1` × 金刚熔核赤橙 `#c2410c`），Edge-to-Edge 双轴通栏指挥 Hero + 横贯 6 泰坦实机直选条 + 2 宽幅头条 & 3 紧凑战术卡非均等拼版，彻底区隔于同站暗色与蓝图专区。
+- 线上 64 位字节总口径（`bf2f7bf`，`模板/live_verify.py`）：`8/10` 受检页面（7/8 专区页 + 根首页 `/`）与 `9/9` 关键静态资源及 `sitemap.xml` 原始响应 64 位 SHA-256 逐字节一致；`2/10` 含邮箱页（`/kaiju-impact-godzilla-x-kong-titan-brawler/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `10/10` PASS；`/ads.txt` PASS、`2/2` 随机 404 PASS、`5/5` 内部路径隔离 PASS（详见 `_private/kaiju-impact-godzilla-x-kong-titan-brawler/live-verify-final.json`）；本机 Codex 独立只读交叉复审 R3 终局签核 `PASS_WITH_ADVISORIES`（`_private/kaiju-impact-godzilla-x-kong-titan-brawler/codex-signoff-r3.md`）。
+
+| 独立 URL | 本地 QA | 线上 64 位验收 | 提交号 | 诚实保留项 |
+| --- | --- | --- | --- | --- |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 广告真实填充 `NOT_CHECKED`；2027 年份系由 2026-12 官方描述推断 |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/codes/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 截至 2026-12-25 无可验证公开码；`review_by: 2027-01-01`；未测 OS 剪贴板写入 |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 10 实机实体筛选/排序已回归；单场示例 HP 与未读清槽位均已明示；广告填充 `NOT_CHECKED` |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 明确标为 Community-Reported Early Access；广告填充 `NOT_CHECKED` |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 老 KU ~1M G-Cells 上限标为创作者估计；主机/手机兼容引导按设备实测；广告填充 `NOT_CHECKED` |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 6 实机地图；核电厂辐射回血与 Disable Impact Frames 标为玩家报告；广告填充 `NOT_CHECKED` |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/about/` | PASS（无广告 / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 无广告信任页 |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/contact/` | PASS（无广告 / 0 findings） | CF 邮箱混淆解码后 64 位一致 | `bf2f7bf` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
+| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `bf2f7bf` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
+
+## 14. Full Metal Kaiju Hunters 2 游戏专区上线、验收状态与版本哨兵（2026-12-24 首发）
 
 - 首次上线日期：`2026-12-24`｜首发页面提交：`3b505c0`（`d202b94..3b505c0`）｜生成源：`scripts/build_fmkh2_hub.py --as-of-updated --self-test --sync-shared`（纯 Python 标准库零第三方依赖）＋`data/full-metal-kaiju-hunters-2-{pages,codes,jaegers,media-manifest}.json`（12 台实机核实 Jaeger、27 项现役 WebP）。
 - 视觉方向（设计参考卡）：Shatterdome Tactical Steel & Caution Yellow（深海军钢蓝 `#070f18` + 警戒黄 `#facc15` + 雷达冰青 `#38bdf8` + 夜视绿 Striker Eureka 主视觉），破盒全宽通栏 Hero + 6 台人气 Jaeger 实体直选条 + 非均等指挥台拼版，彻底区隔于同站 `/kaiju-omega/`、`/kaiju-alpha/` 与竞品浅米白模板壳。
@@ -264,7 +338,7 @@
 | `/full-metal-kaiju-hunters-2/contact/` | PASS（0 AdSense / 0 findings） | CF 邮箱混淆解码后 64 位一致 | `3b505c0` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
 | `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `3b505c0` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
 
-## 11. Full Metal Kaiju Hunters（初代 v1.2b）游戏专区上线与验收状态（2026-12-25 首发）
+## 15. Full Metal Kaiju Hunters（初代 v1.2b）游戏专区上线与验收状态（2026-12-25 首发）
 
 - 首次上线日期：`2026-12-25`｜首发页面提交：`36a385c`（`5f520fc..36a385c`）｜生成源：`scripts/build_fmkh1_hub.py --as-of-updated --self-test --sync-shared --sync-manifest`（纯 Python 标准库零第三方依赖）＋`data/full-metal-kaiju-hunters-{pages,codes,jaegers,media-manifest}.json`（25 台实机核实 Jaeger、13 种打造材料、8 个官方徽章含 7 个 Boss 徽章、40 项现役 WebP）。
 - 视觉方向（设计参考卡）：Shatterdome Hangar Forge（暖工业钢纸亮底 `#f4f1ea` + 深锻钢通栏 Hero/顶栏/页脚 `#131820` + 电弧橙 `#c2410c`），跨骑地平线 4 阶段实机路线带 + 非均等指挥台双栏，彻底区隔于同站暗黑海军蓝 `/full-metal-kaiju-hunters-2/` 与暗黑紫金 `/kaiju-omega/`。
