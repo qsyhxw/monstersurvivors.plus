@@ -1,0 +1,404 @@
+{
+  "game": "Kaiju Impact: Godzilla x Kong Titan Brawler",
+  "slug": "kaiju-impact-godzilla-x-kong-titan-brawler",
+  "updated": "2026-12-25",
+  "files": [
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/promo/hero.webp",
+      "kind": "promo",
+      "width": 768,
+      "height": 432,
+      "bytes": 63606,
+      "sha256": "b2f41fbfcdb97ea096973a567e47e824d31c079975e18fe7a6faf63f4e2a7c04",
+      "source_url": "https://www.roblox.com/games/98078100735527/Kaiju-Impact-Godzilla-x-Kong-Titan-Brawler",
+      "author": "Kaiju Impact (Roblox official media asset 117951444942040)",
+      "note": "Official Monsterverse licensed key art showing Godzilla vs Kong over city skyline",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/"
+      ],
+      "origin_url": "https://www.roblox.com/games/98078100735527/Kaiju-Impact-Godzilla-x-Kong-Titan-Brawler"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/promo/icon.webp",
+      "kind": "promo",
+      "width": 256,
+      "height": 256,
+      "bytes": 13544,
+      "sha256": "5b92c1a5e9438f5434fe0ddb9e027cb2bd2598fee15ffa3f0ef9f651fd6ee582",
+      "source_url": "https://www.roblox.com/games/98078100735527/Kaiju-Impact-Godzilla-x-Kong-Titan-Brawler",
+      "author": "Kaiju Impact (Roblox official icon, universeIds=10792666023)",
+      "note": "Official KI split ice-blue and fiery-orange experience icon",
+      "used_on": [
+        "/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/about/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/contact/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.roblox.com/games/98078100735527/Kaiju-Impact-Godzilla-x-Kong-Titan-Brawler"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/godzilla-2019-hud.webp",
+      "kind": "frame",
+      "width": 480,
+      "height": 266,
+      "bytes": 31100,
+      "sha256": "3763a49f593ee7e385f08d759dd74d1bf2ccac37bcd24e1192c186adcc5aee48",
+      "source_url": "https://www.youtube.com/watch?v=1sxoxrlWEag",
+      "author": "Nostalgia81",
+      "note": "Godzilla (2019) Level 100+4 in Tokyo City showing Health/Charge/Level/Atomic Mastery HUD and 1-5/Roars/L SHIFT/V hotbar",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=1sxoxrlWEag"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/godzilla-2019-loading-tip.webp",
+      "kind": "frame",
+      "width": 480,
+      "height": 266,
+      "bytes": 16442,
+      "sha256": "c81a20989987151a440347d7fe1d69e59d3b34fa8e12f76a5d1616a414c3d021",
+      "source_url": "https://www.youtube.com/watch?v=FxgcTyB4RwA",
+      "author": "monkeriot",
+      "note": "Godzilla (2019) Early Access Private Beta spawn screen showing water-extinguish fire tip",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=FxgcTyB4RwA"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/monster-zero-hud.webp",
+      "kind": "frame",
+      "width": 480,
+      "height": 266,
+      "bytes": 40408,
+      "sha256": "8dc5d2f7e4d5a1a4bbfdeb39a13e0c98d80161bb24ba82f1f5af16c33b7787c4",
+      "source_url": "https://www.youtube.com/watch?v=P_PK8sxCZ-g",
+      "author": "FalconeerX",
+      "note": "Monster Zero Level 100+4 in New York City showing Crown Storm gauge, 1,012,571 G-Cells balance, and Fly hotbar",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=P_PK8sxCZ-g"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/mechagodzilla-2021-hud.webp",
+      "kind": "frame",
+      "width": 480,
+      "height": 266,
+      "bytes": 19112,
+      "sha256": "31353486b923ec14b3053dd1785b7bb6aba7e8beb862b2eac17b801471c63fc6",
+      "source_url": "https://www.youtube.com/watch?v=SLKsGdkmc1E",
+      "author": "monkeriot",
+      "note": "Mechagodzilla (2021) Level 100 showing Turbo Strike, Jet-Powered Kick, Surgical Stab, Proton Scream, Creeping Salvo, and V Dash",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=SLKsGdkmc1E"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/kong-axe-combo.webp",
+      "kind": "frame",
+      "width": 480,
+      "height": 266,
+      "bytes": 25490,
+      "sha256": "b35fc72169b352140d66ff7df6385def5359209455b63baa21969a06b3cb38ba",
+      "source_url": "https://www.youtube.com/watch?v=SLKsGdkmc1E",
+      "author": "monkeriot",
+      "note": "Kong (2021) wielding charged Battle Axe vs Mechagodzilla in Hong Kong showing live 34 HITS / +245 G-CELLS / +221 XP combo counter",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=SLKsGdkmc1E"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/uss-argo-hud.webp",
+      "kind": "frame",
+      "width": 480,
+      "height": 266,
+      "bytes": 24462,
+      "sha256": "b014dd3e79c7f6a017302df66139dfffffcc7bf593e8c1b20fd060f5718727cd",
+      "source_url": "https://www.youtube.com/watch?v=dRPc0zl1SAU",
+      "author": "monkeriot",
+      "note": "U.S.S. Argo Level 100+1 in New York City showing 2800 HP, green Missiles 0/4 gauge, and 5 vehicle weapon slots",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=dRPc0zl1SAU"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/muto-pair-hud.webp",
+      "kind": "frame",
+      "width": 480,
+      "height": 266,
+      "bytes": 31858,
+      "sha256": "d704fde1687549f27b62162499b0b0d2ca3c5881f633ea29357d963b4c9693ae",
+      "source_url": "https://www.youtube.com/watch?v=QihLP7UovHg",
+      "author": "TheGamingBeaver",
+      "note": "Female MUTO fighting Male MUTO on Tokyo coastline showing EMP Shock skill slot and active boost icons",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=QihLP7UovHg"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/skull-island-fliers.webp",
+      "kind": "frame",
+      "width": 480,
+      "height": 266,
+      "bytes": 20084,
+      "sha256": "0a216516e72c0ac5b75063a666589a768bc9adbd0b899e4216348293cd068853",
+      "source_url": "https://www.youtube.com/watch?v=dRPc0zl1SAU",
+      "author": "monkeriot",
+      "note": "Rodan, Mothra, Monster Zero, and U.S.S. Argo dogfighting in rain over Skull Island",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=dRPc0zl1SAU"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/maps-selector.webp",
+      "kind": "frame",
+      "width": 480,
+      "height": 266,
+      "bytes": 20226,
+      "sha256": "e9a223edfe2f312f1df4efa3b03fe8dc064b7c60fd812ebcf19b5b5e7599aeb3",
+      "source_url": "https://www.youtube.com/watch?v=QihLP7UovHg",
+      "author": "TheGamingBeaver",
+      "note": "In-game map selector displaying Hong Kong (City of Neon), New York City (The Big Apple), and Birth Island",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=QihLP7UovHg"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/dev-monsterverse-scope.webp",
+      "kind": "frame",
+      "width": 480,
+      "height": 266,
+      "bytes": 13486,
+      "sha256": "78cb741c20cadc1f6171f480020cae4916c7c254bc9411a7aaea4805f3ad907d",
+      "source_url": "https://www.youtube.com/watch?v=-jDJU451dpw",
+      "author": "FalconeerX (capturing dev cologaat)",
+      "note": "Developer cologaat Discord statement confirming Kaiju Impact Monsterverse focus including The New Empire and Supernova",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=-jDJU451dpw"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/ocean-godzilla-hud.webp",
+      "kind": "frame",
+      "width": 480,
+      "height": 266,
+      "bytes": 25046,
+      "sha256": "8716052bcd4fafa77db5dad84f4bf7d142008ac4e502957b8cd1bfb3834410a2",
+      "source_url": "https://www.youtube.com/watch?v=Eihj5lBfaSg",
+      "author": "Game by Halil",
+      "note": "Godzilla (2019) in The Ocean zone showing Overcast weather and 1,006,788 G-Cells balance",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=Eihj5lBfaSg"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/thermonuclear-battle.webp",
+      "kind": "frame",
+      "width": 346,
+      "height": 266,
+      "bytes": 33616,
+      "sha256": "e9f456f7ffca73c621de3b6f4b6d58109397baf470017357826a64c4d0a3bd8d",
+      "source_url": "https://www.youtube.com/watch?v=rY2wISuwXLU",
+      "author": "Captain Capi",
+      "note": "Thermonuclear Godzilla glowing molten form in Tokyo City showing Meltdown 250/250 gauge (cropped cleanly to gameplay viewport)",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=rY2wISuwXLU"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/godzilla-2019.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 10104,
+      "sha256": "f37531a2440764afc5ada4573bf6bb5669fc20984f054c92efe729c284377822",
+      "source_url": "https://www.youtube.com/watch?v=FxgcTyB4RwA",
+      "author": "monkeriot",
+      "note": "Godzilla (2019) in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=FxgcTyB4RwA"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/thermonuclear-godzilla.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 17318,
+      "sha256": "e19d6f3f430e1058ffac57cce46a9bbe3f855ba74730a4a3c23265e8c7eb43a4",
+      "source_url": "https://www.youtube.com/watch?v=rY2wISuwXLU",
+      "author": "Captain Capi",
+      "note": "Thermonuclear Godzilla molten in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=rY2wISuwXLU"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/monster-zero.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 15570,
+      "sha256": "bbced6224bbe4dd26647e65efc68e7e74d62c76ffd15ac81d7b969c154212c58",
+      "source_url": "https://www.youtube.com/watch?v=P_PK8sxCZ-g",
+      "author": "FalconeerX",
+      "note": "Monster Zero (King Ghidorah) in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=P_PK8sxCZ-g"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/kong-2021.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 8786,
+      "sha256": "75d477658ef711288dc96a41ace7df7c5c0be49f270e1686db544e56f23aa75e",
+      "source_url": "https://www.youtube.com/watch?v=Eihj5lBfaSg",
+      "author": "Game by Halil",
+      "note": "Kong (2021) close-up in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=Eihj5lBfaSg"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/mechagodzilla-2021.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 11330,
+      "sha256": "5c6a9ad4b233f466e490ee222aa04131bca86ec612e9b10c6fc0d0aa7c471ca7",
+      "source_url": "https://www.youtube.com/watch?v=X7JCaI59pI4",
+      "author": "Game by ig",
+      "note": "Mechagodzilla (2021) glowing red chest in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=X7JCaI59pI4"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/female-muto.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 13952,
+      "sha256": "6f63b652cf93d58edceb0d4662fd21d91631efeb1b21f36eecbbf6cca236edd1",
+      "source_url": "https://www.youtube.com/watch?v=QihLP7UovHg",
+      "author": "TheGamingBeaver",
+      "note": "Female MUTO in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=QihLP7UovHg"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/male-muto.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 6022,
+      "sha256": "1d81184f9b2a09097ceb450ae34e646d1876432cf2ea3f383ed57da8d961d466",
+      "source_url": "https://www.youtube.com/watch?v=X7JCaI59pI4",
+      "author": "Game by ig",
+      "note": "Male MUTO airborne in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=X7JCaI59pI4"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/rodan.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 8320,
+      "sha256": "395ddbb0030adf15ccbeb5f005aa10b110f37892ccc2e7ec5cf5272fbd6bedd6",
+      "source_url": "https://www.youtube.com/watch?v=dRPc0zl1SAU",
+      "author": "monkeriot",
+      "note": "Rodan volcanic wings in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=dRPc0zl1SAU"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/mothra.webp",
+      "kind": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 3972,
+      "sha256": "1f519a998a480e2c6747fb5eb65d244f7b2fb2a394aeda4ee3ad028d28d93cf8",
+      "source_url": "https://www.youtube.com/watch?v=dRPc0zl1SAU",
+      "author": "monkeriot",
+      "note": "Mothra glowing wings in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=dRPc0zl1SAU"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/uss-argo.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 10028,
+      "sha256": "be03a848362a77d6f97a5885afcf020b187673c77aa16125330d62d65808cc1f",
+      "source_url": "https://www.youtube.com/watch?v=dRPc0zl1SAU",
+      "author": "monkeriot",
+      "note": "U.S.S. Argo stealth flying wing vehicle icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=dRPc0zl1SAU"
+    }
+  ],
+  "retired": []
+}

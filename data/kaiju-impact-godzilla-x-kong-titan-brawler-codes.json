@@ -1,0 +1,38 @@
+{
+  "game": "Kaiju Impact: Godzilla x Kong Titan Brawler",
+  "place_id": "98078100735527",
+  "universe_id": "10792666023",
+  "updated": "2026-12-25",
+  "review_by": "2027-01-01",
+  "code_system_live": false,
+  "status_note": "No public promo codes are active for Kaiju Impact: Godzilla x Kong Titan Brawler (Place 98078100735527) during the 500 Robux Early Access Beta. Only restricted special/creator giveaway codes have been reported for unlocking the U.S.S. Argo vehicle.",
+  "active_codes": [],
+  "expired_codes": [],
+  "argo_special_code": {
+    "entity": "U.S.S. Argo",
+    "status": "Special / Creator Giveaway Code Only (Community-Reported)",
+    "summary": "The U.S.S. Argo flying wing is currently the only playable human vehicle in Kaiju Impact. Gameplay recordings confirm it cannot be bought with standard G-Cells in the open Early Access shop and instead requires a restricted special code distributed via developer/creator giveaways."
+  },
+  "cross_game_warnings": [
+    {
+      "code": "RETURN",
+      "actual_game": "Kaiju Alpha (Place 127403135954624)",
+      "why_fails": "Belongs to SULU OPPA's Kaiju Alpha (grants 25 Levels x2 after 30 minutes). Does not work in Kaiju Impact."
+    },
+    {
+      "code": "NOLIMITTOTHELARVA",
+      "actual_game": "Kaiju Alpha (Place 127403135954624)",
+      "why_fails": "Kaiju Alpha promotional level-boost code frequently mislabeled as a Kaiju Impact code by generic aggregator pages."
+    },
+    {
+      "code": "1MILLIONMEMBERS",
+      "actual_game": "Kaiju Alpha (Place 127403135954624)",
+      "why_fails": "Kaiju Alpha group milestone code (50 Levels + 500,000 Cells). Kaiju Impact uses a separate Roblox group (ID 755497094)."
+    },
+    {
+      "code": "UPDATE58 / CHRISTMAS",
+      "actual_game": "Other Roblox Kaiju / Mech Games",
+      "why_fails": "Generic seasonal guesses copied from unrelated Roblox brawlers. No public seasonal codes have been posted on Kaiju Impact's official page."
+    }
+  ]
+}

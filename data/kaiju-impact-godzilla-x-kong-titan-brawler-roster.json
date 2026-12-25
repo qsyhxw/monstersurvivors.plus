@@ -1,0 +1,280 @@
+{
+  "game": "Kaiju Impact: Godzilla x Kong Titan Brawler",
+  "updated": "2026-12-25",
+  "version_label": "Early Access Private Beta",
+  "titans": [
+    {
+      "id": "godzilla-2019",
+      "name": "Godzilla (2019)",
+      "faction": "Titan",
+      "mobility": "Ground",
+      "tier": "S",
+      "best_for": "All-Around PvP & Beam Duels",
+      "fourth_gauge": "Atomic Mastery (0–100)",
+      "sample_hp": "5,565 (Lv 100+4 sample)",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/godzilla-2019.webp",
+      "featured_strip": true,
+      "shift_move": "Sprint",
+      "v_move": "Everlasting Will",
+      "hud_level": "Full 5-Slot HUD Verified",
+      "skills": [
+        {"key": "1", "name": "Shatter Claw", "cost": "20 Charge"},
+        {"key": "2", "name": "Regal Sunder", "cost": "15 Charge"},
+        {"key": "3", "name": "Primal Charge", "cost": "10 Charge"},
+        {"key": "4", "name": "Lucent Heat Ray", "cost": "40 Charge"},
+        {"key": "5", "name": "Empyrean Smite", "cost": "20 Charge"}
+      ],
+      "summary": "Flagship Monsterverse brawler balancing heavy melee combos with Lucent Heat Ray and an Atomic Mastery meter. High survivability in Tokyo and ocean fights."
+    },
+    {
+      "id": "monster-zero",
+      "name": "Monster Zero (King Ghidorah)",
+      "faction": "Titan",
+      "mobility": "Flier",
+      "tier": "S",
+      "best_for": "Aerial Dominance & Multi-Target Pressure",
+      "fourth_gauge": "Crown Storm (0–50)",
+      "sample_hp": "5,150 (Lv 100+4 sample)",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/monster-zero.webp",
+      "featured_strip": true,
+      "shift_move": "Fly",
+      "v_move": "Concentrate",
+      "hud_level": "HUD Verified (4 Named Slots)",
+      "skills": [
+        {"key": "1", "name": "Draconian Maul", "cost": "15 Charge"},
+        {"key": "2", "name": "Slot 2 Strike (check live HUD)", "cost": "15 Charge"},
+        {"key": "3", "name": "Alpha Roar", "cost": "15 Charge"},
+        {"key": "4", "name": "Gravity Beams", "cost": "40 Charge"},
+        {"key": "5", "name": "Thunder Finisher (check live HUD)", "cost": "30 Charge"}
+      ],
+      "summary": "Top-tier airborne apex predator with Crown Storm energy scaling, Gravity Beams ranged zoning, and fast ocean/city disengage speed via L SHIFT Fly."
+    },
+    {
+      "id": "thermonuclear-godzilla",
+      "name": "Thermonuclear Godzilla",
+      "faction": "Titan",
+      "mobility": "Ground",
+      "tier": "S",
+      "best_for": "AoE City Destruction & Crowd Wipe",
+      "fourth_gauge": "Meltdown (0–250)",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/thermonuclear-godzilla.webp",
+      "featured_strip": true,
+      "shift_move": "Sprint",
+      "v_move": "Meltdown Utility (V)",
+      "hud_level": "HUD Verified (4 Named Slots)",
+      "skills": [
+        {"key": "1", "name": "Cataclysmic Rend", "cost": "15 Charge"},
+        {"key": "2", "name": "Thermonuclear Slot 2", "cost": "15 Charge"},
+        {"key": "3", "name": "Magma Stomp", "cost": "15 Charge"},
+        {"key": "4", "name": "Atomic Overburn", "cost": "40 Charge"},
+        {"key": "5", "name": "Slot 5 Nuclear Pulse (check live HUD)", "cost": "Check HUD"}
+      ],
+      "summary": "Molten King of the Monsters form built around a 250-point Meltdown bar. Punishes clustered city fights and obliterates fragile aerial units caught in pulse range."
+    },
+    {
+      "id": "kong-2021",
+      "name": "Kong (2021)",
+      "faction": "Titan",
+      "mobility": "Ground",
+      "tier": "A",
+      "best_for": "Aggressive Melee Combos & G-Cells Chains",
+      "fourth_gauge": "Standard 3-Bar (Health/Charge/Level)",
+      "sample_hp": "4,750 (Combat sample)",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/kong-2021.webp",
+      "featured_strip": true,
+      "shift_move": "Sprint",
+      "v_move": "Check live HUD",
+      "hud_level": "Gameplay Verified (5-Slot Hotbar)",
+      "skills": [
+        {"key": "1–3", "name": "Fast Melee & Axe Combo Slots", "cost": "15 Charge each"},
+        {"key": "4–5", "name": "Heavy Charged Battle Axe Strikes", "cost": "Check live HUD"}
+      ],
+      "summary": "High-tempo melee brawler wielding the glowing Battle Axe. Chains rapid multi-hit combos (34 hits = 3,279 DMG / +245 G-Cells / +221 XP observed in Hong Kong combat)."
+    },
+    {
+      "id": "mechagodzilla-2021",
+      "name": "Mechagodzilla (2021)",
+      "faction": "Apex Mech",
+      "mobility": "Ground",
+      "tier": "A",
+      "best_for": "Burst Rushdown & Proton Scream Zoning",
+      "fourth_gauge": "Standard 3-Bar (Health/Charge/Level)",
+      "sample_hp": "4,110 (Lv 100 sample)",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/mechagodzilla-2021.webp",
+      "featured_strip": true,
+      "shift_move": "Sprint",
+      "v_move": "Dash",
+      "hud_level": "Full 5-Slot HUD Verified",
+      "skills": [
+        {"key": "1", "name": "Turbo Strike", "cost": "15 Charge"},
+        {"key": "2", "name": "Jet-Powered Kick", "cost": "20 Charge"},
+        {"key": "3", "name": "Surgical Stab", "cost": "15 Charge"},
+        {"key": "4", "name": "Proton Scream", "cost": "40 Charge"},
+        {"key": "5", "name": "Creeping Salvo", "cost": "30 Charge"}
+      ],
+      "summary": "Apex Cybernetics titan combining rapid jet-boosted close quarters (Turbo Strike, V Dash) with Proton Scream beam burst and Creeping Salvo missiles."
+    },
+    {
+      "id": "uss-argo",
+      "name": "U.S.S. Argo",
+      "faction": "Monarch Vehicle",
+      "mobility": "Flier",
+      "tier": "A",
+      "best_for": "Air-to-Ground Harass & Squad Hunting",
+      "fourth_gauge": "Missiles (0–4 ammo rack)",
+      "sample_hp": "2,800 (Lv 100+1 sample)",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/uss-argo.webp",
+      "featured_strip": true,
+      "shift_move": "Fly",
+      "v_move": "None (5-slot vehicle kit)",
+      "hud_level": "Full 5-Slot HUD + Transcript Verified",
+      "skills": [
+        {"key": "1", "name": "Overload Laser", "cost": "15 Charge"},
+        {"key": "2", "name": "Afterburner", "cost": "10 Charge"},
+        {"key": "3", "name": "Disco Ball (Blind + Burn)", "cost": "20 Charge"},
+        {"key": "4", "name": "Carpet Bombing", "cost": "15 Charge"},
+        {"key": "5", "name": "Wing Pylon Missiles", "cost": "0 Charge (Missiles)"}
+      ],
+      "summary": "Special-code exclusive Monarch stealth wing. Fragile solo against nuclear AoE, but lethal when kiting with Overload Laser, Wing Pylon Missiles, and Disco Ball blinding."
+    },
+    {
+      "id": "rodan",
+      "name": "Rodan",
+      "faction": "Titan",
+      "mobility": "Flier",
+      "tier": "A",
+      "best_for": "High-Speed Aerial Intercept & Fire Pressure",
+      "fourth_gauge": "Check live HUD",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/rodan.webp",
+      "featured_strip": false,
+      "shift_move": "Fly",
+      "v_move": "Check live HUD",
+      "hud_level": "In-Game Model & Dogfight Verified",
+      "skills": [
+        {"key": "1–5", "name": "High-speed aerial thermal & dive kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "Fast aerial interceptor confirmed in Skull Island and New York airspace. Strong counter against U.S.S. Argo squads and slow grounded brawlers."
+    },
+    {
+      "id": "mothra",
+      "name": "Mothra",
+      "faction": "Titan",
+      "mobility": "Flier",
+      "tier": "B",
+      "best_for": "Team Support & Aerial Harassment",
+      "fourth_gauge": "Check live HUD",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/mothra.webp",
+      "featured_strip": false,
+      "shift_move": "Fly",
+      "v_move": "Check live HUD",
+      "hud_level": "In-Game Model & Flight Verified",
+      "skills": [
+        {"key": "1–5", "name": "Agile winged support & ranged kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "Agile flying Titan confirmed active over Skull Island and Tokyo airspace. Lower raw durability than Monster Zero, performing best in group skirmishes."
+    },
+    {
+      "id": "female-muto",
+      "name": "Female MUTO",
+      "faction": "MUTO",
+      "mobility": "Ground",
+      "tier": "B",
+      "best_for": "Anti-Beam EMP Disruption & Early Grinding",
+      "fourth_gauge": "Standard 3-Bar (Health/Charge/Level)",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/female-muto.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Charge Rush (V)",
+      "hud_level": "HUD Verified (Slots 1 & 5 Named)",
+      "skills": [
+        {"key": "1", "name": "Claw Swipe", "cost": "15 Charge"},
+        {"key": "2–4", "name": "Forelimb & Slam Slots (check live HUD)", "cost": "15–20 Charge"},
+        {"key": "5", "name": "EMP Shock", "cost": "30 Charge"}
+      ],
+      "summary": "Heavy ground brawler equipped with Slot 5 EMP Shock to pressure energy-reliant rivals. Accessible early-to-mid choice for coastal Tokyo farming."
+    },
+    {
+      "id": "male-muto",
+      "name": "Male MUTO",
+      "faction": "MUTO",
+      "mobility": "Flier",
+      "tier": "B",
+      "best_for": "Hit-and-Run Scouting & Early Flight",
+      "fourth_gauge": "Standard 3-Bar (Health/Charge/Level)",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/male-muto.webp",
+      "featured_strip": false,
+      "shift_move": "Fly",
+      "v_move": "Check live HUD",
+      "hud_level": "In-Game Model & Flight Verified",
+      "skills": [
+        {"key": "1–5", "name": "Lightweight winged hit-and-run kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "Compact winged MUTO confirmed flying over Tokyo City and dueling Female MUTO on the shoreline. Useful for dodging heavy ground titans while leveling."
+    }
+  ],
+  "tracked_upcoming_searches": [
+    {
+      "name": "Evolved Godzilla (GxK: The New Empire)",
+      "status": "Developer Teased / Pending In-Game Release",
+      "note": "Developer cologaat confirmed on Discord that Kaiju Impact's Monsterverse license covers The New Empire and Supernova content not present in classic KU; exact release patch TBD."
+    },
+    {
+      "name": "MUTO Prime",
+      "status": "Community-Searched / Unverified in Current Beta Frames",
+      "note": "Frequently searched alongside classic KU Monsterverse fighters; check the in-game unlock menu directly as Early Access receives frequent beta patches."
+    },
+    {
+      "name": "Godzilla (2014) & Godzilla (2021)",
+      "status": "Monsterverse Variants / Check Live Menu Pricing",
+      "note": "Godzilla variants share Monsterverse licensing; exact G-Cells unlock prices and level prerequisites are subject to live Early Access balancing and should be verified in-game."
+    },
+    {
+      "name": "GxK: Supernova Titans",
+      "status": "Future Official Roadmap Tease",
+      "note": "Explicitly named by developer cologaat as future Monsterverse expansion territory beyond classic Kaiju Universe."
+    }
+  ],
+  "maps": [
+    {
+      "name": "Tokyo City",
+      "subtitle": "Urban Harbor & Power Plants",
+      "weather_seen": "Clear / Cloudy",
+      "tip": "Dense destructible skyline around Tokyo Tower plus coastal power plants—players report destroying power plants releases healing radiation."
+    },
+    {
+      "name": "New York City",
+      "subtitle": "The Big Apple",
+      "weather_seen": "Clear / Sunny",
+      "tip": "Wide skyscraper blocks ideal for Monster Zero, Thermonuclear AoE, and U.S.S. Argo carpet-bombing G-Cells runs."
+    },
+    {
+      "name": "Hong Kong",
+      "subtitle": "City of Neon",
+      "weather_seen": "Cloudy / Neon",
+      "tip": "High verticality and mountain ridges bordering the bay—strong terrain for Kong (2021) melee ambushes against Mechagodzilla."
+    },
+    {
+      "name": "Birth Island",
+      "subtitle": "Coastal Sanctuary",
+      "weather_seen": "Clear / Bright",
+      "tip": "Open shoreline and island cliffs great for testing beam ranges and practicing 1v1 duels away from skyscraper clutter."
+    },
+    {
+      "name": "Skull Island",
+      "subtitle": "Monsoon Peaks",
+      "weather_seen": "Rain",
+      "tip": "High rock spires and rainstorms where fliers (Rodan, Mothra, Monster Zero, U.S.S. Argo) dominate vertical dogfights."
+    },
+    {
+      "name": "The Ocean",
+      "subtitle": "Open Waters & Reefs",
+      "weather_seen": "Overcast",
+      "tip": "Essential tactical refuge for amphibious Titans—diving into water immediately extinguishes enemy fire status (confirmed by official loading tip)."
+    }
+  ]
+}

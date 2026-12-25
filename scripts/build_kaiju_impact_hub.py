@@ -1,0 +1,1875 @@
+#!/usr/bin/env python3
+"""Data-driven static generator for the Kaiju Impact: Godzilla x Kong Titan Brawler GAME_HUB (stdlib-only)."""
+import argparse
+import copy
+import datetime as dt
+import hashlib
+import html
+import json
+import re
+import struct
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SLUG = "kaiju-impact-godzilla-x-kong-titan-brawler"
+SITE_ORIGIN = "https://monstersurvivors.plus"
+DATA_DIR = ROOT / "data"
+HUB_DIR = ROOT / SLUG
+
+GA_ID = "G-511JG9F2HD"
+ADSENSE_CLIENT = "ca-pub-8830315294299920"
+
+
+def load_json(name: str) -> dict:
+    p = DATA_DIR / name
+    if not p.exists():
+        raise FileNotFoundError(f"Missing required data file: {p}")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def asset_ver(web_path: str) -> str:
+    rel = web_path.lstrip("/")
+    p = ROOT / rel
+    if not p.exists():
+        raise FileNotFoundError(f"Missing referenced static asset: {p}")
+    raw = p.read_bytes()
+    if p.suffix.lower() in {".css", ".js", ".json", ".svg", ".txt", ".html"}:
+        raw = raw.replace(b"\r\n", b"\n")
+    h = hashlib.sha256(raw).hexdigest()[:8]
+    return f"{web_path}?v={h}"
+
+
+def image_dims(web_path: str) -> tuple[int, int]:
+    """Read real pixel dimensions for WebP/PNG using stdlib only."""
+    rel = web_path.lstrip("/")
+    p = ROOT / rel
+    if not p.exists():
+        raise FileNotFoundError(f"Missing referenced image asset: {p}")
+    data = p.read_bytes()
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        w, h = struct.unpack(">II", data[16:24])
+        return int(w), int(h)
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP" and len(data) >= 30:
+        chunk = data[12:16]
+        if chunk == b"VP8X" and len(data) >= 30:
+            w = 1 + int.from_bytes(data[24:27], "little")
+            h = 1 + int.from_bytes(data[27:30], "little")
+            return w, h
+        if chunk == b"VP8 " and len(data) >= 30:
+            w = struct.unpack("<H", data[26:28])[0] & 0x3FFF
+            h = struct.unpack("<H", data[28:30])[0] & 0x3FFF
+            return int(w), int(h)
+        if chunk == b"VP8L" and len(data) >= 25:
+            bits = struct.unpack("<I", data[21:25])[0]
+            w = (bits & 0x3FFF) + 1
+            h = ((bits >> 14) & 0x3FFF) + 1
+            return int(w), int(h)
+    raise ValueError(f"Unsupported or unreadable image format: {p}")
+
+
+def img_tag(web_path: str, alt: str, css_class: str = "", eager: bool = False) -> str:
+    w, h = image_dims(web_path)
+    src = asset_ver(web_path)
+    cls = f' class="{html.escape(css_class)}"' if css_class else ""
+    loading = "" if eager else ' loading="lazy"'
+    return f'<img src="{src}" alt="{html.escape(alt)}" width="{w}" height="{h}"{cls}{loading}>'
+
+
+def json_ld_script(obj: dict) -> str:
+    s = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{s}</script>'
+
+
+def parse_utc(ts: str) -> dt.datetime:
+    if len(ts) == 10 and ts[4] == "-" and ts[7] == "-":
+        ts = ts + "T00:00:00+00:00"
+    elif ts.endswith("Z"):
+        ts = ts[:-1] + "+00:00"
+    d = dt.datetime.fromisoformat(ts)
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=dt.timezone.utc)
+    return d.astimezone(dt.timezone.utc)
+
+
+def fmt_date_human(iso_ymd: str) -> str:
+    d = dt.date.fromisoformat(iso_ymd[:10])
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
+
+
+def fmt_month_year(iso_ymd: str) -> str:
+    d = dt.date.fromisoformat(iso_ymd[:10])
+    return f"{d.strftime('%B')} {d.year}"
+
+
+def codes_month_label(codes_data: dict) -> str:
+    return fmt_month_year(codes_data["updated"])
+
+
+def filter_active_codes(codes_data: dict, as_of: dt.datetime) -> tuple[list[dict], list[dict], list[str]]:
+    active: list[dict] = []
+    expired: list[dict] = []
+    for item in codes_data.get("expired_codes", []):
+        added = item.get("added")
+        if added and parse_utc(str(added)) > as_of:
+            continue
+        exp = item.get("expires_at")
+        if exp and parse_utc(str(exp)) > as_of:
+            continue
+        expired.append(item)
+
+    review_due: list[str] = []
+    top_rb = codes_data.get("review_by")
+    if top_rb and parse_utc(str(top_rb)) < as_of:
+        review_due.append(str(top_rb)[:10])
+
+    if not codes_data.get("code_system_live", False):
+        return [], expired, sorted(set(review_due))
+
+    for item in codes_data.get("active_codes", []):
+        added = item.get("added")
+        if added and parse_utc(str(added)) > as_of:
+            continue
+        exp = item.get("expires_at")
+        if exp and parse_utc(str(exp)) <= as_of:
+            expired.insert(0, {
+                "code": item["code"],
+                "reward_summary": item.get("reward_summary", "Promotional reward"),
+                "added": item.get("added", "—"),
+                "status": "Expired",
+            })
+        else:
+            active.append(item)
+            rb = item.get("review_by")
+            if rb and parse_utc(str(rb)) < as_of:
+                review_due.append(str(rb)[:10])
+    return active, expired, sorted(set(review_due))
+
+
+def active_code_status_short(codes_data: dict, active_codes: list[dict]) -> str:
+    is_live = bool(codes_data.get("code_system_live", False))
+    n = len(active_codes)
+    if is_live and n > 0:
+        return f"{n} active code{'s' if n != 1 else ''}"
+    if is_live:
+        return "0 active codes (menu live)"
+    return "0 public codes (Beta)"
+
+
+def dynamic_updates(pages_data: dict, codes_data: dict, active_codes: list[dict], titan_count: int, map_count: int) -> list[dict]:
+    n = len(active_codes)
+    is_live = bool(codes_data.get("code_system_live", False))
+    if is_live and n > 0:
+        code_title = f"{n} Active Kaiju Impact Promo Code{'s' if n != 1 else ''} Listed (Place 98078100735527)"
+    elif is_live:
+        code_title = "Kaiju Impact Promo Code Menu Live (0 Active Public Codes)"
+    else:
+        code_title = "Kaiju Impact Codes Checked (0 Public Beta Codes + U.S.S. Argo Special Code Rules)"
+    return [
+        {"date": codes_data["updated"], "title": code_title, "url": f"/{SLUG}/codes/"},
+        {"date": pages_data["updated"], "title": f"Verified {titan_count}-Entity Monsterverse Roster & Real In-Game HUD Move Kits", "url": f"/{SLUG}/titans-roster/"},
+        {"date": pages_data["updated"], "title": f"Early Access (500 Robux), Mid-January Free Launch & {map_count}-Map Survival Guide", "url": f"/{SLUG}/release-date-and-data-transfer/"},
+    ]
+
+
+def breadcrumb_ld(pages_data: dict, page_title: str, page_url: str) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": pages_data["short_name"], "item": f"{SITE_ORIGIN}/{SLUG}/"},
+            {"@type": "ListItem", "position": 2, "name": page_title, "item": f"{SITE_ORIGIN}{page_url}"},
+        ],
+    }
+
+
+def faq_ld(faqs: list[dict]) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": item["q"],
+                "acceptedAnswer": {"@type": "Answer", "text": item["a"]},
+            }
+            for item in faqs
+        ],
+    }
+
+
+def render_head(
+    pages_data: dict,
+    title: str,
+    description: str,
+    canonical_path: str,
+    og_image: str,
+    include_hub_css: bool,
+    include_ads: bool,
+    ld_blocks: list[dict],
+) -> str:
+    theme_href = asset_ver(f"/assets/{SLUG}/theme.css")
+    hub_link = f'\n  <link rel="stylesheet" href="{asset_ver(f"/assets/{SLUG}/hub.css")}">' if include_hub_css else ""
+    ads_tag = (
+        f'\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>'
+        if include_ads
+        else ""
+    )
+    ld_html = "\n  ".join(json_ld_script(b) for b in ld_blocks)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{html.escape(title)}</title>
+  <meta name="description" content="{html.escape(description)}">
+  <link rel="canonical" href="{SITE_ORIGIN}{canonical_path}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{html.escape(pages_data['site_name'])}">
+  <meta property="og:title" content="{html.escape(title)}">
+  <meta property="og:description" content="{html.escape(description)}">
+  <meta property="og:url" content="{SITE_ORIGIN}{canonical_path}">
+  <meta property="og:image" content="{SITE_ORIGIN}{og_image}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="{theme_href}">{hub_link}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>{ads_tag}
+  {ld_html}
+</head>"""
+
+
+def render_header(pages_data: dict, current_url: str) -> str:
+    nav_links = []
+    for p in pages_data["pages"]:
+        if p.get("nav"):
+            cur = ' aria-current="page"' if p["url"] == current_url else ""
+            nav_links.append(f'<a href="{p["url"]}"{cur}>{html.escape(p["short_title"])}</a>')
+    nav_html = "\n        ".join(nav_links)
+    icon_src = asset_ver(f"/assets/{SLUG}/promo/icon.webp")
+    return f"""  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="ki-header">
+    <div class="ki-header-inner">
+      <a class="ki-brand" href="{pages_data['hub_url']}">
+        <img src="{icon_src}" alt="" width="38" height="38">
+        <span class="ki-brand-text">
+          <span class="ki-brand-title">{html.escape(pages_data['short_name'])}</span>
+          <span class="ki-brand-sub">{html.escape(pages_data['brand_subtitle'])}</span>
+        </span>
+      </a>
+      <button type="button" id="ki-nav-toggle" class="ki-nav-toggle" aria-controls="ki-nav" aria-expanded="false">Menu</button>
+      <nav id="ki-nav" class="ki-nav" aria-label="Kaiju Impact hub navigation">
+        {nav_html}
+      </nav>
+    </div>
+  </header>"""
+
+
+def render_breadcrumb(pages_data: dict, current_label: str) -> str:
+    return (
+        f'<nav class="ki-crumb" aria-label="Breadcrumb">'
+        f'<a href="{pages_data["hub_url"]}">{html.escape(pages_data["short_name"])}</a>'
+        f'<span aria-hidden="true">/</span>'
+        f'<span>{html.escape(current_label)}</span>'
+        f'</nav>'
+    )
+
+
+def render_faq_section(faqs: list[dict]) -> str:
+    items = []
+    for item in faqs:
+        link_html = ""
+        if item.get("link_href") and item.get("link_label"):
+            link_html = f' <a href="{html.escape(item["link_href"])}">{html.escape(item["link_label"])}</a>'
+        items.append(
+            f'<div class="ki-faq-item">\n'
+            f'          <h3>{html.escape(item["q"])}</h3>\n'
+            f'          <p>{html.escape(item["a"])}{link_html}</p>\n'
+            f'        </div>'
+        )
+    return (
+        f'<section id="faq" class="ki-faq">\n'
+        f'        <h2>Frequently Asked Questions</h2>\n'
+        f'        <div class="ki-faq-list">\n'
+        f'          {"".join(items)}\n'
+        f'        </div>\n'
+        f'      </section>'
+    )
+
+
+def render_related(pages_data: dict, current_page: dict, titan_count: int, map_count: int, code_status: str) -> str:
+    cards = []
+    for p in pages_data["pages"]:
+        if p.get("plain") or p["slug"] == "" or p["url"] == current_page["url"]:
+            continue
+        ct = p["card_title"].replace("{N}", str(titan_count)).replace("{M}", str(map_count))
+        cd = (
+            p["card_desc"]
+            .replace("{N}", str(titan_count))
+            .replace("{M}", str(map_count))
+            .replace("{CODE_STATUS}", code_status)
+        )
+        thumb = img_tag(p["thumb"], f"{ct} icon")
+        cards.append(
+            f'<a class="ki-related-card" href="{p["url"]}">\n'
+            f'            {thumb}\n'
+            f'            <div><strong>{html.escape(ct)}</strong><span>{html.escape(cd)}</span></div>\n'
+            f'          </a>'
+        )
+    return (
+        f'<section class="ki-related" aria-label="Related Kaiju Impact guides">\n'
+        f'        <h2>Next Kaiju Impact Guides</h2>\n'
+        f'        <div class="ki-related-grid">\n'
+        f'          {"".join(cards)}\n'
+        f'        </div>\n'
+        f'      </section>'
+    )
+
+
+def render_footer(pages_data: dict, updates: list[dict], titan_count: int, map_count: int) -> str:
+    tagline = pages_data["footer"]["tagline"].replace("{N}", str(titan_count)).replace("{M}", str(map_count))
+    guide_links = [
+        f'<a href="{p["url"]}">{html.escape(p["short_title"])}</a>'
+        for p in pages_data["pages"]
+        if p.get("footer")
+    ]
+    upd_links = [
+        f'<a href="{u["url"]}">{html.escape(u["date"])} — {html.escape(u["title"])}</a>'
+        for u in updates[:3]
+    ]
+    js_src = asset_ver(f"/assets/{SLUG}/hub.js")
+    return f"""  <footer class="site-footer" data-reg>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>{html.escape(pages_data['game'])}</strong>
+          <p>{html.escape(tagline)}</p>
+          <p>{html.escape(pages_data['footer']['disclaimer'])}</p>
+          <span class="footer-version">{html.escape(pages_data['version_label'])} · Updated {html.escape(pages_data['updated'])}</span>
+        </div>
+        <div class="footer-col">
+          <h2>Hub Guides</h2>
+          <a href="{pages_data['hub_url']}">Hub Overview</a>
+          {" ".join(guide_links)}
+        </div>
+        <div class="footer-col">
+          <h2>Latest Updates</h2>
+          {" ".join(upd_links)}
+        </div>
+        <div class="footer-col">
+          <h2>Official Links</h2>
+          <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Official Roblox Page</a>
+          <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">Kaiju Impact Roblox Group</a>
+        </div>
+      </div>
+      <div class="footer-info">
+        <span>Hosted on MonsterSurvivors.plus · Unofficial Monsterverse Titan Guide Hub</span>
+        <div class="footer-info-links">
+          <a href="/{SLUG}/about/">About</a>
+          <a href="/{SLUG}/contact/">Contact</a>
+          <a href="/privacy-policy#{SLUG}">Privacy Policy</a>
+          <a href="/#more-games">More games</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="{js_src}" defer></script>
+</body>
+</html>"""
+
+
+def build_hub_page(
+    pages_data: dict,
+    codes_data: dict,
+    roster_data: dict,
+    active_codes: list[dict],
+    as_of: dt.datetime,
+    updates: list[dict],
+) -> str:
+    page_obj = next(p for p in pages_data["pages"] if p["slug"] == "")
+    titans = roster_data["titans"]
+    maps = roster_data["maps"]
+    n = len(titans)
+    m_count = len(maps)
+    code_status = active_code_status_short(codes_data, active_codes)
+    is_live = bool(codes_data.get("code_system_live", False))
+    n_act = len(active_codes)
+
+    title = "Kaiju Impact Guide & Wiki — Roster, Codes & Tier List"
+    desc = f"Unofficial Kaiju Impact Roblox hub: {code_status}, {n}-entity Monsterverse skill roster, tier list, mid-January free launch & KU data transfer."
+
+    strip_cards = []
+    for t in titans:
+        if not t.get("featured_strip"):
+            continue
+        strip_cards.append(
+            f'<a class="ki-strip-card" href="/{SLUG}/titans-roster/#profile-{t["id"]}">\n'
+            f'          {img_tag(t["icon"], f"{t["name"]} in-game model", eager=True)}\n'
+            f'          <div class="ki-strip-body"><strong>{html.escape(t["name"])}</strong><span>{html.escape(t["fourth_gauge"])}</span></div>\n'
+            f'        </a>'
+        )
+
+    featured_cards = []
+    secondary_cards = []
+    for p in pages_data["pages"]:
+        if not p.get("card"):
+            continue
+        ct = p["card_title"].replace("{N}", str(n)).replace("{M}", str(m_count))
+        cd = (
+            p["card_desc"]
+            .replace("{N}", str(n))
+            .replace("{M}", str(m_count))
+            .replace("{CODE_STATUS}", code_status)
+        )
+        hot_cls = " ki-task-card-hot" if p["slug"] == "codes" else ""
+        card_html = (
+            f'<a class="ki-task-card{hot_cls}" href="{p["url"]}">\n'
+            f'            {img_tag(p["thumb"], f"{ct} icon")}\n'
+            f'            <div><h3>{html.escape(ct)}</h3><p>{html.escape(cd)}</p></div>\n'
+            f'          </a>'
+        )
+        if p.get("card_featured"):
+            featured_cards.append(card_html)
+        else:
+            secondary_cards.append(card_html)
+
+    if is_live and n_act > 0:
+        hub_code_faq = f"Yes. There are {n_act} active public promo code(s) listed on our Codes page (checked {codes_data['updated']}). Separate special giveaway codes also unlock the U.S.S. Argo vehicle."
+        hub_code_preview = f"<strong>{n_act} active public code(s)</strong> are currently listed for Kaiju Impact (Place 98078100735527). Visit the Codes page to copy active rewards and review U.S.S. Argo special code rules."
+    elif is_live:
+        hub_code_faq = f"The public promo code menu is enabled, with 0 active public promo codes running as of {codes_data['updated']}. Restricted special creator codes remain the reported route for unlocking U.S.S. Argo."
+        hub_code_preview = f"The promo code system is enabled, with <strong>0 active public codes</strong> running as of {codes_data['updated']}. Check the Codes page for U.S.S. Argo special code rules and fast G-Cells farming."
+    else:
+        hub_code_faq = f"As of {codes_data['updated']}, there are 0 active public promo codes during the 500 Robux Early Access Beta. Only restricted special/creator giveaway codes are reported for unlocking the U.S.S. Argo vehicle, and Kaiju Alpha codes such as RETURN do not work here."
+        hub_code_preview = f"<strong>0 active public codes</strong> during Early Access Beta (checked {codes_data['updated']}). Do not waste time on Kaiju Alpha codes like <code>RETURN</code>—use our Codes page to track public drops and U.S.S. Argo special code rules."
+
+    faqs = [
+        {
+            "q": "When does Kaiju Impact become free-to-play on Roblox?",
+            "a": "According to the official Roblox experience description (Place 98078100735527), Kaiju Impact is currently in Paid Early Access Beta for 500 Robux, with the full free-to-play launch scheduled for mid-January 2027. Early Access progress carries over to full release.",
+        },
+        {
+            "q": "Does old Kaiju Universe data transfer to Kaiju Impact?",
+            "a": "Gameplay recordings and player reports from Early Access indicate that legacy Kaiju Universe Monsterverse Kaiju ownership and levels carry over (such as a Level 50 Monster Zero), while inherited G-Cells are capped around 1,000,000. Check our Release & Data guide for full migration rules.",
+        },
+        {
+            "q": "Are there active Kaiju Impact codes right now?",
+            "a": hub_code_faq,
+        },
+        {
+            "q": f"How many Monsterverse Titans and entities are verified in this archive?",
+            "a": f"This archive currently tracks {n} gameplay-verified Monsterverse Titans and vehicles (including Godzilla 2019, Monster Zero, Thermonuclear Godzilla, Kong 2021, Mechagodzilla 2021, Rodan, Mothra, both MUTOs, and U.S.S. Argo) across {m_count} verified maps.",
+        },
+        {
+            "q": "How is Kaiju Impact different from Kaiju Alpha?",
+            "a": "Kaiju Impact (Place 98078100735527, Group 755497094) carries official Legendary and TOHO Monsterverse branding from the Kaiju Universe developer team, whereas Kaiju Alpha (Place 127403135954624) is an independent Roblox arena brawler by SULU OPPA with its own separate codes and progression.",
+        },
+        {
+            "q": "How do you stop lag spikes after getting a kill in Kaiju Impact?",
+            "a": "Open the in-game settings menu and toggle Disable Impact Frames to remove full-screen kill flashes that cause frame drops on mobile and lower-end PCs.",
+        },
+    ]
+
+    upd_cards = "".join(
+        f'<a class="ki-update-item" href="{u["url"]}">'
+        f'<span class="ki-update-date">{html.escape(u["date"])}</span>'
+        f'<strong>{html.escape(u["title"])}</strong>'
+        f'</a>'
+        for u in updates
+    )
+
+    ld_blocks = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": title,
+            "description": desc,
+            "url": f"{SITE_ORIGIN}{page_obj['url']}",
+        },
+        faq_ld(faqs),
+    ]
+    head = render_head(pages_data, title, desc, page_obj["url"], f"/assets/{SLUG}/promo/hero.webp", True, True, ld_blocks)
+
+    return f"""{head}
+<body class="ki-theme ki-hub" data-format="hub">
+{render_header(pages_data, page_obj["url"])}
+  <main id="main-content">
+    <section class="ki-hero-band" aria-label="Kaiju Impact hub overview">
+      <div class="ki-hero-inner">
+        <div>
+          <p class="ki-hero-kicker">MONARCH FILE // PLACE 98078100735527 · UNOFFICIAL GUIDE</p>
+          <h1>Kaiju Impact: Godzilla x Kong Titan Brawler Guide &amp; Wiki</h1>
+          <p class="ki-hero-lead">Gameplay-verified Monsterverse Titan skills, HUD move costs, Early Access tier rankings, KU data transfer rules, and live code tracking for Roblox's officially licensed Titan brawler.</p>
+          <div class="ki-status-bar">
+            <span class="ki-status-pill ki-status-pill-hot">Early Access: 500 Robux</span>
+            <span class="ki-status-pill ki-status-pill-cyan">Free Launch: Mid-January 2027</span>
+            <span class="ki-status-pill">Updated {html.escape(pages_data["updated"])}</span>
+          </div>
+          <div class="ki-hero-actions">
+            <a class="ki-btn ki-btn-primary" href="/{SLUG}/titans-roster/">Browse All {n} Titans</a>
+            <a class="ki-btn ki-btn-secondary" href="/{SLUG}/codes/">Check Codes ({html.escape(code_status)})</a>
+            <a class="ki-btn ki-btn-ghost" href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Official Roblox Page</a>
+          </div>
+        </div>
+        <div class="ki-hero-console">
+          {img_tag(f"/assets/{SLUG}/promo/hero.webp", "Kaiju Impact: Godzilla x Kong Titan Brawler official Monsterverse key art featuring Godzilla and Kong", "ki-hero-art", eager=True)}
+          <div class="ki-console-grid">
+            <div class="ki-console-cell"><span>Code Status</span><strong>{html.escape(code_status)}</strong></div>
+            <div class="ki-console-cell"><span>Verified Roster</span><strong>{n} Titans &amp; Vehicles</strong></div>
+            <div class="ki-console-cell"><span>Verified Maps</span><strong>{m_count} Arenas (Tokyo to Skull Island)</strong></div>
+            <div class="ki-console-cell"><span>Early Access Progress</span><strong>Carries Over to Free Launch</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ki-strip-band" aria-label="Featured Monsterverse Titans" data-hub-entries>
+      <div class="ki-strip-inner">
+        <div class="ki-section-top">
+          <h2>Core Monsterverse Roster Quick-Jump</h2>
+          <a href="/{SLUG}/titans-roster/">View full {n}-entity database &rarr;</a>
+        </div>
+        <div class="ki-titan-strip">
+          {"".join(strip_cards)}
+        </div>
+      </div>
+    </section>
+
+    <div class="ki-hub-main">
+      <section class="ki-hub-section" data-hub-entries>
+        <h2>Start Here: Essential Kaiju Impact Guides</h2>
+        <div class="ki-task-featured">
+          {"".join(featured_cards)}
+        </div>
+        <div class="ki-task-secondary">
+          {"".join(secondary_cards)}
+        </div>
+      </section>
+
+      <section class="ki-hub-section">
+        <h2>Live Early Access Snapshot &amp; Game Comparison</h2>
+        <div class="ki-dual-grid">
+          <div class="ki-panel">
+            <h3>Codes &amp; U.S.S. Argo Status ({html.escape(codes_data["updated"])})</h3>
+            <p>{hub_code_preview}</p>
+            <p><strong>Verified Combat Farming:</strong> Landing chained melee hits and destroying urban skyscrapers grants instant <code>+G-Cells</code> and <code>+XP</code> alongside the 3-slot <strong>MISSIONS</strong> tracker.</p>
+            <a class="ki-inline-link" href="/{SLUG}/codes/">Open Codes &amp; U.S.S. Argo Tracker &rarr;</a>
+          </div>
+          <div class="ki-panel">
+            <h3>Kaiju Impact vs. Kaiju Alpha &amp; Classic KU</h3>
+            <p>Players switching from other Roblox monster brawlers often mix up game codes and progression systems:</p>
+            <ul>
+              <li><strong>Kaiju Impact (Place 98078100735527):</strong> Official Legendary / TOHO Monsterverse license by the Kaiju Universe team (<code>verret101</code>); 500 Robux Early Access Beta until mid-January 2027; uses <code>G-Cells</code> and <code>Level 100+</code> progression.</li>
+              <li><strong>Kaiju Alpha (Place 127403135954624):</strong> Separate free Roblox arena game by SULU OPPA with its own promo codes and 5-stat leveling.</li>
+            </ul>
+            <a class="ki-inline-link" href="/{SLUG}/release-date-and-data-transfer/">Read Full Free Release &amp; KU Data Transfer Rules &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ki-hub-section">
+        <h2>Latest Archive Updates</h2>
+        <div class="ki-updates-list">
+          {upd_cards}
+        </div>
+      </section>
+
+      {render_faq_section(faqs)}
+    </div>
+  </main>
+{render_footer(pages_data, updates, n, m_count)}"""
+
+
+def build_codes_page(
+    pages_data: dict,
+    codes_data: dict,
+    active_codes: list[dict],
+    expired_codes: list[dict],
+    review_due: list[str],
+    as_of: dt.datetime,
+    updates: list[dict],
+    titan_count: int,
+    map_count: int,
+) -> str:
+    page_obj = next(p for p in pages_data["pages"] if p["slug"] == "codes")
+    as_of_date = as_of.astimezone(dt.timezone.utc).date().isoformat()
+    verified_date = codes_data["updated"]
+    n_act = len(active_codes)
+    is_live = bool(codes_data.get("code_system_live", False))
+    code_status = active_code_status_short(codes_data, active_codes)
+
+    if as_of_date != verified_date:
+        date_phrase = f"status date: {fmt_date_human(as_of_date)}; verified {fmt_date_human(verified_date)}"
+    else:
+        date_phrase = f"updated {fmt_date_human(verified_date)}"
+
+    month_tag = dt.date.fromisoformat(verified_date).strftime("%b %Y")
+    title = f"Kaiju Impact Codes ({month_tag}) & U.S.S. Argo Status"
+    desc = f"Kaiju Impact Roblox codes status ({verified_date}, {code_status}), U.S.S. Argo special code rules, fake Kaiju Alpha warnings & G-Cells routes."
+
+    if is_live and active_codes:
+        answer_note = f"The public promo code system is active in Kaiju Impact (Place 98078100735527). Copy any of the {n_act} active code(s) below and redeem them in-game."
+        rows = "".join(
+            f'<tr><td><code data-code-text>{html.escape(c["code"])}</code></td>'
+            f'<td>{html.escape(c["reward_summary"])}</td>'
+            f'<td>{html.escape(str(c["added"])[:10])}</td>'
+            f'<td><button type="button" class="ki-copy-btn" data-copy-code="{html.escape(c["code"])}">Copy</button></td></tr>'
+            for c in active_codes
+        )
+        step2_copy = "Open the in-game MENU code prompt, paste an active public code from the table above, and confirm to claim your reward."
+        public_faq_a = f"Yes. There are {n_act} active public promo code(s) listed in the table above ({date_phrase})."
+    elif is_live:
+        answer_note = f"The public code redemption menu is live in Kaiju Impact (Place 98078100735527), with 0 active public promo codes running as of {date_phrase}."
+        rows = '<tr><td colspan="4"><strong>0 active public promo codes</strong> are currently running in Kaiju Impact (Place 98078100735527). Check back on the mid-January free-to-play launch or next milestone update.</td></tr>'
+        step2_copy = "Open the in-game MENU code box once a public launch or milestone code is posted (0 active public codes are running right now)."
+        public_faq_a = f"The public code menu is enabled, though 0 active public promo codes are currently running ({date_phrase})."
+    else:
+        answer_note = codes_data["status_note"]
+        rows = '<tr><td colspan="4"><strong>0 active public promo codes</strong> are listed during the 500 Robux Early Access Beta. Only restricted special/creator giveaway codes have been reported for unlocking the U.S.S. Argo vehicle.</td></tr>'
+        step2_copy = "Watch the official Roblox description and Kaiju Impact Group (ID 755497094) for public launch codes—during Early Access Beta, public G-Cells promo codes have not been distributed."
+        public_faq_a = f"No public G-Cells promo codes are active during the 500 Robux Early Access Beta ({date_phrase}). Only restricted special/creator giveaway codes are reported for unlocking the U.S.S. Argo."
+
+    review_banner = ""
+    if review_due:
+        review_banner = (
+            f'<div class="ki-callout"><strong>Scheduled re-check notice:</strong> Review date '
+            f'({html.escape(", ".join(review_due))}) has passed. Re-verify the official Kaiju Impact Roblox page (Place 98078100735527) for newly released launch codes.</div>'
+        )
+
+    exp_rows = (
+        "".join(
+            f'<tr><td><code>{html.escape(c["code"])}</code></td><td>{html.escape(c["reward_summary"])}</td><td>{html.escape(str(c.get("added", "—"))[:10])}</td></tr>'
+            for c in expired_codes
+        )
+        if expired_codes
+        else '<tr><td colspan="3">No public promotional codes have expired yet during the December 2026 Early Access Beta.</td></tr>'
+    )
+
+    warn_rows = "".join(
+        f'<tr><td><code>{html.escape(w["code"])}</code></td><td>{html.escape(w["actual_game"])}</td><td>{html.escape(w["why_fails"])}</td></tr>'
+        for w in codes_data["cross_game_warnings"]
+    )
+
+    faqs = [
+        {"q": "Are there working public promo codes for Kaiju Impact right now?", "a": public_faq_a},
+        {
+            "q": "How do you unlock the U.S.S. Argo vehicle in Kaiju Impact?",
+            "a": "Gameplay recordings from Early Access report that U.S.S. Argo—the only player-controlled human flying wing—cannot be bought with regular G-Cells and requires a special code distributed via developer or creator giveaways.",
+        },
+        {
+            "q": "Why do RETURN, NOLIMITTOTHELARVA, or 1MILLIONMEMBERS fail in Kaiju Impact?",
+            "a": "Those codes belong to Kaiju Alpha (Place 127403135954624), a separate Roblox game by SULU OPPA. Kaiju Impact (Place 98078100735527) is an official Monsterverse game by verret101's team and does not accept Kaiju Alpha codes.",
+        },
+    ]
+
+    ld_blocks = [breadcrumb_ld(pages_data, "Codes", page_obj["url"]), faq_ld(faqs)]
+    head = render_head(pages_data, title, desc, page_obj["url"], f"/assets/{SLUG}/frames/uss-argo-hud.webp", False, True, ld_blocks)
+
+    return f"""{head}
+<body class="ki-theme ki-guide" data-format="codes">
+{render_header(pages_data, page_obj["url"])}
+  <main id="main-content" class="ki-guide-main">
+    <div class="ki-wrap ki-article">
+      {render_breadcrumb(pages_data, "Codes")}
+      <div class="ki-page-head">
+        <span class="ki-dossier-tag">MONARCH CODE LOG // PLACE 98078100735527</span>
+        <h1>Kaiju Impact Codes &amp; U.S.S. Argo Special Code Status</h1>
+        <p class="ki-byline">{html.escape(pages_data['site_name'])} · {html.escape(date_phrase)} · Early Access Beta</p>
+      </div>
+
+      <div class="ki-answer">
+        <p><strong>{html.escape(code_status)} · {html.escape(date_phrase)}.</strong> {html.escape(answer_note)}</p>
+      </div>
+
+      {review_banner}
+
+      <div class="ki-table-wrap">
+        <table class="ki-table">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Reward</th>
+              <th>Added</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows}
+          </tbody>
+        </table>
+      </div>
+
+      <nav class="ki-toc" aria-label="Page sections">
+        <a href="#uss-argo-code">U.S.S. Argo Special Code</a>
+        <a href="#how-to-check">Where Official Codes Drop</a>
+        <a href="#gcells-alternatives">Fast G-Cells Without Codes</a>
+        <a href="#fake-codes">Fake &amp; Cross-Game Codes</a>
+        <a href="#expired-codes">Expired Log</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <h2 id="uss-argo-code">U.S.S. Argo Special Code Rules (Community-Reported)</h2>
+      <p>The <strong>U.S.S. Argo</strong> stealth flying wing is the main reason players search for codes during Early Access. Unlike standard Monsterverse Titans purchased with G-Cells, gameplay evidence confirms the Argo is gated behind <strong>restricted special codes</strong> (such as developer or creator giveaway codes).</p>
+      <div class="ki-table-wrap">
+        <table class="ki-table">
+          <thead>
+            <tr>
+              <th>HUD Slot</th>
+              <th>Move Name (Verified)</th>
+              <th>Resource Cost</th>
+              <th>Combat Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>1</code></td><td><strong>Overload Laser</strong></td><td>15 Charge</td><td>Long-range precision beam that finishes fleeing targets across water.</td></tr>
+            <tr><td><code>2</code></td><td><strong>Afterburner</strong></td><td>10 Charge</td><td>Speed surge and close-range thruster burn for escaping beams or finishing fliers.</td></tr>
+            <tr><td><code>3</code></td><td><strong>Disco Ball</strong></td><td>20 Charge</td><td>Blinding light sphere plus close-area burn damage.</td></tr>
+            <tr><td><code>4</code></td><td><strong>Carpet Bombing</strong></td><td>15 Charge</td><td>High-altitude ordnance run against grounded Titans in Tokyo or New York City.</td></tr>
+            <tr><td><code>5</code></td><td><strong>Wing Pylon Missiles</strong></td><td>0 Charge (uses green Missiles 0–4 rack)</td><td>Burst homing volley; deadly in multi-Argo squads against Monster Zero and Rodan.</td></tr>
+            <tr><td><code>L SHIFT</code></td><td><strong>Fly</strong></td><td>Continuous Flight</td><td>High-mobility aerial flight; observed Lv 100+1 sample HP is 2,800.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="ki-figure">
+        {img_tag(f"/assets/{SLUG}/frames/uss-argo-hud.webp", "U.S.S. Argo Level 100+1 in New York City showing 2,800 HP, Charge bar, green Missiles 0/4 gauge, and 5 vehicle attack slots against Monster Zero", eager=True)}
+        <figcaption>U.S.S. Argo in-game HUD over New York City (2,800 HP at Level 100+1 sample) with the green 4-missile ammo rack and 5-slot aerial weapons kit.</figcaption>
+      </figure>
+
+      <h2 id="how-to-check">How to Track Official Public Code Releases</h2>
+      <ol>
+        <li>Check the <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">official Kaiju Impact Roblox page</a> (Place <code>98078100735527</code>) whenever a major beta update or the mid-January free release goes live.</li>
+        <li>{step2_copy}</li>
+        <li>Follow the <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">official Kaiju Impact Roblox Group</a> (ID <code>755497094</code>, owned by <code>verret101</code>) for milestone announcements.</li>
+      </ol>
+
+      <h2 id="gcells-alternatives">Fastest Free G-Cells &amp; XP Routes Without Codes</h2>
+      <ul>
+        <li><strong>Chain Multi-Hit Combat Combos:</strong> Live HUD counters pay out G-Cells and XP continuously as you stack hits—a single 34-hit Kong combo (3,279 damage) yielded <strong>+245 G-Cells and +221 XP</strong> on the spot.</li>
+        <li><strong>Complete All 3 MISSIONS Slots:</strong> Click the right-hand <strong>MISSIONS</strong> icon (3 progress dots visible under MENU) before farming so city destruction and combat hits double-dip into mission rewards.</li>
+        <li><strong>Sweep Dense Skyscraper Maps:</strong> Spawn in <strong>New York City</strong> or <strong>Tokyo City</strong> with AoE moves (Thermonuclear Godzilla or Monster Zero) to tear down clustered city blocks rapidly.</li>
+      </ul>
+
+      <figure class="ki-figure">
+        {img_tag(f"/assets/{SLUG}/frames/kong-axe-combo.webp", "Kong (2021) swinging charged Battle Axe against Mechagodzilla in Hong Kong with live 34 HITS, 3,279 DMG, +245 G-CELLS, and +221 XP HUD popup")}
+        <figcaption>Chained combat hits convert immediately into G-Cells and XP—here a 34-hit Hong Kong exchange generates +245 G-Cells and +221 XP.</figcaption>
+      </figure>
+
+      <h2 id="fake-codes">Cross-Game Code Warnings (Why Copied Codes Fail)</h2>
+      <div class="ki-table-wrap">
+        <table class="ki-table">
+          <thead>
+            <tr>
+              <th>Circulated Code</th>
+              <th>Actual Game</th>
+              <th>Why It Fails in Kaiju Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            {warn_rows}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="expired-codes">Expired Codes Log</h2>
+      <div class="ki-table-wrap">
+        <table class="ki-table">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Reward</th>
+              <th>Added</th>
+            </tr>
+          </thead>
+          <tbody>
+            {exp_rows}
+          </tbody>
+        </table>
+      </div>
+
+      {render_faq_section(faqs)}
+      {render_related(pages_data, page_obj, titan_count, map_count, code_status)}
+    </div>
+  </main>
+{render_footer(pages_data, updates, titan_count, map_count)}"""
+
+
+def build_roster_page(
+    pages_data: dict,
+    roster_data: dict,
+    codes_data: dict,
+    active_codes: list[dict],
+    updates: list[dict],
+) -> str:
+    page_obj = next(p for p in pages_data["pages"] if p["slug"] == "titans-roster")
+    titans = roster_data["titans"]
+    upcoming = roster_data["tracked_upcoming_searches"]
+    n = len(titans)
+    m_count = len(roster_data["maps"])
+    code_status = active_code_status_short(codes_data, active_codes)
+
+    title = f"Kaiju Impact All {n} Titans & Roster — Skills & HUD"
+    desc = f"Filter & sort all {n} verified Kaiju Impact Titans: Godzilla 2019, Monster Zero, Kong 2021, Mechagodzilla, Thermonuclear, MUTOs & U.S.S. Argo."
+
+    cards_html = []
+    for t in titans:
+        tier_cls = f"ki-badge-{t['tier'].lower()}"
+        skills_li = "".join(
+            f'<li><strong>[{html.escape(s["key"])}] {html.escape(s["name"])}</strong> — {html.escape(s["cost"])}</li>'
+            for s in t["skills"]
+        )
+        search_blob = " ".join([
+            t["name"], t["faction"], t["mobility"], t["fourth_gauge"], t["best_for"],
+            " ".join(s["name"] for s in t["skills"])
+        ])
+        cards_html.append(
+            f'<article id="profile-{t["id"]}" class="ki-titan-card" '
+            f'data-name="{html.escape(t["name"])}" data-faction="{html.escape(t["faction"])}" '
+            f'data-mobility="{html.escape(t["mobility"])}" data-tier="{html.escape(t["tier"])}" '
+            f'data-search="{html.escape(search_blob)}">\n'
+            f'          <div class="ki-titan-head">\n'
+            f'            {img_tag(t["icon"], f"{t["name"]} in-game model", "ki-titan-icon")}\n'
+            f'            <div class="ki-titan-title-wrap">\n'
+            f'              <h3>{html.escape(t["name"])}</h3>\n'
+            f'              <div class="ki-titan-meta">\n'
+            f'                <span class="ki-badge {tier_cls}">Tier {html.escape(t["tier"])}</span>\n'
+            f'                <span class="ki-badge ki-badge-soft">{html.escape(t["faction"])}</span>\n'
+            f'                <span class="ki-badge ki-badge-soft">{html.escape(t["mobility"])}</span>\n'
+            f'              </div>\n'
+            f'            </div>\n'
+            f'          </div>\n'
+            f'          <p>{html.escape(t["summary"])}</p>\n'
+            f'          <div class="ki-titan-specs">\n'
+            f'            <div><strong>4th Gauge / Resource</strong>{html.escape(t["fourth_gauge"])}</div>\n'
+            f'            <div><strong>Sample HP (Single Match)</strong>{html.escape(t["sample_hp"])}</div>\n'
+            f'            <div><strong>L SHIFT / V Key</strong>{html.escape(t["shift_move"])} · {html.escape(t["v_move"])}</div>\n'
+            f'            <div><strong>Best Role</strong>{html.escape(t["best_for"])}</div>\n'
+            f'          </div>\n'
+            f'          <ul class="ki-skill-list">{skills_li}</ul>\n'
+            f'        </article>'
+        )
+
+    upcoming_rows = "".join(
+        f'<tr><td><strong>{html.escape(u["name"])}</strong></td><td>{html.escape(u["status"])}</td><td>{html.escape(u["note"])}</td></tr>'
+        for u in upcoming
+    )
+
+    faqs = [
+        {
+            "q": f"How many Monsterverse fighters are verified in this Kaiju Impact roster?",
+            "a": f"This database tracks {n} gameplay-verified Monsterverse Titans and vehicles currently observed in Early Access Beta: Godzilla (2019), Monster Zero, Thermonuclear Godzilla, Kong (2021), Mechagodzilla (2021), U.S.S. Argo, Rodan, Mothra, Female MUTO, and Male MUTO.",
+        },
+        {
+            "q": "Is Evolved Godzilla or GxK: Supernova in Kaiju Impact yet?",
+            "a": "Developer cologaat stated on Discord that Kaiju Impact is focused on the Monsterverse, including eras classic Kaiju Universe never received such as The New Empire and Supernova. Exact release patches for Evolved Godzilla and Supernova Titans have not been dated yet.",
+        },
+        {
+            "q": "Why are exact G-Cells unlock prices not listed for every Titan?",
+            "a": "Kaiju Impact is in active Early Access Beta with frequent balance patches before mid-January full release. Rather than copying outdated classic KU numbers, check the live in-game unlock menu for current G-Cells prices and level prerequisites.",
+        },
+    ]
+
+    ld_blocks = [breadcrumb_ld(pages_data, "Titans Roster", page_obj["url"]), faq_ld(faqs)]
+    head = render_head(pages_data, title, desc, page_obj["url"], f"/assets/{SLUG}/frames/godzilla-2019-hud.webp", False, True, ld_blocks)
+
+    return f"""{head}
+<body class="ki-theme ki-guide" data-format="database">
+{render_header(pages_data, page_obj["url"])}
+  <main id="main-content" class="ki-guide-main">
+    <div class="ki-wrap ki-article">
+      {render_breadcrumb(pages_data, "Titans Roster")}
+      <div class="ki-page-head">
+        <span class="ki-dossier-tag">MONARCH TITAN DATABASE // {n} VERIFIED ENTITIES</span>
+        <h1>Kaiju Impact All Kaiju &amp; Titans Roster</h1>
+        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])} · Early Access Beta</p>
+      </div>
+
+      <div class="ki-answer">
+        <p><strong>{n} verified Monsterverse entities</strong> are documented below from Early Access gameplay HUDs—complete with 4th resource gauges (<strong>Atomic Mastery</strong>, <strong>Crown Storm</strong>, <strong>Meltdown</strong>, and <strong>Missiles</strong>), verified <code>1–5</code> attack slots, and mobility roles. Sample HP figures reflect single-match leveled builds rather than fixed Level 1 base values.</p>
+      </div>
+
+      <nav class="ki-toc" aria-label="Page sections">
+        <a href="#roster-database">Filterable Roster ({n})</a>
+        <a href="#hud-visuals">Verified HUD Snapshots</a>
+        <a href="#upcoming-searches">Evolved, MUTO Prime &amp; Future Forms</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <h2 id="roster-database">Filter All {n} Verified Titans &amp; Vehicles</h2>
+      <div class="ki-filter-bar" role="region" aria-label="Filter Titans roster">
+        <div class="ki-filter-group">
+          <label for="ki-search">Search Name or Move</label>
+          <input id="ki-search" type="search" placeholder="e.g. Proton Scream, Ghidorah, Argo...">
+        </div>
+        <div class="ki-filter-group">
+          <label for="ki-faction">Faction</label>
+          <select id="ki-faction">
+            <option value="all">All Factions</option>
+            <option value="Titan">Titan</option>
+            <option value="Apex Mech">Apex Mech</option>
+            <option value="MUTO">MUTO</option>
+            <option value="Monarch Vehicle">Monarch Vehicle</option>
+          </select>
+        </div>
+        <div class="ki-filter-group">
+          <label for="ki-mobility">Mobility</label>
+          <select id="ki-mobility">
+            <option value="all">Ground &amp; Flier</option>
+            <option value="Ground">Ground</option>
+            <option value="Flier">Flier</option>
+          </select>
+        </div>
+        <div class="ki-filter-group">
+          <label for="ki-sort">Sort By</label>
+          <select id="ki-sort" data-sort>
+            <option value="tier">Tier (S to B)</option>
+            <option value="name-asc">Name (A to Z)</option>
+            <option value="fliers-first">Fliers First</option>
+          </select>
+        </div>
+        <button type="button" id="ki-reset" class="ki-btn ki-btn-outline">Reset</button>
+      </div>
+      <p id="ki-roster-count" class="ki-filter-status">Showing {n} of {n} verified Monsterverse entities</p>
+
+      <div class="ki-roster-grid">
+        {"".join(cards_html)}
+      </div>
+
+      <h2 id="hud-visuals">Verified In-Game HUD Move Kits</h2>
+      <figure class="ki-figure">
+        {img_tag(f"/assets/{SLUG}/frames/godzilla-2019-hud.webp", "Godzilla (2019) Level 100+4 HUD in Tokyo City showing Atomic Mastery bar and 5 named attacks: Shatter Claw, Regal Sunder, Primal Charge, Lucent Heat Ray, Empyrean Smite", eager=True)}
+        <figcaption>Godzilla (2019) full HUD in Tokyo City: Health, Charge (100/100), Level 100+4, Atomic Mastery (0–100), and all 5 named skills plus Roars, L SHIFT Sprint, and V Everlasting Will.</figcaption>
+      </figure>
+      <figure class="ki-figure">
+        {img_tag(f"/assets/{SLUG}/frames/mechagodzilla-2021-hud.webp", "Mechagodzilla (2021) Level 100 HUD showing Turbo Strike, Jet-Powered Kick, Surgical Stab, Proton Scream, Creeping Salvo, and V Dash")}
+        <figcaption>Mechagodzilla (2021) Level 100 HUD displaying 4,110 HP sample and full Apex Cybernetics move bar (Slots 1–5 plus V Dash).</figcaption>
+      </figure>
+      <figure class="ki-figure">
+        {img_tag(f"/assets/{SLUG}/frames/thermonuclear-battle.webp", "Thermonuclear Godzilla glowing molten form in Tokyo City showing Meltdown 250/250 orange meter and Cataclysmic Rend / Atomic Overburn slots")}
+        <figcaption>Thermonuclear Godzilla active in Tokyo City with its 250-point Meltdown bar and high-AoE fire moves.</figcaption>
+      </figure>
+
+      <h2 id="upcoming-searches">Searched Forms Pending Live Menu Verification or Future Updates</h2>
+      <p>Because Kaiju Impact launched in Paid Early Access Beta with frequent pre-launch updates, several heavily searched Monsterverse Titans are tracked separately below until their exact Early Access menus or release patches go live:</p>
+      <div class="ki-table-wrap">
+        <table class="ki-table">
+          <thead>
+            <tr>
+              <th>Searched Titan / Form</th>
+              <th>Current Status</th>
+              <th>Verified Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {upcoming_rows}
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="ki-figure">
+        {img_tag(f"/assets/{SLUG}/frames/dev-monsterverse-scope.webp", "Developer cologaat Discord message stating Kaiju Impact is a Monsterverse game covering The New Empire and Supernova")}
+        <figcaption>Developer cologaat confirming Kaiju Impact's Monsterverse focus, pointing to future New Empire and Supernova additions.</figcaption>
+      </figure>
+
+      {render_faq_section(faqs)}
+      {render_related(pages_data, page_obj, n, m_count, code_status)}
+    </div>
+  </main>
+{render_footer(pages_data, updates, n, m_count)}"""
+
+
+def build_tier_list_page(
+    pages_data: dict,
+    roster_data: dict,
+    codes_data: dict,
+    active_codes: list[dict],
+    updates: list[dict],
+) -> str:
+    page_obj = next(p for p in pages_data["pages"] if p["slug"] == "tier-list")
+    titans = roster_data["titans"]
+    n = len(titans)
+    m_count = len(roster_data["maps"])
+    code_status = active_code_status_short(codes_data, active_codes)
+
+    title = "Kaiju Impact Tier List & Best Kaiju (Early Access)"
+    desc = f"Community-reported Kaiju Impact tier list ranking all {n} verified Monsterverse Titans & vehicles for 1v1 PvP, aerial duels, and G-Cells farming."
+
+    tiers = [
+        ("S", "Meta Apex", "ki-tier-s"),
+        ("A", "Strong Picks", "ki-tier-a"),
+        ("B", "Situational / Early", "ki-tier-b"),
+    ]
+    board_rows = []
+    for code, sub, cls in tiers:
+        chips = []
+        for t in titans:
+            if t["tier"] != code:
+                continue
+            chips.append(
+                f'<a class="ki-tier-chip" href="/{SLUG}/titans-roster/#profile-{t["id"]}" data-mobility="{html.escape(t["mobility"])}">\n'
+                f'              {img_tag(t["icon"], f"{t["name"]} icon", eager=(code == "S"))}\n'
+                f'              <div><strong>{html.escape(t["name"])}</strong><small>{html.escape(t["best_for"])}</small></div>\n'
+                f'            </a>'
+            )
+        board_rows.append(
+            f'<div class="ki-tier-row {cls}">\n'
+            f'          <div class="ki-tier-label">{code}<span>{sub}</span></div>\n'
+            f'          <div class="ki-tier-items">{"".join(chips)}</div>\n'
+            f'        </div>'
+        )
+
+    faqs = [
+        {
+            "q": "What is the best overall Kaiju in Kaiju Impact Early Access?",
+            "a": "In Early Access PvP and city brawling, Godzilla (2019), Monster Zero (King Ghidorah), and Thermonuclear Godzilla sit at the top of community rankings thanks to high leveled HP pools (5,150–5,565 observed at Lv 100+4), unique 4th gauges, and strong beam or AoE zoning.",
+        },
+        {
+            "q": "Which Titan is best for aerial combat and escaping ganks?",
+            "a": "Monster Zero leads airborne PvP with L SHIFT Fly, Gravity Beams, and Crown Storm. Rodan and special-code U.S.S. Argo squads are the fastest aerial interceptors over Skull Island and New York City.",
+        },
+        {
+            "q": "What stat upgrades should you prioritize on fragile fliers like U.S.S. Argo?",
+            "a": "In-game Argo gameplay emphasizes maxing Damage first for missile/laser bursts, then splitting remaining points between Speed and Regeneration so you can kite beams and recover between carpet-bomb runs.",
+        },
+    ]
+
+    ld_blocks = [breadcrumb_ld(pages_data, "Tier List", page_obj["url"]), faq_ld(faqs)]
+    head = render_head(pages_data, title, desc, page_obj["url"], f"/assets/{SLUG}/frames/monster-zero-hud.webp", False, True, ld_blocks)
+
+    return f"""{head}
+<body class="ki-theme ki-guide" data-format="tier-list">
+{render_header(pages_data, page_obj["url"])}
+  <main id="main-content" class="ki-guide-main">
+    <div class="ki-wrap ki-article">
+      {render_breadcrumb(pages_data, "Tier List")}
+      <div class="ki-page-head">
+        <span class="ki-dossier-tag">COMMUNITY-REPORTED META // EARLY ACCESS BETA</span>
+        <h1>Kaiju Impact Tier List &amp; Best Kaiju</h1>
+        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])} · Early Access Beta</p>
+      </div>
+
+      <div class="ki-answer">
+        <p><strong>Best Early Access Picks (Community-Reported):</strong> Pick <strong>Godzilla (2019)</strong> for balanced 1v1 duels and ocean survival, <strong>Monster Zero</strong> for airborne Crown Storm dominance, or <strong>Thermonuclear Godzilla</strong> for AoE city wipes. For rushdown melee combos, <strong>Kong (2021)</strong> and <strong>Mechagodzilla (2021)</strong> anchor A-Tier. Rankings reflect Early Access Beta balance and will shift as patches roll out toward mid-January.</p>
+      </div>
+
+      <h2 id="tier-grid">Community-Reported Early Access Tier Grid</h2>
+      <div class="ki-tier-tabs" role="group" aria-label="Filter tier list by mobility">
+        <button type="button" class="ki-tier-tab" data-tier-filter="all" aria-pressed="true">All {n} Entities</button>
+        <button type="button" class="ki-tier-tab" data-tier-filter="Ground" aria-pressed="false">Ground Brawlers</button>
+        <button type="button" class="ki-tier-tab" data-tier-filter="Flier" aria-pressed="false">Fliers &amp; Airspace</button>
+      </div>
+      <p id="ki-tier-status" class="ki-filter-status">Showing {n} of {n} ranked entities (All {n} Entities)</p>
+
+      <div class="ki-tier-board">
+        {"".join(board_rows)}
+      </div>
+
+      <nav class="ki-toc" aria-label="Page sections">
+        <a href="#best-by-role">Best Titan by Scenario</a>
+        <a href="#build-priorities">Level 100+ Stat Build Priorities</a>
+        <a href="#aerial-matchups">Aerial Matchups</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <h2 id="best-by-role">Best Kaiju by Playstyle &amp; Mode (Community-Reported)</h2>
+      <div class="ki-table-wrap">
+        <table class="ki-table">
+          <thead>
+            <tr>
+              <th>Goal / Scenario</th>
+              <th>Top Recommendation</th>
+              <th>Alternative Pick</th>
+              <th>Why It Wins</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Balanced 1v1 PvP</strong></td>
+              <td><strong>Godzilla (2019)</strong></td>
+              <td>Mechagodzilla (2021)</td>
+              <td>Atomic Mastery gauge, 5-move melee/beam mix (Lucent Heat Ray), and water healing/fire-clear utility.</td>
+            </tr>
+            <tr>
+              <td><strong>Airspace &amp; Multi-Target</strong></td>
+              <td><strong>Monster Zero</strong></td>
+              <td>Rodan</td>
+              <td>L SHIFT Fly + Gravity Beams + Crown Storm lets you dictate engagement range across islands.</td>
+            </tr>
+            <tr>
+              <td><strong>G-Cells City Farming</strong></td>
+              <td><strong>Thermonuclear Godzilla</strong></td>
+              <td>Kong (2021)</td>
+              <td>Meltdown AoE clears New York &amp; Tokyo blocks fast; Kong chains rapid Battle Axe hits for steady +G-Cells.</td>
+            </tr>
+            <tr>
+              <td><strong>Squad Harass (Special Code)</strong></td>
+              <td><strong>U.S.S. Argo</strong></td>
+              <td>Male MUTO</td>
+              <td>Overload Laser, Disco Ball blind, and Wing Pylon Missiles shred grounded titans when 2+ Argos coordinate.</td>
+            </tr>
+            <tr>
+              <td><strong>Anti-Beam Counter</strong></td>
+              <td><strong>Female MUTO</strong></td>
+              <td>Kong (2021)</td>
+              <td>Slot 5 EMP Shock pressures beam spammers in tight city streets without needing endgame unlocks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="ki-figure">
+        {img_tag(f"/assets/{SLUG}/frames/monster-zero-hud.webp", "Monster Zero Level 100+4 hovering over New York City with 5,150 HP and Crown Storm 50/50 gauge")}
+        <figcaption>Monster Zero (Level 100+4 sample, 5,150 HP) commanding New York City airspace with a full 50/50 Crown Storm bar.</figcaption>
+      </figure>
+
+      <h2 id="build-priorities">Level 100+ Progression &amp; Stat Allocation Tips</h2>
+      <ul>
+        <li><strong>Push Past Level 100 (`100+` Plus Levels):</strong> Early Access retains the Level 100+ mastery bar seen on Godzilla (2019) and Monster Zero HUDs—keep using your main fighter after Lv 100 to stack bonus progression and mission completions.</li>
+        <li><strong>Heavy Brawlers (Godzilla 2019, Kong, Mechagodzilla):</strong> Prioritize <strong>Damage</strong> and <strong>Health / Regen</strong> so you survive beam trades and nuclear bursts in Tokyo and Hong Kong.</li>
+        <li><strong>Glass-Cannon Fliers (U.S.S. Argo, Male MUTO, Mothra):</strong> Invest in <strong>Damage</strong> first to secure kills quickly, then split remaining points between <strong>Speed</strong> and <strong>Regeneration</strong>—avoid trading inside Thermonuclear Godzilla's Meltdown pulse.</li>
+      </ul>
+
+      <h2 id="aerial-matchups">Skull Island &amp; Open-Sky Matchup Notes</h2>
+      <figure class="ki-figure">
+        {img_tag(f"/assets/{SLUG}/frames/skull-island-fliers.webp", "Rodan, Mothra, Monster Zero, and U.S.S. Argo fighting in rain over Skull Island")}
+        <figcaption>Multi-flier dogfight over Skull Island in Rain weather—Rodan's speed and Monster Zero's Gravity Beams control vertical engagements.</figcaption>
+      </figure>
+
+      {render_faq_section(faqs)}
+      {render_related(pages_data, page_obj, n, m_count, code_status)}
+    </div>
+  </main>
+{render_footer(pages_data, updates, n, m_count)}"""
+
+
+def build_release_data_page(
+    pages_data: dict,
+    roster_data: dict,
+    codes_data: dict,
+    active_codes: list[dict],
+    updates: list[dict],
+) -> str:
+    page_obj = next(p for p in pages_data["pages"] if p["slug"] == "release-date-and-data-transfer")
+    n = len(roster_data["titans"])
+    m_count = len(roster_data["maps"])
+    code_status = active_code_status_short(codes_data, active_codes)
+    snap = pages_data["platform_snapshot"]
+
+    title = "Kaiju Impact Free Release Date, 500 Robux & KU Data"
+    desc = "Official mid-January free-to-play release window, 500 Robux Early Access carryover, old Kaiju Universe data & 1M G-Cells transfer rules, plus mobile support."
+
+    faqs = [
+        {
+            "q": "When will Kaiju Impact be free to play?",
+            "a": "The official Roblox experience page (Place 98078100735527) states: PAID EARLY ACCESS (BETA) - Free-to-play full release in mid-January! An exact calendar day in mid-January 2027 has not been announced yet.",
+        },
+        {
+            "q": "Will my 500 Robux Early Access progress reset when the game goes free?",
+            "a": "No. The official Roblox game description explicitly confirms: Early Access progress carries over to full release.",
+        },
+        {
+            "q": "Does old Kaiju Universe data transfer to Kaiju Impact?",
+            "a": "Community gameplay recordings from Early Access confirm that legacy Kaiju Universe Monsterverse Kaiju unlocks and levels transfer (for example, an existing Level 50 Monster Zero carries over), while G-Cells balances above 1,000,000 appear capped at roughly 1,000,000 G-Cells at entry.",
+        },
+        {
+            "q": "Can you play Kaiju Impact on mobile or console?",
+            "a": "Yes. Kaiju Impact runs on Roblox across PC, Mobile, and Console using the modern Kaiju Universe UI framework with larger mobile attack controls and controller support. On lower-end phones, enable Disable Impact Frames in Settings to reduce kill lag.",
+        },
+    ]
+
+    ld_blocks = [breadcrumb_ld(pages_data, "Release Date & Data Transfer", page_obj["url"]), faq_ld(faqs)]
+    head = render_head(pages_data, title, desc, page_obj["url"], f"/assets/{SLUG}/frames/godzilla-2019-loading-tip.webp", False, True, ld_blocks)
+
+    return f"""{head}
+<body class="ki-theme ki-guide" data-format="platform">
+{render_header(pages_data, page_obj["url"])}
+  <main id="main-content" class="ki-guide-main">
+    <div class="ki-wrap ki-article">
+      {render_breadcrumb(pages_data, "Release Date & Data Transfer")}
+      <div class="ki-page-head">
+        <span class="ki-dossier-tag">LAUNCH SCHEDULE &amp; KU MIGRATION // PLACE 98078100735527</span>
+        <h1>Kaiju Impact Free Release Date, 500 Robux Beta &amp; KU Data Transfer</h1>
+        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])} · Verified via Official Roblox API</p>
+      </div>
+
+      <div class="ki-answer">
+        <p><strong>Launch Verdict:</strong> <strong>Kaiju Impact: Godzilla x Kong Titan Brawler</strong> is live right now in <strong>Paid Early Access Beta for 500 Robux</strong> (opened December 2026) and transitions to a <strong>free-to-play full release in mid-January 2027</strong>. All Early Access progress officially carries over. Returning <em>Kaiju Universe</em> players report keeping their Monsterverse Kaiju and levels, with inherited G-Cells capped near <strong>1,000,000</strong>.</p>
+      </div>
+
+      <div class="ki-table-wrap">
+        <table class="ki-table">
+          <thead>
+            <tr>
+              <th>Key Question</th>
+              <th>Current Answer ({html.escape(pages_data["updated"])})</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Early Access Price</strong></td><td><strong>{snap["price_robux"]} Robux</strong> (Paid Early Access Private Beta)</td></tr>
+            <tr><td><strong>Free-to-Play Window</strong></td><td><strong>Mid-January 2027</strong> (official Roblox listing)</td></tr>
+            <tr><td><strong>Early Access Carryover</strong></td><td><strong>Yes</strong> — progress carries over to full release</td></tr>
+            <tr><td><strong>Old KU Data Transfer</strong></td><td>Monsterverse Kaiju &amp; levels carry over; G-Cells capped around 1,000,000 (community-reported)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <nav class="ki-toc" aria-label="Page sections">
+        <a href="#launch-timeline">Official Launch Facts</a>
+        <a href="#ku-data-transfer">Kaiju Universe Data Transfer</a>
+        <a href="#buy-or-wait">Should You Pay 500 Robux or Wait?</a>
+        <a href="#mobile-console">Mobile, Console &amp; Lag Fix</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <h2 id="launch-timeline">Official Release Timeline &amp; Experience Identity</h2>
+      <div class="ki-table-wrap">
+        <table class="ki-table">
+          <thead>
+            <tr>
+              <th>Detail</th>
+              <th>Verified Status (as of {html.escape(pages_data["updated"])})</th>
+              <th>Source Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Official Experience Name</strong></td><td>Kaiju Impact: Godzilla x Kong Titan Brawler</td><td>Official Roblox API</td></tr>
+            <tr><td><strong>Place ID / Universe ID</strong></td><td><code>98078100735527</code> / <code>10792666023</code> (Public, Unrestricted)</td><td>Official Roblox API</td></tr>
+            <tr><td><strong>Developer / Group</strong></td><td>Group <strong>Kaiju Impact</strong> (ID <code>755497094</code>, owner <code>verret101</code>)</td><td>Official Roblox API</td></tr>
+            <tr><td><strong>Licensing</strong></td><td>Monsterverse &copy; Legendary · Godzilla TM &amp; &copy; TOHO CO., LTD.</td><td>Official Roblox Page &amp; Key Art</td></tr>
+            <tr><td><strong>Early Access Entry Cost</strong></td><td><strong>{snap["price_robux"]} Robux</strong> (Paid Early Access Private Beta)</td><td>Official Roblox API</td></tr>
+            <tr><td><strong>Free-to-Play Launch</strong></td><td><strong>Mid-January 2027</strong> (exact day TBD)</td><td>Official Description</td></tr>
+            <tr><td><strong>Progress Carryover</strong></td><td><strong>Yes</strong> — Early Access progress carries over to full release</td><td>Official Description</td></tr>
+            <tr><td><strong>Server Size</strong></td><td>Up to <strong>{snap["max_players"]} players</strong> per server</td><td>Official Roblox API</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="ki-figure">
+        {img_tag(f"/assets/{SLUG}/frames/godzilla-2019-loading-tip.webp", "Godzilla (2019) Early Access Private Beta loading screen in Kaiju Impact showing Level 100 Spawning in Tokyo and fire-water tip", eager=True)}
+        <figcaption>Official Early Access Private Beta loading screen confirming Level 100 Godzilla (2019) spawning in Tokyo City.</figcaption>
+      </figure>
+
+      <h2 id="ku-data-transfer">Old Kaiju Universe Data Transfer Rules (Community-Reported)</h2>
+      <p>Because Kaiju Impact is built by the original <em>Kaiju Universe</em> development team under official Monsterverse licensing, veteran KU accounts see partial data migration upon joining Early Access:</p>
+      <div class="ki-table-wrap">
+        <table class="ki-table">
+          <thead>
+            <tr>
+              <th>Legacy KU Asset</th>
+              <th>Observed Transfer Behavior in Early Access</th>
+              <th>Verification Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Monsterverse Kaiju &amp; Levels</strong></td><td>Previously owned Monsterverse Titans and levels (e.g., Level 50 Monster Zero or Lv 100+ Godzilla 2019) carry over onto the same Roblox account.</td><td>Community-Reported (Multiple Gameplay HUDs)</td></tr>
+            <tr><td><strong>Legacy G-Cells Balance</strong></td><td>Accounts holding millions of old G-Cells appear capped at roughly <strong>1,000,000 G-Cells</strong> upon entry (early HUD recordings start at 1,006,788–1,012,571 after initial combat).</td><td>Community-Reported (Creator Transcript + HUDs)</td></tr>
+            <tr><td><strong>Non-Monsterverse / Classic Toho / KU Originals</strong></td><td>Currently excluded from Kaiju Impact's Monsterverse-licensed scope; developer <code>cologaat</code> confirmed focus is Monsterverse (including New Empire &amp; Supernova).</td><td>Developer Discord Statement</td></tr>
+            <tr><td><strong>Legacy Paid Gamepasses (e.g., Skull Island)</strong></td><td>Not yet officially published as a blanket transfer policy; verify inside the live Early Access menu before spending Robux.</td><td>Unconfirmed — Check In-Game</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="ki-figure">
+        {img_tag(f"/assets/{SLUG}/frames/ocean-godzilla-hud.webp", "Godzilla (2019) in The Ocean zone showing 1,006,788 G-Cells balance right after Early Access entry")}
+        <figcaption>Multiple veteran Early Access accounts enter just above the 1,000,000 G-Cells cap (1,006,788 G-Cells shown in The Ocean zone).</figcaption>
+      </figure>
+
+      <h2 id="buy-or-wait">Should You Buy 500 Robux Early Access or Wait Until Mid-January?</h2>
+      <ul>
+        <li><strong>Pay 500 Robux now if:</strong> You have a veteran <em>Kaiju Universe</em> Monsterverse account, want a head start leveling Godzilla (2019) / Monster Zero / Kong past Level 100 before free launch lobbies flood in, and do not mind active Beta balance tweaks.</li>
+        <li><strong>Wait ~3 weeks for Mid-January free launch if:</strong> You are short on Robux, starting on a fresh account, or waiting for public launch promo codes and stabilized mobile optimization. You lose no permanent exclusivity by waiting unless a beta-only cosmetic is announced later.</li>
+      </ul>
+      <div class="ki-info-strip">
+        <strong>Can't find Kaiju Impact in Roblox search?</strong> Because the experience is only days old, Roblox search can still bury it under older fan games. Use the direct <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">official Place 98078100735527 link</a> instead of typing partial names.
+      </div>
+
+      <h2 id="mobile-console">Mobile, Console &amp; Performance Settings</h2>
+      <p>Kaiju Impact shares the modern engine architecture developed across late 2026 updates, bringing rebuilt mobile touch buttons, controller glyphs for console players, and Low / Medium / High graphics presets. If your phone or laptop stutters whenever a Titan dies nearby, open <strong>MENU &rarr; Settings</strong> and turn on <strong>Disable Impact Frames</strong> to stop full-screen kill flashes from tanking FPS.</p>
+
+      {render_faq_section(faqs)}
+      {render_related(pages_data, page_obj, n, m_count, code_status)}
+    </div>
+  </main>
+{render_footer(pages_data, updates, n, m_count)}"""
+
+
+def build_controls_page(
+    pages_data: dict,
+    roster_data: dict,
+    codes_data: dict,
+    active_codes: list[dict],
+    updates: list[dict],
+) -> str:
+    page_obj = next(p for p in pages_data["pages"] if p["slug"] == "controls-and-beginner-guide")
+    n = len(roster_data["titans"])
+    maps = roster_data["maps"]
+    m_count = len(maps)
+    code_status = active_code_status_short(codes_data, active_codes)
+    is_live = bool(codes_data.get("code_system_live", False))
+    n_act = len(active_codes)
+
+    title = f"Kaiju Impact Controls, {m_count} Maps & Beginner Guide"
+    desc = f"Verified PC HUD controls (1-5, Roars, L SHIFT, V, LOCK), all {m_count} maps from Tokyo to Skull Island, radiation healing, fire extinguish & G-Cells tips."
+
+    map_cards = "".join(
+        f'<div class="ki-map-card">'
+        f'<h3>{html.escape(mp["name"])}</h3>'
+        f'<p class="ki-map-sub">{html.escape(mp["subtitle"])} · {html.escape(mp["weather_seen"])}</p>'
+        f'<p>{html.escape(mp["tip"])}</p>'
+        f'</div>'
+        for mp in maps
+    )
+
+    if is_live and n_act > 0:
+        ctrl_code_faq = f"Yes—{n_act} active public promo code(s) are currently listed on the Codes page (status date: {codes_data['updated']}). Redeem those first, then stack MISSIONS and urban building destruction."
+    else:
+        ctrl_code_faq = f"0 public promo codes are active as of status date: {codes_data['updated']}. Instead, open MISSIONS on the right sidebar and chain building/combat hits in Tokyo City or New York City."
+
+    faqs = [
+        {
+            "q": "What does the 4th colored bar next to Level do in Kaiju Impact?",
+            "a": "Major Titans and vehicles have a unique 4th mechanic gauge alongside Health (red), Charge (blue), and Level (yellow): Godzilla (2019) builds Atomic Mastery (0–100), Monster Zero builds Crown Storm (0–50), Thermonuclear Godzilla builds Meltdown (0–250), and U.S.S. Argo tracks Missiles (0–4).",
+        },
+        {
+            "q": "How do you put out fire damage in Kaiju Impact?",
+            "a": "Run or dive straight into ocean water. The official Godzilla (2019) loading screen explicitly advises: Run to the water if an enemy catches you on fire.",
+        },
+        {
+            "q": "How do you heal fast during Tokyo City brawls?",
+            "a": "Besides natural out-of-combat regeneration, community gameplay reports that destroying power plants releases radiation that heals your Titan mid-match.",
+        },
+        {
+            "q": "Are there starter promo codes to speed up early G-Cells farming?",
+            "a": ctrl_code_faq,
+        },
+    ]
+
+    ld_blocks = [breadcrumb_ld(pages_data, "Controls & Beginner Guide", page_obj["url"]), faq_ld(faqs)]
+    head = render_head(pages_data, title, desc, page_obj["url"], f"/assets/{SLUG}/frames/maps-selector.webp", False, True, ld_blocks)
+
+    return f"""{head}
+<body class="ki-theme ki-guide" data-format="beginner">
+{render_header(pages_data, page_obj["url"])}
+  <main id="main-content" class="ki-guide-main">
+    <div class="ki-wrap ki-article">
+      {render_breadcrumb(pages_data, "Controls & Beginner Guide")}
+      <div class="ki-page-head">
+        <span class="ki-dossier-tag">FIELD OPERATIONS MANUAL // HUD, KEYS &amp; {m_count} MAPS</span>
+        <h1>Kaiju Impact Controls, Maps &amp; Beginner Guide</h1>
+        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])} · Early Access Beta</p>
+      </div>
+
+      <div class="ki-answer">
+        <p><strong>First 15 Minutes Action Plan:</strong></p>
+        <ol>
+          <li>Open <strong>MENU &rarr; Settings</strong> and toggle <strong>Disable Impact Frames</strong> if you play on mobile or notice lag spikes on kills.</li>
+          <li>Click the right-hand <strong>MISSIONS</strong> icon (3 slots) to see your active objectives before spawning.</li>
+          <li>Spawn into <strong>Tokyo City</strong> or <strong>New York City</strong>—dense skyscrapers generate fast <code>+G-Cells</code> and <code>+XP</code> even before you win high-level PvP duels.</li>
+          <li>Watch your blue <strong>Charge (0–100)</strong> bar: melee slots cost <code>10–20 Charge</code> while signature beams (Lucent Heat Ray, Gravity Beams, Proton Scream) spend <code>40 Charge</code>.</li>
+          <li>If Rodan or Thermonuclear Godzilla ignites you, sprint immediately into <strong>The Ocean</strong> coastline to extinguish fire.</li>
+        </ol>
+      </div>
+
+      <nav class="ki-toc" aria-label="Page sections">
+        <a href="#controls-table">Verified PC &amp; HUD Controls</a>
+        <a href="#four-bars">Understanding the 4 HUD Bars</a>
+        <a href="#verified-maps">All {m_count} Verified Maps</a>
+        <a href="#survival-tips">4 High-Impact Combat Tricks</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <h2 id="controls-table">Verified In-Game Controls &amp; Hotbar Layout</h2>
+      <div class="ki-table-wrap">
+        <table class="ki-table">
+          <thead>
+            <tr>
+              <th>Input / UI Button</th>
+              <th>Function (Verified on Live HUD)</th>
+              <th>Practical Combat Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>W A S D</code> + Mouse</td><td>Movement &amp; Aim Crosshair</td><td>Aim beams smoothly through collapsing buildings; click <strong>LOCK</strong> on the right rail to toggle Control Lock camera tracking.</td></tr>
+            <tr><td><code>1</code> / <code>2</code> / <code>3</code></td><td>Primary Melee &amp; Mobility Strikes (10–20 Charge)</td><td>Weave low-cost melee slots while Charge recovers instead of emptying your bar on one missed beam.</td></tr>
+            <tr><td><code>4</code> / <code>5</code></td><td>Signature Beam &amp; Heavy Ultimate (20–40 Charge)</td><td>Save 40-Charge beams (Lucent Heat Ray, Gravity Beams, Proton Scream) for punishes or beam clashes.</td></tr>
+            <tr><td><strong>Roars Slot</strong></td><td>Dedicated Roar Utilities Folder</td><td>Roars live in their own hotbar folder rather than taking up attack slots 1–5.</td></tr>
+            <tr><td><code>L SHIFT</code></td><td><strong>Sprint</strong> (Ground) or <strong>Fly</strong> (Fliers)</td><td>Ground Titans (Godzilla, Kong, Mechagodzilla, Female MUTO) sprint; Fliers (Monster Zero, Rodan, Mothra, Male MUTO, Argo) fly.</td></tr>
+            <tr><td><code>V</code></td><td>Unique Mobility / Passive Utility</td><td>Triggers Titan-specific actions such as Godzilla 2019's <strong>Everlasting Will</strong>, Monster Zero's <strong>Concentrate</strong>, or Mechagodzilla's <strong>Dash</strong>.</td></tr>
+            <tr><td><strong>MENU / MISSIONS / LOCK</strong></td><td>Right-Side Quick Rail</td><td>Switch Titans or open Settings via MENU, track 3 active missions via MISSIONS, and lock camera focus via LOCK.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="four-bars">How the 4-Bar Combat HUD Works</h2>
+      <ul>
+        <li><strong>Health (Red):</strong> Scales up sharply as you level and invest skill points (e.g., 2,800 HP on a Lv 100+1 U.S.S. Argo up to 5,565 HP on a Lv 100+4 Godzilla 2019).</li>
+        <li><strong>Charge (Blue, 0–100):</strong> Shared energy pool spent by attacks <code>1–5</code>. Never initiate a 1v1 below 40 Charge or you lose your beam threat.</li>
+        <li><strong>Level (Yellow, 1 to 100+):</strong> Advances via combat damage, kills, city destruction, and missions; continues tracking bonus progress past 100 as <code>100+</code> Plus Levels.</li>
+        <li><strong>4th Unique Gauge (Titan-Specific):</strong> Tracks special state meters such as <strong>Atomic Mastery</strong> (blue), <strong>Crown Storm</strong> (gold), <strong>Meltdown</strong> (orange, 0–250), or <strong>Missiles</strong> (green, 0–4).</li>
+      </ul>
+
+      <figure class="ki-figure">
+        {img_tag(f"/assets/{SLUG}/frames/muto-pair-hud.webp", "Female MUTO fighting Male MUTO on Tokyo coastline showing 3-bar HUD, EMP Shock slot, and top-right G-Cells and XP boost icons", eager=True)}
+        <figcaption>Tokyo coastline duel between Female MUTO and Male MUTO showing Charge costs, right-side MENU/MISSIONS/LOCK buttons, and top-right boost badges.</figcaption>
+      </figure>
+
+      <h2 id="verified-maps">All {m_count} Verified Maps &amp; Dynamic Weather</h2>
+      <p>Click the top-right minimap to open the spawn selector showing live player counts and weather (Clear, Cloudy, Overcast, Rain) across each arena:</p>
+      <div class="ki-map-grid">
+        {map_cards}
+      </div>
+
+      <figure class="ki-figure">
+        {img_tag(f"/assets/{SLUG}/frames/maps-selector.webp", "In-game map spawn selector showing Hong Kong City of Neon, New York City The Big Apple, and Birth Island with weather and player badges")}
+        <figcaption>In-game map selector displaying Hong Kong (City of Neon), New York City (The Big Apple), and Birth Island with live weather and player counts.</figcaption>
+      </figure>
+
+      <h2 id="survival-tips">4 High-Impact Early Access Survival Tricks</h2>
+      <ol>
+        <li><strong>Extinguish Fire in Water (Official Tip):</strong> Whenever fire ticks burn down your Health bar, sprint straight into coastal water to clear the burn immediately.</li>
+        <li><strong>Destroy Power Plants for Healing (Community-Reported):</strong> During Tokyo City skirmishes, smashing power plant structures releases healing radiation bursts that let brawlers stay in fights longer.</li>
+        <li><strong>Watch the Combo Payout Strip:</strong> Keep landing sequential hits on targets or dense towers—sustained hit streaks trigger continuous <code>+G-Cells</code> and <code>+XP</code> popups above your Health bar.</li>
+        <li><strong>Switch Servers / Maps via Minimap:</strong> If a lobby's Tokyo City is dominated by a 4-Argo sky-camping pack or max-level Thermonuclear Godzilla, respawn at Birth Island or Hong Kong to farm peacefully.</li>
+      </ol>
+
+      {render_faq_section(faqs)}
+      {render_related(pages_data, page_obj, n, m_count, code_status)}
+    </div>
+  </main>
+{render_footer(pages_data, updates, n, m_count)}"""
+
+
+def build_about_page(pages_data: dict, roster_data: dict, updates: list[dict]) -> str:
+    page_obj = next(p for p in pages_data["pages"] if p["slug"] == "about")
+    n = len(roster_data["titans"])
+    m_count = len(roster_data["maps"])
+    title = "About This Kaiju Impact Guide Hub"
+    desc = "Editorial scope, verification method, and unofficial disclaimer for the Kaiju Impact: Godzilla x Kong Titan Brawler hub on MonsterSurvivors.plus."
+    head = render_head(pages_data, title, desc, page_obj["url"], f"/assets/{SLUG}/promo/icon.webp", False, False, [breadcrumb_ld(pages_data, "About", page_obj["url"])])
+
+    return f"""{head}
+<body class="ki-theme ki-guide" data-format="trust">
+{render_header(pages_data, page_obj["url"])}
+  <main id="main-content" class="ki-guide-main">
+    <div class="ki-wrap ki-article">
+      {render_breadcrumb(pages_data, "About")}
+      <div class="ki-page-head">
+        <span class="ki-dossier-tag">HUB METHODOLOGY &amp; DISCLAIMER</span>
+        <h1>About This Kaiju Impact Guide Hub</h1>
+        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])}</p>
+      </div>
+
+      <h2>Independent Fan Resource</h2>
+      <p>This section of <strong>MonsterSurvivors.plus</strong> is an unofficial fan-maintained reference hub dedicated to <strong>Kaiju Impact: Godzilla x Kong Titan Brawler</strong> on Roblox (Place ID <code>98078100735527</code>, Universe ID <code>10792666023</code>). We are not affiliated with, endorsed by, or sponsored by Legendary Entertainment, TOHO CO., LTD., Prometeo Games / <code>verret101</code>, or Roblox Corporation.</p>
+
+      <h2>What This Hub Covers</h2>
+      <ul>
+        <li><strong>Codes &amp; U.S.S. Argo Status:</strong> Live verification against the official Roblox experience listing and group announcements, separating real status from mislabeled Kaiju Alpha codes.</li>
+        <li><strong>Titans Roster ({n} Verified Entities):</strong> Move names, Charge costs, 4th mechanic gauges, and mobility roles transcribed directly from Early Access gameplay HUD captures.</li>
+        <li><strong>Community Tier List &amp; Builds:</strong> Role-based PvP, aerial, and G-Cells farming rankings labeled clearly as Early Access community consensus.</li>
+        <li><strong>Launch Timeline &amp; Controls:</strong> Official 500 Robux Beta vs. mid-January 2027 free release facts, KU data transfer reports, and all {m_count} verified arena maps.</li>
+      </ul>
+
+      <h2>How Facts Are Verified &amp; Updated</h2>
+      <p>Official facts (Place ID, Robux price, free-to-play launch window, progress carryover, and licensing notices) are checked directly against the public Roblox Games API and official experience description. Combat move names, 4th gauges, and map rosters are transcribed from dated in-game HUD footage. Whenever a community mechanic—such as the 1,000,000 G-Cells inheritance cap or power-plant radiation healing—is not printed in an official changelog, we label it clearly as community-reported.</p>
+
+      <h2>Corrections &amp; Patch Updates</h2>
+      <p>Kaiju Impact updates rapidly ahead of its mid-January free release. If a patch adds new Monsterverse Titans, adjusts skill names, or launches public promo codes, reach out through our <a href="/{SLUG}/contact/">Kaiju Impact Contact page</a>.</p>
+    </div>
+  </main>
+{render_footer(pages_data, updates, n, m_count)}"""
+
+
+def build_contact_page(pages_data: dict, updates: list[dict], titan_count: int, map_count: int) -> str:
+    page_obj = next(p for p in pages_data["pages"] if p["slug"] == "contact")
+    email = pages_data["contact_email"]
+    title = "Contact the Kaiju Impact Guide Team"
+    desc = "Report newly released Kaiju Impact codes, Early Access patch balance changes, roster additions, or corrections to MonsterSurvivors.plus."
+    head = render_head(pages_data, title, desc, page_obj["url"], f"/assets/{SLUG}/promo/icon.webp", False, False, [breadcrumb_ld(pages_data, "Contact", page_obj["url"])])
+
+    return f"""{head}
+<body class="ki-theme ki-guide" data-format="trust">
+{render_header(pages_data, page_obj["url"])}
+  <main id="main-content" class="ki-guide-main">
+    <div class="ki-wrap ki-article">
+      {render_breadcrumb(pages_data, "Contact")}
+      <div class="ki-page-head">
+        <span class="ki-dossier-tag">EDITORIAL CORRECTIONS &amp; TIPS</span>
+        <h1>Contact the Kaiju Impact Guide Team</h1>
+        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])}</p>
+      </div>
+
+      <div class="ki-answer">
+        <p><strong>Direct Editorial Email:</strong> <a href="mailto:{html.escape(email)}">{html.escape(email)}</a></p>
+        <p>Include the exact page URL and—if reporting a code or roster update—the patch date or screenshot details so we can verify and update the hub quickly.</p>
+      </div>
+
+      <h2>What You Can Report</h2>
+      <ul>
+        <li><strong>New Public Promo Codes:</strong> Working launch or milestone codes posted by the Kaiju Impact developers, along with expiration alerts.</li>
+        <li><strong>Roster &amp; Skill Updates:</strong> Newly released Monsterverse Titans (such as Evolved Godzilla or MUTO Prime), updated G-Cells unlock prices, or changed move names.</li>
+        <li><strong>Launch &amp; Data Migration Changes:</strong> Exact mid-January free-to-play release date announcements or official updates on Kaiju Universe data transfer rules.</li>
+        <li><strong>Technical or Display Issues:</strong> Broken links, outdated screenshots, or mobile display bugs anywhere inside <code>/{SLUG}/</code>.</li>
+      </ul>
+
+      <h2>Account Support Notice</h2>
+      <p>We run an independent fan guide and cannot access Roblox accounts, refund Robux purchases, or restore lost <em>Kaiju Universe</em> data. For game bugs or billing help, use the official <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Kaiju Impact Roblox page</a> or Roblox Support.</p>
+    </div>
+  </main>
+{render_footer(pages_data, updates, titan_count, map_count)}"""
+
+
+def assert_true(cond: bool, msg: str) -> None:
+    if not cond:
+        raise AssertionError(msg)
+
+
+def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> None:
+    def make_code(code: str, added: str = "2026-12-25T00:00:00Z", expires_at: str | None = None, review_by: str | None = None) -> dict:
+        d = {"code": code, "reward_summary": "Test Reward", "added": added}
+        if expires_at:
+            d["expires_at"] = expires_at
+        if review_by:
+            d["review_by"] = review_by
+        return d
+
+    n = len(roster_data["titans"])
+    m_count = len(roster_data["maps"])
+    t_base = parse_utc(codes_data["updated"] + "T12:00:00Z")
+
+    # 1. Baseline 0-code check
+    act0, exp0, rev0 = filter_active_codes(codes_data, t_base)
+    assert_true(len(act0) == 0, f"Expected 0 active baseline codes, got {len(act0)}")
+    assert_true(len(rev0) == 0, f"Unexpected overdue review_by on baseline: {rev0}")
+    upd0 = dynamic_updates(pages_data, codes_data, act0, n, m_count)
+
+    # 2. Cross-TZ UTC & same-day timestamped added/expires_at check
+    sim = dict(
+        codes_data,
+        code_system_live=True,
+        active_codes=[
+            make_code("KI_EARLY", added="2026-12-25T08:00:00+00:00", expires_at="2026-12-26T00:00:00Z"),
+            make_code("KI_EXPIRED", added="2026-12-24T00:00:00Z", expires_at="2026-12-25T11:59:59Z"),
+            make_code("KI_LATE", added="2026-12-25T18:00:00+00:00"),
+            make_code("KI_TZ_OK", added="2026-12-25T19:00:00+08:00"),  # 11:00 UTC <= 12:00 UTC
+        ],
+    )
+    a1, e1, _ = filter_active_codes(sim, t_base)
+    a1_names = [x["code"] for x in a1]
+    e1_names = [x["code"] for x in e1]
+    assert_true("KI_EARLY" in a1_names and "KI_TZ_OK" in a1_names, f"Valid active codes missing: {a1_names}")
+    assert_true("KI_LATE" not in a1_names, f"Future same-day code leaked: {a1_names}")
+    assert_true("KI_EXPIRED" in e1_names and "KI_EXPIRED" not in a1_names, f"Expired code handling broken: {a1_names} / {e1_names}")
+
+    # 3. Overdue review_by banner check
+    t_over = parse_utc("2027-01-05T00:00:00Z")
+    a_ov, e_ov, r_ov = filter_active_codes(codes_data, t_over)
+    assert_true("2027-01-01" in r_ov, f"Overdue review_by not flagged: {r_ov}")
+    h_ov = build_codes_page(pages_data, codes_data, a_ov, e_ov, r_ov, t_over, upd0, n, m_count)
+    assert_true("Scheduled re-check notice" in h_ov, "Overdue review banner missing")
+
+    # 4. Archived future zero-leakage (both live=False and live=True)
+    sim_arch = dict(
+        codes_data,
+        expired_codes=[
+            make_code("ARCH_PAST", added="2026-12-22T00:00:00Z", expires_at="2026-12-24T00:00:00Z"),
+            make_code("ARCH_FUTURE_ADD", added="2026-12-26T00:00:00Z"),
+            make_code("ARCH_FUTURE_EXP", added="2026-12-24T00:00:00Z", expires_at="2026-12-27T00:00:00Z"),
+        ],
+    )
+    for live_flag in (False, True):
+        sc = dict(sim_arch, code_system_live=live_flag)
+        aa, ee, rr = filter_active_codes(sc, t_base)
+        hh = build_codes_page(pages_data, sc, aa, ee, rr, t_base, upd0, n, m_count)
+        assert_true("ARCH_PAST" in hh, f"Past archived code missing (live={live_flag})")
+        assert_true("ARCH_FUTURE_ADD" not in hh and "ARCH_FUTURE_EXP" not in hh, f"Future archived code leaked (live={live_flag})")
+
+    # 5. Full 3-state consistency check across Hub, Codes, Controls
+    sim_one = dict(codes_data, code_system_live=True, active_codes=[make_code("LAUNCH100", added="2026-12-25T10:00:00Z")])
+    a_one, e_one, r_one = filter_active_codes(sim_one, t_base)
+    u_one = dynamic_updates(pages_data, sim_one, a_one, n, m_count)
+    hub_one = build_hub_page(pages_data, sim_one, roster_data, a_one, t_base, u_one)
+    codes_one = build_codes_page(pages_data, sim_one, a_one, e_one, r_one, t_base, u_one, n, m_count)
+    ctrl_one = build_controls_page(pages_data, roster_data, sim_one, a_one, u_one)
+    assert_true("1 active public promo code(s) listed" in hub_one and "0 active public codes" not in hub_one, "3-state Hub 1-active conflict")
+    assert_true("LAUNCH100" in codes_one and "public promo code system is active" in codes_one and "0 active public promo codes" not in codes_one, "3-state Codes 1-active conflict")
+    assert_true("Yes—1 active public promo code(s)" in ctrl_one and "0 public promo codes are active" not in ctrl_one, "3-state Controls 1-active conflict")
+
+    sim_zero = dict(codes_data, code_system_live=True, active_codes=[])
+    a_z, e_z, r_z = filter_active_codes(sim_zero, t_base)
+    u_z = dynamic_updates(pages_data, sim_zero, a_z, n, m_count)
+    hub_z = build_hub_page(pages_data, sim_zero, roster_data, a_z, t_base, u_z)
+    codes_z = build_codes_page(pages_data, sim_zero, a_z, e_z, r_z, t_base, u_z, n, m_count)
+    assert_true("promo code menu is enabled" in hub_z, "3-state Hub live+0 conflict")
+    assert_true("public code redemption menu is live" in codes_z and "paste an active public code from the table above" not in codes_z, "3-state Codes live+0 conflict")
+
+    # 6. Delete-1 Titan & Map mutation check
+    mut_r = copy.deepcopy(roster_data)
+    mut_r["titans"].pop()
+    mut_r["maps"].pop()
+    mn = len(mut_r["titans"])
+    mm = len(mut_r["maps"])
+    mut_u = dynamic_updates(pages_data, codes_data, act0, mn, mm)
+    mut_db = build_roster_page(pages_data, mut_r, codes_data, act0, mut_u)
+    mut_ctrl = build_controls_page(pages_data, mut_r, codes_data, act0, mut_u)
+    mut_hub = build_hub_page(pages_data, codes_data, mut_r, act0, t_base, mut_u)
+    assert_true(f"Filter &amp; sort all {mn} verified" in mut_db and f"Showing {mn} of {mn}" in mut_db, "Delete-1 Titan mutation failed in Roster")
+    assert_true(f"All {mm} Verified Maps" in mut_ctrl, "Delete-1 Map mutation failed in Controls")
+    assert_true(f"Browse All {mn} Titans" in mut_hub and f"{mm} Arenas" in mut_hub, "Delete-1 mutation failed in Hub")
+
+    # 7. Date decoupling check (codes_data.updated vs pages_data.updated)
+    dec_p = dict(pages_data, updated="2027-02-18")
+    dec_c = dict(codes_data, updated="2027-01-20")
+    ctrl_dec = build_controls_page(dec_p, roster_data, dec_c, act0, upd0)
+    assert_true("status date: 2027-01-20" in ctrl_dec and "status date: 2027-02-18" not in ctrl_dec, "Date decoupling failed")
+
+    print(f"SELF_TEST: PASS (0-code baseline, cross-TZ UTC, overdue review_by, archived zero-leak, 3-state Hub/Codes/Controls, delete-1 Titan:{n}->{mn} & Map:{m_count}->{mm}, date decoupling)")
+
+
+def write_lf(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cleaned = "\n".join(line.rstrip(" \t") for line in text.replace("\r\n", "\n").split("\n"))
+    if not cleaned.endswith("\n"):
+        cleaned += "\n"
+    path.write_bytes(cleaned.encode("utf-8"))
+
+
+def write_preserving_eol(path: Path, text: str, orig_crlf: bool) -> None:
+    norm = "\n".join(line.rstrip(" \t") for line in text.replace("\r\n", "\n").split("\n"))
+    if not norm.endswith("\n"):
+        norm += "\n"
+    out = norm.replace("\n", "\r\n") if orig_crlf else norm
+    path.write_bytes(out.encode("utf-8"))
+
+
+def upsert_preserving_order(arr: list[str], prefix: str, new_items: list[str]) -> list[str]:
+    first_idx = None
+    kept = []
+    for x in arr:
+        if x.startswith(prefix):
+            if first_idx is None:
+                first_idx = len(kept)
+        else:
+            kept.append(x)
+    if first_idx is None:
+        return kept + new_items
+    return kept[:first_idx] + new_items + kept[first_idx:]
+
+
+def sync_media_manifest_used_on(outputs: dict[Path, str]) -> None:
+    mpath = DATA_DIR / f"{SLUG}-media-manifest.json"
+    if not mpath.is_file():
+        return
+    manifest = json.loads(mpath.read_text(encoding="utf-8"))
+    url_by_path: dict[Path, str] = {}
+    for out_path in outputs:
+        rel = out_path.relative_to(ROOT).as_posix()
+        url_by_path[out_path] = "/" + rel[: -len("index.html")] if rel.endswith("/index.html") else "/" + rel
+
+    root_idx = ROOT / "index.html"
+    root_html = root_idx.read_text(encoding="utf-8", errors="ignore") if root_idx.is_file() else ""
+
+    for rec in manifest.get("files", []):
+        web_f = rec.get("file", "")
+        disk_f = ROOT / web_f.lstrip("/")
+        if disk_f.is_file():
+            raw = disk_f.read_bytes()
+            rec["bytes"] = len(raw)
+            rec["sha256"] = hashlib.sha256(raw).hexdigest()
+            w, h = image_dims(web_f)
+            rec["width"] = w
+            rec["height"] = h
+        used = []
+        if web_f and web_f in root_html:
+            used.append("/")
+        for out_path, html_txt in outputs.items():
+            if web_f and web_f in html_txt:
+                used.append(url_by_path[out_path])
+        rec["used_on"] = sorted(set(used), key=lambda u: (0 if u == "/" else 1, u))
+
+    write_lf(mpath, json.dumps(manifest, ensure_ascii=False, indent=2))
+
+
+def sync_shared_files(pages_data: dict, roster_data: dict) -> None:
+    all_files = sorted(p["file"] for p in pages_data["pages"])
+    content_files = sorted(p["file"] for p in pages_data["pages"] if not p.get("plain"))
+    trust_files = sorted(p["file"] for p in pages_data["pages"] if p.get("plain"))
+    n = len(roster_data["titans"])
+    m_count = len(roster_data["maps"])
+    prefix = f"{SLUG}/"
+
+    # 1. config/integrations.json
+    cfg_path = ROOT / "config" / "integrations.json"
+    raw_cfg = cfg_path.read_bytes()
+    cfg_crlf = b"\r\n" in raw_cfg
+    cfg = json.loads(raw_cfg.decode("utf-8"))
+    hub_js_src = asset_ver(f"/assets/{SLUG}/hub.js")
+
+    found_js = False
+    for entry in cfg.get("integrations", []):
+        eid = entry.get("id")
+        if eid == "mvkr-ga-inline":
+            entry["include"] = upsert_preserving_order(entry.get("include", []), prefix, all_files)
+        elif eid == "adsense-3":
+            entry["include"] = upsert_preserving_order(entry.get("include", []), prefix, content_files)
+            entry["exclude"] = upsert_preserving_order(entry.get("exclude", []), prefix, trust_files)
+        elif eid == "kaiju-impact-hub-js":
+            found_js = True
+            entry["include"] = all_files
+            entry["exclude"] = []
+            entry["checks"] = [{
+                "attrs": {"src": hub_js_src},
+                "boolean_attrs": ["defer"],
+                "count": 1,
+                "location": "body",
+                "tag": "script",
+            }]
+    if not found_js:
+        cfg["integrations"].append({
+            "id": "kaiju-impact-hub-js",
+            "kind": "existing-ui",
+            "enabled": True,
+            "authorization": "2026-12-25 Kaiju Impact: Godzilla x Kong Titan Brawler GAME_HUB interactive roster filter, tier tabs, copy & mobile nav script.",
+            "include": all_files,
+            "exclude": [],
+            "checks": [{
+                "attrs": {"src": hub_js_src},
+                "boolean_attrs": ["defer"],
+                "count": 1,
+                "location": "body",
+                "tag": "script",
+            }],
+        })
+    write_preserving_eol(cfg_path, json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", cfg_crlf)
+
+    # 2. sitemap.xml
+    sm_path = ROOT / "sitemap.xml"
+    raw_sm = sm_path.read_bytes()
+    sm_crlf = b"\r\n" in raw_sm
+    sm_text = raw_sm.decode("utf-8").replace("\r\n", "\n")
+    sm_text = re.sub(
+        r"\n?[ \t]*<url>\s*<loc>https://monstersurvivors\.plus/kaiju-impact-godzilla-x-kong-titan-brawler/(?:[^<]*)</loc>.*?</url>",
+        "",
+        sm_text,
+        flags=re.S,
+    )
+    ki_blocks = []
+    for p in pages_data["pages"]:
+        prio = "0.9" if p["slug"] == "" else ("0.4" if p.get("plain") else "0.8")
+        freq = "monthly" if p.get("plain") else "weekly"
+        ki_blocks.append(
+            f"    <url>\n"
+            f"        <loc>{SITE_ORIGIN}{p['url']}</loc>\n"
+            f"        <lastmod>{p['updated']}</lastmod>\n"
+            f"        <changefreq>{freq}</changefreq>\n"
+            f"        <priority>{prio}</priority>\n"
+            f"    </url>"
+        )
+    if "</urlset>" not in sm_text:
+        raise RuntimeError("Missing </urlset> in sitemap.xml")
+    sm_text = sm_text.replace("</urlset>", "\n".join(ki_blocks) + "\n</urlset>", 1)
+    write_preserving_eol(sm_path, sm_text, sm_crlf)
+
+    # 3. index.html (#more-games card)
+    idx_path = ROOT / "index.html"
+    raw_idx = idx_path.read_bytes()
+    idx_crlf = b"\r\n" in raw_idx
+    idx_text = raw_idx.decode("utf-8").replace("\r\n", "\n")
+    idx_text = re.sub(
+        r'\n?[ \t]*<a href="/kaiju-impact-godzilla-x-kong-titan-brawler/"[^>]*>.*?</a>',
+        "",
+        idx_text,
+        flags=re.S,
+    )
+    ki_card = (
+        f'                <a href="/{SLUG}/" class="panel guide-card p-5 flex items-start gap-4 no-underline text-inherit">\n'
+        f'                    <img src="/assets/{SLUG}/promo/icon.webp" alt="Kaiju Impact: Godzilla x Kong Titan Brawler game hub" width="64" height="64" loading="lazy" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-gray-700">\n'
+        '                    <div>\n'
+        '                        <h3 class="text-lg font-bold text-white mb-1">Kaiju Impact</h3>\n'
+        f'                        <p class="text-sm text-gray-400">Official Monsterverse Roblox hub: {n}-entity skill roster, U.S.S. Argo &amp; live codes, tier list, mid-January free launch, and {m_count} arena maps.</p>\n'
+        '                    </div>\n'
+        '                </a>'
+    )
+    anchor_pat = r'(<a href="/full-metal-kaiju-hunters/"[^>]*>.*?</a>)'
+    idx_text, hits = re.subn(anchor_pat, r"\1\n" + ki_card, idx_text, count=1, flags=re.S)
+    if hits != 1:
+        raise RuntimeError("Could not locate /full-metal-kaiju-hunters/ card inside index.html #more-games")
+    write_preserving_eol(idx_path, idx_text, idx_crlf)
+
+    # 4. privacy-policy/index.html (#kaiju-impact-godzilla-x-kong-titan-brawler section)
+    pp_path = ROOT / "privacy-policy" / "index.html"
+    raw_pp = pp_path.read_bytes()
+    pp_crlf = b"\r\n" in raw_pp
+    pp_text = raw_pp.decode("utf-8").replace("\r\n", "\n")
+    pp_text = re.sub(
+        r'\n?[ \t]*<h3 id="kaiju-impact-godzilla-x-kong-titan-brawler"[^>]*>.*?</h3>\s*<p[^>]*>.*?</p>',
+        "",
+        pp_text,
+        flags=re.S,
+    )
+    ki_pp = (
+        f'\n                <h3 id="{SLUG}" class="text-xl font-bold mb-3 mt-6">3.9 Kaiju Impact: Godzilla x Kong Titan Brawler Hub</h3>\n'
+        '                <p class="text-gray-300 leading-relaxed">\n'
+        f'                    Pages inside our unofficial Kaiju Impact: Godzilla x Kong Titan Brawler guide hub (<code>/{SLUG}/</code>) follow this site-wide Privacy Policy, including Google Analytics, Google AdSense on content pages (excluded on hub About and Contact pages), and Cloudflare hosting analytics. External links to the official Roblox experience and Kaiju Impact Roblox group open on Roblox under its own privacy policy.\n'
+        '                </p>'
+    )
+    fmkh_pp_pat = r'(<h3 id="full-metal-kaiju-hunters"[^>]*>.*?</h3>\s*<p[^>]*>.*?</p>)'
+    pp_text, pp_hits = re.subn(fmkh_pp_pat, r"\1" + ki_pp, pp_text, count=1, flags=re.S)
+    if pp_hits != 1:
+        raise RuntimeError("Could not locate #full-metal-kaiju-hunters section in privacy-policy/index.html")
+    write_preserving_eol(pp_path, pp_text, pp_crlf)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--as-of", default=None, help="ISO timestamp for code filtering")
+    ap.add_argument("--as-of-updated", action="store_true", help="Anchor clock to data updated date (CI zero-drift)")
+    ap.add_argument("--self-test", action="store_true", help="Run memory regression tests before writing")
+    ap.add_argument("--sync-shared", action="store_true", help="Sync integrations.json, sitemap.xml, index.html, privacy-policy")
+    ap.add_argument("--sync-manifest", action="store_true", help="Calibrate used_on & hashes in media manifest")
+    args = ap.parse_args()
+
+    pages_data = load_json(f"{SLUG}-pages.json")
+    codes_data = load_json(f"{SLUG}-codes.json")
+    roster_data = load_json(f"{SLUG}-roster.json")
+
+    if args.self_test:
+        run_self_tests(pages_data, codes_data, roster_data)
+
+    if args.as_of_updated:
+        as_of = parse_utc(codes_data["updated"] + "T12:00:00Z")
+    elif args.as_of:
+        as_of = parse_utc(args.as_of)
+    else:
+        as_of = dt.datetime.now(dt.timezone.utc)
+
+    n = len(roster_data["titans"])
+    m_count = len(roster_data["maps"])
+    active_codes, expired_codes, review_due = filter_active_codes(codes_data, as_of)
+    updates = dynamic_updates(pages_data, codes_data, active_codes, n, m_count)
+
+    outputs = {
+        HUB_DIR / "index.html": build_hub_page(pages_data, codes_data, roster_data, active_codes, as_of, updates),
+        HUB_DIR / "codes" / "index.html": build_codes_page(pages_data, codes_data, active_codes, expired_codes, review_due, as_of, updates, n, m_count),
+        HUB_DIR / "titans-roster" / "index.html": build_roster_page(pages_data, roster_data, codes_data, active_codes, updates),
+        HUB_DIR / "tier-list" / "index.html": build_tier_list_page(pages_data, roster_data, codes_data, active_codes, updates),
+        HUB_DIR / "release-date-and-data-transfer" / "index.html": build_release_data_page(pages_data, roster_data, codes_data, active_codes, updates),
+        HUB_DIR / "controls-and-beginner-guide" / "index.html": build_controls_page(pages_data, roster_data, codes_data, active_codes, updates),
+        HUB_DIR / "about" / "index.html": build_about_page(pages_data, roster_data, updates),
+        HUB_DIR / "contact" / "index.html": build_contact_page(pages_data, updates, n, m_count),
+    }
+
+    for out_path, content in outputs.items():
+        write_lf(out_path, content)
+        print(f"WROTE {out_path.relative_to(ROOT).as_posix()} ({len(content)} chars)")
+
+    if args.sync_shared:
+        sync_shared_files(pages_data, roster_data)
+        print("SYNCED shared host files (integrations.json, sitemap.xml, index.html, privacy-policy/index.html)")
+
+    if args.sync_manifest:
+        sync_media_manifest_used_on(outputs)
+        print(f"SYNCED media manifest used_on (data/{SLUG}-media-manifest.json)")
+
+
+if __name__ == "__main__":
+    main()
