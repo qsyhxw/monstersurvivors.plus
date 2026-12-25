@@ -1340,8 +1340,12 @@ def build_codes_page(
     head = render_head(pages_data, title, desc, page_obj["url"], f"/assets/{SLUG}/frames/hangar-brawler-yukon.webp", False, True, ld_blocks)
     step2_lobby = (
         "Open the in-game promo code button in the Shatterdome lobby bar, paste an active code from the table above, and confirm to claim rewards."
-        if is_live
-        else "Inspect the top lobby navigation bar inside the Shatterdome hangar—currently only <strong>Barracks, Store, Shatterdome, Party, Invite, Leaderboards, Settings, and Black Market</strong> appear."
+        if is_live and active_codes
+        else (
+            "Open the in-game promo code button in the Shatterdome lobby bar once a new milestone drop goes live (0 active codes are currently running)."
+            if is_live
+            else "Inspect the top lobby navigation bar inside the Shatterdome hangar—currently only <strong>Barracks, Store, Shatterdome, Party, Invite, Leaderboards, Settings, and Black Market</strong> appear."
+        )
     )
 
     return f"""{head}
@@ -1842,7 +1846,9 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
         "promo code system is enabled" in codes_z
         and "no promo code input field" not in codes_z
         and "does not have an active promo code redemption box" not in codes_z
-        and "currently only <strong>Barracks" not in codes_z,
+        and "currently only <strong>Barracks" not in codes_z
+        and "paste an active code from the table above" not in codes_z
+        and "once a new milestone drop goes live (0 active codes are currently running)" in codes_z,
         "B02 Codes live=True+0active FAQ/steps/answer conflict",
     )
 
