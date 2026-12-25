@@ -110,9 +110,11 @@ def filter_active_codes(codes_data: dict, as_of: dt.datetime) -> tuple[list[dict
     expired: list[dict] = []
     for item in codes_data.get("expired_codes", []):
         added = item.get("added")
+        exp = item.get("expires_at")
+        if not added and not exp:
+            continue
         if added and parse_utc(str(added)) > as_of:
             continue
-        exp = item.get("expires_at")
         if exp and parse_utc(str(exp)) > as_of:
             continue
         expired.append(item)
@@ -344,7 +346,7 @@ def render_footer(pages_data: dict, updates: list[dict], titan_count: int, map_c
           <strong>{html.escape(pages_data['game'])}</strong>
           <p>{html.escape(tagline)}</p>
           <p>{html.escape(pages_data['footer']['disclaimer'])}</p>
-          <span class="footer-version">{html.escape(pages_data['version_label'])} · Updated {html.escape(pages_data['updated'])}</span>
+          <span class="footer-version">{html.escape(pages_data['version_label'])} · Snapshot {html.escape(pages_data['updated'])}</span>
         </div>
         <div class="footer-col">
           <h2>Hub Guides</h2>
@@ -366,7 +368,7 @@ def render_footer(pages_data: dict, updates: list[dict], titan_count: int, map_c
         <div class="footer-info-links">
           <a href="/{SLUG}/about/">About</a>
           <a href="/{SLUG}/contact/">Contact</a>
-          <a href="/privacy-policy#{SLUG}">Privacy Policy</a>
+          <a href="/privacy-policy/#{SLUG}">Privacy Policy</a>
           <a href="/#more-games">More games</a>
         </div>
       </div>
@@ -432,24 +434,26 @@ def build_hub_page(
         else:
             secondary_cards.append(card_html)
 
+    titan_names_csv = ", ".join(t["name"] for t in titans)
     if is_live and n_act > 0:
-        hub_code_faq = f"Yes. There are {n_act} active public promo code(s) listed on our Codes page (checked {codes_data['updated']}). Separate special giveaway codes also unlock the U.S.S. Argo vehicle."
-        hub_code_preview = f"<strong>{n_act} active public code(s)</strong> are currently listed for Kaiju Impact (Place 98078100735527). Visit the Codes page to copy active rewards and review U.S.S. Argo special code rules."
+        plural_is = "is 1 active public promo code" if n_act == 1 else f"are {n_act} active public promo codes"
+        hub_code_faq = f"Yes. There {plural_is} listed on our Codes page (verified {codes_data['updated']}). Player reports also note restricted special giveaway codes for the U.S.S. Argo vehicle."
+        hub_code_preview = f"<strong>{n_act} active public code{'s' if n_act != 1 else ''}</strong> {'is' if n_act == 1 else 'are'} currently listed for Kaiju Impact (Place 98078100735527). Visit the Codes page to copy active rewards and review player-reported U.S.S. Argo code notes."
     elif is_live:
-        hub_code_faq = f"The public promo code menu is enabled, with 0 active public promo codes running as of {codes_data['updated']}. Restricted special creator codes remain the reported route for unlocking U.S.S. Argo."
-        hub_code_preview = f"The promo code system is enabled, with <strong>0 active public codes</strong> running as of {codes_data['updated']}. Check the Codes page for U.S.S. Argo special code rules and fast G-Cells farming."
+        hub_code_faq = f"The public promo code menu is enabled, with 0 active public promo codes running ({codes_data['updated']}). Player reports note restricted special creator codes for unlocking U.S.S. Argo."
+        hub_code_preview = f"The promo code system is enabled, with <strong>0 active public codes</strong> running ({codes_data['updated']}). Check the Codes page for player-reported U.S.S. Argo code notes and fast G-Cells farming."
     else:
-        hub_code_faq = f"As of {codes_data['updated']}, there are 0 active public promo codes during the 500 Robux Early Access Beta. Only restricted special/creator giveaway codes are reported for unlocking the U.S.S. Argo vehicle, and Kaiju Alpha codes such as RETURN do not work here."
-        hub_code_preview = f"<strong>0 active public codes</strong> during Early Access Beta (checked {codes_data['updated']}). Do not waste time on Kaiju Alpha codes like <code>RETURN</code>—use our Codes page to track public drops and U.S.S. Argo special code rules."
+        hub_code_faq = f"As of {codes_data['updated']}, no verifiable public promo codes were found during the 500 Robux Early Access Beta. Creator footage reports restricted special giveaway codes for unlocking U.S.S. Argo, and Kaiju Alpha codes such as RETURN do not work here."
+        hub_code_preview = f"<strong>0 verifiable public codes</strong> during Early Access Beta (verified {codes_data['updated']}). Do not waste time on Kaiju Alpha codes like <code>RETURN</code>—use our Codes page to track public drops and player-reported U.S.S. Argo code notes."
 
     faqs = [
         {
             "q": "When does Kaiju Impact become free-to-play on Roblox?",
-            "a": "According to the official Roblox experience description (Place 98078100735527), Kaiju Impact is currently in Paid Early Access Beta for 500 Robux, with the full free-to-play launch scheduled for mid-January 2027. Early Access progress carries over to full release.",
+            "a": "According to the official Roblox experience description (Place 98078100735527), Kaiju Impact is currently in Paid Early Access Beta for 500 Robux, with the full free-to-play launch scheduled for mid-January (2027, based on the December 2026 release). Early Access progress carries over to full release.",
         },
         {
             "q": "Does old Kaiju Universe data transfer to Kaiju Impact?",
-            "a": "Gameplay recordings and player reports from Early Access indicate that legacy Kaiju Universe Monsterverse Kaiju ownership and levels carry over (such as a Level 50 Monster Zero), while inherited G-Cells are capped around 1,000,000. Check our Release & Data guide for full migration rules.",
+            "a": "Early Access gameplay commentary and player reports indicate that legacy Kaiju Universe Monsterverse Kaiju ownership and levels carry over (such as a Level 50 Monster Zero), while a creator estimates inherited G-Cells are capped near 1,000,000 (not officially confirmed). Check our Release & Data guide for full migration caveats.",
         },
         {
             "q": "Are there active Kaiju Impact codes right now?",
@@ -457,7 +461,7 @@ def build_hub_page(
         },
         {
             "q": f"How many Monsterverse Titans and entities are verified in this archive?",
-            "a": f"This archive currently tracks {n} gameplay-verified Monsterverse Titans and vehicles (including Godzilla 2019, Monster Zero, Thermonuclear Godzilla, Kong 2021, Mechagodzilla 2021, Rodan, Mothra, both MUTOs, and U.S.S. Argo) across {m_count} verified maps.",
+            "a": f"This archive currently tracks {n} gameplay-observed Monsterverse entities ({titan_names_csv}) across {m_count} observed maps.",
         },
         {
             "q": "How is Kaiju Impact different from Kaiju Alpha?",
@@ -607,7 +611,8 @@ def build_codes_page(
     desc = f"Kaiju Impact Roblox codes status ({verified_date}, {code_status}), U.S.S. Argo special code rules, fake Kaiju Alpha warnings & G-Cells routes."
 
     if is_live and active_codes:
-        answer_note = f"The public promo code system is active in Kaiju Impact (Place 98078100735527). Copy any of the {n_act} active code(s) below and redeem them in-game."
+        plural_is = "is 1 active public promo code" if n_act == 1 else f"are {n_act} active public promo codes"
+        answer_note = f"The public promo code system is active in Kaiju Impact (Place 98078100735527). Copy any of the {n_act} active code{'s' if n_act != 1 else ''} below and redeem them in-game."
         rows = "".join(
             f'<tr><td><code data-code-text>{html.escape(c["code"])}</code></td>'
             f'<td>{html.escape(c["reward_summary"])}</td>'
@@ -616,17 +621,17 @@ def build_codes_page(
             for c in active_codes
         )
         step2_copy = "Open the in-game MENU code prompt, paste an active public code from the table above, and confirm to claim your reward."
-        public_faq_a = f"Yes. There are {n_act} active public promo code(s) listed in the table above ({date_phrase})."
+        public_faq_a = f"Yes. There {plural_is} listed in the table above ({date_phrase})."
     elif is_live:
-        answer_note = f"The public code redemption menu is live in Kaiju Impact (Place 98078100735527), with 0 active public promo codes running as of {date_phrase}."
+        answer_note = f"The public code redemption menu is live in Kaiju Impact (Place 98078100735527), with 0 active public promo codes running ({date_phrase})."
         rows = '<tr><td colspan="4"><strong>0 active public promo codes</strong> are currently running in Kaiju Impact (Place 98078100735527). Check back on the mid-January free-to-play launch or next milestone update.</td></tr>'
         step2_copy = "Open the in-game MENU code box once a public launch or milestone code is posted (0 active public codes are running right now)."
         public_faq_a = f"The public code menu is enabled, though 0 active public promo codes are currently running ({date_phrase})."
     else:
         answer_note = codes_data["status_note"]
-        rows = '<tr><td colspan="4"><strong>0 active public promo codes</strong> are listed during the 500 Robux Early Access Beta. Only restricted special/creator giveaway codes have been reported for unlocking the U.S.S. Argo vehicle.</td></tr>'
-        step2_copy = "Watch the official Roblox description and Kaiju Impact Group (ID 755497094) for public launch codes—during Early Access Beta, public G-Cells promo codes have not been distributed."
-        public_faq_a = f"No public G-Cells promo codes are active during the 500 Robux Early Access Beta ({date_phrase}). Only restricted special/creator giveaway codes are reported for unlocking the U.S.S. Argo."
+        rows = '<tr><td colspan="4"><strong>0 verifiable public promo codes</strong> were found during the 500 Robux Early Access Beta. Creator footage reports restricted special giveaway codes for unlocking the U.S.S. Argo vehicle.</td></tr>'
+        step2_copy = "Watch the official Roblox description and Kaiju Impact Group (ID 755497094) for public launch codes—during Early Access Beta, no public G-Cells promo codes were found."
+        public_faq_a = f"No verifiable public G-Cells promo codes were found during the 500 Robux Early Access Beta ({date_phrase}). Creator footage reports restricted special giveaway codes for unlocking the U.S.S. Argo."
 
     review_banner = ""
     if review_due:
@@ -708,7 +713,7 @@ def build_codes_page(
       </nav>
 
       <h2 id="uss-argo-code">U.S.S. Argo Special Code Rules (Community-Reported)</h2>
-      <p>The <strong>U.S.S. Argo</strong> stealth flying wing is the main reason players search for codes during Early Access. Unlike standard Monsterverse Titans purchased with G-Cells, gameplay evidence confirms the Argo is gated behind <strong>restricted special codes</strong> (such as developer or creator giveaway codes).</p>
+      <p>The <strong>U.S.S. Argo</strong> stealth flying wing is a top reason players search for codes during Early Access. Early Access creator commentary reports that U.S.S. Argo is unlocked via <strong>restricted special codes</strong> (such as developer or creator giveaway codes) rather than standard G-Cells purchase—always verify live shop unlock options directly in-game.</p>
       <div class="ki-table-wrap">
         <table class="ki-table">
           <thead>
@@ -722,7 +727,7 @@ def build_codes_page(
           <tbody>
             <tr><td><code>1</code></td><td><strong>Overload Laser</strong></td><td>15 Charge</td><td>Long-range precision beam that finishes fleeing targets across water.</td></tr>
             <tr><td><code>2</code></td><td><strong>Afterburner</strong></td><td>10 Charge</td><td>Speed surge and close-range thruster burn for escaping beams or finishing fliers.</td></tr>
-            <tr><td><code>3</code></td><td><strong>Disco Ball</strong></td><td>20 Charge</td><td>Blinding light sphere plus close-area burn damage.</td></tr>
+            <tr><td><code>3</code></td><td><strong>Disco Ball</strong></td><td>20 Charge</td><td>Close-area light sphere with heavy burn damage (creator noted blinding effect is unconfirmed in Early Access).</td></tr>
             <tr><td><code>4</code></td><td><strong>Carpet Bombing</strong></td><td>15 Charge</td><td>High-altitude ordnance run against grounded Titans in Tokyo or New York City.</td></tr>
             <tr><td><code>5</code></td><td><strong>Wing Pylon Missiles</strong></td><td>0 Charge (uses green Missiles 0–4 rack)</td><td>Burst homing volley; deadly in multi-Argo squads against Monster Zero and Rodan.</td></tr>
             <tr><td><code>L SHIFT</code></td><td><strong>Fly</strong></td><td>Continuous Flight</td><td>High-mobility aerial flight; observed Lv 100+1 sample HP is 2,800.</td></tr>
@@ -853,14 +858,15 @@ def build_roster_page(
         for u in upcoming
     )
 
+    titan_names_csv = ", ".join(t["name"] for t in titans)
     faqs = [
         {
             "q": f"How many Monsterverse fighters are verified in this Kaiju Impact roster?",
-            "a": f"This database tracks {n} gameplay-verified Monsterverse Titans and vehicles currently observed in Early Access Beta: Godzilla (2019), Monster Zero, Thermonuclear Godzilla, Kong (2021), Mechagodzilla (2021), U.S.S. Argo, Rodan, Mothra, Female MUTO, and Male MUTO.",
+            "a": f"This database tracks {n} gameplay-observed Monsterverse entities in Early Access Beta: {titan_names_csv}.",
         },
         {
             "q": "Is Evolved Godzilla or GxK: Supernova in Kaiju Impact yet?",
-            "a": "Developer cologaat stated on Discord that Kaiju Impact is focused on the Monsterverse, including eras classic Kaiju Universe never received such as The New Empire and Supernova. Exact release patches for Evolved Godzilla and Supernova Titans have not been dated yet.",
+            "a": "Developer cologaat remarked on Discord that Kaiju Impact is currently a Monsterverse game covering eras classic Kaiju Universe never experienced, naming The New Empire and Supernova. No specific character list or release date has been confirmed yet.",
         },
         {
             "q": "Why are exact G-Cells unlock prices not listed for every Titan?",
@@ -967,7 +973,7 @@ def build_roster_page(
 
       <figure class="ki-figure">
         {img_tag(f"/assets/{SLUG}/frames/dev-monsterverse-scope.webp", "Developer cologaat Discord message stating Kaiju Impact is a Monsterverse game covering The New Empire and Supernova")}
-        <figcaption>Developer cologaat confirming Kaiju Impact's Monsterverse focus, pointing to future New Empire and Supernova additions.</figcaption>
+        <figcaption>Developer cologaat noting Kaiju Impact's current Monsterverse scope (referencing The New Empire and Supernova; no specific character release schedule confirmed).</figcaption>
       </figure>
 
       {render_faq_section(faqs)}
@@ -1154,13 +1160,21 @@ def build_release_data_page(
     code_status = active_code_status_short(codes_data, active_codes)
     snap = pages_data["platform_snapshot"]
 
+    is_live = bool(codes_data.get("code_system_live", False))
+    n_act = len(active_codes)
+    wait_codes_clause = (
+        f"or want to start using the {n_act} active public promo code{'s' if n_act != 1 else ''} on a free account"
+        if (is_live and n_act > 0)
+        else "or are waiting for potential public launch codes and broader beta polish"
+    )
+
     title = "Kaiju Impact Free Release Date, 500 Robux & KU Data"
-    desc = "Official mid-January free-to-play release window, 500 Robux Early Access carryover, old Kaiju Universe data & 1M G-Cells transfer rules, plus mobile support."
+    desc = "Official mid-January free-to-play launch window, 500 Robux Early Access carryover, player-reported KU data & ~1M G-Cells cap, plus mobile lag tips."
 
     faqs = [
         {
             "q": "When will Kaiju Impact be free to play?",
-            "a": "The official Roblox experience page (Place 98078100735527) states: PAID EARLY ACCESS (BETA) - Free-to-play full release in mid-January! An exact calendar day in mid-January 2027 has not been announced yet.",
+            "a": "The official Roblox experience page (Place 98078100735527) states: PAID EARLY ACCESS (BETA) - Free-to-play full release in mid-January! An exact calendar day in mid-January (2027, inferred from the December 2026 launch) has not been announced yet.",
         },
         {
             "q": "Will my 500 Robux Early Access progress reset when the game goes free?",
@@ -1168,11 +1182,11 @@ def build_release_data_page(
         },
         {
             "q": "Does old Kaiju Universe data transfer to Kaiju Impact?",
-            "a": "Community gameplay recordings from Early Access confirm that legacy Kaiju Universe Monsterverse Kaiju unlocks and levels transfer (for example, an existing Level 50 Monster Zero carries over), while G-Cells balances above 1,000,000 appear capped at roughly 1,000,000 G-Cells at entry.",
+            "a": "Community gameplay commentary from Early Access reports that legacy Kaiju Universe Monsterverse Kaiju unlocks and levels transfer (for example, an existing Level 50 Monster Zero), while a creator estimates inherited G-Cells are capped near 1,000,000 (not officially confirmed by a developer changelog).",
         },
         {
             "q": "Can you play Kaiju Impact on mobile or console?",
-            "a": "Yes. Kaiju Impact runs on Roblox across PC, Mobile, and Console using the modern Kaiju Universe UI framework with larger mobile attack controls and controller support. On lower-end phones, enable Disable Impact Frames in Settings to reduce kill lag.",
+            "a": "Kaiju Impact runs on Roblox; check the live Roblox experience page on your device to verify current mobile or console compatibility during Early Access Beta. If you experience kill-flash stutter on lower-end hardware, players report toggling Disable Impact Frames in Settings.",
         },
     ]
 
@@ -1261,29 +1275,29 @@ def build_release_data_page(
           </thead>
           <tbody>
             <tr><td><strong>Monsterverse Kaiju &amp; Levels</strong></td><td>Previously owned Monsterverse Titans and levels (e.g., Level 50 Monster Zero or Lv 100+ Godzilla 2019) carry over onto the same Roblox account.</td><td>Community-Reported (Multiple Gameplay HUDs)</td></tr>
-            <tr><td><strong>Legacy G-Cells Balance</strong></td><td>Accounts holding millions of old G-Cells appear capped at roughly <strong>1,000,000 G-Cells</strong> upon entry (early HUD recordings start at 1,006,788–1,012,571 after initial combat).</td><td>Community-Reported (Creator Transcript + HUDs)</td></tr>
-            <tr><td><strong>Non-Monsterverse / Classic Toho / KU Originals</strong></td><td>Currently excluded from Kaiju Impact's Monsterverse-licensed scope; developer <code>cologaat</code> confirmed focus is Monsterverse (including New Empire &amp; Supernova).</td><td>Developer Discord Statement</td></tr>
+            <tr><td><strong>Legacy G-Cells Balance</strong></td><td>Early Access creator commentary estimates accounts with millions of old G-Cells are capped near <strong>1,000,000 G-Cells</strong> (not officially documented; live combat HUDs observed above 1M reflect active match balances).</td><td>Community-Reported (Creator Estimate)</td></tr>
+            <tr><td><strong>Non-Monsterverse / Classic Toho / KU Originals</strong></td><td>Outside Kaiju Impact's current Monsterverse focus; developer <code>cologaat</code> noted on Discord that Kaiju Impact is currently a Monsterverse game.</td><td>Developer Discord Statement</td></tr>
             <tr><td><strong>Legacy Paid Gamepasses (e.g., Skull Island)</strong></td><td>Not yet officially published as a blanket transfer policy; verify inside the live Early Access menu before spending Robux.</td><td>Unconfirmed — Check In-Game</td></tr>
           </tbody>
         </table>
       </div>
 
       <figure class="ki-figure">
-        {img_tag(f"/assets/{SLUG}/frames/ocean-godzilla-hud.webp", "Godzilla (2019) in The Ocean zone showing 1,006,788 G-Cells balance right after Early Access entry")}
-        <figcaption>Multiple veteran Early Access accounts enter just above the 1,000,000 G-Cells cap (1,006,788 G-Cells shown in The Ocean zone).</figcaption>
+        {img_tag(f"/assets/{SLUG}/frames/ocean-godzilla-hud.webp", "Godzilla (2019) in The Ocean zone showing a live combat HUD balance of 1,006,788 G-Cells")}
+        <figcaption>Live Early Access gameplay HUD in The Ocean zone displaying a 1,006,788 G-Cells combat balance (shown as an in-match snapshot; exact inheritance cap is creator-estimated, not officially published).</figcaption>
       </figure>
 
       <h2 id="buy-or-wait">Should You Buy 500 Robux Early Access or Wait Until Mid-January?</h2>
       <ul>
         <li><strong>Pay 500 Robux now if:</strong> You have a veteran <em>Kaiju Universe</em> Monsterverse account, want a head start leveling Godzilla (2019) / Monster Zero / Kong past Level 100 before free launch lobbies flood in, and do not mind active Beta balance tweaks.</li>
-        <li><strong>Wait ~3 weeks for Mid-January free launch if:</strong> You are short on Robux, starting on a fresh account, or waiting for public launch promo codes and stabilized mobile optimization. You lose no permanent exclusivity by waiting unless a beta-only cosmetic is announced later.</li>
+        <li><strong>Wait ~3 weeks for Mid-January free launch if:</strong> You are short on Robux, starting on a fresh account, {html.escape(wait_codes_clause)}. You lose no confirmed permanent exclusivity by waiting unless a beta-only cosmetic is announced later.</li>
       </ul>
       <div class="ki-info-strip">
         <strong>Can't find Kaiju Impact in Roblox search?</strong> Because the experience is only days old, Roblox search can still bury it under older fan games. Use the direct <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">official Place 98078100735527 link</a> instead of typing partial names.
       </div>
 
-      <h2 id="mobile-console">Mobile, Console &amp; Performance Settings</h2>
-      <p>Kaiju Impact shares the modern engine architecture developed across late 2026 updates, bringing rebuilt mobile touch buttons, controller glyphs for console players, and Low / Medium / High graphics presets. If your phone or laptop stutters whenever a Titan dies nearby, open <strong>MENU &rarr; Settings</strong> and turn on <strong>Disable Impact Frames</strong> to stop full-screen kill flashes from tanking FPS.</p>
+      <h2 id="mobile-console">Device Compatibility &amp; Performance Settings</h2>
+      <p>Kaiju Impact launches through the standard Roblox client, though official Early Access notes do not yet publish a detailed per-device or console controller matrix—verify live device eligibility on the Roblox page before purchasing 500 Robux access. If your device stutters when a Titan dies nearby, players report opening <strong>MENU &rarr; Settings</strong> and enabling <strong>Disable Impact Frames</strong> to reduce kill-flash frame drops.</p>
 
       {render_faq_section(faqs)}
       {render_related(pages_data, page_obj, n, m_count, code_status)}
@@ -1308,7 +1322,7 @@ def build_controls_page(
     n_act = len(active_codes)
 
     title = f"Kaiju Impact Controls, {m_count} Maps & Beginner Guide"
-    desc = f"Verified PC HUD controls (1-5, Roars, L SHIFT, V, LOCK), all {m_count} maps from Tokyo to Skull Island, radiation healing, fire extinguish & G-Cells tips."
+    desc = f"Verified PC HUD controls (1-5, Roars, L SHIFT, V, LOCK), all {m_count} maps from Tokyo to Skull Island, player-reported radiation heal & G-Cells tips."
 
     map_cards = "".join(
         f'<div class="ki-map-card">'
@@ -1320,9 +1334,9 @@ def build_controls_page(
     )
 
     if is_live and n_act > 0:
-        ctrl_code_faq = f"Yes—{n_act} active public promo code(s) are currently listed on the Codes page (status date: {codes_data['updated']}). Redeem those first, then stack MISSIONS and urban building destruction."
+        ctrl_code_faq = f"Yes—{n_act} active public promo code{'s are' if n_act != 1 else ' is'} currently listed on the Codes page (status date: {codes_data['updated']}). Redeem active rewards first, then stack MISSIONS and urban building destruction."
     else:
-        ctrl_code_faq = f"0 public promo codes are active as of status date: {codes_data['updated']}. Instead, open MISSIONS on the right sidebar and chain building/combat hits in Tokyo City or New York City."
+        ctrl_code_faq = f"0 public promo codes are active (status date: {codes_data['updated']}). Instead, open MISSIONS on the right sidebar and chain building/combat hits in Tokyo City or New York City."
 
     faqs = [
         {
@@ -1465,7 +1479,7 @@ def build_about_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
       <ul>
         <li><strong>Codes &amp; U.S.S. Argo Status:</strong> Live verification against the official Roblox experience listing and group announcements, separating real status from mislabeled Kaiju Alpha codes.</li>
         <li><strong>Titans Roster ({n} Verified Entities):</strong> Move names, Charge costs, 4th mechanic gauges, and mobility roles transcribed directly from Early Access gameplay HUD captures.</li>
-        <li><strong>Community Tier List &amp; Builds:</strong> Role-based PvP, aerial, and G-Cells farming rankings labeled clearly as Early Access community consensus.</li>
+        <li><strong>Community Tier List &amp; Builds:</strong> Role-based PvP, aerial, and G-Cells farming rankings labeled clearly as community-reported Early Access picks.</li>
         <li><strong>Launch Timeline &amp; Controls:</strong> Official 500 Robux Beta vs. mid-January 2027 free release facts, KU data transfer reports, and all {m_count} verified arena maps.</li>
       </ul>
 
@@ -1536,15 +1550,23 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     m_count = len(roster_data["maps"])
     t_base = parse_utc(codes_data["updated"] + "T12:00:00Z")
 
-    # 1. Baseline 0-code check
-    act0, exp0, rev0 = filter_active_codes(codes_data, t_base)
-    assert_true(len(act0) == 0, f"Expected 0 active baseline codes, got {len(act0)}")
+    # 1. Isolated 0-code fixture baseline check (never breaks when real codes_data adds its first live code!)
+    zero_fixture = dict(codes_data, code_system_live=False, active_codes=[])
+    act0, exp0, rev0 = filter_active_codes(zero_fixture, t_base)
+    assert_true(len(act0) == 0, f"Expected 0 active codes in zero_fixture, got {len(act0)}")
     assert_true(len(rev0) == 0, f"Unexpected overdue review_by on baseline: {rev0}")
-    upd0 = dynamic_updates(pages_data, codes_data, act0, n, m_count)
+    upd0 = dynamic_updates(pages_data, zero_fixture, act0, n, m_count)
+
+    # Also verify live production codes_data renders cleanly at t_base regardless of whether 0 or N codes are live
+    live_act, live_exp, live_rev = filter_active_codes(codes_data, t_base)
+    live_upd = dynamic_updates(pages_data, codes_data, live_act, n, m_count)
+    _ = build_hub_page(pages_data, codes_data, roster_data, live_act, t_base, live_upd)
+    _ = build_codes_page(pages_data, codes_data, live_act, live_exp, live_rev, t_base, live_upd, n, m_count)
+    _ = build_release_data_page(pages_data, roster_data, codes_data, live_act, live_upd)
 
     # 2. Cross-TZ UTC & same-day timestamped added/expires_at check
     sim = dict(
-        codes_data,
+        zero_fixture,
         code_system_live=True,
         active_codes=[
             make_code("KI_EARLY", added="2026-12-25T08:00:00+00:00", expires_at="2026-12-26T00:00:00Z"),
@@ -1562,18 +1584,19 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
 
     # 3. Overdue review_by banner check
     t_over = parse_utc("2027-01-05T00:00:00Z")
-    a_ov, e_ov, r_ov = filter_active_codes(codes_data, t_over)
+    a_ov, e_ov, r_ov = filter_active_codes(zero_fixture, t_over)
     assert_true("2027-01-01" in r_ov, f"Overdue review_by not flagged: {r_ov}")
-    h_ov = build_codes_page(pages_data, codes_data, a_ov, e_ov, r_ov, t_over, upd0, n, m_count)
+    h_ov = build_codes_page(pages_data, zero_fixture, a_ov, e_ov, r_ov, t_over, upd0, n, m_count)
     assert_true("Scheduled re-check notice" in h_ov, "Overdue review banner missing")
 
-    # 4. Archived future zero-leakage (both live=False and live=True)
+    # 4. Archived future & dateless zero-leakage (both live=False and live=True)
     sim_arch = dict(
-        codes_data,
+        zero_fixture,
         expired_codes=[
             make_code("ARCH_PAST", added="2026-12-22T00:00:00Z", expires_at="2026-12-24T00:00:00Z"),
             make_code("ARCH_FUTURE_ADD", added="2026-12-26T00:00:00Z"),
             make_code("ARCH_FUTURE_EXP", added="2026-12-24T00:00:00Z", expires_at="2026-12-27T00:00:00Z"),
+            {"code": "ARCH_NO_DATE", "reward_summary": "Undated test"},
         ],
     )
     for live_flag in (False, True):
@@ -1581,20 +1604,22 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
         aa, ee, rr = filter_active_codes(sc, t_base)
         hh = build_codes_page(pages_data, sc, aa, ee, rr, t_base, upd0, n, m_count)
         assert_true("ARCH_PAST" in hh, f"Past archived code missing (live={live_flag})")
-        assert_true("ARCH_FUTURE_ADD" not in hh and "ARCH_FUTURE_EXP" not in hh, f"Future archived code leaked (live={live_flag})")
+        assert_true("ARCH_FUTURE_ADD" not in hh and "ARCH_FUTURE_EXP" not in hh and "ARCH_NO_DATE" not in hh, f"Future/undated archived code leaked (live={live_flag})")
 
-    # 5. Full 3-state consistency check across Hub, Codes, Controls
-    sim_one = dict(codes_data, code_system_live=True, active_codes=[make_code("LAUNCH100", added="2026-12-25T10:00:00Z")])
+    # 5. Full 3-state consistency check across Hub, Codes, Controls, Release
+    sim_one = dict(zero_fixture, code_system_live=True, active_codes=[make_code("LAUNCH100", added="2026-12-25T10:00:00Z")])
     a_one, e_one, r_one = filter_active_codes(sim_one, t_base)
     u_one = dynamic_updates(pages_data, sim_one, a_one, n, m_count)
     hub_one = build_hub_page(pages_data, sim_one, roster_data, a_one, t_base, u_one)
     codes_one = build_codes_page(pages_data, sim_one, a_one, e_one, r_one, t_base, u_one, n, m_count)
     ctrl_one = build_controls_page(pages_data, roster_data, sim_one, a_one, u_one)
-    assert_true("1 active public promo code(s) listed" in hub_one and "0 active public codes" not in hub_one, "3-state Hub 1-active conflict")
+    rel_one = build_release_data_page(pages_data, roster_data, sim_one, a_one, u_one)
+    assert_true("There is 1 active public promo code listed" in hub_one and "0 verifiable public codes" not in hub_one, "3-state Hub 1-active conflict")
     assert_true("LAUNCH100" in codes_one and "public promo code system is active" in codes_one and "0 active public promo codes" not in codes_one, "3-state Codes 1-active conflict")
-    assert_true("Yes—1 active public promo code(s)" in ctrl_one and "0 public promo codes are active" not in ctrl_one, "3-state Controls 1-active conflict")
+    assert_true("Yes—1 active public promo code is" in ctrl_one and "0 public promo codes are active" not in ctrl_one, "3-state Controls 1-active conflict")
+    assert_true("using the 1 active public promo code on a free account" in rel_one and "waiting for potential public launch codes" not in rel_one, "3-state Release 1-active conflict")
 
-    sim_zero = dict(codes_data, code_system_live=True, active_codes=[])
+    sim_zero = dict(zero_fixture, code_system_live=True, active_codes=[])
     a_z, e_z, r_z = filter_active_codes(sim_zero, t_base)
     u_z = dynamic_updates(pages_data, sim_zero, a_z, n, m_count)
     hub_z = build_hub_page(pages_data, sim_zero, roster_data, a_z, t_base, u_z)
@@ -1602,27 +1627,41 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     assert_true("promo code menu is enabled" in hub_z, "3-state Hub live+0 conflict")
     assert_true("public code redemption menu is live" in codes_z and "paste an active public code from the table above" not in codes_z, "3-state Codes live+0 conflict")
 
-    # 6. Delete-1 Titan & Map mutation check
+    # 6. Delete-1 Titan & Map mutation check (counts AND dynamic named rosters in FAQ + JSON-LD)
     mut_r = copy.deepcopy(roster_data)
-    mut_r["titans"].pop()
+    removed_titan = mut_r["titans"].pop()  # Male MUTO
     mut_r["maps"].pop()
     mn = len(mut_r["titans"])
     mm = len(mut_r["maps"])
-    mut_u = dynamic_updates(pages_data, codes_data, act0, mn, mm)
-    mut_db = build_roster_page(pages_data, mut_r, codes_data, act0, mut_u)
-    mut_ctrl = build_controls_page(pages_data, mut_r, codes_data, act0, mut_u)
-    mut_hub = build_hub_page(pages_data, codes_data, mut_r, act0, t_base, mut_u)
+    mut_u = dynamic_updates(pages_data, zero_fixture, act0, mn, mm)
+    mut_db = build_roster_page(pages_data, mut_r, zero_fixture, act0, mut_u)
+    mut_ctrl = build_controls_page(pages_data, mut_r, zero_fixture, act0, mut_u)
+    mut_hub = build_hub_page(pages_data, zero_fixture, mut_r, act0, t_base, mut_u)
     assert_true(f"Filter &amp; sort all {mn} verified" in mut_db and f"Showing {mn} of {mn}" in mut_db, "Delete-1 Titan mutation failed in Roster")
     assert_true(f"All {mm} Verified Maps" in mut_ctrl, "Delete-1 Map mutation failed in Controls")
     assert_true(f"Browse All {mn} Titans" in mut_hub and f"{mm} Arenas" in mut_hub, "Delete-1 mutation failed in Hub")
+    db_faq_m = re.search(r'<section id="faq"[^>]*>(.*?)</section>', mut_db, re.S)
+    hub_faq_m = re.search(r'<section id="faq"[^>]*>(.*?)</section>', mut_hub, re.S)
+    assert_true(db_faq_m and removed_titan["name"] not in db_faq_m.group(1), "Deleted titan remained in Roster FAQ")
+    assert_true(hub_faq_m and removed_titan["name"] not in hub_faq_m.group(1), "Deleted titan remained in Hub FAQ")
+
+    # Also test deleting U.S.S. Argo removes it from dynamic Hub & Roster FAQ lists
+    mut_argo = copy.deepcopy(roster_data)
+    mut_argo["titans"] = [t for t in mut_argo["titans"] if t["id"] != "uss-argo"]
+    db_no_argo = build_roster_page(pages_data, mut_argo, zero_fixture, act0, mut_u)
+    hub_no_argo = build_hub_page(pages_data, zero_fixture, mut_argo, act0, t_base, mut_u)
+    assert_true("U.S.S. Argo" not in re.search(r'<section id="faq"[^>]*>(.*?)</section>', db_no_argo, re.S).group(1), "Deleted Argo remained in Roster FAQ")
+    assert_true(f"tracks {len(mut_argo['titans'])} gameplay-observed Monsterverse entities (" in hub_no_argo, "Hub FAQ entity count did not update on Argo deletion")
+    hub_roster_q = re.search(r'How many Monsterverse Titans and entities are verified in this archive\?</h3>\s*<p>(.*?)</p>', hub_no_argo, re.S)
+    assert_true(hub_roster_q and "U.S.S. Argo" not in hub_roster_q.group(1), "Deleted Argo remained in Hub roster FAQ answer")
 
     # 7. Date decoupling check (codes_data.updated vs pages_data.updated)
     dec_p = dict(pages_data, updated="2027-02-18")
-    dec_c = dict(codes_data, updated="2027-01-20")
+    dec_c = dict(zero_fixture, updated="2027-01-20")
     ctrl_dec = build_controls_page(dec_p, roster_data, dec_c, act0, upd0)
     assert_true("status date: 2027-01-20" in ctrl_dec and "status date: 2027-02-18" not in ctrl_dec, "Date decoupling failed")
 
-    print(f"SELF_TEST: PASS (0-code baseline, cross-TZ UTC, overdue review_by, archived zero-leak, 3-state Hub/Codes/Controls, delete-1 Titan:{n}->{mn} & Map:{m_count}->{mm}, date decoupling)")
+    print(f"SELF_TEST: PASS (isolated 0-code fixture, live-code safe, cross-TZ UTC, overdue review_by, archived zero-leak, 4-page 3-state sync, delete-1 Titan:{n}->{mn} & Argo FAQ sync & Map:{m_count}->{mm}, date decoupling)")
 
 
 def write_lf(path: Path, text: str) -> None:
@@ -1785,7 +1824,7 @@ def sync_shared_files(pages_data: dict, roster_data: dict) -> None:
         f'                    <img src="/assets/{SLUG}/promo/icon.webp" alt="Kaiju Impact: Godzilla x Kong Titan Brawler game hub" width="64" height="64" loading="lazy" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-gray-700">\n'
         '                    <div>\n'
         '                        <h3 class="text-lg font-bold text-white mb-1">Kaiju Impact</h3>\n'
-        f'                        <p class="text-sm text-gray-400">Official Monsterverse Roblox hub: {n}-entity skill roster, U.S.S. Argo &amp; live codes, tier list, mid-January free launch, and {m_count} arena maps.</p>\n'
+        f'                        <p class="text-sm text-gray-400">Unofficial fan guide for the licensed Monsterverse Roblox game: {n}-entity skill roster, U.S.S. Argo &amp; live codes, tier list, mid-January free launch, and {m_count} arena maps.</p>\n'
         '                    </div>\n'
         '                </a>'
     )

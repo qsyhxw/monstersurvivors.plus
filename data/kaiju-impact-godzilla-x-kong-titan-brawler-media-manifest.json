@@ -367,13 +367,13 @@
     {
       "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/mothra.webp",
       "kind": "icon",
-      "width": 128,
-      "height": 128,
-      "bytes": 3972,
-      "sha256": "1f519a998a480e2c6747fb5eb65d244f7b2fb2a394aeda4ee3ad028d28d93cf8",
+      "width": 96,
+      "height": 96,
+      "bytes": 2744,
+      "sha256": "bbc661e267726dc1a5cece2b5c035fc5d1f7f05c800b0265871a78e52f276d01",
       "source_url": "https://www.youtube.com/watch?v=dRPc0zl1SAU",
       "author": "monkeriot",
-      "note": "Mothra glowing wings in-game model icon",
+      "note": "Mothra glowing wings cropped cleanly above Rodan over Skull Island (96x96 WebP)",
       "used_on": [
         "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"

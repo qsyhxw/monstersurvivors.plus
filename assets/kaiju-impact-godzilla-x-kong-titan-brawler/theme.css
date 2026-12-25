@@ -131,7 +131,7 @@ body.ki-theme *::after {
   display: none;
   background: var(--ki-dark-2);
   color: #f8fafc;
-  border: 1px solid #475569;
+  border: 1px solid #94a3b8;
   border-radius: var(--ki-radius);
   padding: 8px 14px;
   font-size: 0.9rem;

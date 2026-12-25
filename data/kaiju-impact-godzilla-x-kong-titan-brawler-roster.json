@@ -39,13 +39,13 @@
       "featured_strip": true,
       "shift_move": "Fly",
       "v_move": "Concentrate",
-      "hud_level": "HUD Verified (4 Named Slots)",
+      "hud_level": "HUD Verified (3 Named Slots)",
       "skills": [
         {"key": "1", "name": "Draconian Maul", "cost": "15 Charge"},
-        {"key": "2", "name": "Slot 2 Strike (check live HUD)", "cost": "15 Charge"},
+        {"key": "2", "name": "Slot 2 (check live HUD)", "cost": "15 Charge"},
         {"key": "3", "name": "Alpha Roar", "cost": "15 Charge"},
         {"key": "4", "name": "Gravity Beams", "cost": "40 Charge"},
-        {"key": "5", "name": "Thunder Finisher (check live HUD)", "cost": "30 Charge"}
+        {"key": "5", "name": "Slot 5 (check live HUD)", "cost": "30 Charge"}
       ],
       "summary": "Top-tier airborne apex predator with Crown Storm energy scaling, Gravity Beams ranged zoning, and fast ocean/city disengage speed via L SHIFT Fly."
     },
@@ -61,16 +61,16 @@
       "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/thermonuclear-godzilla.webp",
       "featured_strip": true,
       "shift_move": "Sprint",
-      "v_move": "Meltdown Utility (V)",
-      "hud_level": "HUD Verified (4 Named Slots)",
+      "v_move": "V Utility (check live HUD)",
+      "hud_level": "HUD Verified (3 Named Slots)",
       "skills": [
         {"key": "1", "name": "Cataclysmic Rend", "cost": "15 Charge"},
-        {"key": "2", "name": "Thermonuclear Slot 2", "cost": "15 Charge"},
+        {"key": "2", "name": "Slot 2 (check live HUD)", "cost": "15 Charge"},
         {"key": "3", "name": "Magma Stomp", "cost": "15 Charge"},
         {"key": "4", "name": "Atomic Overburn", "cost": "40 Charge"},
-        {"key": "5", "name": "Slot 5 Nuclear Pulse (check live HUD)", "cost": "Check HUD"}
+        {"key": "5", "name": "Slot 5 (check live HUD)", "cost": "Check live HUD"}
       ],
-      "summary": "Molten King of the Monsters form built around a 250-point Meltdown bar. Punishes clustered city fights and obliterates fragile aerial units caught in pulse range."
+      "summary": "Molten King of the Monsters form built around a 250-point Meltdown bar. Punishes clustered city fights and pressures low-HP aerial units caught in close range."
     },
     {
       "id": "kong-2021",
@@ -87,8 +87,7 @@
       "v_move": "Check live HUD",
       "hud_level": "Gameplay Verified (5-Slot Hotbar)",
       "skills": [
-        {"key": "1–3", "name": "Fast Melee & Axe Combo Slots", "cost": "15 Charge each"},
-        {"key": "4–5", "name": "Heavy Charged Battle Axe Strikes", "cost": "Check live HUD"}
+        {"key": "1–5", "name": "Melee & Charged Battle Axe combo kit (verify exact slot labels & costs in-game)", "cost": "Charge-based"}
       ],
       "summary": "High-tempo melee brawler wielding the glowing Battle Axe. Chains rapid multi-hit combos (34 hits = 3,279 DMG / +245 G-Cells / +221 XP observed in Hong Kong combat)."
     },
@@ -132,11 +131,11 @@
       "skills": [
         {"key": "1", "name": "Overload Laser", "cost": "15 Charge"},
         {"key": "2", "name": "Afterburner", "cost": "10 Charge"},
-        {"key": "3", "name": "Disco Ball (Blind + Burn)", "cost": "20 Charge"},
+        {"key": "3", "name": "Disco Ball (close-area burn; blinding unconfirmed)", "cost": "20 Charge"},
         {"key": "4", "name": "Carpet Bombing", "cost": "15 Charge"},
         {"key": "5", "name": "Wing Pylon Missiles", "cost": "0 Charge (Missiles)"}
       ],
-      "summary": "Special-code exclusive Monarch stealth wing. Fragile solo against nuclear AoE, but lethal when kiting with Overload Laser, Wing Pylon Missiles, and Disco Ball blinding."
+      "summary": "Monarch stealth flying wing reported by players to require a special giveaway code. Fragile solo against nuclear AoE, but strong when kiting with Overload Laser, Wing Pylon Missiles, and Disco Ball area burn."
     },
     {
       "id": "rodan",
@@ -144,7 +143,7 @@
       "faction": "Titan",
       "mobility": "Flier",
       "tier": "A",
-      "best_for": "High-Speed Aerial Intercept & Fire Pressure",
+      "best_for": "High-Speed Aerial Intercept & Dogfights",
       "fourth_gauge": "Check live HUD",
       "sample_hp": "Check live menu",
       "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/rodan.webp",
@@ -153,9 +152,9 @@
       "v_move": "Check live HUD",
       "hud_level": "In-Game Model & Dogfight Verified",
       "skills": [
-        {"key": "1–5", "name": "High-speed aerial thermal & dive kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+        {"key": "1–5", "name": "High-speed aerial combat kit (verify exact slot labels & costs in-game)", "cost": "Charge-based"}
       ],
-      "summary": "Fast aerial interceptor confirmed in Skull Island and New York airspace. Strong counter against U.S.S. Argo squads and slow grounded brawlers."
+      "summary": "Fast aerial interceptor observed over Skull Island and New York airspace. Strong counter against U.S.S. Argo squads and slower grounded targets."
     },
     {
       "id": "mothra",
@@ -172,9 +171,9 @@
       "v_move": "Check live HUD",
       "hud_level": "In-Game Model & Flight Verified",
       "skills": [
-        {"key": "1–5", "name": "Agile winged support & ranged kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+        {"key": "1–5", "name": "Agile winged combat kit (verify exact slot labels & costs in-game)", "cost": "Charge-based"}
       ],
-      "summary": "Agile flying Titan confirmed active over Skull Island and Tokyo airspace. Lower raw durability than Monster Zero, performing best in group skirmishes."
+      "summary": "Agile flying Titan observed active over Skull Island and Tokyo airspace. Lower raw durability than Monster Zero, performing best in group skirmishes."
     },
     {
       "id": "female-muto",
@@ -188,11 +187,11 @@
       "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/female-muto.webp",
       "featured_strip": false,
       "shift_move": "Sprint",
-      "v_move": "Charge Rush (V)",
+      "v_move": "V Utility (check live HUD)",
       "hud_level": "HUD Verified (Slots 1 & 5 Named)",
       "skills": [
         {"key": "1", "name": "Claw Swipe", "cost": "15 Charge"},
-        {"key": "2–4", "name": "Forelimb & Slam Slots (check live HUD)", "cost": "15–20 Charge"},
+        {"key": "2–4", "name": "Slots 2–4 (check live HUD)", "cost": "15–20 Charge"},
         {"key": "5", "name": "EMP Shock", "cost": "30 Charge"}
       ],
       "summary": "Heavy ground brawler equipped with Slot 5 EMP Shock to pressure energy-reliant rivals. Accessible early-to-mid choice for coastal Tokyo farming."
@@ -212,16 +211,16 @@
       "v_move": "Check live HUD",
       "hud_level": "In-Game Model & Flight Verified",
       "skills": [
-        {"key": "1–5", "name": "Lightweight winged hit-and-run kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+        {"key": "1–5", "name": "Lightweight winged hit-and-run kit (verify exact slot labels & costs in-game)", "cost": "Charge-based"}
       ],
-      "summary": "Compact winged MUTO confirmed flying over Tokyo City and dueling Female MUTO on the shoreline. Useful for dodging heavy ground titans while leveling."
+      "summary": "Compact winged MUTO observed flying over Tokyo City and dueling Female MUTO on the shoreline. Useful for dodging heavy ground titans while leveling."
     }
   ],
   "tracked_upcoming_searches": [
     {
-      "name": "Evolved Godzilla (GxK: The New Empire)",
-      "status": "Developer Teased / Pending In-Game Release",
-      "note": "Developer cologaat confirmed on Discord that Kaiju Impact's Monsterverse license covers The New Empire and Supernova content not present in classic KU; exact release patch TBD."
+      "name": "The New Empire Era (e.g. Evolved Godzilla)",
+      "status": "Scope Mentioned by Developer / Unverified In-Game",
+      "note": "Developer cologaat remarked on Discord that Kaiju Impact is currently a Monsterverse game covering eras classic KU never experienced, naming The New Empire. No specific character release date or live menu unlock has been confirmed yet."
     },
     {
       "name": "MUTO Prime",
@@ -230,13 +229,13 @@
     },
     {
       "name": "Godzilla (2014) & Godzilla (2021)",
-      "status": "Monsterverse Variants / Check Live Menu Pricing",
-      "note": "Godzilla variants share Monsterverse licensing; exact G-Cells unlock prices and level prerequisites are subject to live Early Access balancing and should be verified in-game."
+      "status": "Community-Searched Variants / Check Live Menu",
+      "note": "Frequently searched Monsterverse Godzilla variants; exact availability, G-Cells prices, and level prerequisites should be verified directly inside the live Early Access roster menu."
     },
     {
-      "name": "GxK: Supernova Titans",
-      "status": "Future Official Roadmap Tease",
-      "note": "Explicitly named by developer cologaat as future Monsterverse expansion territory beyond classic Kaiju Universe."
+      "name": "GxK: Supernova Era Content",
+      "status": "Scope Mentioned by Developer / No Confirmed Schedule",
+      "note": "Also named by developer cologaat as part of the broader Monsterverse scope beyond classic Kaiju Universe; no specific Titan list or release schedule has been published."
     }
   ],
   "maps": [
@@ -244,7 +243,7 @@
       "name": "Tokyo City",
       "subtitle": "Urban Harbor & Power Plants",
       "weather_seen": "Clear / Cloudy",
-      "tip": "Dense destructible skyline around Tokyo Tower plus coastal power plants—players report destroying power plants releases healing radiation."
+      "tip": "Dense destructible skyline around Tokyo Tower plus coastal power plants—community players report destroying power plants releases healing radiation."
     },
     {
       "name": "New York City",
