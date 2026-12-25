@@ -462,14 +462,20 @@ def build_hub_page(
         f"{m_count} Research Lab materials, Ragnarok recipe, Prestige guide & live codes."
     )
 
+    is_live = bool(codes_data.get("code_system_live", False))
+    hub_codes_faq_answer = (
+        f"There are currently {len(active_codes)} active promo code(s) listed for Full Metal Kaiju Hunters."
+        if is_live and active_codes
+        else (
+            "The promo code system is enabled in Full Metal Kaiju Hunters (Place 4863916053), though 0 active promo codes are currently running. Use party hunts, Escort missions, Endless Drones, and Black Market DNA Synthesis to farm Coins and DNA."
+            if is_live
+            else "Full Metal Kaiju Hunters (Place 4863916053, v1.2b) currently has 0 active promo codes and no in-game code redemption box. Progression relies on party hunts, Escort missions, Endless Drones, and Black Market DNA Synthesis."
+        )
+    )
     faqs = [
         {
             "q": "Are there any working codes in Full Metal Kaiju Hunters right now?",
-            "a": (
-                f"Full Metal Kaiju Hunters (Place 4863916053, v1.2b) currently has {len(active_codes)} active promo codes and no in-game code redemption box. Progression relies on party hunts, Escort missions, Endless Drones, and Black Market DNA Synthesis."
-                if not active_codes
-                else f"There are currently {len(active_codes)} active promo code(s) listed for Full Metal Kaiju Hunters."
-            ),
+            "a": hub_codes_faq_answer,
             "link_href": f"/{SLUG}/codes/",
             "link_label": "Check live FMKH Codes status and fastest free Coin/DNA routes",
         },
@@ -740,7 +746,7 @@ def build_hub_page(
 {render_footer(pages_data, updates, n, m_count)}"""
 
 
-def build_tier_list_page(pages_data: dict, jaegers_data: dict, updates: list[dict]) -> str:
+def build_tier_list_page(pages_data: dict, jaegers_data: dict, updates: list[dict], codes_month: str = "") -> str:
     page_obj = next(p for p in pages_data["pages"] if p["slug"] == "tier-list")
     jaegers = sorted(jaegers_data["jaegers"], key=lambda j: j["tier_rank"])
     n = len(jaegers)
@@ -909,13 +915,13 @@ def build_tier_list_page(pages_data: dict, jaegers_data: dict, updates: list[dic
       </ul>
 
       {render_faq_section(faqs)}
-      {render_related(pages_data, page_obj, n, m_count)}
+      {render_related(pages_data, page_obj, n, m_count, codes_month)}
     </div>
   </main>
 {render_footer(pages_data, updates, n, m_count)}"""
 
 
-def build_jaegers_page(pages_data: dict, jaegers_data: dict, updates: list[dict]) -> str:
+def build_jaegers_page(pages_data: dict, jaegers_data: dict, updates: list[dict], codes_month: str = "") -> str:
     page_obj = next(p for p in pages_data["pages"] if p["slug"] == "jaegers")
     jaegers = sorted(jaegers_data["jaegers"], key=lambda j: j["tier_rank"])
     n = len(jaegers)
@@ -1078,13 +1084,13 @@ def build_jaegers_page(pages_data: dict, jaegers_data: dict, updates: list[dict]
       </div>
 
       {render_faq_section(faqs)}
-      {render_related(pages_data, page_obj, n, m_count)}
+      {render_related(pages_data, page_obj, n, m_count, codes_month)}
     </div>
   </main>
 {render_footer(pages_data, updates, n, m_count)}"""
 
 
-def build_materials_page(pages_data: dict, jaegers_data: dict, updates: list[dict]) -> str:
+def build_materials_page(pages_data: dict, jaegers_data: dict, updates: list[dict], codes_month: str = "") -> str:
     page_obj = next(p for p in pages_data["pages"] if p["slug"] == "materials-and-research-lab")
     n = len(jaegers_data["jaegers"])
     materials = jaegers_data["materials"]
@@ -1225,7 +1231,7 @@ def build_materials_page(pages_data: dict, jaegers_data: dict, updates: list[dic
       </figure>
 
       {render_faq_section(faqs)}
-      {render_related(pages_data, page_obj, n, m_count)}
+      {render_related(pages_data, page_obj, n, m_count, codes_month)}
     </div>
   </main>
 {render_footer(pages_data, updates, n, m_count)}"""
@@ -1332,6 +1338,11 @@ def build_codes_page(
 
     ld_blocks = [breadcrumb_ld(pages_data, "Codes", page_obj["url"]), faq_ld(faqs)]
     head = render_head(pages_data, title, desc, page_obj["url"], f"/assets/{SLUG}/frames/hangar-brawler-yukon.webp", False, True, ld_blocks)
+    step2_lobby = (
+        "Open the in-game promo code button in the Shatterdome lobby bar, paste an active code from the table above, and confirm to claim rewards."
+        if is_live
+        else "Inspect the top lobby navigation bar inside the Shatterdome hangar—currently only <strong>Barracks, Store, Shatterdome, Party, Invite, Leaderboards, Settings, and Black Market</strong> appear."
+    )
 
     return f"""{head}
 <body class="fmkh1-theme fmkh1-guide" data-format="codes">
@@ -1377,7 +1388,7 @@ def build_codes_page(
       <h2 id="how-to-check">How to Verify Official Code Drops</h2>
       <ol>
         <li>Open the <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">official Full Metal Kaiju Hunters Roblox page</a> (Place <code>4863916053</code>) and check whether the description mentions a newly added code menu.</li>
-        <li>Inspect the top lobby navigation bar inside the Shatterdome hangar—currently only <strong>Barracks, Store, Shatterdome, Party, Invite, Leaderboards, Settings, and Black Market</strong> appear.</li>
+        <li>{step2_lobby}</li>
         <li>Join the <a href="{pages_data['official_discord_url']}" target="_blank" rel="noopener noreferrer">official Tragic Works Discord</a> for patch announcements covering both FMKH 1 and FMKH 2.</li>
       </ol>
 
@@ -1612,7 +1623,7 @@ def build_controls_beginner_page(
       </div>
 
       {render_faq_section(faqs)}
-      {render_related(pages_data, page_obj, n, m_count)}
+      {render_related(pages_data, page_obj, n, m_count, codes_month_label(codes_data))}
     </div>
   </main>
 {render_footer(pages_data, updates, n, m_count)}"""
@@ -1811,19 +1822,28 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
         "in-game promo code system is live" in codes_b02
         and "does not have an active promo code redemption box" not in codes_b02
         and "no promo code redemption button exists" not in codes_b02
-        and "no promo code input field" not in codes_b02,
-        "B02 Codes live=True+1active body/caption/FAQ conflict",
+        and "no promo code input field" not in codes_b02
+        and "currently only <strong>Barracks" not in codes_b02
+        and "Open the in-game promo code button" in codes_b02,
+        "B02 Codes live=True+1active body/steps/caption/FAQ conflict",
     )
     assert_true("Yes—1 active promo code(s) are currently listed" in ctrl_b02 and "No active codes are listed" not in ctrl_b02, "B02 Controls FAQ conflict")
 
     sim_b02_zero = dict(codes_data, code_system_live=True, active_codes=[])
     a_z, e_z, r_z = filter_active_codes(sim_b02_zero, t_b01)
+    hub_z = build_hub_page(pages_data, sim_b02_zero, jaegers_data, a_z, t_b01, upd0)
     codes_z = build_codes_page(pages_data, sim_b02_zero, a_z, e_z, r_z, t_b01, upd0, jaeger_count, mat_count)
+    assert_true(
+        "promo code system is enabled" in hub_z
+        and "no in-game code redemption box" not in hub_z,
+        "B02 Hub live=True+0active FAQ conflict",
+    )
     assert_true(
         "promo code system is enabled" in codes_z
         and "no promo code input field" not in codes_z
-        and "does not have an active promo code redemption box" not in codes_z,
-        "B02 Codes live=True+0active FAQ/answer conflict",
+        and "does not have an active promo code redemption box" not in codes_z
+        and "currently only <strong>Barracks" not in codes_z,
+        "B02 Codes live=True+0active FAQ/steps/answer conflict",
     )
 
     # 6. Delete-1 Jaeger & Material mutation assertions across blocks (incl. Ragnarok recipe summary A02)
@@ -1857,11 +1877,14 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
     assert_true(hub_faq_m and f"See the full {mn}-Jaeger Tier List" in hub_faq_m.group(1), "Hub FAQ delete-1 mismatch")
     assert_true(hub_footer_m and f"{mn}-Jaeger tier list &amp; roster database, {mm} Research Lab" in hub_footer_m.group(1), "Hub footer delete-1 mismatch")
 
-    # 7. Cross-page codes_data.updated vs pages_data.updated decoupling
+    # 7. Cross-page codes_data.updated vs pages_data.updated decoupling (incl. Materials related card A03)
     dec_pages = dict(pages_data, updated="2027-03-10")
     dec_codes = dict(codes_data, updated="2027-02-02")
+    dec_cm = codes_month_label(dec_codes)
     ctrl_dec = build_controls_beginner_page(dec_pages, jaegers_data, dec_codes, act0, upd0)
+    mat_dec = build_materials_page(dec_pages, jaegers_data, upd0, dec_cm)
     assert_true("status date: 2027-02-02" in ctrl_dec and "status date: 2027-03-10" not in ctrl_dec, "Controls mixed pages_data.updated into codes date")
+    assert_true("February 2027" in mat_dec and "March 2027" not in mat_dec, "Materials related card mixed pages_data.updated into codes month")
 
     print(
         f"SELF_TEST: PASS (0-code baseline, cross-TZ UTC, same-day timestamped added, historical replay, "
@@ -2098,11 +2121,12 @@ def main() -> None:
     active_codes, expired_codes, review_due = filter_active_codes(codes_data, as_of)
     updates = dynamic_updates(pages_data, active_codes, jaeger_count, mat_count)
 
+    cm = codes_month_label(codes_data)
     outputs = {
         HUB_DIR / "index.html": build_hub_page(pages_data, codes_data, jaegers_data, active_codes, as_of, updates),
-        HUB_DIR / "tier-list" / "index.html": build_tier_list_page(pages_data, jaegers_data, updates),
-        HUB_DIR / "jaegers" / "index.html": build_jaegers_page(pages_data, jaegers_data, updates),
-        HUB_DIR / "materials-and-research-lab" / "index.html": build_materials_page(pages_data, jaegers_data, updates),
+        HUB_DIR / "tier-list" / "index.html": build_tier_list_page(pages_data, jaegers_data, updates, cm),
+        HUB_DIR / "jaegers" / "index.html": build_jaegers_page(pages_data, jaegers_data, updates, cm),
+        HUB_DIR / "materials-and-research-lab" / "index.html": build_materials_page(pages_data, jaegers_data, updates, cm),
         HUB_DIR / "codes" / "index.html": build_codes_page(pages_data, codes_data, active_codes, expired_codes, review_due, as_of, updates, jaeger_count, mat_count),
         HUB_DIR / "controls-and-beginner-guide" / "index.html": build_controls_beginner_page(pages_data, jaegers_data, codes_data, active_codes, updates),
         HUB_DIR / "about" / "index.html": build_about_page(pages_data, jaegers_data, updates),
