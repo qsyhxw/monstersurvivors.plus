@@ -266,18 +266,19 @@
 
 ## 11. Full Metal Kaiju Hunters（初代 v1.2b）游戏专区上线与验收状态（2026-12-25 首发）
 
-- 计划上线日期：`2026-12-25`（待跨模型终局签核与推送后回填实际首次上线日期及线上提交号）｜生成源：`scripts/build_fmkh1_hub.py --as-of-updated --self-test --sync-shared --sync-manifest`（纯 Python 标准库零第三方依赖）＋`data/full-metal-kaiju-hunters-{pages,codes,jaegers,media-manifest}.json`（25 台实机核实 Jaeger、13 种打造材料、8 个官方徽章含 7 个 Boss 徽章、40 项现役 WebP）。
+- 首次上线日期：`2026-12-25`｜首发页面提交：`36a385c`（`5f520fc..36a385c`）｜生成源：`scripts/build_fmkh1_hub.py --as-of-updated --self-test --sync-shared --sync-manifest`（纯 Python 标准库零第三方依赖）＋`data/full-metal-kaiju-hunters-{pages,codes,jaegers,media-manifest}.json`（25 台实机核实 Jaeger、13 种打造材料、8 个官方徽章含 7 个 Boss 徽章、40 项现役 WebP）。
 - 视觉方向（设计参考卡）：Shatterdome Hangar Forge（暖工业钢纸亮底 `#f4f1ea` + 深锻钢通栏 Hero/顶栏/页脚 `#131820` + 电弧橙 `#c2410c`），跨骑地平线 4 阶段实机路线带 + 非均等指挥台双栏，彻底区隔于同站暗黑海军蓝 `/full-metal-kaiju-hunters-2/` 与暗黑紫金 `/kaiju-omega/`。
 - 版本哨兵分流：节奏 `NORMAL`（主开发已转向续作 FMKH 2 Alpha），按 04 §5 / 05 §2.9.1 默认暂缓不建哨兵，留待上线 21–28 天跑出稳定流量后复评。
+- 线上 64 位字节总口径（`模板/live_verify.py`）：`8/10` 可索引页（7 个专区页 + 根首页 `/`）与 `9/9` 关键静态资源原始响应 64 位 SHA-256 逐字节一致；`2/10` 含邮箱页（`/full-metal-kaiju-hunters/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `10/10` PASS；`2/2` 真实 404、`5/5` 内部隔离路径、`sitemap.xml`（含 8 条专区 URL）与 `/ads.txt` 均通过（详见 `_private/full-metal-kaiju-hunters/live-verify-final.json`）；本机 Codex 独立只读交叉复审 R6 终局签核 `PASS`（`_private/full-metal-kaiju-hunters/codex-signoff-r6.md`）。
 
 | 独立 URL | 本地 QA | 线上 64 位验收 | 提交号 | 诚实保留项 |
 | --- | --- | --- | --- | --- |
-| `/full-metal-kaiju-hunters/` | PASS（0 BLOCK / 0 image findings） | PENDING | PENDING | 广告真实填充 `NOT_CHECKED`；`review_by: 2027-01-01` |
-| `/full-metal-kaiju-hunters/tier-list/` | PASS（0 BLOCK / 0 image findings） | PENDING | PENDING | 25 台 Jaeger 社区综合排名口径已前置标注；广告填充 `NOT_CHECKED` |
-| `/full-metal-kaiju-hunters/jaegers/` | PASS（0 BLOCK / T1–T5 交互 PASS / 0 findings） | PENDING | PENDING | 25 台实机核实机甲，部分数值注明为实机升级样本；广告填充 `NOT_CHECKED` |
-| `/full-metal-kaiju-hunters/materials-and-research-lab/` | PASS（0 BLOCK / 0 image findings） | PENDING | PENDING | 13 种材料掉落路线与 Ragnarok 配方来自实机视频交叉核验；广告填充 `NOT_CHECKED` |
-| `/full-metal-kaiju-hunters/codes/` | PASS（0 BLOCK / 0 image findings） | PENDING | PENDING | 截至 2026-12-25 公开 Roblox Place `4863916053` 无活跃码；OS 剪贴板写入 `NOT_CHECKED` |
-| `/full-metal-kaiju-hunters/controls-and-beginner-guide/` | PASS（0 BLOCK / 0 image findings） | PENDING | PENDING | DNA 34/100 升级与按键来自实机 UI/视频核验；广告填充 `NOT_CHECKED` |
-| `/full-metal-kaiju-hunters/about/` | PASS（0 AdSense / 0 image findings） | PENDING | PENDING | 无广告信任页（0 AdSense） |
-| `/full-metal-kaiju-hunters/contact/` | PASS（0 AdSense / 0 image findings） | PENDING | PENDING | 无广告信任页（0 AdSense）；含公开邮箱可能触发 CF 邮箱混淆 |
-| `/404.html`（根/深层随机 404） | 历史既有文件未改 | PENDING | PENDING | 老站原版 `404.html` 未含 `robots noindex` 标签 |
+| `/full-metal-kaiju-hunters/` | PASS（0 BLOCK / 0 image findings） | 原始响应 64 位一致 | `36a385c` | 广告真实填充 `NOT_CHECKED`；`review_by: 2027-01-01` |
+| `/full-metal-kaiju-hunters/tier-list/` | PASS（0 BLOCK / 0 image findings） | 原始响应 64 位一致 | `36a385c` | 25 台 Jaeger 社区综合排名口径已前置标注；广告填充 `NOT_CHECKED` |
+| `/full-metal-kaiju-hunters/jaegers/` | PASS（0 BLOCK / T1–T8 交互 PASS / 0 findings） | 原始响应 64 位一致 | `36a385c` | 25 台实机核实机甲，部分数值注明为实机升级样本；广告填充 `NOT_CHECKED` |
+| `/full-metal-kaiju-hunters/materials-and-research-lab/` | PASS（0 BLOCK / 0 image findings） | 原始响应 64 位一致 | `36a385c` | 13 种材料掉落路线与 Ragnarok 配方来自实机视频交叉核验；广告填充 `NOT_CHECKED` |
+| `/full-metal-kaiju-hunters/codes/` | PASS（0 BLOCK / 0 image findings） | 原始响应 64 位一致 | `36a385c` | 截至 2026-12-25 公开 Roblox Place `4863916053` 无活跃码；OS 剪贴板写入 `NOT_CHECKED` |
+| `/full-metal-kaiju-hunters/controls-and-beginner-guide/` | PASS（0 BLOCK / 0 image findings） | 原始响应 64 位一致 | `36a385c` | DNA 34/100 升级与按键来自实机 UI/视频核验；广告填充 `NOT_CHECKED` |
+| `/full-metal-kaiju-hunters/about/` | PASS（0 AdSense / 0 image findings） | 原始响应 64 位一致 | `36a385c` | 无广告信任页（0 AdSense） |
+| `/full-metal-kaiju-hunters/contact/` | PASS（0 AdSense / 0 image findings） | CF 邮箱混淆解码后 64 位一致 | `36a385c` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页（0 AdSense） |
+| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `36a385c` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
