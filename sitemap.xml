@@ -640,4 +640,52 @@
     <loc>https://monstersurvivors.plus/about/</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters/tier-list/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters/jaegers/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters/materials-and-research-lab/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters/codes/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters/controls-and-beginner-guide/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters/about/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/full-metal-kaiju-hunters/contact/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
 </urlset>

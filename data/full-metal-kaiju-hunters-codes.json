@@ -1,0 +1,34 @@
+{
+  "game": "Full Metal Kaiju Hunters",
+  "slug": "full-metal-kaiju-hunters",
+  "updated": "2026-12-25",
+  "review_by": "2027-01-01",
+  "code_system_live": false,
+  "status_note": "Verified against the public Roblox experience page (Place 4863916053, description: \"version 1.2b\") and in-game Shatterdome lobby UI (Barracks, Store, Shatterdome, Party, Invite, Leaderboards, Settings, Black Market). Full Metal Kaiju Hunters does not have an active promo code redemption box.",
+  "official_channels": [
+    {
+      "name": "Official Roblox Experience Page (Place 4863916053)",
+      "url": "https://www.roblox.com/games/4863916053/Full-Metal-Kaiju-Hunters",
+      "note": "Check the developer description box whenever Jordans_Tragedy pushes a new update or milestone event."
+    },
+    {
+      "name": "Official Tragic Works Discord (discord.gg/tragicworks)",
+      "url": "https://discord.gg/tragicworks",
+      "note": "Primary community channel for FMKH 1 & FMKH 2 patch notes, bug reports, and future reward announcements."
+    }
+  ],
+  "active_codes": [],
+  "expired_codes": [],
+  "cross_game_warnings": [
+    {
+      "code": "RETURN / NOLIMITTOTHELARVA",
+      "actual_game": "Kaiju Alpha",
+      "why_fails": "Belongs to Kaiju Alpha (Place 127403135954624) and has no redemption input inside Full Metal Kaiju Hunters."
+    },
+    {
+      "code": "FMKH2ALPHA / JAEGER2026",
+      "actual_game": "Unverified / Fake clickbait lists",
+      "why_fails": "Neither FMKH 1 (Place 4863916053) nor FMKH 2 Alpha (Place 822864576) currently distributes Coins or DNA via text codes."
+    }
+  ]
+}

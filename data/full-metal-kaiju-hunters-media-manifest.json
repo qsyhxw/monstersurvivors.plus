@@ -1,0 +1,780 @@
+{
+  "game": "Full Metal Kaiju Hunters",
+  "slug": "full-metal-kaiju-hunters",
+  "updated": "2026-12-25",
+  "files": [
+    {
+      "file": "/assets/full-metal-kaiju-hunters/promo/hero.webp",
+      "path": "assets/full-metal-kaiju-hunters/promo/hero.webp",
+      "asset": "assets/full-metal-kaiju-hunters/promo/hero.webp",
+      "status": "active",
+      "role": "promo",
+      "width": 768,
+      "height": 432,
+      "bytes": 53012,
+      "sha256": "31e7601afd620d1de1e11c0e0271b462f574d90f8e0275a54d8b01e5f859ae3a",
+      "origin_url": "https://www.roblox.com/games/4863916053/Full-Metal-Kaiju-Hunters",
+      "creator": "Jordans_Tragedy (Roblox official media #1 - Gipsy Danger in storm)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/",
+        "/full-metal-kaiju-hunters/codes/",
+        "/full-metal-kaiju-hunters/controls-and-beginner-guide/",
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/materials-and-research-lab/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/promo/hero-squad.webp",
+      "path": "assets/full-metal-kaiju-hunters/promo/hero-squad.webp",
+      "asset": "assets/full-metal-kaiju-hunters/promo/hero-squad.webp",
+      "status": "active",
+      "role": "promo",
+      "width": 768,
+      "height": 432,
+      "bytes": 46090,
+      "sha256": "4e8e39b3de7080497a4757578e99344229f66a6056ec0f8f8aba5b4169a6aebd",
+      "origin_url": "https://www.roblox.com/games/4863916053/Full-Metal-Kaiju-Hunters",
+      "creator": "Jordans_Tragedy (Roblox official media #2 - Cherno Alpha, Gipsy Danger & Striker Eureka)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/promo/hero-kaiju.webp",
+      "path": "assets/full-metal-kaiju-hunters/promo/hero-kaiju.webp",
+      "asset": "assets/full-metal-kaiju-hunters/promo/hero-kaiju.webp",
+      "status": "active",
+      "role": "promo",
+      "width": 768,
+      "height": 432,
+      "bytes": 44556,
+      "sha256": "59649192bb6ab0e95909a2c2a8df5be0a7a203daf56f5112ad4d943c7925406f",
+      "origin_url": "https://www.roblox.com/games/4863916053/Full-Metal-Kaiju-Hunters",
+      "creator": "Jordans_Tragedy (Roblox official media #3 - Category 5 Kaiju Slattern)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/promo/hero-knifehead.webp",
+      "path": "assets/full-metal-kaiju-hunters/promo/hero-knifehead.webp",
+      "asset": "assets/full-metal-kaiju-hunters/promo/hero-knifehead.webp",
+      "status": "active",
+      "role": "promo",
+      "width": 768,
+      "height": 432,
+      "bytes": 33554,
+      "sha256": "362005831346c4695b39e44f1b0f6a446d68fb079de9c7e5358551582505f1c2",
+      "origin_url": "https://www.roblox.com/games/4863916053/Full-Metal-Kaiju-Hunters",
+      "creator": "Jordans_Tragedy (Roblox official media #4 - Gipsy Danger vs Knifehead)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/promo/icon.webp",
+      "path": "assets/full-metal-kaiju-hunters/promo/icon.webp",
+      "asset": "assets/full-metal-kaiju-hunters/promo/icon.webp",
+      "status": "active",
+      "role": "promo",
+      "width": 256,
+      "height": 256,
+      "bytes": 9022,
+      "sha256": "01f1b0cbe08d34cb7dadea18ea480be000c4eedd1335383b34e4e86cbfe6adfc",
+      "origin_url": "https://www.roblox.com/games/4863916053/Full-Metal-Kaiju-Hunters",
+      "creator": "Jordans_Tragedy (Roblox official 512x512 game icon - Cherno Alpha)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/",
+        "/full-metal-kaiju-hunters/",
+        "/full-metal-kaiju-hunters/about/",
+        "/full-metal-kaiju-hunters/codes/",
+        "/full-metal-kaiju-hunters/contact/",
+        "/full-metal-kaiju-hunters/controls-and-beginner-guide/",
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/materials-and-research-lab/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/titan-redeemer.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/titan-redeemer.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/titan-redeemer.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 1312,
+      "sha256": "fb2d1eebeb61a0ee1a359646bc25ad8e0827f8e43a9eedf3a85c968e0b0c5c05",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - titan-redeemer)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/valor-omega.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/valor-omega.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/valor-omega.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2106,
+      "sha256": "1c602793029dc7fd3cf90335fccee95d407ba7de373adfbe8d0bf1df6c68a990",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - valor-omega)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/midnight-winter.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/midnight-winter.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/midnight-winter.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 3076,
+      "sha256": "bf9f5b391c0cf43dac78de0591f3a826c00079053f29fc34067a05cec7466ae6",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - midnight-winter)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/november-ajax.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/november-ajax.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/november-ajax.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2228,
+      "sha256": "371cdb1968f7636b19741b46a2fb23053b457a85743c47f2e2a4132eb205844e",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - november-ajax)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/crimson-typhoon.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/crimson-typhoon.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/crimson-typhoon.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 1894,
+      "sha256": "d26d2b96c9f13ec0d112dfdbf6323953fa0797f6d9124c99388b14e86c51b63d",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - crimson-typhoon)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/atlas-destroyer.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/atlas-destroyer.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/atlas-destroyer.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 3548,
+      "sha256": "2c6051ca3809b0f56079b05289d28d3617f1ce9a52f8ae6d31486cb099b084ff",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - atlas-destroyer)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/",
+        "/full-metal-kaiju-hunters/codes/",
+        "/full-metal-kaiju-hunters/controls-and-beginner-guide/",
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/materials-and-research-lab/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/gipsy-danger.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/gipsy-danger.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/gipsy-danger.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2308,
+      "sha256": "a32d93066db4371ba39cb5e039c5c91c9deae63919e5eb873704e32740fd5cf2",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - gipsy-danger)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/striker-eureka.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/striker-eureka.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/striker-eureka.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2146,
+      "sha256": "745b8a5853e4637cfcca4351d0c16bad53b1db48cf575964b8ba16c6a59caacb",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - striker-eureka)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/coyote-tango.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/coyote-tango.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/coyote-tango.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2514,
+      "sha256": "775ba4e2877630a29d7e8ad8999711851eaefdcc758ae2fd344231bc412a1413",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - coyote-tango)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/eden-assassin.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/eden-assassin.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/eden-assassin.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 1866,
+      "sha256": "4ad0e878666f6cc123e4149c8721e4c6e18d6c437a411c5cd08ec8b69e4dabd4",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - eden-assassin)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/tomahawk-blaze.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/tomahawk-blaze.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/tomahawk-blaze.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2104,
+      "sha256": "ab93da8b8265a3bde5d7b9b82ea3888b3b267e9506c58134435ca8a5696eb766",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - tomahawk-blaze)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/brawler-yukon.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/brawler-yukon.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/brawler-yukon.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2198,
+      "sha256": "812cd5dfc81a8d5831a6ce5a1a0342ceedb2d0f8c19ce2ce290173eefd669012",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - brawler-yukon)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/cherno-alpha.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/cherno-alpha.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/cherno-alpha.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 1450,
+      "sha256": "f81b813c242b90af275e218a1ac915f321ea6620b3c82983dbb6efdeea108a10",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - cherno-alpha)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/",
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/materials-and-research-lab/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/aftermath-elite.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/aftermath-elite.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/aftermath-elite.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 1178,
+      "sha256": "bc0bbadd12c57aee5359ecf3b912e28ba93bd375d373f82d38f6a67fdd905d20",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - aftermath-elite)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/horizon-brave.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/horizon-brave.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/horizon-brave.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 1618,
+      "sha256": "f1e79ddaf76b7772042646c05af3253fe715397fa163488ded7437e5ba7b7888",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - horizon-brave)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/romeo-blue.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/romeo-blue.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/romeo-blue.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 1760,
+      "sha256": "79976c4e3b78dde21d22a82a0c99a2fca2c672f92f06df529c1c8e41020524fe",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - romeo-blue)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/",
+        "/full-metal-kaiju-hunters/codes/",
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/tacit-ronin.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/tacit-ronin.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/tacit-ronin.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2516,
+      "sha256": "49eac94cdd2383dece1750ed992f1d4abeb46a9fd3f16277cbdcf4a39a2e2745",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (FMKH 1 in-game Shatterdome roster icon - tacit-ronin)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/obsidian-fury.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/obsidian-fury.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/obsidian-fury.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 4364,
+      "sha256": "a40a683b88bb5d1fdb3a729235e8dfe3ba8ec45b605d28fc79238f9cab9e947f",
+      "origin_url": "https://www.youtube.com/watch?v=tG0h8HJfCjs",
+      "creator": "WeLoveSuffer! (Obsidian Fury in-game portrait)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/ragnarok.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/ragnarok.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/ragnarok.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2902,
+      "sha256": "4b597d33f029c5d9df7a41a00588ad2adc1d28bf0fe2e8a109f4a7476260499f",
+      "origin_url": "https://www.youtube.com/watch?v=jO2vuKIzTVg",
+      "creator": "Pep (Ragnarok Ghost in-game portrait)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/",
+        "/full-metal-kaiju-hunters/controls-and-beginner-guide/",
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/materials-and-research-lab/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/aramaki.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/aramaki.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/aramaki.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2086,
+      "sha256": "27cefde75371e990f9d3bd96d00391531b7c3d0d2456e4e79767f9ea2aae8e5a",
+      "origin_url": "https://www.youtube.com/watch?v=sb8h-kP48yo",
+      "creator": "Pep (Aramaki in-game roster icon)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/",
+        "/full-metal-kaiju-hunters/codes/",
+        "/full-metal-kaiju-hunters/controls-and-beginner-guide/",
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/apex.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/apex.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/apex.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 1376,
+      "sha256": "7ad7c21cfe0c62f1f654a775f3628e35c4b543653ba7b192bf6e086a3fab15a0",
+      "origin_url": "https://www.youtube.com/watch?v=sb8h-kP48yo",
+      "creator": "Pep (Apex in-game roster icon)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/gipsy-avenger.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/gipsy-avenger.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/gipsy-avenger.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 1838,
+      "sha256": "aeeee8ea9e681832b6f225263eebf8c0f465c562d21dca4e4510ef71af50e9fb",
+      "origin_url": "https://www.youtube.com/watch?v=sb8h-kP48yo",
+      "creator": "Pep (Gipsy Avenger in-game roster icon)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/saber-athena.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/saber-athena.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/saber-athena.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2372,
+      "sha256": "d36e01405208c85ad808c800f3cf6d3971dd29418346cc57735f68392c3d4ef3",
+      "origin_url": "https://www.youtube.com/watch?v=sb8h-kP48yo",
+      "creator": "Pep (Saber Athena in-game roster icon)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/hunter-vertigo.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/hunter-vertigo.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/hunter-vertigo.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2180,
+      "sha256": "9faa6f6db0aba25632e016348134efc5b946bd8007757c3df42759ad03bf3e88",
+      "origin_url": "https://www.youtube.com/watch?v=sb8h-kP48yo",
+      "creator": "Pep (Hunter Vertigo in-game roster icon)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/icons/misery-witch.webp",
+      "path": "assets/full-metal-kaiju-hunters/icons/misery-witch.webp",
+      "asset": "assets/full-metal-kaiju-hunters/icons/misery-witch.webp",
+      "status": "active",
+      "role": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2894,
+      "sha256": "7b4e6181c80746610942af11849c5206a00f70f4cee0e7aee9b9cf4147577661",
+      "origin_url": "https://www.youtube.com/watch?v=CYA-7oAIqYI",
+      "creator": "The Shatterdome (Misery Witch in-game portrait)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/",
+        "/full-metal-kaiju-hunters/jaegers/",
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/frames/hangar-brawler-yukon.webp",
+      "path": "assets/full-metal-kaiju-hunters/frames/hangar-brawler-yukon.webp",
+      "asset": "assets/full-metal-kaiju-hunters/frames/hangar-brawler-yukon.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 960,
+      "height": 494,
+      "bytes": 88752,
+      "sha256": "5cac296506548464df852189d97909fcf223093e9c35fc728bfccec9ecec73aa",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (Shatterdome Hangar & Black Market UI, 0:12)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/codes/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/frames/dna-upgrade-romeo-blue.webp",
+      "path": "assets/full-metal-kaiju-hunters/frames/dna-upgrade-romeo-blue.webp",
+      "asset": "assets/full-metal-kaiju-hunters/frames/dna-upgrade-romeo-blue.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 960,
+      "height": 494,
+      "bytes": 88552,
+      "sha256": "2383abe9e5c12a5a5b1e39a60801848e6046bda185e188bd315f0cdaae6761ca",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (Romeo Blue DNA Upgrade Slider 34/100 UI, 0:52)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/controls-and-beginner-guide/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/frames/store-tomahawk-blaze.webp",
+      "path": "assets/full-metal-kaiju-hunters/frames/store-tomahawk-blaze.webp",
+      "asset": "assets/full-metal-kaiju-hunters/frames/store-tomahawk-blaze.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 960,
+      "height": 494,
+      "bytes": 62222,
+      "sha256": "96523005604a2b0a168c01f3619506d5b12a6ef14ccec9ad366c3f6fb7ea0d49",
+      "origin_url": "https://www.youtube.com/watch?v=4fKdV7ZpQvA",
+      "creator": "SuperNinjackson (Store Jaegers & Equipment Tabs UI, 2:15)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/jaegers/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/frames/fusion-payload-switches.webp",
+      "path": "assets/full-metal-kaiju-hunters/frames/fusion-payload-switches.webp",
+      "asset": "assets/full-metal-kaiju-hunters/frames/fusion-payload-switches.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 800,
+      "height": 390,
+      "bytes": 28354,
+      "sha256": "b59d890b71c6290e96ac3a2feb472ed31358724934c721a8354a8da62f067da9",
+      "origin_url": "https://www.youtube.com/watch?v=Vuak4vIkP6s",
+      "creator": "I love Roblox and Travel. (Fusion Payload red switch panel)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/materials-and-research-lab/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/frames/endless-triple-boss-hud.webp",
+      "path": "assets/full-metal-kaiju-hunters/frames/endless-triple-boss-hud.webp",
+      "asset": "assets/full-metal-kaiju-hunters/frames/endless-triple-boss-hud.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 800,
+      "height": 450,
+      "bytes": 34426,
+      "sha256": "0bc89deba1d5b0588e67913628c4eec61b03c4dd65b7d8947e51b5bc5430f0c4",
+      "origin_url": "https://www.youtube.com/watch?v=xxbPAmUiFus",
+      "creator": "Pep (Solo Endless Leatherback, Otachi & Slattern HUD)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/frames/ragnarok-nuclear-combat.webp",
+      "path": "assets/full-metal-kaiju-hunters/frames/ragnarok-nuclear-combat.webp",
+      "asset": "assets/full-metal-kaiju-hunters/frames/ragnarok-nuclear-combat.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 800,
+      "height": 450,
+      "bytes": 29962,
+      "sha256": "cbf9b2502a6f79dd0fc14b9b0c4ace94df2372200c84a5ed68f02e0d031f0a87",
+      "origin_url": "https://www.youtube.com/watch?v=jO2vuKIzTVg",
+      "creator": "Pep (Ragnarok Nuclear Power HUD & Warhammer combat)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/tier-list/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/frames/aramaki-mega-kaiju.webp",
+      "path": "assets/full-metal-kaiju-hunters/frames/aramaki-mega-kaiju.webp",
+      "asset": "assets/full-metal-kaiju-hunters/frames/aramaki-mega-kaiju.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 800,
+      "height": 450,
+      "bytes": 41358,
+      "sha256": "fce0df0583f8bd8fb9794bc3dfd1d79dce09bb57ad4437b32ead25dafceed9ff",
+      "origin_url": "https://www.youtube.com/watch?v=6cYsKqTE3dg",
+      "creator": "Pep (Aramaki solo Mega Kaiju boss combat)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/materials-and-research-lab/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/frames/obsidian-fury-boss-hud.webp",
+      "path": "assets/full-metal-kaiju-hunters/frames/obsidian-fury-boss-hud.webp",
+      "asset": "assets/full-metal-kaiju-hunters/frames/obsidian-fury-boss-hud.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 800,
+      "height": 410,
+      "bytes": 30548,
+      "sha256": "13040411c846ac121032bd68a360de7b42a4c84d0ae2dcbbc62824d4004ac873",
+      "origin_url": "https://www.youtube.com/watch?v=tG0h8HJfCjs",
+      "creator": "WeLoveSuffer! (Obsidian Fury Boss fight in Siberia)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/materials-and-research-lab/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/frames/valor-omega-prestige-11.webp",
+      "path": "assets/full-metal-kaiju-hunters/frames/valor-omega-prestige-11.webp",
+      "asset": "assets/full-metal-kaiju-hunters/frames/valor-omega-prestige-11.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 800,
+      "height": 450,
+      "bytes": 52580,
+      "sha256": "fd56b5a5bf07869df218bd22673dbcd367a9043c831b9f43c80fe194746a405e",
+      "origin_url": "https://www.youtube.com/watch?v=WbEvOsxSS6g",
+      "creator": "Pep (Valor Omega Level 10 100/100 Prestige button UI)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/controls-and-beginner-guide/"
+      ],
+      "note": ""
+    },
+    {
+      "file": "/assets/full-metal-kaiju-hunters/frames/cherno-alpha-otachi-fight.webp",
+      "path": "assets/full-metal-kaiju-hunters/frames/cherno-alpha-otachi-fight.webp",
+      "asset": "assets/full-metal-kaiju-hunters/frames/cherno-alpha-otachi-fight.webp",
+      "status": "active",
+      "role": "frame",
+      "width": 800,
+      "height": 450,
+      "bytes": 30242,
+      "sha256": "527f8097bc735b8c2691f1fe76dce9bb376767f1c9a99b521d75c5eafcd4f293",
+      "origin_url": "https://www.youtube.com/watch?v=jYDnEeKiq9Y",
+      "creator": "Pep (Cherno Alpha vs Otachi combat)",
+      "downloaded": "2026-12-25",
+      "used_on": [
+        "/full-metal-kaiju-hunters/controls-and-beginner-guide/"
+      ],
+      "note": ""
+    }
+  ]
+}
