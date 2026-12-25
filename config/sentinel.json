@@ -117,6 +117,40 @@
         "/full-metal-kaiju-hunters-2/codes/",
         "/full-metal-kaiju-hunters-2/jaegers/"
       ]
+    },
+    {
+      "id": "kaiju-impact-universe-meta",
+      "name": "Roblox Kaiju Impact 官方体验元数据监测 (Universe 10792666023)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10792666023",
+      "fields": [
+        "data.0.name",
+        "data.0.description",
+        "data.0.price",
+        "data.0.updated",
+        "data.0.rootPlaceId"
+      ],
+      "note": "提取官方 Games API 稳定字段（name/description/price/updated/rootPlaceId），剔除 playing/visits/favoritedCount 高频计数防误报。一旦从 500 Robux 付费抢先体验转为免费公测（price 变更）、发布新怪兽或公布公开兑换码，立即告警。",
+      "affected": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/"
+      ]
+    },
+    {
+      "id": "kaiju-impact-group-games",
+      "name": "Roblox 群组 Kaiju Impact 公开体验列表监测 (Group 755497094)",
+      "type": "page_hash",
+      "url": "https://games.roblox.com/v2/groups/755497094/games?accessFilter=2&limit=10",
+      "extract": "\"data\":\\[(?:\\]|\\{\"id\":\\d+,\"name\":.*?,\"rootPlace\":\\{[^}]+\\})",
+      "min_chars": 8,
+      "note": "监测官方群组 Kaiju Impact (755497094) 公开体验列表（正则剥离动态访问与游标字段），捕捉改名、新体验上架或状态变更。",
+      "affected": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/"
+      ]
     }
   ]
 }
