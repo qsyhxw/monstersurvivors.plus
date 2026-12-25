@@ -156,11 +156,12 @@ def filter_active_codes(codes_data: dict, as_of: dt.datetime) -> tuple[list[dict
             out.append(item)
         return out
 
+    archived_expired = _filter_archived_expired(list(codes_data.get("expired_codes", [])))
     if not codes_data.get("code_system_live", False):
-        return [], [], review_due
+        return [], archived_expired, review_due
 
     active: list[dict] = []
-    expired: list[dict] = _filter_archived_expired(list(codes_data.get("expired_codes", [])))
+    expired: list[dict] = archived_expired
 
     for item in codes_data.get("active_codes", []):
         if _added_after_as_of(item):
@@ -195,8 +196,16 @@ def tier_class(tier: str) -> str:
     }.get(tier, "fmkh-tier-c")
 
 
-def fmt_text(template: str, n: int, m: int = 0) -> str:
-    return template.replace("{N}", str(n)).replace("{M}", str(m))
+def fmt_text(template: str, n: int, m: int = 0, codes_month: str = "") -> str:
+    out = template.replace("{N}", str(n)).replace("{M}", str(m))
+    if codes_month:
+        out = out.replace("{CODES_MONTH}", codes_month)
+    return out
+
+
+def codes_month_label(codes_data: dict) -> str:
+    d = dt.date.fromisoformat(str(codes_data["updated"])[:10])
+    return d.strftime("%B %Y")
 
 
 def dynamic_updates(pages_data: dict, active_codes: list[dict], jaeger_count: int, mat_count: int) -> list[dict]:
@@ -326,15 +335,16 @@ def render_breadcrumb(pages_data: dict, current_label: str) -> str:
     )
 
 
-def render_related(pages_data: dict, page_obj: dict, jaeger_count: int, mat_count: int) -> str:
+def render_related(pages_data: dict, page_obj: dict, jaeger_count: int, mat_count: int, codes_month: str = "") -> str:
     by_url = {p["url"]: p for p in pages_data["pages"]}
+    eff_month = codes_month or dt.date.fromisoformat(str(pages_data["updated"])[:10]).strftime("%B %Y")
     cards = []
     for rel_url in page_obj.get("related", []):
         target = by_url.get(rel_url)
         if not target:
             continue
-        label = fmt_text(target.get("card_title") or target["short_title"], jaeger_count, mat_count)
-        desc = fmt_text(target.get("card_desc") or f"Return to the {pages_data['game']} Hub.", jaeger_count, mat_count)
+        label = fmt_text(target.get("card_title") or target["short_title"], jaeger_count, mat_count, eff_month)
+        desc = fmt_text(target.get("card_desc") or f"Return to the {pages_data['game']} Hub.", jaeger_count, mat_count, eff_month)
         cards.append(
             f'<a class="fmkh-related-card" href="{target["url"]}">'
             f'{img_tag(target["thumb"], "")}'
@@ -439,7 +449,12 @@ def build_hub_page(
     nuc_count = sum(1 for j in jaegers if "Nuclear" in j["power"])
     snap = pages_data["platform_snapshot"]
     as_of_date = as_of.astimezone(dt.timezone.utc).date().isoformat()
-    code_status_short = f"{len(active_codes)} active code(s)" if active_codes else "0 active codes"
+    codes_month = codes_month_label(codes_data)
+    code_status_short = (
+        f"{len(active_codes)} active code(s) ({codes_data['updated']})"
+        if active_codes
+        else f"0 active codes ({codes_data['updated']})"
+    )
 
     title = f"Full Metal Kaiju Hunters Guide & Wiki — {n} Jaegers & Lab"
     desc = (
@@ -506,8 +521,8 @@ def build_hub_page(
     card_items = []
     for p in card_pages:
         cls = "fmkh-task-card is-featured" if p.get("card_featured") else "fmkh-task-card"
-        ctitle = fmt_text(p["card_title"], n, m_count)
-        cdesc = fmt_text(p["card_desc"], n, m_count)
+        ctitle = fmt_text(p["card_title"], n, m_count, codes_month)
+        cdesc = fmt_text(p["card_desc"], n, m_count, codes_month)
         card_items.append(
             f'<a class="{cls}" href="{p["url"]}">'
             f'<div class="fmkh-task-card-head">{img_tag(p["thumb"], "")}<div><h3>{html.escape(ctitle)}</h3></div></div>'
@@ -516,8 +531,8 @@ def build_hub_page(
     for ex in pages_data.get("extra_hub_cards", []):
         card_items.append(
             f'<a class="fmkh-task-card" href="{ex["url"]}">'
-            f'<div class="fmkh-task-card-head">{img_tag(ex["thumb"], "")}<div><h3>{html.escape(fmt_text(ex["title"], n, m_count))}</h3></div></div>'
-            f'<p>{html.escape(fmt_text(ex["desc"], n, m_count))}</p></a>'
+            f'<div class="fmkh-task-card-head">{img_tag(ex["thumb"], "")}<div><h3>{html.escape(fmt_text(ex["title"], n, m_count, codes_month))}</h3></div></div>'
+            f'<p>{html.escape(fmt_text(ex["desc"], n, m_count, codes_month))}</p></a>'
         )
 
     stage_rail = [
@@ -1241,7 +1256,14 @@ def build_codes_page(
     title = f"Full Metal Kaiju Hunters Codes ({month_tag}) — Live Status"
     desc = f"Full Metal Kaiju Hunters (Place 4863916053) codes status checked {verified_date} ({n_act} active), fake code warnings, and fastest Coin & DNA routes."
 
-    if active_codes:
+    is_live = bool(codes_data.get("code_system_live", False))
+    codes_month = codes_month_label(codes_data)
+
+    if is_live and active_codes:
+        answer_note = (
+            f"The in-game promo code system is active in Full Metal Kaiju Hunters (Place 4863916053). "
+            f"Copy any of the {n_act} active code(s) from the table below and redeem them inside the lobby."
+        )
         rows = "".join(
             f'<tr>'
             f'<td><code data-code-text>{html.escape(c["code"])}</code></td>'
@@ -1252,9 +1274,23 @@ def build_codes_page(
             for c in active_codes
         )
         farming_intro = f"Beyond redeeming the {n_act} active promo code(s) listed above, the fastest way to fund Store Jaegers and Research Lab crafts is stacking these verified free grinds:"
+        lobby_caption = "Shatterdome hangar lobby layout in Full Metal Kaiju Hunters (Place 4863916053)."
+        code_box_answer = f"Yes. The in-game promo code system is live in Full Metal Kaiju Hunters (Place 4863916053), with {n_act} active code(s) listed in the table above ({date_phrase})."
+    elif is_live:
+        answer_note = (
+            f"The promo code system is enabled in Full Metal Kaiju Hunters (Place 4863916053), "
+            f"but no active codes are currently running as of {date_phrase}."
+        )
+        rows = '<tr><td colspan="4"><strong>No active codes are currently running</strong> in Full Metal Kaiju Hunters (Place 4863916053). Check back after the next update or milestone drop.</td></tr>'
+        farming_intro = "While no promo codes are currently active, you can accumulate Coins and DNA rapidly using these verified free routes:"
+        lobby_caption = "Shatterdome hangar lobby layout in Full Metal Kaiju Hunters (Place 4863916053)."
+        code_box_answer = f"Yes. The promo code system is enabled in Full Metal Kaiju Hunters (Place 4863916053), though 0 active codes are currently running ({date_phrase})."
     else:
+        answer_note = codes_data["status_note"]
         rows = '<tr><td colspan="4"><strong>No active codes are currently listed</strong> for Full Metal Kaiju Hunters (Place 4863916053). The lobby has no code redemption menu in v1.2b.</td></tr>'
         farming_intro = "While Full Metal Kaiju Hunters v1.2b has no active promo codes, you can accumulate Coins and DNA rapidly using these verified free routes:"
+        lobby_caption = "Verified Shatterdome hangar lobby UI in Full Metal Kaiju Hunters v1.2b confirming no promo code redemption button exists."
+        code_box_answer = "No. In Full Metal Kaiju Hunters v1.2b (Place 4863916053), the top Shatterdome bar contains Barracks, Store, Shatterdome, Party, Invite, Leaderboards, Settings, and Black Market—there is no promo code input field."
 
     review_banner = ""
     if review_due:
@@ -1277,11 +1313,6 @@ def build_codes_page(
         for w in codes_data["cross_game_warnings"]
     )
 
-    code_box_answer = (
-        f"Yes. Promo codes are active in Full Metal Kaiju Hunters (Place 4863916053), with {n_act} active code(s) listed in the table above ({date_phrase})."
-        if codes_data.get("code_system_live", False) and active_codes
-        else "No. In Full Metal Kaiju Hunters v1.2b (Place 4863916053), the top Shatterdome bar contains Barracks, Store, Shatterdome, Party, Invite, Leaderboards, Settings, and Black Market—there is no promo code input field."
-    )
     faqs = [
         {
             "q": "Does Full Metal Kaiju Hunters have a codes button?",
@@ -1314,7 +1345,7 @@ def build_codes_page(
       </div>
 
       <div class="fmkh-answer">
-        <p><strong>{n_act} active codes · {html.escape(date_phrase)}.</strong> {html.escape(codes_data['status_note'])}</p>
+        <p><strong>{n_act} active codes · {html.escape(date_phrase)}.</strong> {html.escape(answer_note)}</p>
       </div>
 
       {review_banner}
@@ -1351,8 +1382,8 @@ def build_codes_page(
       </ol>
 
       <figure class="fmkh-figure">
-        {img_tag(f"/assets/{SLUG}/frames/hangar-brawler-yukon.webp", "Full Metal Kaiju Hunters Shatterdome lobby top navigation bar showing Barracks, Store, Shatterdome, Party, Invite, Leaderboards, Settings, and Black Market with no code input", eager=True)}
-        <figcaption>Verified Shatterdome hangar lobby UI in Full Metal Kaiju Hunters v1.2b confirming no promo code redemption button exists.</figcaption>
+        {img_tag(f"/assets/{SLUG}/frames/hangar-brawler-yukon.webp", "Full Metal Kaiju Hunters Shatterdome lobby navigation bar showing Barracks, Store, Shatterdome, Party, Invite, Leaderboards, Settings, and Black Market", eager=True)}
+        <figcaption>{html.escape(lobby_caption)}</figcaption>
       </figure>
 
       <h2 id="free-farming">Fastest Free Coin &amp; DNA Alternatives</h2>
@@ -1397,7 +1428,7 @@ def build_codes_page(
       </div>
 
       {render_faq_section(faqs)}
-      {render_related(pages_data, page_obj, jaeger_count, mat_count)}
+      {render_related(pages_data, page_obj, jaeger_count, mat_count, codes_month)}
     </div>
   </main>
 {render_footer(pages_data, updates, jaeger_count, mat_count)}"""
@@ -1744,12 +1775,15 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
     for leaked in ("FMKH1_EARLY", "FMKH1_EXP", "FMKH1_SAMEDAY_LATE", "FMKH1_FUTURE"):
         assert_true(leaked not in h_off, f"Stale code {leaked} leaked when code_system_live=False")
 
-    # 5b. B01 regression: archived expired_codes with future added/expires_at must NEVER leak in full HTML (live=False & live=True)
+    # 5b. B01 regression: archived expired_codes preserve historical expired items AND block future items in both live=False & live=True
     sim_fut_exp = dict(
         codes_data,
         code_system_live=False,
         expired_codes=[
+            make_code("AUDIT_PAST_EXPIRED", added="2026-12-20T12:00:00Z", expires_at="2026-12-24T12:00:00Z"),
+            make_code("AUDIT_EXACT_EXPIRED", added="2026-12-20T12:00:00Z", expires_at="2026-12-25T18:00:00Z"),
             make_code("AUDIT_FUTURE_ONLY", added="2026-12-26T18:00:00Z", expires_at="2026-12-28T18:00:00Z"),
+            make_code("AUDIT_FUTURE_EXP", added="2026-12-20T12:00:00Z", expires_at="2026-12-28T18:00:00Z"),
         ],
     )
     t_b01 = parse_utc("2026-12-25T18:00:00Z")
@@ -1757,9 +1791,10 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
         sim_case = dict(sim_fut_exp, code_system_live=live_flag)
         a_b01, e_b01, r_b01 = filter_active_codes(sim_case, t_b01)
         h_b01 = build_codes_page(pages_data, sim_case, a_b01, e_b01, r_b01, t_b01, upd0, jaeger_count, mat_count)
-        assert_true("AUDIT_FUTURE_ONLY" not in h_b01, f"B01 future archived code leaked (live={live_flag})")
+        assert_true("AUDIT_PAST_EXPIRED" in h_b01 and "AUDIT_EXACT_EXPIRED" in h_b01, f"B01 historical expired missing (live={live_flag})")
+        assert_true("AUDIT_FUTURE_ONLY" not in h_b01 and "AUDIT_FUTURE_EXP" not in h_b01, f"B01 future archived code leaked (live={live_flag})")
 
-    # 5c. B02 regression: live=True + 1 active code must synchronize Hub, Codes FAQ & Controls FAQ (visible + JSON-LD)
+    # 5c. B02 regression: full 3-state check (live=True & 1 active, live=True & 0 active, live=False) across answer, caption, FAQ & JSON-LD
     sim_b02 = dict(
         codes_data,
         code_system_live=True,
@@ -1772,8 +1807,24 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
     codes_b02 = build_codes_page(pages_data, sim_b02, a_b02, e_b02, r_b02, t_b01, upd_b02, jaeger_count, mat_count)
     ctrl_b02 = build_controls_beginner_page(pages_data, jaegers_data, sim_b02, a_b02, upd_b02)
     assert_true("1 active promo code(s) listed" in hub_b02 and "0 active promo codes" not in hub_b02, "B02 Hub FAQ conflict")
-    assert_true("with 1 active code(s) listed in the table above" in codes_b02 and "no promo code input field" not in codes_b02, "B02 Codes FAQ conflict")
+    assert_true(
+        "in-game promo code system is live" in codes_b02
+        and "does not have an active promo code redemption box" not in codes_b02
+        and "no promo code redemption button exists" not in codes_b02
+        and "no promo code input field" not in codes_b02,
+        "B02 Codes live=True+1active body/caption/FAQ conflict",
+    )
     assert_true("Yes—1 active promo code(s) are currently listed" in ctrl_b02 and "No active codes are listed" not in ctrl_b02, "B02 Controls FAQ conflict")
+
+    sim_b02_zero = dict(codes_data, code_system_live=True, active_codes=[])
+    a_z, e_z, r_z = filter_active_codes(sim_b02_zero, t_b01)
+    codes_z = build_codes_page(pages_data, sim_b02_zero, a_z, e_z, r_z, t_b01, upd0, jaeger_count, mat_count)
+    assert_true(
+        "promo code system is enabled" in codes_z
+        and "no promo code input field" not in codes_z
+        and "does not have an active promo code redemption box" not in codes_z,
+        "B02 Codes live=True+0active FAQ/answer conflict",
+    )
 
     # 6. Delete-1 Jaeger & Material mutation assertions across blocks (incl. Ragnarok recipe summary A02)
     mut_j = copy.deepcopy(jaegers_data)
