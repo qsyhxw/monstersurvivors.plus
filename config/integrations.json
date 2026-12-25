@@ -247,7 +247,13 @@
         "full-metal-kaiju-hunters/index.html",
         "full-metal-kaiju-hunters/jaegers/index.html",
         "full-metal-kaiju-hunters/materials-and-research-lab/index.html",
-        "full-metal-kaiju-hunters/tier-list/index.html"
+        "full-metal-kaiju-hunters/tier-list/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/codes/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/index.html"
       ],
       "exclude": [
         "404.html",
@@ -264,7 +270,9 @@
         "privacy-policy/index.html",
         "terms/index.html",
         "full-metal-kaiju-hunters/about/index.html",
-        "full-metal-kaiju-hunters/contact/index.html"
+        "full-metal-kaiju-hunters/contact/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/about/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/contact/index.html"
       ],
       "checks": [
         {
@@ -1147,7 +1155,15 @@
         "full-metal-kaiju-hunters/index.html",
         "full-metal-kaiju-hunters/jaegers/index.html",
         "full-metal-kaiju-hunters/materials-and-research-lab/index.html",
-        "full-metal-kaiju-hunters/tier-list/index.html"
+        "full-metal-kaiju-hunters/tier-list/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/about/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/codes/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/contact/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -1302,6 +1318,36 @@
         {
           "attrs": {
             "src": "/assets/full-metal-kaiju-hunters/hub.js?v=34c52bb2"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "count": 1,
+          "location": "body",
+          "tag": "script"
+        }
+      ]
+    },
+    {
+      "id": "kaiju-impact-hub-js",
+      "kind": "existing-ui",
+      "enabled": true,
+      "authorization": "2026-12-25 Kaiju Impact: Godzilla x Kong Titan Brawler GAME_HUB interactive roster filter, tier tabs, copy & mobile nav script.",
+      "include": [
+        "kaiju-impact-godzilla-x-kong-titan-brawler/about/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/codes/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/contact/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "attrs": {
+            "src": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/hub.js?v=c4d0fb4a"
           },
           "boolean_attrs": [
             "defer"

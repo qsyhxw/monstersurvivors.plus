@@ -688,4 +688,52 @@
         <changefreq>monthly</changefreq>
         <priority>0.4</priority>
     </url>
+    <url>
+        <loc>https://monstersurvivors.plus/kaiju-impact-godzilla-x-kong-titan-brawler/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/kaiju-impact-godzilla-x-kong-titan-brawler/codes/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/kaiju-impact-godzilla-x-kong-titan-brawler/about/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
+    <url>
+        <loc>https://monstersurvivors.plus/kaiju-impact-godzilla-x-kong-titan-brawler/contact/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
 </urlset>
