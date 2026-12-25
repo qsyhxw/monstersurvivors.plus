@@ -90,6 +90,14 @@ body.fmkh1-theme {
   outline-offset: 2px;
 }
 
+.fmkh-header :focus-visible,
+.fmkh-hero :focus-visible,
+.site-footer :focus-visible,
+.fmkh-cross-banner :focus-visible {
+  outline: 3px solid #fde047;
+  outline-offset: 2px;
+}
+
 .fmkh-wrap {
   width: 100%;
   max-width: 1180px;
@@ -795,7 +803,7 @@ body.fmkh1-theme {
 }
 
 .fmkh-cross-banner a:hover {
-  background: #ea580c;
+  background: var(--accent-hover);
   color: #ffffff;
 }
 

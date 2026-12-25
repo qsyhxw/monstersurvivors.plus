@@ -266,7 +266,7 @@
 
 ## 11. Full Metal Kaiju Hunters（初代 v1.2b）游戏专区上线与验收状态（2026-12-25 首发）
 
-- 首次上线日期：`2026-12-25`（待推送后回填线上提交号）｜生成源：`scripts/build_fmkh1_hub.py --as-of-updated --self-test --sync-shared --sync-manifest`（纯 Python 标准库零第三方依赖）＋`data/full-metal-kaiju-hunters-{pages,codes,jaegers,media-manifest}.json`（25 台实机核实 Jaeger、13 种打造材料、8 个官方 Boss 徽章、40 项现役 WebP）。
+- 计划上线日期：`2026-12-25`（待跨模型终局签核与推送后回填实际首次上线日期及线上提交号）｜生成源：`scripts/build_fmkh1_hub.py --as-of-updated --self-test --sync-shared --sync-manifest`（纯 Python 标准库零第三方依赖）＋`data/full-metal-kaiju-hunters-{pages,codes,jaegers,media-manifest}.json`（25 台实机核实 Jaeger、13 种打造材料、8 个官方徽章含 7 个 Boss 徽章、40 项现役 WebP）。
 - 视觉方向（设计参考卡）：Shatterdome Hangar Forge（暖工业钢纸亮底 `#f4f1ea` + 深锻钢通栏 Hero/顶栏/页脚 `#131820` + 电弧橙 `#c2410c`），跨骑地平线 4 阶段实机路线带 + 非均等指挥台双栏，彻底区隔于同站暗黑海军蓝 `/full-metal-kaiju-hunters-2/` 与暗黑紫金 `/kaiju-omega/`。
 - 版本哨兵分流：节奏 `NORMAL`（主开发已转向续作 FMKH 2 Alpha），按 04 §5 / 05 §2.9.1 默认暂缓不建哨兵，留待上线 21–28 天跑出稳定流量后复评。
 

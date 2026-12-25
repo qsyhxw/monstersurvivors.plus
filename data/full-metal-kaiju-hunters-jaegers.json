@@ -64,7 +64,7 @@
       "role": "Unstaggerable Nuclear Juggernaut",
       "weapons": ["Warhammer (Cryo M1)", "Cryoslam (AoE Freeze)", "Smite (Chain Lightning)"],
       "stage": "Endgame Tank / Anti-EMP Endless",
-      "sample_stats": "1,400 Base HP (highest in roster) · Stagger-immune · Nuclear Power",
+      "sample_stats": "1,400 Base HP (higher than Cherno Alpha's base HP) · Stagger-immune · Nuclear Power",
       "summary": "Heavyweight Research Lab juggernaut boasting 1,400 base HP, full stagger immunity, and Nuclear Power immunity against Leatherback EMP. Slow movement is offset by huge AoE Cryoslam and Smite wave clears.",
       "icon": "/assets/full-metal-kaiju-hunters/icons/ragnarok.webp"
     },
@@ -490,13 +490,13 @@
     "coins": 25000
   },
   "badges": [
-    {"id": 2852733485768039, "name": "Prologue", "desc": "Complete the opening prologue mission.", "awarded": 2275465},
-    {"id": 4148422383851313, "name": "Defeat Slattern", "desc": "Defeat the Category 5 Kaiju Slattern (base HP buffed to 8,000).", "awarded": 204195},
-    {"id": 2204910331919574, "name": "Defeat Leatherback", "desc": "Defeat Leatherback (watch for EMP reboot pulses on non-Nuclear Jaegers).", "awarded": 188359},
-    {"id": 1096396545862331, "name": "Defeat Otachi", "desc": "Defeat Otachi (use ranged pressure when airborne and avoid acid spray).", "awarded": 158905},
-    {"id": 3829167434659328, "name": "Defeat Mega Kaiju", "desc": "Defeat the Mega Kaiju (top source for Alpha Kaiju DNA & Fusion Cores).", "awarded": 125293},
-    {"id": 3134317871417852, "name": "Defeat Scunner", "desc": "Defeat Scunner (recommended target for Kaiju Tooth drops).", "awarded": 91990},
-    {"id": 2112021486089877, "name": "Defeat Raiju", "desc": "Defeat Raiju (recommended target for Kaiju Scale drops).", "awarded": 90920},
-    {"id": 3810127062094848, "name": "Defeat Obsidian Fury", "desc": "Defeat Obsidian Fury in Siberia (drops 1 Neural Relay + 12 DNA).", "awarded": 69974}
+    {"id": 2852733485768039, "kind": "progress", "name": "Prologue", "desc": "Complete the opening prologue mission.", "awarded": 2275465},
+    {"id": 4148422383851313, "kind": "boss", "name": "Defeat Slattern", "desc": "Defeat the Category 5 Kaiju Slattern (base HP buffed to 8,000).", "awarded": 204195},
+    {"id": 2204910331919574, "kind": "boss", "name": "Defeat Leatherback", "desc": "Defeat Leatherback (watch for EMP reboot pulses on non-Nuclear Jaegers).", "awarded": 188359},
+    {"id": 1096396545862331, "kind": "boss", "name": "Defeat Otachi", "desc": "Defeat Otachi (use ranged pressure when airborne and avoid acid spray).", "awarded": 158905},
+    {"id": 3829167434659328, "kind": "boss", "name": "Defeat Mega Kaiju", "desc": "Defeat the Mega Kaiju (top source for Alpha Kaiju DNA & Fusion Cores).", "awarded": 125293},
+    {"id": 3134317871417852, "kind": "boss", "name": "Defeat Scunner", "desc": "Defeat Scunner (recommended target for Kaiju Tooth drops).", "awarded": 91990},
+    {"id": 2112021486089877, "kind": "boss", "name": "Defeat Raiju", "desc": "Defeat Raiju (recommended target for Kaiju Scale drops).", "awarded": 90920},
+    {"id": 3810127062094848, "kind": "boss", "name": "Defeat Obsidian Fury", "desc": "Defeat Obsidian Fury in Siberia (drops 1 Neural Relay + 12 DNA).", "awarded": 69974}
   ]
 }

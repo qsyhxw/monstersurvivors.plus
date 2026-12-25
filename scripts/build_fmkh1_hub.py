@@ -126,7 +126,7 @@ def fmt_date_human(iso_date: str) -> str:
 
 
 def filter_active_codes(codes_data: dict, as_of: dt.datetime) -> tuple[list[dict], list[dict], list[str]]:
-    """Dual-clock UTC filtering: date-only uses UTC calendar day; timestamped uses exact UTC instant."""
+    """Dual-clock UTC filtering for BOTH active and archived expired_codes (zero future leakage)."""
     as_of_utc = as_of.astimezone(dt.timezone.utc)
     as_of_day = as_of_utc.date()
     review_due: list[str] = []
@@ -137,21 +137,34 @@ def filter_active_codes(codes_data: dict, as_of: dt.datetime) -> tuple[list[dict
         if as_of_day > rev_day:
             review_due.append(str(top_rev)[:10])
 
+    def _added_after_as_of(item: dict) -> bool:
+        added_raw = str(item.get("added", "")).strip()
+        if not added_raw:
+            return False
+        if is_date_only(added_raw):
+            return dt.date.fromisoformat(added_raw) > as_of_day
+        return parse_utc(added_raw) > as_of_utc
+
+    def _filter_archived_expired(items: list[dict]) -> list[dict]:
+        out: list[dict] = []
+        for item in items:
+            if _added_after_as_of(item):
+                continue
+            exp_raw = item.get("expires_at")
+            if exp_raw and parse_utc(str(exp_raw)) > as_of_utc:
+                continue
+            out.append(item)
+        return out
+
     if not codes_data.get("code_system_live", False):
-        return [], list(codes_data.get("expired_codes", [])), review_due
+        return [], [], review_due
 
     active: list[dict] = []
-    expired: list[dict] = list(codes_data.get("expired_codes", []))
+    expired: list[dict] = _filter_archived_expired(list(codes_data.get("expired_codes", [])))
 
     for item in codes_data.get("active_codes", []):
-        added_raw = str(item.get("added", "")).strip()
-        if added_raw:
-            if is_date_only(added_raw):
-                if dt.date.fromisoformat(added_raw) > as_of_day:
-                    continue
-            else:
-                if parse_utc(added_raw) > as_of_utc:
-                    continue
+        if _added_after_as_of(item):
+            continue
 
         exp_raw = item.get("expires_at")
         if exp_raw:
@@ -421,6 +434,7 @@ def build_hub_page(
     materials = jaegers_data["materials"]
     m_count = len(materials)
     badges = jaegers_data["badges"]
+    boss_badge_count = sum(1 for b in badges if b.get("kind") == "boss")
     lab_count = sum(1 for j in jaegers if j["source"] == "Research Lab")
     nuc_count = sum(1 for j in jaegers if "Nuclear" in j["power"])
     snap = pages_data["platform_snapshot"]
@@ -437,9 +451,9 @@ def build_hub_page(
         {
             "q": "Are there any working codes in Full Metal Kaiju Hunters right now?",
             "a": (
-                f"Full Metal Kaiju Hunters (Place 4863916053, v1.2b) currently has {len(active_codes)} active promo codes and no in-game code redemption box (verified {codes_data['updated']}). Progression relies on party hunts, Escort missions, Endless Drones, and Black Market DNA Synthesis."
+                f"Full Metal Kaiju Hunters (Place 4863916053, v1.2b) currently has {len(active_codes)} active promo codes and no in-game code redemption box. Progression relies on party hunts, Escort missions, Endless Drones, and Black Market DNA Synthesis."
                 if not active_codes
-                else f"There are currently {len(active_codes)} active promo codes listed for Full Metal Kaiju Hunters ({as_of_date})."
+                else f"There are currently {len(active_codes)} active promo code(s) listed for Full Metal Kaiju Hunters."
             ),
             "link_href": f"/{SLUG}/codes/",
             "link_label": "Check live FMKH Codes status and fastest free Coin/DNA routes",
@@ -452,7 +466,7 @@ def build_hub_page(
         },
         {
             "q": "How is Full Metal Kaiju Hunters different from Full Metal Kaiju Hunters 2?",
-            "a": "Full Metal Kaiju Hunters (Place 4863916053, v1.2b) is the original 8-player Roblox release featuring DNA upgrades (100 DNA max), Prestige damage multipliers, Black Market Research Lab crafting, and 8 official Boss badges. Full Metal Kaiju Hunters 2 (Place 822864576) is the newer 12-player Alpha sequel with Garrison Mythic co-pilots, Contracts, and 48-point Mastery.",
+            "a": f"Full Metal Kaiju Hunters (Place 4863916053, v1.2b) is the original 8-player Roblox release featuring DNA upgrades (100 DNA max), Prestige damage multipliers, Black Market Research Lab crafting, and {len(badges)} official Roblox badges (including {boss_badge_count} Boss badges). Full Metal Kaiju Hunters 2 (Place 822864576) is the newer 12-player Alpha sequel with Garrison Mythic co-pilots, Contracts, and 48-point Mastery.",
             "link_href": pages_data["sequel_hub_url"],
             "link_label": "Open our separate Full Metal Kaiju Hunters 2 Alpha Hub",
         },
@@ -592,7 +606,7 @@ def build_hub_page(
               <li><span>Verified Roster</span><strong>{n} Jaegers ({lab_count} Research Lab)</strong></li>
               <li><span>Nuclear EMP-Immune</span><strong>{nuc_count} Jaegers</strong></li>
               <li><span>Crafting Materials</span><strong>{m_count} tracked resources</strong></li>
-              <li><span>Official Boss Badges</span><strong>{len(badges)} Roblox badges</strong></li>
+              <li><span>Official Badges</span><strong>{len(badges)} Roblox badges ({boss_badge_count} Boss)</strong></li>
               <li><span>Total Roblox Visits</span><strong>{snap['visits']:,} ({snap['approval_pct']}% rating)</strong></li>
             </ul>
             <div class="fmkh-panel-links">
@@ -684,10 +698,10 @@ def build_hub_page(
           </div>
           <div class="fmkh-group-card">
             <h3>Getting Started &amp; Bosses</h3>
-            <p>First-hour swap order, blocking controls, Prestige timing, and all {len(badges)} official badges.</p>
+            <p>First-hour swap order, blocking controls, Prestige timing, and all {len(badges)} official badges ({boss_badge_count} Boss).</p>
             <ul>
               <li><a href="/{SLUG}/controls-and-beginner-guide/">Controls, DNA &amp; Beginner Route</a></li>
-              <li><a href="/{SLUG}/controls-and-beginner-guide/#boss-badges">All {len(badges)} Official Boss Badges</a></li>
+              <li><a href="/{SLUG}/controls-and-beginner-guide/#boss-badges">All {len(badges)} Official Badges ({boss_badge_count} Boss)</a></li>
               <li><a href="{pages_data['sequel_hub_url']}">Looking for FMKH 2 Alpha?</a></li>
             </ul>
           </div>
@@ -753,7 +767,7 @@ def build_tier_list_page(pages_data: dict, jaegers_data: dict, updates: list[dic
     faqs = [
         {
             "q": "Why is Romeo Blue in D Tier if beginners are told to use it?",
-            "a": "Overall rankings weight midgame, Endless, and high-Prestige boss damage. Romeo Blue sits in D Tier at endgame, yet at Level 1 its Lv 6 Chest Miniguns and HCR1 (buffed from 8 to 12 damage) let new accounts safely earn Coins for Cherno Alpha.",
+            "a": "Overall rankings weight midgame, Endless, and high-Prestige boss damage. Romeo Blue sits in D Tier at endgame, yet it is the essential Level 1 swap over Brawler Yukon—investing 34 DNA to reach Level 6 unlocks Chest Miniguns and HCR1 (buffed from 8 to 12 damage) so new accounts can safely earn Coins for Cherno Alpha.",
         },
         {
             "q": "Should I craft Aramaki, Ragnarok, or Misery Witch first in the Research Lab?",
@@ -873,7 +887,8 @@ def build_tier_list_page(pages_data: dict, jaegers_data: dict, updates: list[dic
       <h2 id="balance-changes">Key Balance Changes Affecting Current Rankings</h2>
       <ul>
         <li><strong>Obsidian Fury Buffed Back Into S Tier:</strong> Plasma Chainsaw increased from 40 to 50, Rocket Pods doubled from 30 to 60, and Plasma Beam increased from 10 to 15.</li>
-        <li><strong>Gipsy Avenger &amp; Gipsy Danger Reworked:</strong> Both received Fists buffs (30 to 60) and Fuel Purge increases (6 to 8); Gipsy Avenger gained Gravity Sling to lift and hold Kaiju plus 85-damage Plasma Caster shots.</li>
+        <li><strong>Gipsy Danger Buffs:</strong> Fists increased from 30 to 60, Fuel Purge increased from 6 to 8 (heat buildup 3 to 5), and Plasma Caster increased from 42 to 75 per shot.</li>
+        <li><strong>Gipsy Avenger Rework:</strong> Fists increased from 30 to 60, Fuel Purge increased from 6 to 8 (heat buildup 5 to 8), Plasma Caster increased from 75 to 85 per shot, plus the new Gravity Sling grab to suspend Kaiju mid-fight.</li>
         <li><strong>Cherno Alpha Tank Buff:</strong> Max Blockable Damage jumped from 100 to 1,000, cementing Cherno Alpha as the safest first Store purchase.</li>
         <li><strong>Apex Bleed Scaling Adjustment:</strong> Bleed shifted from percentage damage to flat damage, keeping Apex in S Tier for standard hunts while lowering its deep-wave Endless ceiling compared to Atlas Destroyer and Misery Witch.</li>
       </ul>
@@ -1078,6 +1093,7 @@ def build_materials_page(pages_data: dict, jaegers_data: dict, updates: list[dic
         )
         if m["ragnarok_qty"] is not None:
             rag_rows.append(f'<tr><td><strong>{html.escape(m["name"])}</strong></td><td>{m["ragnarok_qty"]:,}</td><td>{html.escape(m["best_source"])}</td></tr>')
+    rag_mat_count = sum(1 for m in materials if m["ragnarok_qty"] is not None)
     rag_rows.append(f'<tr><td><strong>DNA</strong></td><td>{extra["dna"]:,}</td><td>Escort Striker Eureka (~48 DNA) or Black Market Synthesis</td></tr>')
     rag_rows.append(f'<tr><td><strong>Coins</strong></td><td>{extra["coins"]:,}</td><td>Party Boss Missions &amp; Endless Drones</td></tr>')
 
@@ -1164,7 +1180,7 @@ def build_materials_page(pages_data: dict, jaegers_data: dict, updates: list[dic
       </figure>
 
       <h2 id="ragnarok-recipe">Ragnarok Exact Research Lab Crafting Recipe</h2>
-      <p>Ragnarok requires <strong>10 distinct resource types plus 200 DNA and 25,000 Coins</strong>. In return, you get the highest base health in the roster (<strong>1,400 Base HP</strong>), full stagger immunity, Nuclear Power EMP immunity, and Warhammer special moves (<strong>Cryoslam</strong> and <strong>Smite</strong>):</p>
+      <p>Ragnarok requires <strong>{rag_mat_count} distinct resource types plus {extra["dna"]:,} DNA and {extra["coins"]:,} Coins</strong>. In return, you get <strong>1,400 Base HP</strong> (higher than Cherno Alpha's base health), full stagger immunity, Nuclear Power EMP immunity, and Warhammer special moves (<strong>Cryoslam</strong> and <strong>Smite</strong>):</p>
       <div class="fmkh-table-wrap">
         <table class="fmkh-table">
           <thead>
@@ -1221,8 +1237,9 @@ def build_codes_page(
     else:
         date_phrase = f"updated {fmt_date_human(verified_date)}"
 
-    title = "Full Metal Kaiju Hunters Codes (Dec 2026) — Live Status"
-    desc = f"Verified Full Metal Kaiju Hunters (Roblox Place 4863916053) codes status ({n_act} active), cross-game fake code warnings, and fastest Coin & DNA routes."
+    month_tag = dt.date.fromisoformat(verified_date).strftime("%b %Y")
+    title = f"Full Metal Kaiju Hunters Codes ({month_tag}) — Live Status"
+    desc = f"Full Metal Kaiju Hunters (Place 4863916053) codes status checked {verified_date} ({n_act} active), fake code warnings, and fastest Coin & DNA routes."
 
     if active_codes:
         rows = "".join(
@@ -1260,10 +1277,15 @@ def build_codes_page(
         for w in codes_data["cross_game_warnings"]
     )
 
+    code_box_answer = (
+        f"Yes. Promo codes are active in Full Metal Kaiju Hunters (Place 4863916053), with {n_act} active code(s) listed in the table above ({date_phrase})."
+        if codes_data.get("code_system_live", False) and active_codes
+        else "No. In Full Metal Kaiju Hunters v1.2b (Place 4863916053), the top Shatterdome bar contains Barracks, Store, Shatterdome, Party, Invite, Leaderboards, Settings, and Black Market—there is no promo code input field."
+    )
     faqs = [
         {
             "q": "Does Full Metal Kaiju Hunters have a codes button?",
-            "a": "No. In Full Metal Kaiju Hunters v1.2b (Place 4863916053), the top Shatterdome bar contains Barracks, Store, Shatterdome, Party, Invite, Leaderboards, Settings, and Black Market—there is no promo code input field.",
+            "a": code_box_answer,
         },
         {
             "q": "Why do Kaiju Alpha codes not work in Full Metal Kaiju Hunters?",
@@ -1381,14 +1403,21 @@ def build_codes_page(
 {render_footer(pages_data, updates, jaeger_count, mat_count)}"""
 
 
-def build_controls_beginner_page(pages_data: dict, jaegers_data: dict, codes_data: dict, updates: list[dict]) -> str:
+def build_controls_beginner_page(
+    pages_data: dict,
+    jaegers_data: dict,
+    codes_data: dict,
+    active_codes: list[dict],
+    updates: list[dict],
+) -> str:
     page_obj = next(p for p in pages_data["pages"] if p["slug"] == "controls-and-beginner-guide")
     n = len(jaegers_data["jaegers"])
     m_count = len(jaegers_data["materials"])
     badges = jaegers_data["badges"]
+    boss_badge_count = sum(1 for b in badges if b.get("kind") == "boss")
 
     title = "FMKH Controls & Beginner Guide — DNA, Prestige & Bosses"
-    desc = f"FMKH beginner guide: Romeo Blue to Cherno Alpha start, 34/100 DNA upgrades, PC/Mobile controls & blocking, Prestige boost, and all {len(badges)} Boss badges."
+    desc = f"FMKH beginner guide: Romeo Blue to Cherno Alpha start, 34/100 DNA upgrades, PC/Mobile controls & blocking, Prestige boost, and {len(badges)} official badges ({boss_badge_count} Boss)."
 
     badge_rows = "".join(
         f'<tr><td><strong>{html.escape(b["name"])}</strong></td><td>{html.escape(b["desc"])}</td><td>{b["awarded"]:,}</td></tr>'
@@ -1410,7 +1439,11 @@ def build_controls_beginner_page(pages_data: dict, jaegers_data: dict, codes_dat
         },
         {
             "q": "Are there starter promo codes to skip the Level 1 grind?",
-            "a": f"No active codes are listed as of status date: {codes_data['updated']}. Instead, swap to Romeo Blue and accept party invites for Mutavore, Knifehead, Onibaba, or Otachi/Leatherback missions.",
+            "a": (
+                f"Yes—{len(active_codes)} active promo code(s) are currently listed on the Codes page (status date: {codes_data['updated']}). Pair those rewards with swapping to Romeo Blue and joining party invites."
+                if active_codes
+                else f"No active codes are listed as of status date: {codes_data['updated']}. Instead, swap to Romeo Blue and accept party invites for Mutavore, Knifehead, Onibaba, or Otachi/Leatherback missions."
+            ),
         },
     ]
 
@@ -1444,7 +1477,7 @@ def build_controls_beginner_page(pages_data: dict, jaegers_data: dict, codes_dat
         <a href="#dna-prestige">DNA Upgrades &amp; Prestige</a>
         <a href="#controls">PC &amp; Mobile Controls</a>
         <a href="#boss-tactics">Otachi &amp; Leatherback Tactics</a>
-        <a href="#boss-badges">All {len(badges)} Official Boss Badges</a>
+        <a href="#boss-badges">All {len(badges)} Official Badges ({boss_badge_count} Boss)</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -1530,7 +1563,7 @@ def build_controls_beginner_page(pages_data: dict, jaegers_data: dict, codes_dat
         <figcaption>Cherno Alpha punishing airborne Otachi—keep ranged pressure up whenever Otachi lifts off the ground.</figcaption>
       </figure>
 
-      <h2 id="boss-badges">All {len(badges)} Official Roblox Boss &amp; Progress Badges</h2>
+      <h2 id="boss-badges">All {len(badges)} Official Roblox Badges ({boss_badge_count} Boss + 1 Prologue)</h2>
       <p>Verified against Roblox Badges API (Universe <code>1654971928</code>, sampled {html.escape(pages_data['updated'])}):</p>
       <div class="fmkh-table-wrap">
         <table class="fmkh-table">
@@ -1557,6 +1590,8 @@ def build_controls_beginner_page(pages_data: dict, jaegers_data: dict, codes_dat
 def build_about_page(pages_data: dict, jaegers_data: dict, updates: list[dict]) -> str:
     n = len(jaegers_data["jaegers"])
     m_count = len(jaegers_data["materials"])
+    badges = jaegers_data["badges"]
+    boss_badge_count = sum(1 for b in badges if b.get("kind") == "boss")
     title = "About the Full Metal Kaiju Hunters Hub"
     desc = f"Methodology, official Roblox Place 4863916053 verification, and editorial scope for the unofficial Full Metal Kaiju Hunters hub on MonsterSurvivors.plus."
     ld_blocks = [breadcrumb_ld(pages_data, "About", f"/{SLUG}/about/")]
@@ -1581,7 +1616,7 @@ def build_about_page(pages_data: dict, jaegers_data: dict, updates: list[dict]) 
 
       <h2>How Data in This Hub Is Verified</h2>
       <ul>
-        <li><strong>Official Roblox Platform APIs:</strong> Experience title, Place ID (<code>4863916053</code>), Universe ID (<code>1654971928</code>), creator identity (<code>Jordans_Tragedy</code>), all 8 official Boss badges, and live accessibility are checked directly against Roblox's public APIs.</li>
+        <li><strong>Official Roblox Platform APIs:</strong> Experience title, Place ID (<code>4863916053</code>), Universe ID (<code>1654971928</code>), creator identity (<code>Jordans_Tragedy</code>), all {len(badges)} official Roblox badges ({boss_badge_count} Boss badges + Prologue), and public experience status are checked directly against Roblox's public APIs.</li>
         <li><strong>Gameplay Footage &amp; UI Verification:</strong> All {n} Jaegers in our <a href="/{SLUG}/jaegers/">Jaegers Database</a>, {m_count} Black Market crafting materials, Ragnarok's exact resource recipe, DNA upgrade thresholds (34/100 for Lv 6), and Fusion Payload switch mechanics are cross-checked against recorded in-game footage.</li>
         <li><strong>Strict Sequel &amp; Game Separation:</strong> Full Metal Kaiju Hunters (v1.2b, Place <code>4863916053</code>) is maintained independently from our <a href="{pages_data['sequel_hub_url']}">Full Metal Kaiju Hunters 2 Alpha hub</a> (Place <code>822864576</code>) and other Roblox kaiju hubs on this site so players never mix up progression mechanics or codes.</li>
       </ul>
@@ -1709,12 +1744,44 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
     for leaked in ("FMKH1_EARLY", "FMKH1_EXP", "FMKH1_SAMEDAY_LATE", "FMKH1_FUTURE"):
         assert_true(leaked not in h_off, f"Stale code {leaked} leaked when code_system_live=False")
 
-    # 6. Delete-1 Jaeger & Material mutation assertions across blocks
+    # 5b. B01 regression: archived expired_codes with future added/expires_at must NEVER leak in full HTML (live=False & live=True)
+    sim_fut_exp = dict(
+        codes_data,
+        code_system_live=False,
+        expired_codes=[
+            make_code("AUDIT_FUTURE_ONLY", added="2026-12-26T18:00:00Z", expires_at="2026-12-28T18:00:00Z"),
+        ],
+    )
+    t_b01 = parse_utc("2026-12-25T18:00:00Z")
+    for live_flag in (False, True):
+        sim_case = dict(sim_fut_exp, code_system_live=live_flag)
+        a_b01, e_b01, r_b01 = filter_active_codes(sim_case, t_b01)
+        h_b01 = build_codes_page(pages_data, sim_case, a_b01, e_b01, r_b01, t_b01, upd0, jaeger_count, mat_count)
+        assert_true("AUDIT_FUTURE_ONLY" not in h_b01, f"B01 future archived code leaked (live={live_flag})")
+
+    # 5c. B02 regression: live=True + 1 active code must synchronize Hub, Codes FAQ & Controls FAQ (visible + JSON-LD)
+    sim_b02 = dict(
+        codes_data,
+        code_system_live=True,
+        active_codes=[make_code("AUDIT_LIVE_ONE", added="2026-12-25T18:00:00Z")],
+    )
+    a_b02, e_b02, r_b02 = filter_active_codes(sim_b02, t_b01)
+    assert_true(len(a_b02) == 1, f"B02 expected 1 active code, got {len(a_b02)}")
+    upd_b02 = dynamic_updates(pages_data, a_b02, jaeger_count, mat_count)
+    hub_b02 = build_hub_page(pages_data, sim_b02, jaegers_data, a_b02, t_b01, upd_b02)
+    codes_b02 = build_codes_page(pages_data, sim_b02, a_b02, e_b02, r_b02, t_b01, upd_b02, jaeger_count, mat_count)
+    ctrl_b02 = build_controls_beginner_page(pages_data, jaegers_data, sim_b02, a_b02, upd_b02)
+    assert_true("1 active promo code(s) listed" in hub_b02 and "0 active promo codes" not in hub_b02, "B02 Hub FAQ conflict")
+    assert_true("with 1 active code(s) listed in the table above" in codes_b02 and "no promo code input field" not in codes_b02, "B02 Codes FAQ conflict")
+    assert_true("Yes—1 active promo code(s) are currently listed" in ctrl_b02 and "No active codes are listed" not in ctrl_b02, "B02 Controls FAQ conflict")
+
+    # 6. Delete-1 Jaeger & Material mutation assertions across blocks (incl. Ragnarok recipe summary A02)
     mut_j = copy.deepcopy(jaegers_data)
     mut_j["jaegers"].pop()
     mut_j["materials"].pop()
     mn = len(mut_j["jaegers"])
     mm = len(mut_j["materials"])
+    m_rag = sum(1 for x in mut_j["materials"] if x["ragnarok_qty"] is not None)
     mut_upd = dynamic_updates(pages_data, act0, mn, mm)
 
     mut_db = build_jaegers_page(pages_data, mut_j, mut_upd)
@@ -1729,6 +1796,7 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
 
     mut_mat = build_materials_page(pages_data, mut_j, mut_upd)
     assert_true(f"All {mm} Crafting Materials" in mut_mat and f"All {mat_count} Crafting Materials" not in mut_mat, "Materials delete-1 count mismatch")
+    assert_true(f"<strong>{m_rag} distinct resource types" in mut_mat, "Ragnarok recipe count mutation mismatch")
 
     mut_hub = build_hub_page(pages_data, codes_data, mut_j, act0, t_base, mut_upd)
     hub_cards_m = re.search(r'<div class="fmkh-task-matrix"[^>]*>(.*?)</div>\s*</section>', mut_hub, re.S)
@@ -1741,13 +1809,13 @@ def run_self_tests(pages_data: dict, codes_data: dict, jaegers_data: dict) -> No
     # 7. Cross-page codes_data.updated vs pages_data.updated decoupling
     dec_pages = dict(pages_data, updated="2027-03-10")
     dec_codes = dict(codes_data, updated="2027-02-02")
-    ctrl_dec = build_controls_beginner_page(dec_pages, jaegers_data, dec_codes, upd0)
+    ctrl_dec = build_controls_beginner_page(dec_pages, jaegers_data, dec_codes, act0, upd0)
     assert_true("status date: 2027-02-02" in ctrl_dec and "status date: 2027-03-10" not in ctrl_dec, "Controls mixed pages_data.updated into codes date")
 
     print(
         f"SELF_TEST: PASS (0-code baseline, cross-TZ UTC, same-day timestamped added, historical replay, "
-        f"active-code switch, overdue review_by, live=False zero-leakage, "
-        f"delete-1 mutation J:{jaeger_count}->{mn} & M:{mat_count}->{mm}, date decoupling)"
+        f"B01 archived future zero-leakage, B02 3-page active-code FAQ sync, overdue review_by, live=False, "
+        f"delete-1 mutation J:{jaeger_count}->{mn} & M:{mat_count}->{mm} & Rag:{m_rag}, date decoupling)"
     )
 
 
@@ -1985,7 +2053,7 @@ def main() -> None:
         HUB_DIR / "jaegers" / "index.html": build_jaegers_page(pages_data, jaegers_data, updates),
         HUB_DIR / "materials-and-research-lab" / "index.html": build_materials_page(pages_data, jaegers_data, updates),
         HUB_DIR / "codes" / "index.html": build_codes_page(pages_data, codes_data, active_codes, expired_codes, review_due, as_of, updates, jaeger_count, mat_count),
-        HUB_DIR / "controls-and-beginner-guide" / "index.html": build_controls_beginner_page(pages_data, jaegers_data, codes_data, updates),
+        HUB_DIR / "controls-and-beginner-guide" / "index.html": build_controls_beginner_page(pages_data, jaegers_data, codes_data, active_codes, updates),
         HUB_DIR / "about" / "index.html": build_about_page(pages_data, jaegers_data, updates),
         HUB_DIR / "contact" / "index.html": build_contact_page(pages_data, updates, jaeger_count, mat_count),
     }
