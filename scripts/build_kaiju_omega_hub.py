@@ -1475,7 +1475,7 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
         ("about", build_about_page(mut_pages, roster_data, upd0)),
     ):
         assert_true(mut_title in rendered, f"Dynamic roblox_current_title missing on {page_name}")
-        for stale in ("Kaiju Infinity UPDATE!!!", "Kaiju Infinity ADMIN ABUSE!!!"):
+        for stale in ("Kaiju Infinity UPDATE!!!", "Kaiju Infinity ADMIN ABUSE!!!", "Kaiju Infinity G24 UPDATE REVAMP!"):
             assert_true(stale not in rendered, f"Stale hardcoded title '{stale}' leaked on {page_name}")
 
     print(

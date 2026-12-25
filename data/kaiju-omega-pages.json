@@ -1,29 +1,29 @@
 {
   "game": "Kaiju Omega",
-  "roblox_current_title": "Kaiju Infinity G24 UPDATE REVAMP!",
+  "roblox_current_title": "Kaiju Infinity G24 UPDATE 3 hours",
   "slug": "kaiju-omega",
   "hub_url": "/kaiju-omega/",
   "site_name": "MonsterSurvivors.plus",
   "brand_subtitle": "Unofficial Kaiju Infinity Hub",
-  "updated": "2026-12-24",
-  "version_label": "Roblox Updated Dec 24, 2026 · Place 121212383083318",
+  "updated": "2026-12-25",
+  "version_label": "Roblox Updated Dec 25, 2026 · Place 121212383083318",
   "contact_email": "contact@monstersurvivors.plus",
-  "official_game_url": "https://www.roblox.com/games/121212383083318/Kaiju-Infinity-G24-UPDATE-REVAMP",
+  "official_game_url": "https://www.roblox.com/games/121212383083318/Kaiju-Infinity-G24-UPDATE-3-hours",
   "official_game_label": "Play Kaiju Infinity (KAIJU OMEGA) on Roblox",
   "official_group_url": "https://www.roblox.com/communities/879593332/KAIJU-OMEGA",
   "official_group_label": "KAIJU OMEGA Roblox Group (ID 879593332)",
   "platform_snapshot": {
-    "sampled_utc": "2026-12-24 09:07 UTC",
-    "visits": 1182780,
-    "favorites": 4580,
-    "approval_pct": 66.4,
+    "sampled_utc": "2026-12-25 05:17 UTC",
+    "visits": 1213870,
+    "favorites": 4685,
+    "approval_pct": 65.8,
     "max_players": 20,
-    "group_members": 8527,
+    "group_members": 8705,
     "created": "2026-08-01",
-    "last_updated": "2026-12-24"
+    "last_updated": "2026-12-25"
   },
   "footer": {
-    "tagline": "Verified Kaiju Omega (now Kaiju Infinity G24 UPDATE REVAMP!) code tracker, 15-kaiju roster database, PC/Console/Mobile controls, and Boss Raid G-Coins routes.",
+    "tagline": "Verified Kaiju Omega (now Kaiju Infinity G24 UPDATE 3 hours) code tracker, 15-kaiju roster database, PC/Console/Mobile controls, and Boss Raid G-Coins routes.",
     "disclaimer": "Unofficial fan guide hosted on MonsterSurvivors.plus. Not affiliated with KAIJU OMEGA (Light Studio Games Group), Toho Company Ltd., Passion Republic Games, or Roblox Corporation."
   },
   "pages": [
@@ -39,7 +39,7 @@
       "footer": false,
       "plain": false,
       "thumb": "/assets/kaiju-omega/promo/hero.webp",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     {
       "slug": "codes",
@@ -63,7 +63,7 @@
         "/kaiju-omega/controls-and-beginner-guide/",
         "/kaiju-omega/"
       ],
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     {
       "slug": "kaiju-list",
@@ -111,7 +111,7 @@
         "/kaiju-omega/codes/",
         "/kaiju-omega/"
       ],
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     {
       "slug": "boss-raid-and-g-coins",
@@ -149,7 +149,7 @@
       "footer": false,
       "plain": true,
       "thumb": "/assets/kaiju-omega/promo/icon.webp",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     {
       "slug": "contact",
