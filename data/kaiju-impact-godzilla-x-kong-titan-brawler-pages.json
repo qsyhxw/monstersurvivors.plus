@@ -5,7 +5,7 @@
   "hub_url": "/kaiju-impact-godzilla-x-kong-titan-brawler/",
   "site_name": "MonsterSurvivors.plus",
   "brand_subtitle": "Unofficial Monarch Titan Archive",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "version_label": "Early Access Beta (500 Robux) · Place 98078100735527",
   "contact_email": "contact@monstersurvivors.plus",
   "official_game_url": "https://www.roblox.com/games/98078100735527/Kaiju-Impact-Godzilla-x-Kong-Titan-Brawler",
@@ -13,18 +13,18 @@
   "official_group_url": "https://www.roblox.com/communities/755497094/Kaiju-Impact",
   "official_group_label": "Kaiju Impact Roblox Group (ID 755497094)",
   "platform_snapshot": {
-    "sampled_utc": "2026-12-25 03:40 UTC",
-    "playing": 1975,
-    "visits": 206426,
-    "favorites": 24978,
-    "up_votes": 6761,
-    "down_votes": 75,
-    "approval_pct": 98.9,
+    "sampled_utc": "2026-12-26 11:10 UTC",
+    "playing": 1158,
+    "visits": 405892,
+    "favorites": 31353,
+    "up_votes": 9376,
+    "down_votes": 112,
+    "approval_pct": 98.8,
     "price_robux": 500,
     "max_players": 25,
     "creator": "verret101 / Kaiju Impact Group",
     "created": "2026-12-22",
-    "last_updated": "2026-12-24",
+    "last_updated": "2026-12-26",
     "free_release_window": "Mid-January 2027"
   },
   "footer": {
@@ -44,7 +44,7 @@
       "card": false,
       "footer": false,
       "plain": false,
-      "updated": "2026-12-25"
+      "updated": "2026-12-26"
     },
     {
       "slug": "codes",
@@ -62,7 +62,7 @@
       "footer": true,
       "plain": false,
       "thumb": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/uss-argo.webp",
-      "updated": "2026-12-25"
+      "updated": "2026-12-26"
     },
     {
       "slug": "titans-roster",
@@ -116,7 +116,7 @@
       "footer": true,
       "plain": false,
       "thumb": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/kong-2021.webp",
-      "updated": "2026-12-25"
+      "updated": "2026-12-26"
     },
     {
       "slug": "controls-and-beginner-guide",
@@ -134,7 +134,7 @@
       "footer": true,
       "plain": false,
       "thumb": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/mechagodzilla-2021.webp",
-      "updated": "2026-12-25"
+      "updated": "2026-12-26"
     },
     {
       "slug": "about",

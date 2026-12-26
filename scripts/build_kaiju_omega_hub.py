@@ -1390,9 +1390,10 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     assert_true("No active codes are currently listed" in h0, "0-code fallback missing")
     assert_true("0 active codes" in h0, "0 active codes count missing")
 
-    # 2. Overdue review_by test (2027-01-02 > review_by)
-    act_rev, exp_rev, rev_due = filter_active_codes(codes_data, parse_iso("2027-01-02T00:00:00Z"))
+    # 2. Overdue review_by test (review_by + 1 day > review_by)
     expected_rb = codes_data["review_by"]
+    overdue_as_of = parse_iso(expected_rb + "T00:00:00Z") + dt.timedelta(days=1)
+    act_rev, exp_rev, rev_due = filter_active_codes(codes_data, overdue_as_of)
     assert_true(expected_rb in rev_due, f"Overdue review_by failed: expected {expected_rb} in {rev_due}")
     h_rev = build_codes_page(pages_data, codes_data, act_rev, exp_rev, rev_due, dynamic_updates(pages_data, act_rev, roster_count))
     assert_true("Re-verification notice" in h_rev, "Overdue review banner missing")
@@ -1475,7 +1476,7 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
         ("about", build_about_page(mut_pages, roster_data, upd0)),
     ):
         assert_true(mut_title in rendered, f"Dynamic roblox_current_title missing on {page_name}")
-        for stale in ("Kaiju Infinity UPDATE!!!", "Kaiju Infinity ADMIN ABUSE!!!", "Kaiju Infinity G24 UPDATE REVAMP!"):
+        for stale in ("Kaiju Infinity UPDATE!!!", "Kaiju Infinity ADMIN ABUSE!!!", "Kaiju Infinity G24 UPDATE REVAMP!", "Kaiju Infinity G24 UPDATE 3 hours"):
             assert_true(stale not in rendered, f"Stale hardcoded title '{stale}' leaked on {page_name}")
 
     print(

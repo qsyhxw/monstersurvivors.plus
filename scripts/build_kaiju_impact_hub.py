@@ -907,7 +907,7 @@ def build_roster_page(
       <div class="ki-page-head">
         <span class="ki-dossier-tag">MONARCH TITAN DATABASE // {n} VERIFIED ENTITIES</span>
         <h1>Kaiju Impact All Kaiju &amp; Titans Roster</h1>
-        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])} · Early Access Beta</p>
+        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(page_obj['updated'])} · Early Access Beta</p>
       </div>
 
       <div class="ki-answer">
@@ -1071,7 +1071,7 @@ def build_tier_list_page(
       <div class="ki-page-head">
         <span class="ki-dossier-tag">COMMUNITY-REPORTED META // EARLY ACCESS BETA</span>
         <h1>Kaiju Impact Tier List &amp; Best Kaiju</h1>
-        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])} · Early Access Beta</p>
+        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(page_obj['updated'])} · Early Access Beta</p>
       </div>
 
       <div class="ki-answer">
@@ -1274,7 +1274,7 @@ def build_release_data_page(
             <tr><td><strong>Official Experience Name</strong></td><td>Kaiju Impact: Godzilla x Kong Titan Brawler</td><td>Official Roblox API</td></tr>
             <tr><td><strong>Place ID / Universe ID</strong></td><td><code>98078100735527</code> / <code>10792666023</code> (Public, Unrestricted)</td><td>Official Roblox API</td></tr>
             <tr><td><strong>Developer / Group</strong></td><td>Group <strong>Kaiju Impact</strong> (ID <code>755497094</code>, owner <code>verret101</code>)</td><td>Official Roblox API</td></tr>
-            <tr><td><strong>Licensing</strong></td><td>Monsterverse &copy; Legendary · Godzilla TM &amp; &copy; TOHO CO., LTD.</td><td>Official Roblox Page &amp; Key Art</td></tr>
+            <tr><td><strong>Licensing</strong></td><td>&copy;2026 Legendary. All Rights Reserved. TM &amp; &copy;TOHO CO., LTD. MONSTERVERSE TM &amp; &copy;Legendary</td><td>Official Roblox Page &amp; Key Art</td></tr>
             <tr><td><strong>Early Access Entry Cost</strong></td><td><strong>{snap["price_robux"]} Robux</strong> (Paid Early Access Private Beta)</td><td>Official Roblox API</td></tr>
             <tr><td><strong>Free-to-Play Launch</strong></td><td><strong>Mid-January 2027</strong> (exact day TBD)</td><td>Official Description</td></tr>
             <tr><td><strong>Progress Carryover</strong></td><td><strong>Yes</strong> — Early Access progress carries over to full release</td><td>Official Description</td></tr>
@@ -1395,7 +1395,7 @@ def build_controls_page(
       <div class="ki-page-head">
         <span class="ki-dossier-tag">FIELD OPERATIONS MANUAL // HUD, KEYS &amp; {m_count} MAPS</span>
         <h1>Kaiju Impact Controls, Maps &amp; Beginner Guide</h1>
-        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])} · Early Access Beta</p>
+        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(page_obj['updated'])} · Early Access Beta</p>
       </div>
 
       <div class="ki-answer">
@@ -1495,7 +1495,7 @@ def build_about_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
       <div class="ki-page-head">
         <span class="ki-dossier-tag">HUB METHODOLOGY &amp; DISCLAIMER</span>
         <h1>About This Kaiju Impact Guide Hub</h1>
-        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])}</p>
+        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(page_obj['updated'])}</p>
       </div>
 
       <h2>Independent Fan Resource</h2>
@@ -1535,7 +1535,7 @@ def build_contact_page(pages_data: dict, updates: list[dict], titan_count: int, 
       <div class="ki-page-head">
         <span class="ki-dossier-tag">EDITORIAL CORRECTIONS &amp; TIPS</span>
         <h1>Contact the Kaiju Impact Guide Team</h1>
-        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(pages_data['updated'])}</p>
+        <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(page_obj['updated'])}</p>
       </div>
 
       <div class="ki-answer">
@@ -1574,20 +1574,21 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
 
     n = len(roster_data["titans"])
     m_count = len(roster_data["maps"])
-    t_base = parse_utc(codes_data["updated"] + "T12:00:00Z")
+    t_prod = parse_utc(codes_data["updated"] + "T12:00:00Z")
+    t_base = parse_utc("2026-12-25T12:00:00Z")
 
-    # 1. Isolated 0-code fixture baseline check (never breaks when real codes_data adds its first live code!)
-    zero_fixture = dict(codes_data, code_system_live=False, active_codes=[])
+    # 1. Isolated 0-code fixture baseline check (never breaks when real codes_data updates date or adds live codes!)
+    zero_fixture = dict(codes_data, updated="2026-12-25", review_by="2027-01-01", code_system_live=False, active_codes=[])
     act0, exp0, rev0 = filter_active_codes(zero_fixture, t_base)
     assert_true(len(act0) == 0, f"Expected 0 active codes in zero_fixture, got {len(act0)}")
     assert_true(len(rev0) == 0, f"Unexpected overdue review_by on baseline: {rev0}")
     upd0 = dynamic_updates(pages_data, zero_fixture, act0, n, m_count)
 
-    # Also verify live production codes_data renders cleanly at t_base regardless of whether 0 or N codes are live
-    live_act, live_exp, live_rev = filter_active_codes(codes_data, t_base)
+    # Also verify live production codes_data renders cleanly at t_prod regardless of whether 0 or N codes are live
+    live_act, live_exp, live_rev = filter_active_codes(codes_data, t_prod)
     live_upd = dynamic_updates(pages_data, codes_data, live_act, n, m_count)
-    _ = build_hub_page(pages_data, codes_data, roster_data, live_act, t_base, live_upd)
-    _ = build_codes_page(pages_data, codes_data, roster_data, live_act, live_exp, live_rev, t_base, live_upd, n, m_count)
+    _ = build_hub_page(pages_data, codes_data, roster_data, live_act, t_prod, live_upd)
+    _ = build_codes_page(pages_data, codes_data, roster_data, live_act, live_exp, live_rev, t_prod, live_upd, n, m_count)
     _ = build_release_data_page(pages_data, roster_data, codes_data, live_act, live_upd)
 
     # 2. Cross-TZ UTC & same-day timestamped added/expires_at check
