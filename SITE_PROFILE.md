@@ -284,40 +284,40 @@
 | `/kaiju-alpha/contact/` | PASS（无广告 / 0 findings） | CF 邮箱混淆解码后 64 位一致 | `1b27f5d` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
 | `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `1b27f5d` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
 
-## 12. Kaiju Omega 游戏专区上线与验收状态（2026-12-22 首发，2026-12-25 事件同步，现名 Kaiju Infinity G24 UPDATE 3 hours）
+## 12. Kaiju Omega 游戏专区上线与验收状态（2026-12-22 首发，2026-12-26 事件同步，现名 Kaiju Alfa Revamped!）
 
-- 首次上线日期：`2026-12-22`｜最新维护同步：`2026-12-25`（哨兵 Issue `#17`/`#18`）｜当前线上提交：`916b896`｜生成源：`scripts/build_kaiju_omega_hub.py --as-of-updated --self-test --sync-shared`（纯 Python 标准库零第三方依赖）＋`data/kaiju-omega-{pages,codes,roster,media-manifest}.json`。
+- 首次上线日期：`2026-12-22`｜最新维护同步：`2026-12-26`（哨兵 Issue `#23`/`#24`）｜当前内容线上提交：`bf7f305`｜生成源：`scripts/build_kaiju_omega_hub.py --as-of-updated --self-test --sync-shared`（纯 Python 标准库零第三方依赖）＋`data/kaiju-omega-{pages,codes,roster,media-manifest}.json`。
 - 视觉方向（设计参考卡）：Obsidian Plasma & Molten Gold（黑曜石曜紫暗底 `#0b0912` + 熔岩金 `#f5b82e` + 进化品红 `#e855c5` + 极光冰青 `#5eead4`），全宽通栏双轴 Hero + 6 怪兽实机直选条 + 2 宽幅头条 & 4 紧凑任务卡非均等拼版，彻底区隔于同站 `/kaiju-alpha/` 与 `/mechs-vs-kaiju-s-ragdoll/`。
-- 线上 64 位字节总口径（`916b896`）：`7/9` 受检页面（6 个专区页 + 根首页 `/`）与 `9/9` 关键静态资源及 `sitemap.xml` 原始响应 64 位 SHA-256 逐字节一致；`2/9` 含邮箱页（`/kaiju-omega/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `9/9` PASS（详见 `_private/kaiju-omega/live-verify-final.json`）；首发本机 Codex 独立只读交叉复审终局签核 `PASS_WITH_ADVISORIES`（`_private/kaiju-omega/codex-signoff-r3.md`）。
+- 线上 64 位字节总口径（`bf7f305`）：`7/9` 受检页面（6 个专区页 + 根首页 `/`）与 `9/9` 关键静态资源及 `sitemap.xml` 原始响应 64 位 SHA-256 逐字节一致；`2/9` 含邮箱页（`/kaiju-omega/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `9/9` PASS（详见 `_private/kaiju-omega/live-verify-final.json`）；首发本机 Codex 独立只读交叉复审终局签核 `PASS_WITH_ADVISORIES`（`_private/kaiju-omega/codex-signoff-r3.md`）。
 
 | 独立 URL | 本地 QA | 线上 64 位验收 | 提交号 | 诚实保留项 |
 | --- | --- | --- | --- | --- |
-| `/kaiju-omega/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `916b896` | 广告真实填充 `NOT_CHECKED`；`review_by: 2027-01-01` |
-| `/kaiju-omega/codes/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `916b896` | 截至 2026-12-25 公开 Roblox 描述无活跃码；广告填充 `NOT_CHECKED` |
-| `/kaiju-omega/kaiju-list/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `916b896` | 15 只实机核实怪兽，3 条单场 Level 200 HP 示例其余以 `—` 标示；广告填充 `NOT_CHECKED` |
-| `/kaiju-omega/controls-and-beginner-guide/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `916b896` | 三端键位来自实机 HUD 截帧；广告填充 `NOT_CHECKED` |
-| `/kaiju-omega/boss-raid-and-g-coins/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `916b896` | Boss Raid 掉落数字标明为单场实机示例；广告填充 `NOT_CHECKED` |
-| `/kaiju-omega/about/` | PASS（无广告） | 原始响应 64 位一致 | `916b896` | 无广告信任页 |
-| `/kaiju-omega/contact/` | PASS（无广告） | CF 邮箱混淆解码后 64 位一致 | `916b896` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
-| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `916b896` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
+| `/kaiju-omega/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 广告真实填充 `NOT_CHECKED`；`review_by: 2027-01-02` |
+| `/kaiju-omega/codes/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 截至 2026-12-26 公开 Roblox 描述无活跃码；广告填充 `NOT_CHECKED` |
+| `/kaiju-omega/kaiju-list/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 15 只实机核实怪兽，3 条单场 Level 200 HP 示例其余以 `—` 标示；广告填充 `NOT_CHECKED` |
+| `/kaiju-omega/controls-and-beginner-guide/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 三端键位来自实机 HUD 截帧；广告填充 `NOT_CHECKED` |
+| `/kaiju-omega/boss-raid-and-g-coins/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | Boss Raid 掉落数字标明为单场实机示例；广告填充 `NOT_CHECKED` |
+| `/kaiju-omega/about/` | PASS（无广告） | 原始响应 64 位一致 | `bf7f305` | 无广告信任页 |
+| `/kaiju-omega/contact/` | PASS（无广告） | CF 邮箱混淆解码后 64 位一致 | `bf7f305` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
+| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `bf7f305` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
 
-## 13. Kaiju Impact: Godzilla x Kong Titan Brawler 游戏专区上线与验收状态（2026-12-25 首发，8 页 GAME_HUB）
+## 13. Kaiju Impact: Godzilla x Kong Titan Brawler 游戏专区上线与验收状态（2026-12-25 首发，2026-12-26 事件同步，8 页 GAME_HUB）
 
-- 首次上线日期：`2026-12-25`｜当前线上提交：`bf2f7bf`（专区主发布 `4a3e22a` + 索引自动刷新 `b2c93eb` + 哨兵追加 `bf2f7bf`）｜生成源：`scripts/build_kaiju_impact_hub.py --as-of-updated --self-test --sync-shared --sync-manifest`（纯 Python 标准库零第三方依赖）＋`data/kaiju-impact-godzilla-x-kong-titan-brawler-{pages,codes,roster,media-manifest}.json`（10 实机观察实体、6 实机地图、24 现役 WebP / 0 冗余）。
+- 首次上线日期：`2026-12-25`｜最新维护同步：`2026-12-26`（哨兵 Issue `#25`/`#26`）｜当前内容线上提交：`bf7f305`（首发 `4a3e22a` + 哨兵追加 `bf2f7bf` + 12-26 同步 `bf7f305`）｜生成源：`scripts/build_kaiju_impact_hub.py --as-of-updated --self-test --sync-shared --sync-manifest`（纯 Python 标准库零第三方依赖）＋`data/kaiju-impact-godzilla-x-kong-titan-brawler-{pages,codes,roster,media-manifest}.json`（10 实机观察实体、6 实机地图、24 现役 WebP / 0 冗余）。
 - 视觉方向（四维视觉基准）：Monarch Tactical Dossier（浅冷石板白底 `#f1f5f9` / `#ffffff` + 深炭战术顶栏 `#0d1520` + 哥斯拉核能深青 `#0369a1` × 金刚熔核赤橙 `#c2410c`），Edge-to-Edge 双轴通栏指挥 Hero + 横贯 6 泰坦实机直选条 + 2 宽幅头条 & 3 紧凑战术卡非均等拼版，彻底区隔于同站暗色与蓝图专区。
-- 线上 64 位字节总口径（`bf2f7bf`，`模板/live_verify.py`）：`8/10` 受检页面（7/8 专区页 + 根首页 `/`）与 `9/9` 关键静态资源及 `sitemap.xml` 原始响应 64 位 SHA-256 逐字节一致；`2/10` 含邮箱页（`/kaiju-impact-godzilla-x-kong-titan-brawler/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `10/10` PASS；`/ads.txt` PASS、`2/2` 随机 404 PASS、`5/5` 内部路径隔离 PASS（详见 `_private/kaiju-impact-godzilla-x-kong-titan-brawler/live-verify-final.json`）；本机 Codex 独立只读交叉复审 R3 终局签核 `PASS_WITH_ADVISORIES`（`_private/kaiju-impact-godzilla-x-kong-titan-brawler/codex-signoff-r3.md`）。
+- 线上 64 位字节总口径（`bf7f305`，`模板/live_verify.py`）：`8/10` 受检页面（7/8 专区页 + 根首页 `/`）与 `9/9` 关键静态资源及 `sitemap.xml` 原始响应 64 位 SHA-256 逐字节一致；`2/10` 含邮箱页（`/kaiju-impact-godzilla-x-kong-titan-brawler/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `10/10` PASS；`/ads.txt` PASS、`2/2` 随机 404 PASS、`5/5` 内部路径隔离 PASS（详见 `_private/kaiju-impact-godzilla-x-kong-titan-brawler/live-verify-final.json`）；本机 Codex 独立只读交叉复审 R3 终局签核 `PASS_WITH_ADVISORIES`（`_private/kaiju-impact-godzilla-x-kong-titan-brawler/codex-signoff-r3.md`）。
 
 | 独立 URL | 本地 QA | 线上 64 位验收 | 提交号 | 诚实保留项 |
 | --- | --- | --- | --- | --- |
-| `/kaiju-impact-godzilla-x-kong-titan-brawler/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 广告真实填充 `NOT_CHECKED`；2027 年份系由 2026-12 官方描述推断 |
-| `/kaiju-impact-godzilla-x-kong-titan-brawler/codes/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 截至 2026-12-25 无可验证公开码；`review_by: 2027-01-01`；未测 OS 剪贴板写入 |
-| `/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 10 实机实体筛选/排序已回归；单场示例 HP 与未读清槽位均已明示；广告填充 `NOT_CHECKED` |
-| `/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 明确标为 Community-Reported Early Access；广告填充 `NOT_CHECKED` |
-| `/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 老 KU ~1M G-Cells 上限标为创作者估计；主机/手机兼容引导按设备实测；广告填充 `NOT_CHECKED` |
-| `/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 6 实机地图；核电厂辐射回血与 Disable Impact Frames 标为玩家报告；广告填充 `NOT_CHECKED` |
-| `/kaiju-impact-godzilla-x-kong-titan-brawler/about/` | PASS（无广告 / 0 findings） | 原始响应 64 位一致 | `bf2f7bf` | 无广告信任页 |
-| `/kaiju-impact-godzilla-x-kong-titan-brawler/contact/` | PASS（无广告 / 0 findings） | CF 邮箱混淆解码后 64 位一致 | `bf2f7bf` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
-| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `bf2f7bf` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 广告真实填充 `NOT_CHECKED`；2027 年份系由 2026-12 官方描述推断 |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/codes/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 截至 2026-12-26 无可验证公开码；`review_by: 2027-01-02`；未测 OS 剪贴板写入 |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 10 实机实体筛选/排序已回归；单场示例 HP 与未读清槽位均已明示；广告填充 `NOT_CHECKED` |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 明确标为 Community-Reported Early Access；广告填充 `NOT_CHECKED` |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 已同步 2026-12-26 官方版权声明；老 KU ~1M G-Cells 上限标为创作者估计；主机/手机兼容引导按设备实测；广告填充 `NOT_CHECKED` |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 6 实机地图；核电厂辐射回血与 Disable Impact Frames 标为玩家报告；广告填充 `NOT_CHECKED` |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/about/` | PASS（无广告 / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 无广告信任页 |
+| `/kaiju-impact-godzilla-x-kong-titan-brawler/contact/` | PASS（无广告 / 0 findings） | CF 邮箱混淆解码后 64 位一致 | `bf7f305` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
+| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `bf7f305` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
 
 ## 14. Full Metal Kaiju Hunters 2 游戏专区上线、验收状态与版本哨兵（2026-12-24 首发）
 
