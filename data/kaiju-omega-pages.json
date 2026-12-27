@@ -1,30 +1,31 @@
 {
   "game": "Kaiju Omega",
-  "roblox_current_title": "Kaiju Alfa Revamped!",
+  "roblox_current_title": "Kaiju Infinity Revamped!",
+  "roblox_group_name": "-Infinity_ _Studios-",
   "slug": "kaiju-omega",
   "hub_url": "/kaiju-omega/",
   "site_name": "MonsterSurvivors.plus",
   "brand_subtitle": "Unofficial Kaiju Infinity Hub",
-  "updated": "2026-12-26",
-  "version_label": "Roblox Updated Dec 26, 2026 · Place 121212383083318",
+  "updated": "2026-12-27",
+  "version_label": "Roblox Updated Dec 27, 2026 · Place 121212383083318",
   "contact_email": "contact@monstersurvivors.plus",
-  "official_game_url": "https://www.roblox.com/games/121212383083318/Kaiju-Alfa-Revamped",
-  "official_game_label": "Play Kaiju Infinity (KAIJU OMEGA) on Roblox",
-  "official_group_url": "https://www.roblox.com/communities/879593332/KAIJU-OMEGA",
-  "official_group_label": "KAIJU OMEGA Roblox Group (ID 879593332)",
+  "official_game_url": "https://www.roblox.com/games/121212383083318/Kaiju-Infinity-Revamped",
+  "official_game_label": "Play Kaiju Infinity Revamped! (-Infinity_ _Studios-) on Roblox",
+  "official_group_url": "https://www.roblox.com/communities/879593332/Infinity-Studios",
+  "official_group_label": "-Infinity_ _Studios- (formerly KAIJU OMEGA, Group ID 879593332)",
   "platform_snapshot": {
-    "sampled_utc": "2026-12-26 11:10 UTC",
-    "visits": 1252732,
-    "favorites": 4792,
-    "approval_pct": 65.2,
+    "sampled_utc": "2026-12-27 11:49 UTC",
+    "visits": 1282868,
+    "favorites": 4861,
+    "approval_pct": 64.9,
     "max_players": 20,
-    "group_members": 8898,
+    "group_members": 9042,
     "created": "2026-08-01",
-    "last_updated": "2026-12-26"
+    "last_updated": "2026-12-27"
   },
   "footer": {
-    "tagline": "Verified Kaiju Omega (now Kaiju Alfa Revamped!) code tracker, 15-kaiju roster database, PC/Console/Mobile controls, and Boss Raid G-Coins routes.",
-    "disclaimer": "Unofficial fan guide hosted on MonsterSurvivors.plus. Not affiliated with KAIJU OMEGA (Light Studio Games Group), Toho Company Ltd., Passion Republic Games, or Roblox Corporation."
+    "tagline": "Verified Kaiju Omega (now Kaiju Infinity Revamped!) code tracker, 15-kaiju roster database, PC/Console/Mobile controls, and Boss Raid G-Coins routes.",
+    "disclaimer": "Unofficial fan guide hosted on MonsterSurvivors.plus. Not affiliated with -Infinity_ _Studios- (formerly KAIJU OMEGA / Light Studio Games Group), Toho Company Ltd., Passion Republic Games, or Roblox Corporation."
   },
   "pages": [
     {
@@ -39,7 +40,7 @@
       "footer": false,
       "plain": false,
       "thumb": "/assets/kaiju-omega/promo/hero.webp",
-      "updated": "2026-12-26"
+      "updated": "2026-12-27"
     },
     {
       "slug": "codes",
@@ -63,7 +64,7 @@
         "/kaiju-omega/controls-and-beginner-guide/",
         "/kaiju-omega/"
       ],
-      "updated": "2026-12-26"
+      "updated": "2026-12-27"
     },
     {
       "slug": "kaiju-list",
@@ -111,7 +112,7 @@
         "/kaiju-omega/codes/",
         "/kaiju-omega/"
       ],
-      "updated": "2026-12-26"
+      "updated": "2026-12-27"
     },
     {
       "slug": "boss-raid-and-g-coins",
@@ -149,7 +150,7 @@
       "footer": false,
       "plain": true,
       "thumb": "/assets/kaiju-omega/promo/icon.webp",
-      "updated": "2026-12-26"
+      "updated": "2026-12-27"
     },
     {
       "slug": "contact",
@@ -163,13 +164,13 @@
       "footer": false,
       "plain": true,
       "thumb": "/assets/kaiju-omega/promo/icon.webp",
-      "updated": "2026-12-22"
+      "updated": "2026-12-27"
     }
   ],
   "extra_hub_cards": [
     {
       "title": "Why It's Named Kaiju Infinity",
-      "desc": "How to find the real Place 121212383083318 server under KAIJU OMEGA and avoid confusing it with Kaiju Alpha.",
+      "desc": "How to find the real Place 121212383083318 server under -Infinity_ _Studios- (formerly KAIJU OMEGA) and avoid confusing it with Kaiju Alpha.",
       "url": "/kaiju-omega/#name-change",
       "thumb": "/assets/kaiju-omega/icons/gamera.webp"
     },

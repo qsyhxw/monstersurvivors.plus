@@ -161,6 +161,17 @@ def dynamic_updates(pages_data: dict, active_codes: list[dict], roster_count: in
     ]
 
 
+def group_name_short(pages_data: dict) -> str:
+    return pages_data.get("roblox_group_name") or "KAIJU OMEGA"
+
+
+def group_name_display(pages_data: dict) -> str:
+    g = group_name_short(pages_data)
+    if g == "KAIJU OMEGA":
+        return g
+    return f"{g} (formerly KAIJU OMEGA)"
+
+
 def dynamic_hub_faq(
     active_codes: list[dict],
     codes_updated: str,
@@ -168,6 +179,7 @@ def dynamic_hub_faq(
     roster_count: int,
     flyers_count: int,
     roblox_title: str,
+    group_disp: str = "KAIJU OMEGA",
 ) -> list[dict]:
     n = len(active_codes)
     codes_date_long = fmt_long_date(codes_updated)
@@ -175,7 +187,7 @@ def dynamic_hub_faq(
     if n == 0:
         codes_ans = (
             f"As of {codes_date_long}, no active promotional codes are listed in the public Roblox game description "
-            f"or KAIJU OMEGA group description (Group ID 879593332) for {roblox_title} (Place 121212383083318). "
+            f"or {group_disp} group description (Group ID 879593332) for {roblox_title} (Place 121212383083318). "
             "Codes such as RETURN or NOLIMITTOTHELARVA belong to Kaiju Alpha and do not work here."
         )
     elif n == 1:
@@ -193,7 +205,7 @@ def dynamic_hub_faq(
     return [
         {
             "q": "Where can I find Kaiju Omega on Roblox right now?",
-            "a": f"As of {pages_date_long}, the public experience published by the KAIJU OMEGA group (Group ID 879593332) is live on Roblox under the title {roblox_title} at Place ID 121212383083318 (Universe 10612180512). Its fifth official thumbnail still displays the KAIJU OMEGA logo.",
+            "a": f"As of {pages_date_long}, the public experience published by {group_disp} (Group ID 879593332) is live on Roblox under the title {roblox_title} at Place ID 121212383083318 (Universe 10612180512). Its fifth official thumbnail still displays the KAIJU OMEGA logo.",
             "link_label": "See Place ID check & official group links",
             "link_url": f"/{SLUG}/#name-change",
         },
@@ -205,7 +217,7 @@ def dynamic_hub_faq(
         },
         {
             "q": "Is Kaiju Omega the same game as Kaiju Alpha?",
-            "a": f"No. Kaiju Omega (currently listed as {roblox_title}, Place 121212383083318) is run by the KAIJU OMEGA group and uses G-Coins as its currency. Kaiju Alpha (Place 127403135954624) is a separate game by SULU OPPA that uses Cells and has its own promo codes.",
+            "a": f"No. Kaiju Omega (currently listed as {roblox_title}, Place 121212383083318) is run by {group_disp} (Group ID 879593332) and uses G-Coins as its currency. Kaiju Alpha (Place 127403135954624) is a separate game by SULU OPPA that uses Cells and has its own promo codes.",
             "link_label": "Check code differences on the Codes page",
             "link_url": f"/{SLUG}/codes/#alpha-vs-omega",
         },
@@ -339,7 +351,7 @@ def render_footer(pages_data: dict, updates: list[dict]) -> str:
           <h2>Official Links</h2>
           <ul>
             <li><a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">Kaiju Infinity on Roblox</a></li>
-            <li><a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">KAIJU OMEGA Group</a></li>
+            <li><a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(group_name_short(pages_data))} Group</a></li>
           </ul>
         </div>
       </div>
@@ -450,7 +462,9 @@ def build_hub_page(
     pages_date_long = fmt_long_date(pages_data["updated"])
     roblox_upd_short = fmt_short_date(snap["last_updated"])
     roblox_title = pages_data["roblox_current_title"]
-    faq_items = dynamic_hub_faq(active_codes, codes_data["updated"], pages_data["updated"], roster_count, flyers_count, roblox_title)
+    group_short = group_name_short(pages_data)
+    group_disp = group_name_display(pages_data)
+    faq_items = dynamic_hub_faq(active_codes, codes_data["updated"], pages_data["updated"], roster_count, flyers_count, roblox_title, group_disp)
 
     title = "Kaiju Omega Guide & Wiki — Codes, Roster & Controls"
     desc = (
@@ -568,7 +582,7 @@ def build_hub_page(
             <span>Updated {html.escape(pages_data['updated'])}</span>
           </p>
           <p class="ko-horizon-lead">
-            Looking for <strong>Kaiju Omega</strong> on Roblox? As of {html.escape(pages_date_long)}, the experience by the <strong>KAIJU OMEGA</strong> group is live as
+            Looking for <strong>Kaiju Omega</strong> on Roblox? As of {html.escape(pages_date_long)}, the experience by <strong>{html.escape(group_disp)}</strong> is live as
             <strong>{html.escape(pages_data['roblox_current_title'])}</strong> (Place <code>121212383083318</code>). Track current code status,
             compare {roster_count} gameplay-checked fighters, master PC and PlayStation controls, and farm G-Coins from Boss Raids.
           </p>
@@ -582,7 +596,7 @@ def build_hub_page(
           <div class="ko-terminal-art">{hero_img}</div>
           <div class="ko-terminal-body">
             <div class="ko-terminal-row"><span class="ko-terminal-label">Current Roblox Title</span><span class="ko-terminal-val ko-terminal-val-gold">{html.escape(pages_data['roblox_current_title'])}</span></div>
-            <div class="ko-terminal-row"><span class="ko-terminal-label">Official Creator Group</span><span class="ko-terminal-val">KAIJU OMEGA (ID 879593332)</span></div>
+            <div class="ko-terminal-row"><span class="ko-terminal-label">Official Creator Group</span><span class="ko-terminal-val">{html.escape(group_short)} (ID 879593332)</span></div>
             <div class="ko-terminal-row"><span class="ko-terminal-label">Current Code Status</span><span class="ko-terminal-val">{html.escape(code_label.capitalize())}</span></div>
             <div class="ko-terminal-row"><span class="ko-terminal-label">Main Currency / Cap</span><span class="ko-terminal-val">G-Coins · Max Level 200</span></div>
             <div class="ko-terminal-row"><span class="ko-terminal-label">API Snapshot ({html.escape(snap['sampled_utc'])})</span><span class="ko-terminal-val">{snap['visits']:,} visits · {snap['approval_pct']}% rating</span></div>
@@ -638,7 +652,7 @@ def build_hub_page(
       <section class="ko-hub-section" id="name-change">
         <h2>Why Kaiju Omega Is Listed as Kaiju Infinity on Roblox</h2>
         <div class="ko-answer">
-          <p><strong>Direct answer:</strong> Search Roblox for <strong>{html.escape(pages_data['roblox_current_title'])}</strong> published by the group <strong>KAIJU OMEGA</strong> (Group ID <code>879593332</code>, Place ID <code>121212383083318</code>, Universe <code>10612180512</code>). As of {html.escape(pages_date_long)}, this is the group's sole public experience; its game icon displays <em>Kaiju Infinity</em> while its fifth official Roblox thumbnail still carries the <em>KAIJU OMEGA</em> logo.</p>
+          <p><strong>Direct answer:</strong> Search Roblox for <strong>{html.escape(pages_data['roblox_current_title'])}</strong> published by <strong>{html.escape(group_disp)}</strong> (Group ID <code>879593332</code>, Place ID <code>121212383083318</code>, Universe <code>10612180512</code>). As of {html.escape(pages_date_long)}, this is the group's sole public experience; its game icon displays <em>Kaiju Infinity</em> while its fifth official Roblox thumbnail still carries the <em>KAIJU OMEGA</em> logo.</p>
         </div>
         <div class="ko-table-wrap">
           <table class="ko-table">
@@ -648,7 +662,7 @@ def build_hub_page(
             <tbody>
               <tr><td>Current Roblox Title</td><td><strong>{html.escape(pages_data['roblox_current_title'])}</strong></td><td>Kaiju Alpha (Update 58)</td></tr>
               <tr><td>Place ID</td><td><code>121212383083318</code></td><td><code>127403135954624</code></td></tr>
-              <tr><td>Creator Group</td><td>KAIJU OMEGA (ID 879593332)</td><td>SULU OPPA (ID 706620526, Verified)</td></tr>
+              <tr><td>Creator Group</td><td>{html.escape(group_disp)} (ID 879593332)</td><td>SULU OPPA (ID 706620526, Verified)</td></tr>
               <tr><td>In-Game Currency</td><td><strong>G-Coins</strong></td><td>Cells</td></tr>
               <tr><td>Promo Codes Shared?</td><td>No — check <a href="/{SLUG}/codes/">Kaiju Omega Codes</a></td><td>Separate — see <a href="/kaiju-alpha/codes/">Kaiju Alpha Codes</a></td></tr>
             </tbody>
@@ -688,11 +702,13 @@ def build_codes_page(
         f"{codes_data['updated']}. See why Kaiju Alpha codes fail and Boss Raid G-Coins tips."
     )
 
+    group_short = group_name_short(pages_data)
+    group_disp = group_name_display(pages_data)
     review_banner = ""
     if review_due:
         review_banner = (
             f'<div class="ko-alert"><strong>Re-verification notice:</strong> Scheduled review date '
-            f'<code>{html.escape(review_due[0])}</code> has passed. Confirm new drops in the official KAIJU OMEGA group before redeeming.</div>'
+            f'<code>{html.escape(review_due[0])}</code> has passed. Confirm new drops in the official {html.escape(group_disp)} group before redeeming.</div>'
         )
 
     roblox_title = pages_data["roblox_current_title"]
@@ -721,7 +737,7 @@ def build_codes_page(
         lead_answer = (
             f"<strong>No active codes are currently listed for Kaiju Omega ({roblox_title_html}).</strong> "
             f"As of {html.escape(codes_data['updated'])}, the public Roblox game description for Place <code>121212383083318</code> "
-            f"and the KAIJU OMEGA group description (ID <code>879593332</code>) list no active promo codes. Codes like <code>RETURN</code> "
+            f"and the {html.escape(group_disp)} group description (ID <code>879593332</code>) list no active promo codes. Codes like <code>RETURN</code> "
             f"and <code>NOLIMITTOTHELARVA</code> belong to Kaiju Alpha and will not work in Kaiju Infinity."
         )
 
@@ -744,11 +760,11 @@ def build_codes_page(
     faq_items = [
         {
             "q": "Why are RETURN and NOLIMITTOTHELARVA not working in Kaiju Omega?",
-            "a": f"Those codes were published by SULU OPPA for Kaiju Alpha (Place 127403135954624), which is a different Roblox game using Cells. Kaiju Omega runs under KAIJU OMEGA (Place 121212383083318) as {roblox_title} and does not share Kaiju Alpha's code list.",
+            "a": f"Those codes were published by SULU OPPA for Kaiju Alpha (Place 127403135954624), which is a different Roblox game using Cells. Kaiju Omega runs under {group_disp} (Place 121212383083318) as {roblox_title} and does not share Kaiju Alpha's code list.",
         },
         {
             "q": "Where can you check for official Kaiju Omega code updates?",
-            "a": f"Check the official KAIJU OMEGA Roblox group (Group ID 879593332) and the {roblox_title} game page description (Place 121212383083318) after major patches to verify whether any official promo codes have been added.",
+            "a": f"Check the official {group_disp} Roblox group (Group ID 879593332) and the {roblox_title} game page description (Place 121212383083318) after major patches to verify whether any official promo codes have been added.",
         },
         {
             "q": "What is a strong free way to earn G-Coins without codes?",
@@ -816,7 +832,7 @@ def build_codes_page(
 
       <h2 id="how-to-check">How to Verify Official Codes &amp; Patch Notices</h2>
       <ol class="ko-steps">
-        <li>Open the verified experience: <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_game_label'])}</a> (confirm the creator reads <strong>KAIJU OMEGA</strong> and Place ID is <code>121212383083318</code>).</li>
+        <li>Open the verified experience: <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_game_label'])}</a> (confirm the creator reads <strong>{html.escape(group_short)}</strong> and Place ID is <code>121212383083318</code>).</li>
         <li>Before launching, check the Roblox game description and the <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['official_group_label'])}</a> page for any official announcement or newly listed promo strings.</li>
         <li>Compare any string you find online against the misattributed Kaiju Alpha list below so you do not waste time testing codes from a different experience.</li>
         <li>If the developer adds a promo-code redemption system in a future update, enter verified codes exactly as capitalized and re-check group membership requirements.</li>
@@ -861,9 +877,9 @@ def build_codes_page(
 
       <h2 id="multilingual-status">Quick Status in Español, Português &amp; Bahasa Indonesia</h2>
       <ul>
-        <li><strong>Español (Códigos de Kaiju Omega):</strong> Hasta el {html.escape(codes_data['updated'])}, hay <strong>{n} códigos activos</strong> en <em>{roblox_title_html}</em> (grupo KAIJU OMEGA, Place <code>121212383083318</code>). Los códigos como <code>RETURN</code> son de <a href="/kaiju-alpha/es/codigos/">Kaiju Alpha</a>.</li>
+        <li><strong>Español (Códigos de Kaiju Omega):</strong> Hasta el {html.escape(codes_data['updated'])}, hay <strong>{n} códigos activos</strong> en <em>{roblox_title_html}</em> (grupo {html.escape(group_short)}, Place <code>121212383083318</code>). Los códigos como <code>RETURN</code> son de <a href="/kaiju-alpha/es/codigos/">Kaiju Alpha</a>.</li>
         <li><strong>Português (Códigos de Kaiju Omega):</strong> Em {html.escape(codes_data['updated'])}, há <strong>{n} códigos ativos</strong> em <em>{roblox_title_html}</em> (Place <code>121212383083318</code>). Se você joga Kaiju Alpha, veja <a href="/kaiju-alpha/pt/codigos/">Códigos de Kaiju Alpha</a>.</li>
-        <li><strong>Bahasa Indonesia (Kode Kaiju Omega):</strong> Per {html.escape(codes_data['updated'])}, belum ada kode aktif resmi untuk <em>{roblox_title_html}</em> (grup KAIJU OMEGA). Kumpulkan G-Coins cepat lewat event Boss Raid.</li>
+        <li><strong>Bahasa Indonesia (Kode Kaiju Omega):</strong> Per {html.escape(codes_data['updated'])}, belum ada kode aktif resmi untuk <em>{roblox_title_html}</em> (grup {html.escape(group_short)}). Kumpulkan G-Coins cepat lewat event Boss Raid.</li>
       </ul>
 
       {render_faq_section(faq_items)}
@@ -1092,7 +1108,7 @@ def build_controls_page(pages_data: dict, codes_data: dict, updates: list[dict])
       <div class="ko-answer">
         <p><strong>First 30 Minutes Action Plan:</strong></p>
         <ol class="ko-steps">
-          <li>Join <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['roblox_current_title'])}</a> (Place <code>121212383083318</code> by KAIJU OMEGA).</li>
+          <li>Join <a href="{pages_data['official_game_url']}" target="_blank" rel="noopener noreferrer">{html.escape(pages_data['roblox_current_title'])}</a> (Place <code>121212383083318</code> by {html.escape(group_name_short(pages_data))}).</li>
           <li>Spawn on <a href="/{SLUG}/kaiju-list/#profile-godzilla-2019">Godzilla 2019</a> or <a href="/{SLUG}/kaiju-list/#profile-kiryu">Kiryu</a> and smash downtown blocks for early G-Coins.</li>
           <li>Manage Energy (blue) and trigger Ultimate (<code>G</code> / <code>L2</code>) at <code>100/100</code>.</li>
           <li>Drop city farming immediately when bottom-left <strong>Boss Raid</strong> or <strong>Juggernaut</strong> starts.</li>
@@ -1306,7 +1322,7 @@ def build_about_page(pages_data: dict, roster_data: dict, updates: list[dict]) -
       </div>
 
       <div class="ko-answer">
-        <p>This Kaiju Omega (now titled <strong>{html.escape(pages_data['roblox_current_title'])}</strong>) guide hub is an independent, unofficial fan resource published on <strong>MonsterSurvivors.plus</strong>. It is not affiliated with, endorsed by, or connected to KAIJU OMEGA (Light Studio Games Group), Toho Company Ltd., Passion Republic Games, or Roblox Corporation.</p>
+        <p>This Kaiju Omega (now titled <strong>{html.escape(pages_data['roblox_current_title'])}</strong>) guide hub is an independent, unofficial fan resource published on <strong>MonsterSurvivors.plus</strong>. It is not affiliated with, endorsed by, or connected to {html.escape(group_name_display(pages_data))} (Light Studio Games Group), Toho Company Ltd., Passion Republic Games, or Roblox Corporation.</p>
       </div>
 
       <h2>How Data in This Hub Is Verified</h2>
@@ -1349,13 +1365,13 @@ def build_contact_page(pages_data: dict, updates: list[dict]) -> str:
 
       <h2>What You Can Report</h2>
       <ul>
-        <li><strong>New Official Promo Codes:</strong> Share the exact code string, reward text, and link to the KAIJU OMEGA group announcement or game description.</li>
+        <li><strong>New Official Promo Codes:</strong> Share the exact code string, reward text, and link to the {html.escape(group_name_display(pages_data))} group announcement or game description.</li>
         <li><strong>Roster &amp; Move Changes:</strong> Report newly added kaiju, remodeled kits, Level 200 HP/Energy values, or rotated characters removed from the Menu list.</li>
         <li><strong>Boss Raid &amp; Event Adjustments:</strong> Flag changes to Supernova Boss Raid payouts, floor pickup amounts, or event rotation timers.</li>
       </ul>
 
       <h2>Non-Official Support Notice</h2>
-      <p>We cannot recover Roblox accounts, restore lost G-Coins, or process in-game purchases. For game bugs or moderation issues, contact the developer through the official <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">KAIJU OMEGA Roblox Group</a>.</p>
+      <p>We cannot recover Roblox accounts, restore lost G-Coins, or process in-game purchases. For game bugs or moderation issues, contact the developer through the official <a href="{pages_data['official_group_url']}" target="_blank" rel="noopener noreferrer">{html.escape(group_name_short(pages_data))} Roblox Group</a>.</p>
     </div>
   </main>
 {render_footer(pages_data, updates)}"""
@@ -1466,9 +1482,10 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
         "Controls page mixed pages_data.updated into codes check date",
     )
 
-    # 6. Dynamic roblox_current_title propagation mutation test (no hardcoded stale title)
+    # 6. Dynamic roblox_current_title & roblox_group_name propagation mutation test (no hardcoded stale title)
     mut_title = "Kaiju Infinity SYNTHETIC TEST TITLE"
-    mut_pages = dict(pages_data, roblox_current_title=mut_title)
+    mut_group = "Synthetic-Group-Test"
+    mut_pages = dict(pages_data, roblox_current_title=mut_title, roblox_group_name=mut_group)
     for page_name, rendered in (
         ("hub", build_hub_page(mut_pages, codes_data, roster_data, act0, [], upd0)),
         ("codes", build_codes_page(mut_pages, codes_data, act0, exp0, [], upd0)),
@@ -1476,8 +1493,11 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
         ("about", build_about_page(mut_pages, roster_data, upd0)),
     ):
         assert_true(mut_title in rendered, f"Dynamic roblox_current_title missing on {page_name}")
-        for stale in ("Kaiju Infinity UPDATE!!!", "Kaiju Infinity ADMIN ABUSE!!!", "Kaiju Infinity G24 UPDATE REVAMP!", "Kaiju Infinity G24 UPDATE 3 hours"):
+        assert_true(mut_group in rendered, f"Dynamic roblox_group_name missing on {page_name}")
+        for stale in ("Kaiju Infinity UPDATE!!!", "Kaiju Infinity ADMIN ABUSE!!!", "Kaiju Infinity G24 UPDATE REVAMP!", "Kaiju Infinity G24 UPDATE 3 hours", "Kaiju Alfa Revamped!"):
             assert_true(stale not in rendered, f"Stale hardcoded title '{stale}' leaked on {page_name}")
+    contact_mut = build_contact_page(mut_pages, upd0)
+    assert_true(mut_group in contact_mut, "Dynamic roblox_group_name missing on contact")
 
     print(
         f"SELF_TEST: PASS (0-code baseline, overdue review_by, historical replay, single expiry, "
@@ -1634,7 +1654,7 @@ def sync_shared_files(pages_data: dict, roster_data: dict, active_codes: list[di
     ko_pp = (
         '\n                <h3 id="kaiju-omega" class="text-xl font-bold mb-3 mt-6">3.6 Kaiju Omega Hub</h3>\n'
         '                <p class="text-gray-300 leading-relaxed">\n'
-        '                    Pages inside our unofficial Kaiju Omega (Kaiju Infinity) guide hub (<code>/kaiju-omega/</code>) follow this site-wide Privacy Policy, including Google Analytics, Google AdSense on content pages (excluded on hub About and Contact pages), and Cloudflare hosting analytics. External links to the KAIJU OMEGA Roblox group and experience open on Roblox\'s own platform under Roblox Corporation\'s privacy policy.\n'
+        f'                    Pages inside our unofficial Kaiju Omega (Kaiju Infinity) guide hub (<code>/kaiju-omega/</code>) follow this site-wide Privacy Policy, including Google Analytics, Google AdSense on content pages (excluded on hub About and Contact pages), and Cloudflare hosting analytics. External links to the {html.escape(group_name_display(pages_data))} Roblox group and experience open on Roblox\'s own platform under Roblox Corporation\'s privacy policy.\n'
         '                </p>'
     )
     ka_pp_pat = r'(<h3 id="kaiju-alpha"[^>]*>.*?</h3>\s*<p[^>]*>.*?</p>)'
