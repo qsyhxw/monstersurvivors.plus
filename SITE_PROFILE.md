@@ -284,22 +284,22 @@
 | `/kaiju-alpha/contact/` | PASS（无广告 / 0 findings） | CF 邮箱混淆解码后 64 位一致 | `1b27f5d` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
 | `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `1b27f5d` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
 
-## 12. Kaiju Omega 游戏专区上线与验收状态（2026-12-22 首发，2026-12-26 事件同步，现名 Kaiju Alfa Revamped!）
+## 12. Kaiju Omega 游戏专区上线与验收状态（2026-12-22 首发，2026-12-27 事件同步，现名 Kaiju Infinity Revamped!）
 
-- 首次上线日期：`2026-12-22`｜最新维护同步：`2026-12-26`（哨兵 Issue `#23`/`#24`）｜当前内容线上提交：`bf7f305`｜生成源：`scripts/build_kaiju_omega_hub.py --as-of-updated --self-test --sync-shared`（纯 Python 标准库零第三方依赖）＋`data/kaiju-omega-{pages,codes,roster,media-manifest}.json`。
+- 首次上线日期：`2026-12-22`｜最新维护同步：`2026-12-27`（哨兵 Issue `#27`/`#28`，同步更名 `Kaiju Infinity Revamped!` 与群组更名 `-Infinity_ _Studios-`）｜当前内容线上提交：`1e1787d`｜生成源：`scripts/build_kaiju_omega_hub.py --as-of-updated --self-test --sync-shared`（纯 Python 标准库零第三方依赖）＋`data/kaiju-omega-{pages,codes,roster,media-manifest}.json`。
 - 视觉方向（设计参考卡）：Obsidian Plasma & Molten Gold（黑曜石曜紫暗底 `#0b0912` + 熔岩金 `#f5b82e` + 进化品红 `#e855c5` + 极光冰青 `#5eead4`），全宽通栏双轴 Hero + 6 怪兽实机直选条 + 2 宽幅头条 & 4 紧凑任务卡非均等拼版，彻底区隔于同站 `/kaiju-alpha/` 与 `/mechs-vs-kaiju-s-ragdoll/`。
-- 线上 64 位字节总口径（`bf7f305`）：`7/9` 受检页面（6 个专区页 + 根首页 `/`）与 `9/9` 关键静态资源及 `sitemap.xml` 原始响应 64 位 SHA-256 逐字节一致；`2/9` 含邮箱页（`/kaiju-omega/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `9/9` PASS（详见 `_private/kaiju-omega/live-verify-final.json`）；首发本机 Codex 独立只读交叉复审终局签核 `PASS_WITH_ADVISORIES`（`_private/kaiju-omega/codex-signoff-r3.md`）。
+- 线上 64 位字节总口径（`1e1787d`）：`7/9` 受检页面（6 个专区页 + 根首页 `/`）与 `9/9` 关键静态资源及 `sitemap.xml` 原始响应 64 位 SHA-256 逐字节一致；`2/9` 含邮箱页（`/kaiju-omega/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `9/9` PASS（详见 `_private/kaiju-omega/live-verify-final.json`）；首发本机 Codex 独立只读交叉复审终局签核 `PASS_WITH_ADVISORIES`（`_private/kaiju-omega/codex-signoff-r3.md`）。
 
 | 独立 URL | 本地 QA | 线上 64 位验收 | 提交号 | 诚实保留项 |
 | --- | --- | --- | --- | --- |
-| `/kaiju-omega/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 广告真实填充 `NOT_CHECKED`；`review_by: 2027-01-02` |
-| `/kaiju-omega/codes/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 截至 2026-12-26 公开 Roblox 描述无活跃码；广告填充 `NOT_CHECKED` |
-| `/kaiju-omega/kaiju-list/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 15 只实机核实怪兽，3 条单场 Level 200 HP 示例其余以 `—` 标示；广告填充 `NOT_CHECKED` |
-| `/kaiju-omega/controls-and-beginner-guide/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | 三端键位来自实机 HUD 截帧；广告填充 `NOT_CHECKED` |
-| `/kaiju-omega/boss-raid-and-g-coins/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `bf7f305` | Boss Raid 掉落数字标明为单场实机示例；广告填充 `NOT_CHECKED` |
-| `/kaiju-omega/about/` | PASS（无广告） | 原始响应 64 位一致 | `bf7f305` | 无广告信任页 |
-| `/kaiju-omega/contact/` | PASS（无广告） | CF 邮箱混淆解码后 64 位一致 | `bf7f305` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
-| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `bf7f305` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
+| `/kaiju-omega/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `1e1787d` | 广告真实填充 `NOT_CHECKED`；`review_by: 2027-01-03` |
+| `/kaiju-omega/codes/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `1e1787d` | 截至 2026-12-27 公开 Roblox 描述与群组无活跃码；广告填充 `NOT_CHECKED` |
+| `/kaiju-omega/kaiju-list/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `1e1787d` | 15 只实机核实怪兽，3 条单场 Level 200 HP 示例其余以 `—` 标示；广告填充 `NOT_CHECKED` |
+| `/kaiju-omega/controls-and-beginner-guide/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `1e1787d` | 三端键位来自实机 HUD 截帧；广告填充 `NOT_CHECKED` |
+| `/kaiju-omega/boss-raid-and-g-coins/` | PASS（0 BLOCK / 0 findings） | 原始响应 64 位一致 | `1e1787d` | Boss Raid 掉落数字标明为单场实机示例；广告填充 `NOT_CHECKED` |
+| `/kaiju-omega/about/` | PASS（无广告） | 原始响应 64 位一致 | `1e1787d` | 无广告信任页 |
+| `/kaiju-omega/contact/` | PASS（无广告） | CF 邮箱混淆解码后 64 位一致 | `1e1787d` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
+| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `1e1787d` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
 
 ## 13. Kaiju Impact: Godzilla x Kong Titan Brawler 游戏专区上线与验收状态（2026-12-25 首发，2026-12-26 事件同步，8 页 GAME_HUB）
 

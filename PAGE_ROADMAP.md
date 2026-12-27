@@ -1,5 +1,11 @@
 # PAGE_ROADMAP
 
+## 2026-12-27 /weihu 哨兵事件同步（Issue #27 / #28）
+
+| 日期 | URL | 做了什么 | 格式/增量类型 | 核对结果 | 状态 | 下次触发 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-27 | `/kaiju-omega/`、`/kaiju-omega/codes/`、`/kaiju-omega/controls-and-beginner-guide/`、`/kaiju-omega/about/`、`/kaiju-omega/contact/`（含其余 2 页页脚联动、`privacy-policy/index.html` #3.6 与 `sitemap.xml`/`sitemap-recent.xml`/`feed.xml`） | 同步官方更名 `Kaiju Infinity Revamped!`（原 `Kaiju Alfa Revamped!`，canonical `/games/121212383083318/Kaiju-Infinity-Revamped`，简介仍为 `KAIJU INFINITY!`）、开发者群组 ID `879593332` 同步更名 `-Infinity_ _Studios-`（原 `KAIJU OMEGA`，URL `/communities/879593332/Infinity-Studios`）、`updated=2026-12-27T07:28:26.197Z`、快照（visits `1,282,868`、favorites `4,861`、approval `64.9%`、群成员 `9,042`）及 0 活跃兑换码复核（`review_by` 滚动至 `2027-01-03`）；`build_kaiju_omega_hub.py` 新增动态 `roblox_group_name` 渲染与变异自测，并将 `Kaiju Alfa Revamped!` 加入旧标题防回流断言；未实质改写的 `/kaiju-omega/kaiju-list/`、`/kaiju-omega/boss-raid-and-g-coins/` 保留 `2026-12-22` | 事件同步 | 三轮幂等 PASS（`IDEMPOTENCY_DRIFT=0`）+ 双版本 `content_gate` 0 BLOCK + 主题/媒体清单 0 BLOCK + `ADS_PASS`/`GA4_PASS`/`STATIC_PASS`（22 项单测 OK）+ `CI_DEPS_PASS` + 3 项 GitHub Actions 全绿 + 线上 `live_verify`（7/9 原始 64 位一致、2/9 含邮箱页 CF 解码还原一致、9/9 资源一致、`/ads.txt` PASS、2/2 404、5/5 隔离，内容提交 `1e1787d`，自动关闭 `#27`/`#28`） | PUBLISHED | `2027-01-03` (`review_by`) 或哨兵触发 |
+
 ## 2026-12-26 /weihu 哨兵事件同步（Issue #23 / #24 / #25 / #26）
 
 | 日期 | URL | 做了什么 | 格式/增量类型 | 核对结果 | 状态 | 下次触发 |
