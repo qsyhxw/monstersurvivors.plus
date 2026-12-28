@@ -150,6 +150,23 @@
         "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/"
       ]
+    },
+    {
+      "id": "sew-universe-meta",
+      "name": "Roblox Survive Evil Worms 官方体验元数据监测 (Universe 10779278931)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10779278931",
+      "fields": [
+        "data.0.name",
+        "data.0.description",
+        "data.0.rootPlaceId"
+      ],
+      "note": "提取官方 Games API 稳定非空字段（name/description/rootPlaceId），剔除 playing/visits/favoritedCount、免费体验恒为 null 的 price 及毫秒级 data.0.updated 防无实质内容保存噪声。游戏改名、简介新增兑换码/更新说明或切换入口时自动告警；收到提醒后按 FACT_CHECK 核实再更新专区。",
+      "affected": [
+        "/survive-evil-worms/",
+        "/survive-evil-worms/codes/",
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ]
     }
   ]
 }

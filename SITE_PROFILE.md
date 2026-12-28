@@ -261,6 +261,7 @@
 | `KO-SENTINEL-META` | Roblox Games API (`universeIds=10612180512`) 稳定字段（`name/description/rootPlaceId`，2026-12-25 降噪剔除毫秒级 `updated`） | `DETECT_ONLY` | 每日 1 次（`17 2 * * *`） | `auto-sentinel` | 2026-12-22 启用，2026-12-25 降噪（`748ccf0`，基线 `#22`，云端实测 `runs/51762218425` PASS） |
 | `KI-SENTINEL-META` | Roblox Games API (`universeIds=10792666023`) 稳定字段（`name/description/price/updated/rootPlaceId`） | `DETECT_ONLY` | 每日 1 次（`17 2 * * *`） | `auto-sentinel` | 2026-12-25 启用（`runs/51727601021`，监测 500 Robux 免费转正与更新） |
 | `KI-SENTINEL-GAMES` | Roblox 群组 `Kaiju Impact` (`755497094`) 公开体验列表指纹（剥离动态计数/游标） | `DETECT_ONLY` | 每日 1 次（`17 2 * * *`） | `auto-sentinel` | 2026-12-25 启用（`runs/51727601021`） |
+| `SEW-SENTINEL-META` | Roblox Games API (`universeIds=10779278931`) 稳定非空字段（`name/description/rootPlaceId`，剔除动态计数与毫秒级 `updated`） | `DETECT_ONLY` | 每日 1 次（`17 2 * * *`） | `auto-sentinel` | 2026-12-28 启用（首发同会话直建，含 Gmail 通知） |
 | `MS-COMP-WATCH` | 同行 sitemap（实测候选体量过小或过重） | `DEFER` | — | — | 暂不建（待指定同行域名再评估） |
 
 ## 11. Kaiju Alpha 游戏专区上线与验收状态（2026-12-18 首发，2026-12-28 /buquan 扩增至 13 页）
@@ -359,3 +360,21 @@
 | `/full-metal-kaiju-hunters/about/` | PASS（0 AdSense / 0 image findings） | 原始响应 64 位一致 | `36a385c` | 无广告信任页（0 AdSense） |
 | `/full-metal-kaiju-hunters/contact/` | PASS（0 AdSense / 0 image findings） | CF 邮箱混淆解码后 64 位一致 | `36a385c` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页（0 AdSense） |
 | `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `36a385c` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
+
+## 16. Survive Evil Worms 游戏专区上线、验收状态与版本哨兵（2026-12-28 首发）
+
+- 首次上线日期：`2026-12-28`｜首发内容提交：`7ae7578`（`da08455..7ae7578`）｜生成源：`scripts/build_survive_evil_worms_hub.py --as-of-updated --self-test --sync-shared --sync-manifest`（纯 Python 标准库零第三方依赖）＋`data/survive-evil-worms-{pages,codes,db,media-manifest}.json`（5 槽 Weapon Locker 15 项装备与建筑、9 个官方 Game Passes、10 条敌人/Boss 威胁记录、2 枚活跃 Shop 兑换码 + 4 档 Watch Ad 阶梯 + 4 档 Robux 虫币包、50 项现役 WebP / 0 冗余）。
+- 视觉方向（四维视觉基准）：Comic Ink High-Contrast（暖石灰底 `#f7f3eb` + 纯白卡片 `#ffffff` + 深紫炭反色顶栏/Hero/页脚 `#181320` + 酸柠绿焦点/强调 `#c6f135` + 深莓红 `#a31954` + 2px 粗墨线边框与 4px 硬偏移阴影 + 本站托管 `goldman-700-latin.woff2`），彻底区隔于同站暗黑海军蓝、黑曜紫金与冷灰战术专区。
+- 版本哨兵（`config/sentinel.json`）：命中自动直建档（`GAME_HUB` + `FAST` 节奏 + 官方 Roblox Games API 结构化源），已于同会话直建 `sew-universe-meta`（`DETECT_ONLY`，每日 UTC `17 2 * * *` 监测 `universeIds=10779278931` 稳定字段 `name/description/rootPlaceId`，不自动改页）。
+- 线上 64 位字节总口径（`模板/live_verify.py`，`_private/survive-evil-worms/live-verify-final.json`）：`7/9` 受检页面（6/7 专区页 + 根首页 `/`）与 `10/10` 关键静态资源（`theme.css?v=45608a5f`、`hub.css?v=d6d866d7`、`hub.js?v=472ec3b4`、`goldman-700-latin.woff2` 及 6 张核心实机/宣传图）与 `sitemap.xml`（含 7 条专区 URL）原始响应 64 位 SHA-256 逐字节一致；`2/9` 含邮箱页（`/survive-evil-worms/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `9/9` PASS；`2/2` 随机 404、`6/6` 内部路径隔离 404 与 `/ads.txt` 均通过；本机异构 Codex（`gpt-6.2-sol`）四轮独立只读交叉复审 R4 终局签核 **`PASS_WITH_ADVISORIES`**（B01–B03 全部 `CLOSED`，报告见 `_private/survive-evil-worms/codex-signoff-r4.md`）。
+
+| 独立 URL | 本地 QA | 线上 64 位验收 | 提交号 | 诚实保留项 |
+| --- | --- | --- | --- | --- |
+| `/survive-evil-worms/` | PASS（0 BLOCK / 0 findings / 4 处深色区 Tab 酸柠绿焦点实测 PASS） | 原始响应 64 位一致 | `7ae7578` | 广告真实填充 `NOT_CHECKED`；`review_by: 2027-01-04` |
+| `/survive-evil-worms/codes/` | PASS（0 BLOCK / 0 findings / 5 态同步自测 & 剪贴板降级回归 PASS） | 原始响应 64 位一致 | `7ae7578` | `WEAPONSFORYOU` / `BOSSHUNT` 区分 2026-12-24 录屏实兑与 2026-12-28 公开清单复核（含 30 Worms 剪辑差额说明）；OS 剪贴板写入与广告填充 `NOT_CHECKED` |
+| `/survive-evil-worms/weapons-and-loadouts/` | PASS（0 BLOCK / 0 findings / 筛选/排序/深链/XSS/预算器交互 PASS） | 原始响应 64 位一致 | `7ae7578` | `Heal Pistol` 2,000 Worms 明标为社区报告估价（预算器静态提示节点空由 JS 填充）；广告填充 `NOT_CHECKED` |
+| `/survive-evil-worms/worms-and-boss-guide/` | PASS（0 BLOCK / 0 findings / Tier Chip `#enemy-*` 高亮 & 唯一 ID PASS） | 原始响应 64 位一致 | `7ae7578` | Broodmother 4/5 卵囊与 54,149 / 132,768 HP 均严格限定为不同场次实拍观察样本；广告填充 `NOT_CHECKED` |
+| `/survive-evil-worms/beginner-farming-guide/` | PASS（0 BLOCK / 0 findings / 战斗态手机 HUD 实拍核验 PASS） | 原始响应 64 位一致 | `7ae7578` | 广告真实填充 `NOT_CHECKED` |
+| `/survive-evil-worms/about/` | PASS（0 AdSense / 0 findings） | 原始响应 64 位一致 | `7ae7578` | 无广告信任页（0 AdSense） |
+| `/survive-evil-worms/contact/` | PASS（0 AdSense / 0 findings） | CF 邮箱混淆解码后 64 位一致 | `7ae7578` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页（0 AdSense） |
+| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `7ae7578` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
