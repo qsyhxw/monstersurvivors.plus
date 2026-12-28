@@ -198,7 +198,9 @@
         "kaiju-alpha/cells-and-leveling/index.html",
         "kaiju-alpha/codes/index.html",
         "kaiju-alpha/es/codigos/index.html",
+        "kaiju-alpha/gamepasses/index.html",
         "kaiju-alpha/index.html",
+        "kaiju-alpha/kaiju-list/index.html",
         "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
         "kaiju-alpha/unlocks-and-locations/index.html",
@@ -1121,7 +1123,9 @@
         "kaiju-alpha/codes/index.html",
         "kaiju-alpha/contact/index.html",
         "kaiju-alpha/es/codigos/index.html",
+        "kaiju-alpha/gamepasses/index.html",
         "kaiju-alpha/index.html",
+        "kaiju-alpha/kaiju-list/index.html",
         "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
         "kaiju-alpha/unlocks-and-locations/index.html",
@@ -1218,7 +1222,9 @@
         "kaiju-alpha/codes/index.html",
         "kaiju-alpha/contact/index.html",
         "kaiju-alpha/es/codigos/index.html",
+        "kaiju-alpha/gamepasses/index.html",
         "kaiju-alpha/index.html",
+        "kaiju-alpha/kaiju-list/index.html",
         "kaiju-alpha/pt/codigos/index.html",
         "kaiju-alpha/tier-list/index.html",
         "kaiju-alpha/unlocks-and-locations/index.html",
@@ -1228,7 +1234,7 @@
       "checks": [
         {
           "attrs": {
-            "src": "/assets/kaiju-alpha/hub.js?v=a1f7bc88"
+            "src": "/assets/kaiju-alpha/hub.js?v=aa9930d4"
           },
           "boolean_attrs": [
             "defer"

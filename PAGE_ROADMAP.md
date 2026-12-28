@@ -1,5 +1,23 @@
 # PAGE_ROADMAP
 
+## 2026-12-28 /buquan Kaiju Alpha 专区深度补全（同行参考拆解 + 12-27 闭服同步 + 扩增至 13 页）
+
+| 日期 | 独立 URL | 做了什么 | 格式/增量 | 核对结果（03 §5） | 交付状态 | 下次触发 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-28 | `/kaiju-alpha/kaiju-list/` | CREATE：新建 F4 全量怪兽图鉴数据库（31 条建模条目：30 只跨时代怪兽 + 旧版 Tank 100% 游戏内真实模型图标 + 搜索/Era/Cost/Fly/Sort/深链/Reset + 官方 Universe `10732236937` API 全部 11 枚徽章快照 + 16 行补充 Wiki 参考表） | F4 database / C+E | 内容自查 PASS｜F4｜首屏 2 句总览 + 6 项筛选排序栏 + 31/31 行真实图标表｜C+E｜KA-24, KA-25｜31 模型图标全入清单 0 BLOCK/0 WARN｜v3 `content_gate` 0 BLOCK/0 WARN + `image_audit` 1440/390 0 findings + Playwright 排序/深链/锚点解锁回归 PASS | LOCAL_OK | 官方回归或新怪兽实装 |
+| 2026-12-28 | `/kaiju-alpha/gamepasses/` | CREATE：新建官方 Gamepasses 对比与 EMJEZ 仿冒商店避坑页（Burning/Thermonuclear/Frostbite/Volcanic Biollante/Tank 历史对比、Thermonuclear 历史 Wiki 技能表、2 张实机对战帧 + 揭露非官方独立体验 EMJEZ Place `77861634807774` / Universe `8644017830` 19 个无关礼包） | other / C+B+E | 内容自查 PASS｜other｜首屏 Robux 安全提示 + 官方通行证对比表｜C+B+E｜KA-22, KA-25｜2 实机对战帧 + 3 模型图标｜v3 `content_gate` 0 BLOCK/0 WARN + `image_audit` 0 findings | LOCAL_OK | 官方回归或新通行证上线 |
+| 2026-12-28 | `/kaiju-alpha/` | UPDATE：结构复审升级 8 张独立任务卡（桌面 4×2 / 手机 2×4）与 8 项单行导航；首屏与时间线同步 12-27 官方 Discord 更名 `Kaiju Alpha Memorial (closed)` 与 EXDREAM 分家公告（配实拍裁剪帧 `discord-memorial-closed.webp`）及官方 vs `EMJEZ`/`MSEGI`/`SEJME` 对比表 | F9 hub / C+B+E | 内容自查 PASS｜F9｜8 独立页卡 + 闭服警示 + 8 条 FAQ｜C+B+E｜KA-21..25｜47 现役素材清单 0 BLOCK/0 WARN + `image_audit` 0 findings | LOCAL_OK | 2027-01-15 月度复盘 |
+| 2026-12-28 | `/kaiju-alpha/updates-and-schedule/` | UPDATE：更新为 12-27 官方 Memorial 闭服公告、EXDREAM 独立声明、Founder 停服宣言与 12-28 `EMJEZ` 克隆现状及 Update 59 暂停边界 | other / B+C+E | 内容自查 PASS｜other｜配 `discord-memorial-closed.webp` 等 3 帧｜KA-21..23｜v3 `content_gate` 0 BLOCK/0 WARN + `image_audit` 0 findings | LOCAL_OK | 官方群组恢复公开 |
+| 2026-12-28 | `/kaiju-alpha/codes/` | UPDATE：区分 `redemption_live: false` 闭服归档态，明确 4 枚 Update 58 码已归档且原服受限期间无法核验实兑，加入 `EMJEZ` Place `77861634807774` 警示（`review_by: 2027-01-04`） | F1 codes / C+E | 内容自查 PASS｜F1｜闭服归档自测 + 剪贴板降级回归 PASS｜KA-21..23｜v3 `content_gate` 0 BLOCK/0 WARN + `image_audit` 0 findings | LOCAL_OK | `review_by: 2027-01-04` |
+| 2026-12-28 | `/kaiju-alpha/es/codigos/` | UPDATE：纯西语原子同步 `redemption_live: false` 闭服归档态、12-27 Memorial 公告与 `EMJEZ` 克隆警示（保持三向 `hreflang`） | F1 codes (es) / F+C+E | 内容自查 PASS｜F1｜闭服归档自测 + 剪贴板降级回归 PASS｜v3 `content_gate` 0 BLOCK/0 WARN + `image_audit` 0 findings | LOCAL_OK | `review_by: 2027-01-04` |
+| 2026-12-28 | `/kaiju-alpha/pt/codigos/` | UPDATE：纯巴葡原子同步 `redemption_live: false` 闭服归档态、12-27 Memorial 公告与 `EMJEZ` 克隆警示（保持三向 `hreflang`） | F1 codes (pt-BR) / F+C+E | 内容自查 PASS｜F1｜闭服归档自测 + 剪贴板降级回归 PASS｜v3 `content_gate` 0 BLOCK/0 WARN + `image_audit` 0 findings | LOCAL_OK | `review_by: 2027-01-04` |
+| 2026-12-28 | `/kaiju-alpha/tier-list/` | UPDATE：保持 19 只核心实战排行定位，补齐指向 `/kaiju-alpha/kaiju-list/`（31 建模条目全量库）与 `/kaiju-alpha/gamepasses/` 的清晰分流入口 | F3 tier / C+E | 内容自查 PASS｜F3｜19 只筛选与锚点解锁回归 PASS｜v3 `content_gate` 0 BLOCK/0 WARN + `image_audit` 0 findings | LOCAL_OK | 平衡大改 |
+| 2026-12-28 | `/kaiju-alpha/cells-and-leveling/` | UPDATE：在 5 维 40 点加点下新增 6 只双引擎热搜怪兽专属 40 点 Build 预设表（Godzilla 2019/Minus One/Heisei/Shin/Burning/Shimo）与手机端触控/Fast Mode 提示 | F8 beginner / C+E | 内容自查 PASS｜F8｜6 组 20/40 点数核验 PASS｜v3 `content_gate` 0 BLOCK/0 WARN + `image_audit` 0 findings | LOCAL_OK | 机制改版 |
+| 2026-12-28 | `/kaiju-alpha/boss-guide/` | UPDATE：同步 8 项新导航、相关任务互链与表格可聚焦滚动区域 | F5 location / B+C+E | 内容自查 PASS｜F5｜v3 `content_gate` 0 BLOCK/0 WARN + `image_audit` 0 findings | LOCAL_OK | 新 Boss 上线 |
+| 2026-12-28 | `/kaiju-alpha/unlocks-and-locations/` | UPDATE：同步 8 项新导航、互链全量图鉴与通行证页及表格可聚焦滚动区域 | F5 location / B+C+E | 内容自查 PASS｜F5｜v3 `content_gate` 0 BLOCK/0 WARN + `image_audit` 0 findings | LOCAL_OK | 新地图坐标核实 |
+| 2026-12-28 | `/kaiju-alpha/about/` | UPDATE：同步 12-27 闭服核验口径、`EMJEZ` 辨认、11 枚官方徽章与 31 条建模图鉴覆盖说明（0 AdSense） | trust | 无广告 + `check_integrations` 127 HTML `STATIC_PASS` + `image_audit` 0 findings | LOCAL_OK | 架构变更 |
+| 2026-12-28 | `/kaiju-alpha/contact/` | UPDATE：同步 12-28 纠错范围（含 `EMJEZ` 等仿冒服反馈，保持 0 AdSense） | trust | 无广告 + `check_integrations` `STATIC_PASS` + `image_audit` 0 findings | LOCAL_OK | 联系邮箱变更 |
+
 ## 2026-12-27 /weihu 哨兵事件同步（Issue #27 / #28）
 
 | 日期 | URL | 做了什么 | 格式/增量类型 | 核对结果 | 状态 | 下次触发 |
