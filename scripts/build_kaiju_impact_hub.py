@@ -157,7 +157,7 @@ def active_code_status_short(codes_data: dict, active_codes: list[dict]) -> str:
     return "0 public codes (Beta)"
 
 
-def dynamic_updates(pages_data: dict, codes_data: dict, active_codes: list[dict], titan_count: int, map_count: int) -> list[dict]:
+def dynamic_updates(pages_data: dict, codes_data: dict, active_codes: list[dict], titan_count: int, map_count: int, orig_count: int) -> list[dict]:
     n = len(active_codes)
     is_live = bool(codes_data.get("code_system_live", False))
     if is_live and n > 0:
@@ -168,8 +168,8 @@ def dynamic_updates(pages_data: dict, codes_data: dict, active_codes: list[dict]
         code_title = "Kaiju Impact Codes Checked (0 Public Beta Codes + U.S.S. Argo Special Code Rules)"
     return [
         {"date": codes_data["updated"], "title": code_title, "url": f"/{SLUG}/codes/"},
-        {"date": pages_data["updated"], "title": f"Expanded {titan_count}-Entity Live Roster (Monsterverse & 7 Originals) + Real HUD Kits", "url": f"/{SLUG}/titans-roster/"},
-        {"date": pages_data["updated"], "title": f"New Military Invasion 5-Wave Boss & Wild NPC Farming Guide ({map_count} Maps Verified)", "url": f"/{SLUG}/military-invasion-and-npcs/"},
+        {"date": pages_data["updated"], "title": f"Expanded {titan_count}-Entity Archive (Monsterverse & {orig_count} Originals) + Real HUD Kits", "url": f"/{SLUG}/titans-roster/"},
+        {"date": pages_data["updated"], "title": f"New Military Invasion Wave 1/5 HUD & Wild NPC Guide ({map_count} Verified Maps)", "url": f"/{SLUG}/military-invasion-and-npcs/"},
     ]
 
 
@@ -458,7 +458,7 @@ def build_hub_page(
         hub_code_preview = f"The promo code system is enabled, with <strong>0 active public codes</strong> running ({codes_data['updated']}). Check the Codes page for player-reported special code notes and fast G-Cells farming."
     else:
         hub_code_faq = f"As of {codes_data['updated']}, no verifiable public promo codes were found during the 500 Robux Early Access Beta. Creator footage reports restricted special giveaway codes{argo_note}, and Kaiju Alpha codes such as RETURN do not work here."
-        hub_code_preview = f"<strong>0 verifiable public codes</strong> during Early Access Beta (verified {codes_data['updated']}). Do not waste time on Kaiju Alpha codes like <code>RETURN</code>—use our Codes page to track public drops and player-reported special code notes."
+        hub_code_preview = f"<strong>0 verifiable public codes</strong> during Early Access Beta. Do not waste time on Kaiju Alpha codes like <code>RETURN</code>—use our Codes page to track public drops and player-reported special code notes."
 
     faqs = [
         {
@@ -475,11 +475,11 @@ def build_hub_page(
         },
         {
             "q": "How many playable Kaiju and Titans are verified in this archive?",
-            "a": f"This archive currently tracks {n} live playable entities from the official KAIJUS menu ({titan_names_csv}) across {m_count} observed arena maps.",
+            "a": f"This archive currently tracks {n} verified playable entities (24 visible slots on the official KAIJUS menu plus Monster Zero verified via combat HUD: {titan_names_csv}) across {m_count} verified arena maps.",
         },
         {
             "q": "How does the Military Invasion Boss event work in Kaiju Impact?",
-            "a": "Military Invasion is a 5-wave server defense event with a 15-minute timer. The naval Carrier starts locked behind a fleet shield (Carrier protected — Destroy the fleet first), so defending Kaiju must sink escort Corvettes and fleet ships before damaging the Carrier.",
+            "a": "Observed New York coastal HUD footage shows a 5-wave server defense counter (WAVE 1/5 on an ~15-minute timer) where the Aircraft Carrier starts locked behind the notice 'Carrier protected — Destroy the fleet first', requiring players to sink escort ships such as Corvettes first.",
         },
         {
             "q": "How many players fit in a Kaiju Impact server?",
@@ -896,7 +896,7 @@ def build_roster_page(
     faqs = [
         {
             "q": "How many playable Kaiju and Titans are verified in this Kaiju Impact roster?",
-            "a": f"This database tracks {n} live entities verified from the official KAIJUS selection menu (including {orig_count} Original Kaiju alongside licensed Monsterverse Titans{argo_suffix}): {titan_names_csv}.",
+            "a": f"This archive documents {n} verified playable entities (24 visible slots from the official KAIJUS menu plus Monster Zero confirmed via live combat HUD, including {orig_count} non-Monsterverse designs grouped editorially as Original{argo_suffix}): {titan_names_csv}. Check the scrollable in-game menu for any additional Beta entries.",
         },
         {
             "q": "Are Godzilla (2014), Godzilla (2021), Kong (2017), and MUTO Prime in Kaiju Impact?",
@@ -928,7 +928,7 @@ def build_roster_page(
       </div>
 
       <div class="ki-answer">
-        <p><strong>{n} live playable entities</strong> are verified below from the official Early Access <strong>KAIJUS</strong> menu and combat HUDs—spanning licensed Monsterverse Titans{argo_suffix}, and <strong>{orig_count} Original Kaiju</strong> (including Frostbound Behemoth, Elderok, and Thornivore). Sample HP values reflect single-match leveled builds rather than Level 1 base stats.</p>
+        <p><strong>{n} verified playable entities</strong> are documented below from the official Early Access <strong>KAIJUS</strong> menu (first 24 visible slots) and live combat HUDs (including Monster Zero)—covering Monsterverse Titans{argo_suffix}, plus <strong>{orig_count} non-Monsterverse designs</strong> grouped editorially as <strong>Original</strong>. Sample HP values reflect single-match leveled builds, and the scrollable in-game menu may hold additional Beta updates.</p>
       </div>
 
       <nav class="ki-toc" aria-label="Page sections">
@@ -942,7 +942,7 @@ def build_roster_page(
       <div class="ki-filter-bar" role="region" aria-label="Filter Titans roster">
         <div class="ki-filter-group">
           <label for="ki-search">Search Name or Move</label>
-          <input id="ki-search" type="search" placeholder="e.g. Hollow Quarry, Virulence, Elderok...">
+          <input id="ki-search" type="search" placeholder="Search Kaiju or move...">
         </div>
         <div class="ki-filter-group">
           <label for="ki-faction">Faction</label>
@@ -982,8 +982,8 @@ def build_roster_page(
 
       <h2 id="hud-visuals">Official KAIJUS Menu &amp; Verified HUD Move Kits</h2>
       <figure class="ki-figure">
-        {img_tag(f"/assets/{SLUG}/frames/kaijus-menu-roster.webp", "Official Kaiju Impact KAIJUS selection menu showing 24 playable icons across Monsterverse and Original Kaiju plus Male MUTO moveset and UPGRADE 20 tab", eager=True)}
-        <figcaption>Official in-game KAIJUS menu confirming 24 visible playable slots (with Monster Zero below the scroll fold), plus Male MUTO's 6-move panel and 20-point UPGRADE tab.</figcaption>
+        {img_tag(f"/assets/{SLUG}/frames/kaijus-menu-roster.webp", "Official Kaiju Impact KAIJUS selection menu showing 24 playable icons plus Male MUTO move panel and UPGRADE badge 20 on a Lv 100 account", eager=True)}
+        <figcaption>Official in-game KAIJUS menu confirming 24 visible playable slots (with Monster Zero verified via separate HUD footage), plus Male MUTO's 6-move panel and the Lv 100 sample UPGRADE badge (20).</figcaption>
       </figure>
       <figure class="ki-figure">
         {img_tag(f"/assets/{SLUG}/frames/godzilla-2019-hud.webp", "Godzilla (2019) Level 100+4 HUD in Tokyo City showing Atomic Mastery bar and 5 named attacks: Shatter Claw, Regal Sunder, Primal Charge, Lucent Heat Ray, Empyrean Smite")}
@@ -1085,8 +1085,8 @@ def build_tier_list_page(
             "a": "Monster Zero leads airborne PvP with L SHIFT Fly, Gravity Beams, and Crown Storm. Rodan and special-code U.S.S. Argo squads are the fastest aerial interceptors over Skull Island and New York City.",
         },
         {
-            "q": "How many skill upgrade points do you get by Level 100?",
-            "a": "The official KAIJUS menu displays an UPGRADE (20) badge at Level 100. Heavy ground brawlers generally split points across Health, Strength/Damage, and Regen, while fragile fliers prioritize Damage and Speed.",
+            "q": "Where do you spend stat upgrade points in Kaiju Impact?",
+            "a": "Select a Kaiju in the KAIJUS menu and open the UPGRADE tab (for example, one Lv 100 Male MUTO menu capture shows a badge of 20 available points; exact point totals depend on your live account and level). Heavy brawlers generally favor Health/Damage, while fragile fliers prioritize Damage and Speed.",
         },
     ]
 
@@ -1106,7 +1106,7 @@ def build_tier_list_page(
       </div>
 
       <div class="ki-answer">
-        <p><strong>Best Early Access Picks (Community-Reported):</strong> Pick <strong>Godzilla (2019)</strong> or <strong>Godzilla (2021)</strong> for high-HP beam duels and Military Invasion defense, <strong>Monster Zero</strong> for airborne Crown Storm dominance, <strong>Burning Godzilla</strong> or <strong>Frostbound Behemoth</strong> for AoE crowd control, and <strong>MUTO Prime</strong> for anti-Titan disruption. Rankings reflect Early Access Beta balance across all <strong>{n} verified entities</strong> and will shift with pre-launch patches.</p>
+        <p><strong>Best Early Access Picks (Community-Reported):</strong> Combining early gameplay showcases, verified 4th-gauge toolkits, and community rankings across our <strong>{n} verified entities</strong>, pick <strong>Godzilla (2019)</strong> or <strong>Godzilla (2021)</strong> for high-HP beam duels, <strong>Monster Zero</strong> for airborne Crown Storm dominance, <strong>Burning Godzilla</strong> or <strong>Frostbound Behemoth</strong> for AoE crowd control, and <strong>MUTO Prime</strong> for anti-Titan disruption. Early Access balance shifts frequently before mid-January.</p>
       </div>
 
       <h2 id="tier-grid">Community-Reported Early Access Tier Grid</h2>
@@ -1186,10 +1186,10 @@ def build_tier_list_page(
         <figcaption>Monster Zero (Level 100+4 sample, 5,150 HP) commanding New York City airspace with a full 50/50 Crown Storm bar.</figcaption>
       </figure>
 
-      <h2 id="build-priorities">Level 100+ Progression &amp; 20-Point UPGRADE Build Tips</h2>
+      <h2 id="build-priorities">Level 100+ Progression &amp; UPGRADE Stat Priorities</h2>
       <ul>
-        <li><strong>Spend All 20 UPGRADE Points by Level 100:</strong> The official KAIJUS menu tracks up to <strong>20 upgrade points</strong> at Level 100 plus ongoing <code>100+</code> Plus Levels—open <strong>MENU &rarr; UPGRADE</strong> immediately after hitting major level milestones.</li>
-        <li><strong>Heavy Brawlers (Godzilla 2019/2021, Kong 2021, Frostbound Behemoth):</strong> Prioritize <strong>Damage</strong> and <strong>Health / Regen</strong> so you survive beam trades, Meltdown bursts, and Military Invasion fleet fire.</li>
+        <li><strong>Check MENU &rarr; UPGRADE as You Level:</strong> Selecting a Kaiju in the KAIJUS menu opens its dedicated <strong>UPGRADE</strong> tab (a single Lv 100 Male MUTO menu capture displays a badge of <code>20</code>; exact point caps per Kaiju should be checked in your live menu) alongside <code>100+</code> Plus Levels.</li>
+        <li><strong>Heavy Brawlers (Godzilla 2019/2021, Kong 2021, Frostbound Behemoth):</strong> Prioritize <strong>Damage</strong> and <strong>Health / Regen</strong> so you survive beam trades, Meltdown bursts, and coastal Military Invasion fire.</li>
         <li><strong>Glass-Cannon Fliers (U.S.S. Argo, Male MUTO, Mothra):</strong> Invest in <strong>Damage</strong> first to secure kills quickly, then split remaining points between <strong>Speed</strong> and <strong>Regeneration</strong>—avoid trading inside Burning Godzilla's Meltdown pulse.</li>
       </ul>
 
@@ -1233,7 +1233,7 @@ def build_release_data_page(
     )
 
     title = "Kaiju Impact Free Release Date, 500 Robux & KU Data"
-    desc = "Official mid-January free-to-play launch window, 500 Robux Early Access carryover, 25-player servers, KU data & ~1M G-Cells cap, plus lag fix."
+    desc = "Official mid-January free launch, 500 Robux carryover & 25-player servers; creator-estimated ~1M G-Cells KU transfer cap & lag fix."
 
     faqs = [
         {
@@ -1387,7 +1387,7 @@ def build_controls_page(
     n_act = len(active_codes)
 
     title = f"Kaiju Impact Controls, {m_count} Maps & Beginner Guide"
-    desc = f"Verified PC controls (1-5, R/T/Q/V/Shift/Space), UPGRADE 20-point menu, all {m_count} verified maps, official beam falloff & beginner G-Cells tips."
+    desc = f"Verified PC controls (1-5, R/T/Q/V/Shift/Space), MOVES/UPGRADE/STYLE menu tabs, all {m_count} verified maps, beam falloff & G-Cells tips."
 
     map_cards = "".join(
         f'<div class="ki-map-card">'
@@ -1441,7 +1441,7 @@ def build_controls_page(
         <p><strong>First-Session 6-Step Plan (25-Player Servers):</strong></p>
         <ol>
           <li>Open <strong>MENU &rarr; Settings</strong> and toggle <strong>Disable Impact Frames</strong> if you play on mobile or notice lag spikes on kills.</li>
-          <li>Pick <strong>one main Titan</strong> first and open <strong>MENU &rarr; UPGRADE</strong> as you level—spreading early points across multiple Kaiju slows your climb toward Level 100 (20 upgrade points).</li>
+          <li>Pick <strong>one main Titan</strong> to learn first and check <strong>MENU &rarr; UPGRADE</strong> as you level—focusing early playtime on a single moveset helps you reach high levels faster before switching fighters.</li>
           <li>Click the right-hand <strong>MISSIONS</strong> icon (3 slots) before spawning so city destruction and combat hits count immediately.</li>
           <li>Spawn into <strong>Tokyo City</strong>, <strong>New York City</strong>, or <strong>Birth Island</strong>—smashing city blocks yields rapid <code>+G-Cells</code> and <code>+XP</code>, while wild <a href="/{SLUG}/military-invasion-and-npcs/">Birth Island Skull Crawler NPCs</a> let low-level players farm safely away from max-level PvP.</li>
           <li>Watch your blue <strong>Charge (0–100)</strong> bar and beam distance: official loading tips confirm distant targets take reduced beam damage, so close range before firing 40–70 Charge beams.</li>
@@ -1451,7 +1451,7 @@ def build_controls_page(
 
       <nav class="ki-toc" aria-label="Page sections">
         <a href="#controls-table">Verified PC &amp; HUD Controls</a>
-        <a href="#menu-tabs">KAIJUS Menu Tabs (UPGRADE / STYLE)</a>
+        <a href="#menu-tabs">KAIJUS Menu Tabs (MOVES / UPGRADE)</a>
         <a href="#four-bars">Understanding the 4 HUD Bars</a>
         <a href="#verified-maps">All {m_count} Verified Maps</a>
         <a href="#survival-tips">5 High-Impact Combat Tricks</a>
@@ -1481,23 +1481,23 @@ def build_controls_page(
         </table>
       </div>
 
-      <h2 id="menu-tabs">KAIJUS Menu Tabs: MOVES, UPGRADE (20), STYLE &amp; MISSIONS</h2>
+      <h2 id="menu-tabs">KAIJUS Menu Tabs: MOVES, UPGRADE, STYLE &amp; MISSIONS</h2>
       <p>Selecting any Kaiju inside <strong>MENU</strong> opens four management tabs above the PLAY button:</p>
       <ul>
         <li><strong>MOVES:</strong> Lists every numbered attack, special passive (such as Male MUTO's Counter Stance), and a plain-text <em>How It Fights</em> combat summary.</li>
-        <li><strong>UPGRADE:</strong> Allocates earned skill points (up to <strong>20 upgrade points</strong> shown at Level 100) to strengthen core combat stats.</li>
+        <li><strong>UPGRADE:</strong> Opens the stat upgrade panel for that Kaiju (one Lv 100 Male MUTO menu capture shows a badge of <code>20</code>; check your own live menu for exact available points per fighter).</li>
         <li><strong>STYLE:</strong> Customizes cosmetic appearances and skins available for that Kaiju.</li>
-        <li><strong>MISSIONS:</strong> Tracks active objectives tied to your selected Titan so you earn bonus G-Cells and XP while brawling.</li>
+        <li><strong>MISSIONS:</strong> Tracks active objectives tied to your selected Titan so you can monitor task progress before spawning.</li>
       </ul>
 
       <figure class="ki-figure">
-        {img_tag(f"/assets/{SLUG}/frames/kaijus-menu-roster.webp", "In-game KAIJUS menu showing MOVES, UPGRADE 20, STYLE, and MISSIONS tabs next to the 24-slot grid")}
-        <figcaption>Official KAIJUS menu showing the four progression tabs (MOVES, UPGRADE 20, STYLE, MISSIONS) alongside Male MUTO's stat bars and How It Fights guide.</figcaption>
+        {img_tag(f"/assets/{SLUG}/frames/kaijus-menu-roster.webp", "In-game KAIJUS menu showing MOVES, UPGRADE, STYLE, and MISSIONS tabs next to the 24-slot grid")}
+        <figcaption>Official KAIJUS menu showing the four management tabs (MOVES, UPGRADE with a Lv 100 sample badge of 20, STYLE, MISSIONS) alongside Male MUTO's stat bars and How It Fights guide.</figcaption>
       </figure>
 
       <h2 id="four-bars">How the 4-Bar Combat HUD Works</h2>
       <ul>
-        <li><strong>Health (Red):</strong> Scales up sharply as you level and invest upgrade points (e.g., 2,800 HP on Lv 100+1 U.S.S. Argo up to 6,112 HP on Lv 100+13 Godzilla 2021).</li>
+        <li><strong>Health (Red):</strong> Varies significantly by entity and level—single-match HUD samples include 2,800 HP on Lv 100+1 U.S.S. Argo, 5,565 HP on Lv 100+4 Godzilla (2019), and 6,112 HP on Lv 100+13 Godzilla (2021).</li>
         <li><strong>Charge (Blue, 0–100):</strong> Shared energy pool spent by attacks <code>1–5</code>. Never initiate a 1v1 below 40 Charge or you lose your beam threat.</li>
         <li><strong>Level (Yellow, 1 to 100+):</strong> Advances via combat damage, kills, city destruction, NPCs, and missions; continues tracking bonus progress past 100 as <code>100+</code> Plus Levels.</li>
         <li><strong>4th Unique Gauge (Titan-Specific):</strong> Tracks special meters including <strong>Atomic Mastery</strong> (Godzilla 2019), <strong>Crown Storm</strong> (Monster Zero), <strong>Meltdown</strong> (Burning Godzilla, 0–250), <strong>Energy</strong> (Kong 2021, 0–100), <strong>Virulence</strong> (MUTO Prime, 0–100), <strong>Resistance</strong> (Frostbound Behemoth, 0–30), and <strong>Missiles</strong> (U.S.S. Argo, 0–4).</li>
@@ -1546,26 +1546,33 @@ def build_military_invasion_page(
     n = len(roster_data["titans"])
     m_count = len(roster_data["maps"])
     code_status = active_code_status_short(codes_data, active_codes)
+    is_live = bool(codes_data.get("code_system_live", False))
+    n_act = len(active_codes)
+    code_context = (
+        f"You can also check our Codes page ({n_act} active public promo code{'s' if n_act != 1 else ''} currently listed)."
+        if (is_live and n_act > 0)
+        else "With 0 active public promo codes running right now, coastal events, wild NPCs, and city destruction remain your primary free XP sources."
+    )
 
     title = "Kaiju Impact Military Invasion Boss & NPC Guide"
-    desc = "Beat Kaiju Impact's 5-wave Military Invasion event (Fleet shield, Corvettes & Carrier) and farm wild Birth Island Skull Crawler NPCs safely."
+    desc = "Read Kaiju Impact's Military Invasion Wave 1/5 HUD (Fleet shield, Corvettes & locked Carrier) and spot wild Birth Island Skull Crawler NPCs."
 
     faqs = [
         {
-            "q": "Why can't I damage the aircraft carrier during Military Invasion?",
-            "a": "The top invasion HUD displays a locked status: Carrier protected — Destroy the fleet first. Sink the surrounding escort warships (such as Corvettes) to empty the red Fleet bar before focusing fire on the Carrier.",
+            "q": "Why can't I damage the aircraft carrier at the start of Military Invasion?",
+            "a": "The Wave 1/5 invasion HUD displays a locked status bar reading: Carrier protected — Destroy the fleet first. Sink surrounding escort warships (such as Corvettes) to deplete the red Fleet bar before targeting the Carrier.",
         },
         {
-            "q": "How many waves and minutes does Military Invasion last?",
-            "a": "In-game HUD captures show a 5-wave defense sequence (WAVE 1/5 through 5/5) running on an approximately 15-minute countdown timer with the full server defending together (e.g., 21 Defending).",
+            "q": "What wave counter and timer appear on the Military Invasion HUD?",
+            "a": "Observed New York coastal footage shows a WAVE 1/5 header, a 5-star threat row, an ~15-minute countdown timer (14:57 remaining in the capture), and a server-wide defending count (21 Defending). Exact later-wave behavior should be checked in live matches.",
         },
         {
             "q": "How do you tell wild NPC Kaiju apart from real players?",
-            "a": "Wild NPCs on maps like Birth Island display only the monster name and level above their red health bar (for example, Skull Crawler LV 8 with 3,250 HP) with no Roblox username, whereas player-controlled Titans show a player handle.",
+            "a": "In Birth Island gameplay footage, a wild Skull Crawler NPC displays only its species name and level above its health bar (Skull Crawler LV 8, 3,250 HP in the observed match) with no Roblox username, whereas player-controlled Titans show a player handle.",
         },
         {
-            "q": "Can low-level players farm Military Invasion or wild NPCs safely?",
-            "a": "Yes. Because Military Invasion pits the entire server against naval waves, low-level Kaiju can tag escort Corvettes and stay near high-level Godzilla or Monster Zero teammates. Between events, wild Birth Island NPCs offer predictable PvE XP.",
+            "q": "Can low-level players participate in Military Invasion or hunt wild NPCs?",
+            "a": "Yes. Because Military Invasion groups the defending server together against coastal ships, lower-level Kaiju can help clear escort Corvettes alongside stronger teammates, and wild Birth Island NPCs offer non-player targets to practice attacks.",
         },
     ]
 
@@ -1579,90 +1586,91 @@ def build_military_invasion_page(
     <div class="ki-wrap ki-article">
       {render_breadcrumb(pages_data, "Military Invasion & NPCs")}
       <div class="ki-page-head">
-        <span class="ki-dossier-tag">SERVER BOSS &amp; PVE GUIDE // 5 WAVES &amp; WILD NPCS</span>
+        <span class="ki-dossier-tag">SERVER EVENT &amp; PVE GUIDE // WAVE 1/5 HUD &amp; WILD NPCS</span>
         <h1>Kaiju Impact Military Invasion Boss &amp; NPC Farming Guide</h1>
         <p class="ki-byline">{html.escape(pages_data['site_name'])} · Updated {html.escape(page_obj['updated'])} · Early Access Beta</p>
       </div>
 
       <div class="ki-answer">
-        <p><strong>Direct Route:</strong> Sink escort <strong>Corvettes</strong> first to clear <strong>Fleet (100%)</strong> and unlock the shielded Aircraft Carrier across all <strong>5 waves</strong> (15-min timer). Between invasions, farm wild <strong>Skull Crawler</strong> NPCs on <strong>Birth Island</strong>.</p>
+        <p><strong>Direct Route:</strong> In New York's <strong>MILITARY INVASION</strong> (<code>WAVE 1/5</code>), sink escort <strong>Corvettes</strong> first to clear <strong>Fleet</strong> and the locked Carrier notice. On <strong>Birth Island</strong>, spot wild <strong>Skull Crawler</strong> NPCs by health bars with no username.</p>
       </div>
 
       <figure class="ki-figure">
-        {img_tag(f"/assets/{SLUG}/frames/military-invasion-fleet.webp", "Military Invasion Wave 1/5 HUD showing 21 Defending, 14:57 timer, Carrier protected Destroy the fleet first lock, Corvette kill banner, and Godzilla 2021 firing Heat Ray", eager=True)}
-        <figcaption>Wave 1/5 off New York City: destroy escort Corvettes first to unlock the shielded Carrier.</figcaption>
+        {img_tag(f"/assets/{SLUG}/frames/military-invasion-fleet.webp", "Military Invasion Wave 1/5 HUD off New York City showing 21 Defending, 14:57 timer, Fleet 100% bar, Carrier protected Destroy the fleet first lock, Corvette kill notice, and Godzilla 2021 firing Heat Ray", eager=True)}
+        <figcaption>Wave 1/5 off New York City: 21 Defending, red Fleet bar, locked Carrier notice, and Godzilla (2021) targeting an escort Corvette.</figcaption>
       </figure>
 
-      <h2 id="invasion-hud">Military Invasion Boss HUD &amp; Phase Breakdown</h2>
+      <h2 id="invasion-hud">Military Invasion Boss HUD &amp; Observed Mechanics</h2>
       <nav class="ki-toc" aria-label="Page sections">
-        <a href="#invasion-hud">Invasion HUD &amp; Waves</a>
-        <a href="#carrier-steps">5-Step Boss Strategy</a>
-        <a href="#wild-npcs">Wild NPCs &amp; Birth Island</a>
-        <a href="#pve-comparison">PvE Farming Table</a>
+        <a href="#invasion-hud">Invasion HUD Breakdown</a>
+        <a href="#carrier-steps">Coastal Battle Tactics</a>
+        <a href="#wild-npcs">Wild NPCs on Birth Island</a>
+        <a href="#pve-comparison">PvE Activity Overview</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <p>Military Invasion turns a 25-player lobby into a cooperative coastal defense against escalating naval assault waves:</p>
+      <p>Observed New York City coastal HUD footage documents the opening phase of a server-wide naval defense event (check live matches for exact Waves 2–5 changes and post-unlock Carrier HP):</p>
       <div class="ki-table-wrap">
         <table class="ki-table">
           <thead>
             <tr>
               <th>HUD Element</th>
-              <th>Verified In-Game Behavior</th>
-              <th>What You Must Do</th>
+              <th>Observed In-Game Behavior (Wave 1/5 Capture)</th>
+              <th>Practical Action</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>WAVE 1/5 Counter</strong></td><td>5 sequential naval assault waves (with 5-star threat indicator under the bar).</td><td>Stay alive and preserve Charge between waves rather than wasting ultimates on stragglers.</td></tr>
-            <tr><td><strong>15-Minute Countdown</strong></td><td>Global amber timer (e.g., <code>14:57</code> remaining) shared across all defending players.</td><td>Prioritize fleet ships immediately so the server does not run out of time on later waves.</td></tr>
-            <tr><td><strong>Fleet (100%) Red Bar</strong></td><td>Segmented fleet health gauge tracking escort units such as <strong>CORVETTE</strong> warships.</td><td>Target escort ships first; sinking one triggers the <code>HUNTED · CORVETTE · +1 KILL</code> banner.</td></tr>
-            <tr><td><strong>Carrier Protected Lock</strong></td><td>Grey status bar beneath Fleet: <em>Carrier protected — Destroy the fleet first</em>.</td><td>Do not waste 40–70 Charge beams on the Carrier while this lock icon is active.</td></tr>
-            <tr><td><strong>Defending Counter</strong></td><td>Displays active server participants (e.g., <code>21 DEFENDING</code>).</td><td>Coordinate near high-HP Titans (Godzilla 2019/2021, Frostbound Behemoth) to split incoming naval fire.</td></tr>
+            <tr><td><strong>WAVE 1/5 Counter</strong></td><td>Top-right event header tracks 5 total waves (<code>WAVE 1/5</code> observed) above a 5-star threat row.</td><td>Conserve Charge between spawns instead of emptying your bar on lone targets.</td></tr>
+            <tr><td><strong>~15-Minute Countdown</strong></td><td>Global amber timer (<code>14:57</code> shown in early Wave 1) shared across the server.</td><td>Move straight to the harbor once the coastal event starts so the lobby stays ahead of the clock.</td></tr>
+            <tr><td><strong>Fleet (100%) Red Bar</strong></td><td>Segmented fleet gauge tracking escort ships such as <strong>CORVETTE</strong> vessels.</td><td>Focus escort warships first; sinking a ship shows the <code>HUNTED · CORVETTE · +1 KILL</code> banner.</td></tr>
+            <tr><td><strong>Carrier Protected Lock</strong></td><td>Status bar below Fleet reads: <em>Carrier protected — Destroy the fleet first</em>.</td><td>Avoid wasting 40–70 Charge beams on the Carrier while the lock icon remains active.</td></tr>
+            <tr><td><strong>Defending Counter</strong></td><td>Shows active server participants (<code>21 DEFENDING</code> in the observed 25-player lobby).</td><td>Stay near high-HP teammates (Godzilla 2019/2021, Frostbound Behemoth) to share incoming fire.</td></tr>
           </tbody>
         </table>
       </div>
 
       <figure class="ki-figure">
-        {img_tag(f"/assets/{SLUG}/frames/military-invasion-carrier.webp", "Naval aircraft carrier and burning escort warships under beam fire during Kaiju Impact Military Invasion off New York City")}
-        <figcaption>Heavy naval bombardment during Military Invasion—once escort ships burn down, coordinated beams focus the main Aircraft Carrier.</figcaption>
+        {img_tag(f"/assets/{SLUG}/frames/military-invasion-carrier.webp", "Military Invasion naval battle off New York City showing the aircraft carrier and smoking escort warships under Kaiju beam fire")}
+        <figcaption>Coastal Military Invasion firefight off New York City with burning escort ships and the Aircraft Carrier visible offshore.</figcaption>
       </figure>
 
-      <h2 id="carrier-steps">5-Step Military Invasion Boss Strategy</h2>
+      <h2 id="carrier-steps">5-Step Coastal Battle Tactics</h2>
       <ol>
-        <li><strong>Pick Ranged Beamers or Agile Fliers:</strong> High-HP beamers like <a href="/{SLUG}/titans-roster/#profile-godzilla-2021">Godzilla (2021)</a> (Heat Ray &amp; Hollow Quarry), <a href="/{SLUG}/titans-roster/#profile-godzilla-2019">Godzilla (2019)</a>, or airborne <a href="/{SLUG}/titans-roster/#profile-monster-zero">Monster Zero</a> can engage ships across open coastal water without getting stalled on shore.</li>
-        <li><strong>Close the Gap Before Firing Beams:</strong> Official loading screens confirm beams lose damage at extreme distance—wade out to medium coastal range so every 40–70 Charge beam deals full ship damage.</li>
-        <li><strong>Clear Escort Corvettes First:</strong> Sweep small escort vessels to drop the red <strong>Fleet</strong> bar to 0% and unlock the Carrier shield.</li>
-        <li><strong>Unload Ultimates on the Unlocked Carrier:</strong> Once the grey lock clears, cycle your heavy <code>4</code> and <code>5</code> slots while weaving low-cost melee/mid-range attacks to regenerate Charge.</li>
-        <li><strong>Use Coastal Water &amp; Power Plants Between Waves:</strong> Diving into ocean water clears fire debuffs instantly, and smashing nearby city power plants heals chip damage between waves (community-reported).</li>
+        <li><strong>Bring Ranged Beamers or Fliers:</strong> High-HP beamers like <a href="/{SLUG}/titans-roster/#profile-godzilla-2021">Godzilla (2021)</a> (Heat Ray &amp; Hollow Quarry), <a href="/{SLUG}/titans-roster/#profile-godzilla-2019">Godzilla (2019)</a>, or airborne <a href="/{SLUG}/titans-roster/#profile-monster-zero">Monster Zero</a> can engage offshore ships without getting stuck on the shoreline.</li>
+        <li><strong>Close Distance to Reduce Beam Falloff:</strong> Official loading screens confirm <em>Kaijus who are very far away are not damaged as much by a beam attack</em>—wade closer to offshore ships before committing 40–70 Charge beams.</li>
+        <li><strong>Prioritize Escort Corvettes First:</strong> Focus down escort warships to deplete the red <strong>Fleet</strong> bar as directed by the on-screen <em>Destroy the fleet first</em> prompt.</li>
+        <li><strong>Watch the Carrier Lock Indicator:</strong> Hold your heaviest cooldowns until the grey lock notice clears in your live match before focusing the main Aircraft Carrier.</li>
+        <li><strong>Use Coastal Water &amp; Power Plants to Recover:</strong> Diving into water clears enemy fire immediately (official tip), and players report smashing nearby city power plants releases healing radiation.</li>
       </ol>
 
-      <h2 id="wild-npcs">Wild NPC Kaiju Locations &amp; Safe XP Grinding</h2>
-      <p>Outside timed Military Invasion waves, open arenas such as <strong>Birth Island</strong> and <strong>Isla de Mara</strong> spawn AI-controlled wild NPC monsters that fight back predictably without hunting you across the map like max-level PvP players.</p>
+      <h2 id="wild-npcs">How to Spot Wild NPCs on Birth Island</h2>
+      <p>Outside timed Military Invasion waves, open arenas can spawn AI-controlled wild NPCs. In Birth Island footage, a wild <strong>Skull Crawler</strong> appears directly alongside player Titans and is easy to distinguish at a glance:</p>
       <ul>
-        <li><strong>How to Spot an NPC Instantly:</strong> Look above the red health bar—wild NPCs show only the species name and level (for example, <strong>Skull Crawler LV 8 · 3,250 HP</strong>) with no Roblox player username.</li>
-        <li><strong>Why Birth Island Works Best for Starters:</strong> Wide shorelines let you isolate a single wild Skull Crawler, practice <code>1–5</code> combo chains, and retreat into the ocean if a hostile player arrives.</li>
-        <li><strong>Pair With Active MISSIONS:</strong> Open the right-side <strong>MISSIONS</strong> tracker before hunting wild NPCs so damage and kills count toward both combo payouts and mission rewards.</li>
+        <li><strong>No Roblox Username Above HP Bar:</strong> The observed wild NPC shows only its species name and level—<strong>Skull Crawler LV 8</strong> with <strong>3,250 max HP</strong> in that match—whereas player-controlled Kaiju display a Roblox player name above their bar.</li>
+        <li><strong>Single-Match Boundary:</strong> Treat LV 8 / 3,250 HP as a verified single-match example rather than a fixed server-wide cap; check the live health bar before engaging with a fresh starter Titan.</li>
+        <li><strong>Check MISSIONS Before Fighting:</strong> Open the right-side <strong>MISSIONS</strong> icon before engaging NPCs or fleets to verify whether your current objectives reward combat hits or kills.</li>
       </ul>
 
       <figure class="ki-figure">
-        {img_tag(f"/assets/{SLUG}/frames/birth-island-npc-skullcrawler.webp", "Birth Island gameplay showing wild Skull Crawler LV 8 NPC with 3,250 HP next to player-controlled Titans and Kong 2021 Energy HUD")}
-        <figcaption>Birth Island wild Skull Crawler NPC (LV 8, 3,250 HP, no Roblox username) contrasted directly beside labeled player Titans.</figcaption>
+        {img_tag(f"/assets/{SLUG}/frames/birth-island-npc-skullcrawler.webp", "Birth Island gameplay showing a wild Skull Crawler LV 8 NPC (3,250 max HP, no username) beside labeled player Titans and Kong 2021 HUD")}
+        <figcaption>Single-match Birth Island capture: wild Skull Crawler LV 8 NPC (3,250 max HP, no Roblox username) beside player-controlled Titans.</figcaption>
       </figure>
 
-      <h2 id="pve-comparison">PvE Farming Routes Compared (No Codes Needed)</h2>
+      <h2 id="pve-comparison">PvE Activity Overview</h2>
+      <p>{html.escape(code_context)}</p>
       <div class="ki-table-wrap">
         <table class="ki-table">
           <thead>
             <tr>
-              <th>Farming Method</th>
-              <th>Best Map</th>
-              <th>Recommended Kaiju</th>
-              <th>Risk &amp; Payoff</th>
+              <th>Activity</th>
+              <th>Observed Arena</th>
+              <th>Well-Suited Kaiju</th>
+              <th>Key Advantage</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Military Invasion Waves</strong></td><td>New York City / Coastal Harbor</td><td>Godzilla (2021), Godzilla (2019), Monster Zero</td><td>Low PvP risk (server co-op); fast ship kills &amp; multi-wave combat XP.</td></tr>
-            <tr><td><strong>Wild NPC Hunting</strong></td><td>Birth Island, Isla de Mara</td><td>Kong (2021), Kong (2017), Skull Crawler, Male MUTO</td><td>Low risk; steady combo hits and predictable LV 8 NPC HP pools.</td></tr>
-            <tr><td><strong>Skyscraper Destruction</strong></td><td>Tokyo City, New York City</td><td>Burning Godzilla, Frostbound Behemoth, U.S.S. Argo</td><td>Medium PvP risk; constant <code>+G-Cells</code> &amp; <code>+XP</code> bursts from dense blocks.</td></tr>
+            <tr><td><strong>Military Invasion Event</strong></td><td>New York City Coast</td><td>Godzilla (2021), Godzilla (2019), Monster Zero</td><td>Server-wide co-op defense (e.g. 21 Defending); escort Corvette kill targets.</td></tr>
+            <tr><td><strong>Wild NPC Encounters</strong></td><td>Birth Island</td><td>Kong (2021), Kong (2017), Skull Crawler, Male MUTO</td><td>Non-player target (e.g. wild Skull Crawler LV 8) for practicing moveset combos.</td></tr>
+            <tr><td><strong>Skyscraper Destruction</strong></td><td>Tokyo City, New York City</td><td>Burning Godzilla, Frostbound Behemoth, U.S.S. Argo</td><td>Official loading tip confirms destroying cities pays heavy <code>+G-Cells</code> &amp; <code>+XP</code>.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1771,6 +1779,7 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
 
     n = len(roster_data["titans"])
     m_count = len(roster_data["maps"])
+    orig_n = sum(1 for t in roster_data["titans"] if t["faction"] == "Original")
     t_prod = parse_utc(codes_data["updated"] + "T12:00:00Z")
     t_base = parse_utc("2026-12-25T12:00:00Z")
 
@@ -1779,11 +1788,11 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     act0, exp0, rev0 = filter_active_codes(zero_fixture, t_base)
     assert_true(len(act0) == 0, f"Expected 0 active codes in zero_fixture, got {len(act0)}")
     assert_true(len(rev0) == 0, f"Unexpected overdue review_by on baseline: {rev0}")
-    upd0 = dynamic_updates(pages_data, zero_fixture, act0, n, m_count)
+    upd0 = dynamic_updates(pages_data, zero_fixture, act0, n, m_count, orig_n)
 
     # Also verify live production codes_data renders cleanly at t_prod regardless of whether 0 or N codes are live
     live_act, live_exp, live_rev = filter_active_codes(codes_data, t_prod)
-    live_upd = dynamic_updates(pages_data, codes_data, live_act, n, m_count)
+    live_upd = dynamic_updates(pages_data, codes_data, live_act, n, m_count, orig_n)
     _ = build_hub_page(pages_data, codes_data, roster_data, live_act, t_prod, live_upd)
     _ = build_codes_page(pages_data, codes_data, roster_data, live_act, live_exp, live_rev, t_prod, live_upd, n, m_count)
     _ = build_release_data_page(pages_data, roster_data, codes_data, live_act, live_upd)
@@ -1832,38 +1841,49 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
         assert_true("ARCH_PAST" in hh, f"Past archived code missing (live={live_flag})")
         assert_true("ARCH_FUTURE_ADD" not in hh and "ARCH_FUTURE_EXP" not in hh and "ARCH_NO_DATE" not in hh, f"Future/undated archived code leaked (live={live_flag})")
 
-    # 5. Full 3-state consistency check across Hub, Codes, Controls, Release (including short-lived expiring code)
+    # 5. Full 3-state consistency check across Hub, Codes, Controls, Release, Military Invasion
     sim_one = dict(zero_fixture, code_system_live=True, active_codes=[make_code("LAUNCH100", added="2026-12-25T10:00:00Z", expires_at="2026-12-26T00:00:00Z")])
     a_one, e_one, r_one = filter_active_codes(sim_one, t_base)
-    u_one = dynamic_updates(pages_data, sim_one, a_one, n, m_count)
+    u_one = dynamic_updates(pages_data, sim_one, a_one, n, m_count, orig_n)
     hub_one = build_hub_page(pages_data, sim_one, roster_data, a_one, t_base, u_one)
     codes_one = build_codes_page(pages_data, sim_one, roster_data, a_one, e_one, r_one, t_base, u_one, n, m_count)
     ctrl_one = build_controls_page(pages_data, roster_data, sim_one, a_one, u_one)
     rel_one = build_release_data_page(pages_data, roster_data, sim_one, a_one, u_one)
+    inv_one = build_military_invasion_page(pages_data, roster_data, sim_one, a_one, u_one)
     assert_true("There is 1 active public promo code listed" in hub_one and "0 verifiable public codes" not in hub_one, "3-state Hub 1-active conflict")
     assert_true("LAUNCH100" in codes_one and "Copy the active code below and redeem it in-game." in codes_one and "Copy any of the 1 active" not in codes_one, "3-state Codes 1-active grammar/content conflict")
     assert_true("Yes—1 active public promo code is" in ctrl_one and "0 public promo codes are active" not in ctrl_one, "3-state Controls 1-active conflict")
     assert_true("active Early Access codes can expire early" in rel_one and "using the 1 active public promo code on a free account" not in rel_one, "3-state Release short-lived code warning conflict")
+    assert_true("1 active public promo code currently listed" in inv_one and "0 active public promo codes" not in inv_one, "3-state Invasion 1-active conflict")
 
     sim_zero = dict(zero_fixture, code_system_live=True, active_codes=[])
     a_z, e_z, r_z = filter_active_codes(sim_zero, t_base)
-    u_z = dynamic_updates(pages_data, sim_zero, a_z, n, m_count)
+    u_z = dynamic_updates(pages_data, sim_zero, a_z, n, m_count, orig_n)
     hub_z = build_hub_page(pages_data, sim_zero, roster_data, a_z, t_base, u_z)
     codes_z = build_codes_page(pages_data, sim_zero, roster_data, a_z, e_z, r_z, t_base, u_z, n, m_count)
+    ctrl_z = build_controls_page(pages_data, roster_data, sim_zero, a_z, u_z)
+    rel_z = build_release_data_page(pages_data, roster_data, sim_zero, a_z, u_z)
+    inv_z = build_military_invasion_page(pages_data, roster_data, sim_zero, a_z, u_z)
     assert_true("promo code menu is enabled" in hub_z, "3-state Hub live+0 conflict")
     assert_true("public code redemption menu is live" in codes_z and "paste an active public code from the table above" not in codes_z, "3-state Codes live+0 conflict")
+    assert_true("0 public promo codes are active" in ctrl_z and "Yes—1 active" not in ctrl_z, "3-state Controls live+0 conflict")
+    assert_true("potential public launch codes" in rel_z and "active Early Access codes can expire early" not in rel_z, "3-state Release live+0 conflict")
+    assert_true("0 active public promo codes running right now" in inv_z and "1 active public promo code" not in inv_z, "3-state Invasion live+0 conflict")
 
-    # 6. Delete-1 Titan & Map mutation check (counts AND dynamic named rosters in FAQ + JSON-LD)
+    # 6. Delete-1 Original Titan & Map mutation check (counts AND dynamic named rosters in FAQ + JSON-LD + updates)
     mut_r = copy.deepcopy(roster_data)
-    removed_titan = mut_r["titans"].pop()  # Male MUTO
+    removed_titan = mut_r["titans"].pop()  # Crystusk (Original)
     mut_r["maps"].pop()
     mn = len(mut_r["titans"])
     mm = len(mut_r["maps"])
-    mut_u = dynamic_updates(pages_data, zero_fixture, act0, mn, mm)
+    m_orig = sum(1 for t in mut_r["titans"] if t["faction"] == "Original")
+    assert_true(m_orig == orig_n - 1, f"Expected Original count to drop {orig_n}->{orig_n - 1}, got {m_orig}")
+    mut_u = dynamic_updates(pages_data, zero_fixture, act0, mn, mm, m_orig)
     mut_db = build_roster_page(pages_data, mut_r, zero_fixture, act0, mut_u)
     mut_ctrl = build_controls_page(pages_data, mut_r, zero_fixture, act0, mut_u)
     mut_hub = build_hub_page(pages_data, zero_fixture, mut_r, act0, t_base, mut_u)
-    assert_true(f"Filter &amp; sort all {mn} verified" in mut_db and f"Showing {mn} of {mn}" in mut_db, "Delete-1 Titan mutation failed in Roster")
+    assert_true(f"Filter &amp; sort all {mn} verified" in mut_db and f"Showing {mn} of {mn}" in mut_db and f"{m_orig} non-Monsterverse designs" in mut_db, "Delete-1 Original mutation failed in Roster")
+    assert_true(f"{m_orig} Originals" in mut_hub and f"{orig_n} Originals" not in mut_hub, "Delete-1 Original count leaked in Hub updates")
     assert_true(f"All {mm} Verified Maps" in mut_ctrl, "Delete-1 Map mutation failed in Controls")
     assert_true(f"Browse All {mn} Kaiju" in mut_hub and f"{mm} Arenas" in mut_hub, "Delete-1 mutation failed in Hub")
     db_faq_m = re.search(r'<section id="faq"[^>]*>(.*?)</section>', mut_db, re.S)
@@ -1884,7 +1904,7 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     assert_true("U.S.S. Argo" not in re.search(r'<section id="faq"[^>]*>(.*?)</section>', hub_no_argo, re.S).group(1), "Deleted Argo remained anywhere in Hub FAQ")
     hub_faq_ld = re.search(r'<script type="application/ld\+json">(\{"@context":"https://schema\.org","@type":"FAQPage".*?)</script>', hub_no_argo, re.S)
     assert_true(hub_faq_ld and "U.S.S. Argo" not in hub_faq_ld.group(1), "Deleted Argo remained in Hub FAQPage JSON-LD")
-    assert_true(f"tracks {len(mut_argo['titans'])} live playable entities from the official KAIJUS menu (" in hub_no_argo, "Hub FAQ entity count did not update on Argo deletion")
+    assert_true(f"tracks {len(mut_argo['titans'])} verified playable entities (" in hub_no_argo, "Hub FAQ entity count did not update on Argo deletion")
     for pname, phtml in (("Hub", hub_no_argo), ("Codes", codes_no_argo), ("Tier", tier_no_argo), ("Release", rel_no_argo), ("Controls", ctrl_no_argo)):
         card_m = re.search(rf'All {len(mut_argo["titans"])} Verified Kaiju &amp; Skills.*?(?:</p>|</span>)', phtml, re.S)
         assert_true(card_m and "U.S.S. Argo" not in card_m.group(0) and "MUTOs" not in card_m.group(0), f"Stale entity leaked into {pname} roster card")
@@ -1895,7 +1915,7 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     ctrl_dec = build_controls_page(dec_p, roster_data, dec_c, act0, upd0)
     assert_true("status date: 2027-01-20" in ctrl_dec and "status date: 2027-02-18" not in ctrl_dec, "Date decoupling failed")
 
-    print(f"SELF_TEST: PASS (isolated 0-code fixture, live-code safe, cross-TZ UTC, overdue review_by, archived zero-leak, 4-page 3-state sync, delete-1 Titan:{n}->{mn} & Argo FAQ sync & Map:{m_count}->{mm}, date decoupling)")
+    print(f"SELF_TEST: PASS (isolated 0-code fixture, live-code safe, cross-TZ UTC, overdue review_by, archived zero-leak, 5-page 3-state sync, delete-1 Original:{orig_n}->{m_orig} & Titan:{n}->{mn} & Argo FAQ sync & Map:{m_count}->{mm}, date decoupling)")
 
 
 def write_lf(path: Path, text: str) -> None:
@@ -2097,6 +2117,7 @@ def main() -> None:
     ap.add_argument("--as-of", default=None, help="ISO timestamp for code filtering")
     ap.add_argument("--as-of-updated", action="store_true", help="Anchor clock to data updated date (CI zero-drift)")
     ap.add_argument("--self-test", action="store_true", help="Run memory regression tests before writing")
+    ap.add_argument("--self-test-only", action="store_true", help="Run memory regression tests and exit without writing files")
     ap.add_argument("--sync-shared", action="store_true", help="Sync integrations.json, sitemap.xml, index.html, privacy-policy")
     ap.add_argument("--sync-manifest", action="store_true", help="Calibrate used_on & hashes in media manifest")
     args = ap.parse_args()
@@ -2105,8 +2126,10 @@ def main() -> None:
     codes_data = load_json(f"{SLUG}-codes.json")
     roster_data = load_json(f"{SLUG}-roster.json")
 
-    if args.self_test:
+    if args.self_test or args.self_test_only:
         run_self_tests(pages_data, codes_data, roster_data)
+        if args.self_test_only:
+            return
 
     if args.as_of_updated:
         as_of = parse_utc(codes_data["updated"] + "T12:00:00Z")
@@ -2117,8 +2140,9 @@ def main() -> None:
 
     n = len(roster_data["titans"])
     m_count = len(roster_data["maps"])
+    orig_count = sum(1 for t in roster_data["titans"] if t["faction"] == "Original")
     active_codes, expired_codes, review_due = filter_active_codes(codes_data, as_of)
-    updates = dynamic_updates(pages_data, codes_data, active_codes, n, m_count)
+    updates = dynamic_updates(pages_data, codes_data, active_codes, n, m_count, orig_count)
 
     outputs = {
         HUB_DIR / "index.html": build_hub_page(pages_data, codes_data, roster_data, active_codes, as_of, updates),

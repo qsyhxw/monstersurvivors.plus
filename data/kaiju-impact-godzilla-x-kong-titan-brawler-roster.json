@@ -588,12 +588,6 @@
       "subtitle": "Glacial Outpost",
       "weather_seen": "Snow / Clear",
       "tip": "Official loading screen warns: 'Antarctica is one of the most dangerous places for unprepared players.' Bring a leveled Titan before contesting open ice fields."
-    },
-    {
-      "name": "Mariana Trench",
-      "subtitle": "Deep Oceanic Basin",
-      "weather_seen": "Deep Sea / Overcast",
-      "tip": "Verified in Early Access map footage; wide aquatic terrain favoring amphibious Godzilla forms and deep-sea brawlers."
     }
   ]
 }
