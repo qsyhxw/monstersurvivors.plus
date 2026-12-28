@@ -1013,7 +1013,7 @@ def build_roster_page(
       </figure>
 
       <h2 id="upcoming-searches">Future Forms Pending Release (Evolved Godzilla &amp; Supernova)</h2>
-      <p>While Godzilla (2014), Godzilla (2021), Kong (2017), and MUTO Prime are already playable in the 25-entity menu above, several heavily searched future Monsterverse forms have not been added yet:</p>
+      <p>While Godzilla (2014), Godzilla (2021), Kong (2017), and MUTO Prime are already documented in our verified {n}-entity roster above, several heavily searched future Monsterverse forms have not been added yet:</p>
       <div class="ki-table-wrap">
         <table class="ki-table">
           <thead>
@@ -1333,7 +1333,7 @@ def build_release_data_page(
       </figure>
 
       <h2 id="ku-data-transfer">Old Kaiju Universe Data Transfer Rules (Community-Reported)</h2>
-      <p>Because Kaiju Impact is built by the original <em>Kaiju Universe</em> development team and carries Legendary / TOHO Monsterverse copyright notices on its Roblox listing, veteran KU accounts see partial data migration upon joining Early Access:</p>
+      <p>Returning <em>Kaiju Universe</em> players report partial data migration on the same Roblox account upon joining Early Access (Kaiju Impact is developed by the Kaiju Universe team and displays Legendary / TOHO Monsterverse copyright notices on its Roblox listing):</p>
       <div class="ki-table-wrap">
         <table class="ki-table">
           <thead>
@@ -1346,8 +1346,8 @@ def build_release_data_page(
           <tbody>
             <tr><td><strong>Monsterverse Kaiju &amp; Levels</strong></td><td>Previously owned Monsterverse Titans and levels (e.g., Level 50 Monster Zero or Lv 100+ Godzilla 2019) carry over onto the same Roblox account.</td><td>Community-Reported (Multiple Gameplay HUDs)</td></tr>
             <tr><td><strong>Legacy G-Cells Balance</strong></td><td>Early Access creator commentary estimates accounts with millions of old G-Cells are capped near <strong>1,000,000 G-Cells</strong> (not officially documented; live combat HUDs observed above 1M reflect active match balances).</td><td>Community-Reported (Creator Estimate)</td></tr>
-            <tr><td><strong>Original / Returning KU Originals</strong></td><td>7 Original Kaiju (<strong>Kabujin, Calderex, Inkraken, Crystusk, Thornivore, Frostbound Behemoth, Elderok</strong>) are live in the 25-entity menu; verify individual legacy unlocks inside your own menu.</td><td>Verified Official KAIJUS Menu</td></tr>
-            <tr><td><strong>Classic Non-Monsterverse Toho Kaiju</strong></td><td>Absent from the current 25-entity Early Access roster; developer <code>cologaat</code> noted Kaiju Impact's current Monsterverse scope focuses on Monsterverse eras (including <em>The New Empire</em> and <em>Supernova</em>).</td><td>Developer Statement + Live Menu</td></tr>
+            <tr><td><strong>Original / Returning KU Originals</strong></td><td>7 Original Kaiju (<strong>Kabujin, Calderex, Inkraken, Crystusk, Thornivore, Frostbound Behemoth, Elderok</strong>) appear in the verified {n}-entity roster; verify individual legacy unlocks inside your own menu.</td><td>Verified Official KAIJUS Menu</td></tr>
+            <tr><td><strong>Classic Non-Monsterverse Toho Kaiju</strong></td><td>Absent from the verified {n}-entity Early Access roster; developer <code>cologaat</code> noted Kaiju Impact's current Monsterverse scope focuses on Monsterverse eras (including <em>The New Empire</em> and <em>Supernova</em>).</td><td>Developer Statement + Live Menu</td></tr>
             <tr><td><strong>Legacy Paid Gamepasses (e.g., Skull Island)</strong></td><td>Not yet officially published as a blanket transfer policy; verify inside the live Early Access menu before spending Robux.</td><td>Unconfirmed — Check In-Game</td></tr>
           </tbody>
         </table>
@@ -1482,7 +1482,7 @@ def build_controls_page(
             <tr><td><code>L SHIFT</code></td><td><strong>Sprint</strong> (Ground) or <strong>Fly</strong> (Fliers)</td><td>Ground brawlers sprint; Fliers (Monster Zero, Rodan, Mothra, Male MUTO, U.S.S. Argo) take flight.</td></tr>
             <tr><td><code>V</code> / <code>Q</code> / <code>X</code></td><td>Unique Mode, Stance or Weapon Toggle</td><td>Triggers Titan-specific tools: Godzilla 2019 <strong>V Everlasting Will</strong>, Mechagodzilla <strong>V Dash</strong>, MUTO Prime <strong>V Parasite Form</strong>, Male MUTO <strong>Counter Stance</strong>, and Kong 2021 <strong>Q/V Summon Axe</strong>.</td></tr>
             <tr><td><code>SPACE</code></td><td>Jump / Skip Event Cutscene (Hold)</td><td>Verified on agile ground brawlers such as Kong (2021); holding Space skips the Military Invasion cutscene.</td></tr>
-            <tr><td><strong>MENU / MISSIONS / LOCK</strong></td><td>Right-Side Quick Rail</td><td>Open the 25-entity KAIJUS menu &amp; Settings via MENU, track 3 active missions via MISSIONS, and lock camera focus via LOCK.</td></tr>
+            <tr><td><strong>MENU / MISSIONS / LOCK</strong></td><td>Right-Side Quick Rail</td><td>Open the KAIJUS roster menu &amp; Settings via MENU, track 3 active missions via MISSIONS, and lock camera focus via LOCK.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1649,7 +1649,7 @@ def build_military_invasion_page(
       </ol>
 
       <h2 id="wild-npcs">How to Spot Wild NPCs on Birth Island</h2>
-      <p>Outside timed Military Invasion waves, open arenas can spawn AI-controlled wild NPCs. In Birth Island footage, a wild <strong>Skull Crawler</strong> appears directly alongside player Titans and is easy to distinguish at a glance:</p>
+      <p>In single-match Birth Island gameplay footage, a non-player wild <strong>Skull Crawler</strong> appears directly alongside player Titans and is easy to distinguish at a glance:</p>
       <ul>
         <li><strong>No Roblox Username Above HP Bar:</strong> The observed wild NPC shows only its species name and level—<strong>Skull Crawler LV 8</strong> with <strong>3,250 max HP</strong> in that match—whereas player-controlled Kaiju display a Roblox player name above their bar.</li>
         <li><strong>Single-Match Boundary:</strong> Treat LV 8 / 3,250 HP as a verified single-match example rather than a fixed server-wide cap; check the live health bar before engaging with a fresh starter Titan.</li>
