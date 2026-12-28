@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "include": [
+    "/_private",
+    "/_private/*",
+    "/config",
+    "/config/*",
+    "/data",
+    "/data/*",
+    "/scripts",
+    "/scripts/*",
+    "/.git",
+    "/.git/*",
+    "/.github",
+    "/.github/*",
+    "/.codex_tmp",
+    "/.codex_tmp/*",
+    "/.claude",
+    "/.claude/*",
+    "/*.md",
+    "/*.py",
+    "/*.pyc"
+  ],
+  "exclude": []
+}
