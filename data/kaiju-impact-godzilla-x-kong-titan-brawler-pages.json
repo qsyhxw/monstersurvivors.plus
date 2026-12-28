@@ -5,7 +5,7 @@
   "hub_url": "/kaiju-impact-godzilla-x-kong-titan-brawler/",
   "site_name": "MonsterSurvivors.plus",
   "brand_subtitle": "Unofficial Monarch Titan Archive",
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "version_label": "Early Access Beta (500 Robux) · Place 98078100735527",
   "contact_email": "contact@monstersurvivors.plus",
   "official_game_url": "https://www.roblox.com/games/98078100735527/Kaiju-Impact-Godzilla-x-Kong-Titan-Brawler",
@@ -13,13 +13,14 @@
   "official_group_url": "https://www.roblox.com/communities/755497094/Kaiju-Impact",
   "official_group_label": "Kaiju Impact Roblox Group (ID 755497094)",
   "platform_snapshot": {
-    "sampled_utc": "2026-12-26 11:10 UTC",
-    "playing": 1158,
-    "visits": 405892,
-    "favorites": 31353,
-    "up_votes": 9376,
-    "down_votes": 112,
-    "approval_pct": 98.8,
+    "sampled_utc": "2026-12-28 03:08 UTC",
+    "playing": 2267,
+    "visits": 657306,
+    "favorites": 36842,
+    "up_votes": 11628,
+    "down_votes": 133,
+    "approval_pct": 98.9,
+    "group_members": 25298,
     "price_robux": 500,
     "max_players": 25,
     "creator": "verret101 / Kaiju Impact Group",
@@ -28,7 +29,7 @@
     "free_release_window": "Mid-January 2027"
   },
   "footer": {
-    "tagline": "Gameplay-verified Kaiju Impact: Godzilla x Kong Titan Brawler (Roblox Place 98078100735527) archive: live promo & U.S.S. Argo code status, {N}-entity Monsterverse skill database, community tier list, mid-January free release & KU data transfer rules, and PC HUD controls.",
+    "tagline": "Gameplay-verified Kaiju Impact: Godzilla x Kong Titan Brawler (Roblox Place 98078100735527) archive: live promo & U.S.S. Argo code status, {N}-entity Monsterverse & Original skill roster, community tier list, Military Invasion boss & NPCs guide, mid-January free release & KU data transfer, and {M}-map HUD controls.",
     "disclaimer": "Unofficial fan guide hosted on MonsterSurvivors.plus. Not affiliated with Legendary Entertainment, TOHO CO., LTD., Prometeo Games / Kaiju Impact, or Roblox Corporation."
   },
   "pages": [
@@ -44,7 +45,7 @@
       "card": false,
       "footer": false,
       "plain": false,
-      "updated": "2026-12-26"
+      "updated": "2026-12-28"
     },
     {
       "slug": "codes",
@@ -62,7 +63,7 @@
       "footer": true,
       "plain": false,
       "thumb": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/uss-argo.webp",
-      "updated": "2026-12-26"
+      "updated": "2026-12-28"
     },
     {
       "slug": "titans-roster",
@@ -70,8 +71,8 @@
       "file": "kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/index.html",
       "short_title": "Titans Roster",
       "title": "Kaiju Impact All Kaiju & Titans Roster — Skills & HUD",
-      "card_title": "All {N} Verified Titans & Skills",
-      "card_desc": "Filterable Monsterverse roster covering {TITAN_PREVIEW} ({N} verified entities) with HUD skills and 4th gauges.",
+      "card_title": "All {N} Verified Kaiju & Skills",
+      "card_desc": "Filterable roster covering all {N} live entities ({TITAN_PREVIEW}) with real HUD skills, 4th gauges, and Original Kaiju.",
       "format": "database",
       "section": "Titans & Meta",
       "nav": true,
@@ -80,7 +81,7 @@
       "footer": true,
       "plain": false,
       "thumb": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/godzilla-2019.webp",
-      "updated": "2026-12-25"
+      "updated": "2026-12-28"
     },
     {
       "slug": "tier-list",
@@ -88,8 +89,8 @@
       "file": "kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/index.html",
       "short_title": "Tier List",
       "title": "Kaiju Impact Tier List & Best Kaiju (Early Access)",
-      "card_title": "Early Access Tier List",
-      "card_desc": "Community-reported S-to-B rankings split by 1v1 PvP duels, aerial control, and G-Cells city farming with Level 100+ stat build priorities.",
+      "card_title": "Early Access Tier List ({N} Kaiju)",
+      "card_desc": "Community-reported S-to-B rankings across all {N} verified Titans & Originals split by PvP, airspace, and G-Cells farming with 20-point UPGRADE builds.",
       "format": "tier-list",
       "section": "Titans & Meta",
       "nav": true,
@@ -98,7 +99,25 @@
       "footer": true,
       "plain": false,
       "thumb": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/monster-zero.webp",
-      "updated": "2026-12-25"
+      "updated": "2026-12-28"
+    },
+    {
+      "slug": "military-invasion-and-npcs",
+      "url": "/kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/",
+      "file": "kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/index.html",
+      "short_title": "Invasion & NPCs",
+      "title": "Kaiju Impact Military Invasion Boss & NPC Farming Guide",
+      "card_title": "Military Invasion Boss & NPCs",
+      "card_desc": "5-wave Military Invasion defense guide (Fleet shield, Corvettes & Carrier boss), plus Birth Island wild Skull Crawler NPC routes for safe XP.",
+      "format": "location",
+      "section": "Combat & Events",
+      "nav": true,
+      "card": true,
+      "card_featured": false,
+      "footer": true,
+      "plain": false,
+      "thumb": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/skull-crawler.webp",
+      "updated": "2026-12-28"
     },
     {
       "slug": "release-date-and-data-transfer",
@@ -107,7 +126,7 @@
       "short_title": "Release & Data",
       "title": "Kaiju Impact Free Release Date, 500 Robux & KU Data",
       "card_title": "Free Release & KU Data Transfer",
-      "card_desc": "Mid-January free-to-play launch, 500 Robux Early Access carryover, player-reported KU data & ~1M G-Cells cap, plus mobile lag fix.",
+      "card_desc": "Mid-January free-to-play launch, 500 Robux Early Access carryover, 25-player servers, KU data & ~1M G-Cells cap, plus mobile lag fix.",
       "format": "platform",
       "section": "Launch & Progression",
       "nav": true,
@@ -116,7 +135,7 @@
       "footer": true,
       "plain": false,
       "thumb": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/kong-2021.webp",
-      "updated": "2026-12-26"
+      "updated": "2026-12-28"
     },
     {
       "slug": "controls-and-beginner-guide",
@@ -125,7 +144,7 @@
       "short_title": "Controls & Guide",
       "title": "Kaiju Impact Controls, Maps & Beginner G-Cells Guide",
       "card_title": "Controls, {M} Maps & Beginner Tips",
-      "card_desc": "In-game HUD breakdown (Health, Charge, Level 100+, 4th gauges), 1-5/Roars/Shift/V keys, {M} verified maps, player-reported radiation heal, and lag fixes.",
+      "card_desc": "In-game HUD breakdown (4th gauges, UPGRADE 20 points, STYLE, MISSIONS), 1-5/R/T/Q/V/Shift/Space keys, all {M} verified maps, and combat tips.",
       "format": "beginner",
       "section": "Launch & Progression",
       "nav": true,
@@ -134,7 +153,7 @@
       "footer": true,
       "plain": false,
       "thumb": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/mechagodzilla-2021.webp",
-      "updated": "2026-12-26"
+      "updated": "2026-12-28"
     },
     {
       "slug": "about",
@@ -148,7 +167,7 @@
       "card": false,
       "footer": false,
       "plain": true,
-      "updated": "2026-12-25"
+      "updated": "2026-12-28"
     },
     {
       "slug": "contact",

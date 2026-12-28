@@ -227,7 +227,7 @@
   color: var(--ki-ink);
 }
 
-/* Asymmetric Task Matrix: 2 Featured Headline Cards + 3 Compact Tactical Cards */
+/* Asymmetric Task Matrix: 2 Featured Headline Cards + 2x2 Compact Tactical Cards */
 .ki-task-featured {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -236,7 +236,7 @@
 }
 .ki-task-secondary {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 .ki-task-card {

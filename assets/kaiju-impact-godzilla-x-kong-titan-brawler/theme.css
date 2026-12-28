@@ -581,6 +581,18 @@ code {
 .ki-titan-card[data-faction="Monarch Vehicle"] {
   border-top-color: #0f766e;
 }
+.ki-titan-card[data-faction="Original"] {
+  border-top-color: #7c3aed;
+}
+.ki-empty-state {
+  background: var(--ki-surface);
+  border: 1px dashed var(--ki-line-strong);
+  border-radius: var(--ki-radius);
+  padding: 20px;
+  text-align: center;
+  color: var(--ki-muted);
+  margin: 14px 0 24px;
+}
 .ki-titan-card[data-tier="S"] {
   border-top-color: var(--ki-ember);
 }

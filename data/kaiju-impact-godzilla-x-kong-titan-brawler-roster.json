@@ -1,6 +1,6 @@
 {
   "game": "Kaiju Impact: Godzilla x Kong Titan Brawler",
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "version_label": "Early Access Private Beta",
   "titans": [
     {
@@ -27,6 +27,29 @@
       "summary": "Flagship Monsterverse brawler balancing heavy melee combos with Lucent Heat Ray and an Atomic Mastery meter. High survivability in Tokyo and ocean fights."
     },
     {
+      "id": "godzilla-2021",
+      "name": "Godzilla (2021)",
+      "faction": "Titan",
+      "mobility": "Ground",
+      "tier": "S",
+      "best_for": "Heavy Beam Finisher & Fleet Defense",
+      "fourth_gauge": "Standard 3-Bar (Health/Charge/Level)",
+      "sample_hp": "6,112 (Lv 100+13 sample)",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/godzilla-2021.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Roars folder (check live HUD)",
+      "hud_level": "Full 5-Slot HUD Verified",
+      "skills": [
+        {"key": "1", "name": "Mauling", "cost": "10 Charge"},
+        {"key": "2", "name": "Duel Bash", "cost": "15 Charge"},
+        {"key": "3", "name": "Intimidation Rumble", "cost": "13 Charge"},
+        {"key": "4", "name": "Heat Ray", "cost": "60 Charge"},
+        {"key": "5", "name": "Hollow Quarry", "cost": "70 Charge"}
+      ],
+      "summary": "High-HP Monsterverse powerhouse verified in the official KAIJUS menu and Military Invasion footage. Pairs low-cost melee chains (Mauling, Duel Bash) with heavy 60–70 Charge beams (Heat Ray and Hollow Quarry)."
+    },
+    {
       "id": "monster-zero",
       "name": "Monster Zero (King Ghidorah)",
       "faction": "Titan",
@@ -51,7 +74,7 @@
     },
     {
       "id": "thermonuclear-godzilla",
-      "name": "Thermonuclear Godzilla",
+      "name": "Burning Godzilla (Thermonuclear)",
       "faction": "Titan",
       "mobility": "Ground",
       "tier": "S",
@@ -70,7 +93,51 @@
         {"key": "4", "name": "Atomic Overburn", "cost": "40 Charge"},
         {"key": "5", "name": "Slot 5 (check live HUD)", "cost": "Check live HUD"}
       ],
-      "summary": "Molten King of the Monsters form built around a 250-point Meltdown bar. Punishes clustered city fights and pressures low-HP aerial units caught in close range."
+      "summary": "Listed as BURNING GODZILLA in the official KAIJUS menu, this molten form builds a 250-point Meltdown bar to punish clustered Tokyo/New York brawls and melt fragile fliers."
+    },
+    {
+      "id": "muto-prime",
+      "name": "MUTO Prime",
+      "faction": "MUTO",
+      "mobility": "Ground",
+      "tier": "S",
+      "best_for": "Anti-Titan Disruption & Parasite Form",
+      "fourth_gauge": "Virulence (0–100)",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/muto-prime.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Parasite Form (V) · X Utility",
+      "hud_level": "Menu + 4th Gauge & V-Form Verified",
+      "skills": [
+        {"key": "1–4", "name": "Seismic & heavy melee slots (15 Charge each; check exact labels in-game)", "cost": "15 Charge"},
+        {"key": "5", "name": "Heavy special slot (30 Charge; check live HUD)", "cost": "30 Charge"},
+        {"key": "V", "name": "Parasite Form", "cost": "Virulence gauge"}
+      ],
+      "summary": "Live in the official KAIJUS menu (Row 3). Built around a golden Virulence (0–100) meter and V Parasite Form toggle for relentless anti-Titan close-quarters pressure."
+    },
+    {
+      "id": "frostbound-behemoth",
+      "name": "Frostbound Behemoth",
+      "faction": "Original",
+      "mobility": "Ground",
+      "tier": "S",
+      "best_for": "Cryo Crowd Control & High Base HP",
+      "fourth_gauge": "Resistance (0–30)",
+      "sample_hp": "5,401 (Lv 7 sample)",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/frostbound-behemoth.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "R Frostborn Domination · T Arctic Subjugation",
+      "hud_level": "Full 5-Slot + R/T HUD Verified",
+      "skills": [
+        {"key": "1", "name": "Black Ice Swing", "cost": "13 Charge"},
+        {"key": "2", "name": "Tundra Rampage", "cost": "18 Charge"},
+        {"key": "3", "name": "Glacier Shift", "cost": "20 Charge"},
+        {"key": "4", "name": "Weeper's Silence", "cost": "25 Charge"},
+        {"key": "5", "name": "Hounding Hailstorm", "cost": "60 Charge"}
+      ],
+      "summary": "Ice-armored Behemoth variant live in Row 3 of the KAIJUS menu with 5,401 HP already observed at Level 7, a Resistance (0–30) bar, and wide AoE ice spikes (Hounding Hailstorm)."
     },
     {
       "id": "kong-2021",
@@ -78,18 +145,22 @@
       "faction": "Titan",
       "mobility": "Ground",
       "tier": "A",
-      "best_for": "Aggressive Melee Combos & G-Cells Chains",
-      "fourth_gauge": "Standard 3-Bar (Health/Charge/Level)",
-      "sample_hp": "4,750 (Combat sample)",
+      "best_for": "Aggressive Melee Combos & Axe Bursts",
+      "fourth_gauge": "Energy (0–100)",
+      "sample_hp": "5,380 (Lv 100+5 sample)",
       "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/kong-2021.webp",
       "featured_strip": true,
       "shift_move": "Sprint",
-      "v_move": "Check live HUD",
-      "hud_level": "Gameplay Verified (5-Slot Hotbar)",
+      "v_move": "R Dome Roar · T/V Battle Cry · Q/V Summon Axe · SPACE Jump",
+      "hud_level": "Full 5-Slot + Energy HUD Verified",
       "skills": [
-        {"key": "1–5", "name": "Melee & Charged Battle Axe combo kit (verify exact slot labels & costs in-game)", "cost": "Charge-based"}
+        {"key": "1", "name": "Defiant Strike", "cost": "10 Charge"},
+        {"key": "2", "name": "Violent Bash", "cost": "13 Charge"},
+        {"key": "3", "name": "L'fishe", "cost": "15 Charge"},
+        {"key": "4", "name": "Earthquake", "cost": "30 Charge"},
+        {"key": "5", "name": "Arcing Strike", "cost": "18 Charge"}
       ],
-      "summary": "High-tempo melee brawler wielding the glowing Battle Axe. Chains rapid multi-hit combos (34 hits = 3,279 DMG / +245 G-Cells / +221 XP observed in Hong Kong combat)."
+      "summary": "High-tempo melee brawler powered by an Energy (0–100) 4th bar and toggleable Summon Axe utility. Chains rapid multi-hit combos (34 hits = 3,279 DMG / +245 G-Cells / +221 XP observed in Hong Kong combat)."
     },
     {
       "id": "mechagodzilla-2021",
@@ -138,42 +209,164 @@
       "summary": "Monarch stealth flying wing reported by players to require a special giveaway code. Fragile solo against nuclear AoE, but strong when kiting with Overload Laser, Wing Pylon Missiles, and Disco Ball area burn."
     },
     {
+      "id": "kong-2017",
+      "name": "Kong (2017)",
+      "faction": "Titan",
+      "mobility": "Ground",
+      "tier": "A",
+      "best_for": "Agile Brawler & Remodeled Close-Quarters",
+      "fourth_gauge": "Standard 3-Bar (Health/Charge/Level)",
+      "sample_hp": "4,546 (Lv 100+2 sample)",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/kong-2017.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "R Roar · T Primal Roar",
+      "hud_level": "HUD Verified (3 Attack Slots + Roars)",
+      "skills": [
+        {"key": "1", "name": "Primate Punch", "cost": "10 Charge"},
+        {"key": "2", "name": "Primate Slam", "cost": "15 Charge"},
+        {"key": "3", "name": "Primate Strike", "cost": "15 Charge"},
+        {"key": "T", "name": "Primal Roar", "cost": "Cooldown"}
+      ],
+      "summary": "Remodeled Skull Island Kong live in Row 2 of the KAIJUS menu with a compact 3-attack brawling kit (Primate Punch, Slam, Strike) and fast cooldown turnover."
+    },
+    {
+      "id": "godzilla-2014",
+      "name": "Godzilla (2014)",
+      "faction": "Titan",
+      "mobility": "Ground",
+      "tier": "A",
+      "best_for": "Classic Mid-Tier Tank & Beam Practice",
+      "fourth_gauge": "Check live HUD",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/godzilla-2014.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Check live HUD",
+      "hud_level": "Official Menu + Gameplay Verified",
+      "skills": [
+        {"key": "1–5", "name": "Classic Monsterverse melee & atomic breath kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "Live in Row 2 of the official KAIJUS menu as the earlier Monsterverse Godzilla stepping stone ahead of Godzilla (2019) and Godzilla (2021)."
+    },
+    {
       "id": "rodan",
       "name": "Rodan",
       "faction": "Titan",
       "mobility": "Flier",
       "tier": "A",
       "best_for": "High-Speed Aerial Intercept & Dogfights",
-      "fourth_gauge": "Check live HUD",
+      "fourth_gauge": "Red Thermal Bar (check live HUD)",
       "sample_hp": "Check live menu",
       "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/rodan.webp",
       "featured_strip": false,
       "shift_move": "Fly",
-      "v_move": "Check live HUD",
-      "hud_level": "In-Game Model & Dogfight Verified",
+      "v_move": "V Aerial Dive / Utility (check live HUD)",
+      "hud_level": "Official Menu + 5-Slot Flight HUD Verified",
       "skills": [
-        {"key": "1–5", "name": "High-speed aerial combat kit (verify exact slot labels & costs in-game)", "cost": "Charge-based"}
+        {"key": "1–5", "name": "5-slot high-speed volcanic flight & fire kit (verify exact labels in-game)", "cost": "Charge-based"}
       ],
-      "summary": "Fast aerial interceptor observed over Skull Island and New York airspace. Strong counter against U.S.S. Argo squads and slower grounded targets."
+      "summary": "Fast aerial interceptor in Row 2 of the KAIJUS menu, observed over Skull Island and coastal maps with a 5-slot aerial hotbar and thermal 4th gauge."
     },
     {
-      "id": "mothra",
-      "name": "Mothra",
+      "id": "behemoth",
+      "name": "Behemoth",
       "faction": "Titan",
-      "mobility": "Flier",
-      "tier": "B",
-      "best_for": "Team Support & Aerial Harassment",
+      "mobility": "Ground",
+      "tier": "A",
+      "best_for": "Heavy Tusk Brawling & Durability",
       "fourth_gauge": "Check live HUD",
       "sample_hp": "Check live menu",
-      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/mothra.webp",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/behemoth.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Check live HUD",
+      "hud_level": "Official KAIJUS Menu Verified (Row 3)",
+      "skills": [
+        {"key": "1–5", "name": "Heavy tusk & earth-slam brawling kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "Monsterverse mammoth Titan confirmed playable in Row 3 of the official KAIJUS menu alongside its Frostbound Behemoth variant."
+    },
+    {
+      "id": "scylla",
+      "name": "Scylla",
+      "faction": "Titan",
+      "mobility": "Ground",
+      "tier": "A",
+      "best_for": "Long-Reach Limb Pokes & Coastal Mobility",
+      "fourth_gauge": "Check live HUD",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/scylla.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Check live HUD",
+      "hud_level": "Official KAIJUS Menu Verified (Row 2)",
+      "skills": [
+        {"key": "1–5", "name": "Cephalopod arachnid reach & coastal strike kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "Long-legged Monsterverse Titan confirmed live in Row 2 of the official KAIJUS menu, giving strong mid-range melee reach in coastal skirmishes."
+    },
+    {
+      "id": "elderok",
+      "name": "Elderok",
+      "faction": "Original",
+      "mobility": "Ground",
+      "tier": "A",
+      "best_for": "Endgame Original Tank & Heavy Trades",
+      "fourth_gauge": "Check live HUD",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/elderok.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Check live HUD",
+      "hud_level": "Official KAIJUS Menu Verified (Row 4)",
+      "skills": [
+        {"key": "1–5", "name": "Heavy original brawler kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "High-row Original Kaiju placed directly beside Kong (2021) and Godzilla (2021) in Row 4 of the official KAIJUS menu."
+    },
+    {
+      "id": "thornivore",
+      "name": "Thornivore",
+      "faction": "Original",
+      "mobility": "Ground",
+      "tier": "A",
+      "best_for": "Aggressive Original Melee & Spiked Rush",
+      "fourth_gauge": "Check live HUD",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/thornivore.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Check live HUD",
+      "hud_level": "Official Menu + Loading Screen Verified",
+      "skills": [
+        {"key": "1–5", "name": "Spiked amphibious predator kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "Original Kaiju confirmed in Row 3 of the official KAIJUS menu and Early Access Private Beta Tokyo loading screens."
+    },
+    {
+      "id": "male-muto",
+      "name": "Male MUTO",
+      "faction": "MUTO",
+      "mobility": "Flier",
+      "tier": "B",
+      "best_for": "Counter Stance & Air Charge Drain",
+      "fourth_gauge": "Standard 3-Bar (Health/Charge/Level)",
+      "sample_hp": "Menu bars: HP 3/5 · STR 2/5 · SPD 4/5",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/male-muto.webp",
       "featured_strip": false,
       "shift_move": "Fly",
-      "v_move": "Check live HUD",
-      "hud_level": "In-Game Model & Flight Verified",
+      "v_move": "Counter Stance (shrugs damage & counters)",
+      "hud_level": "Full Official Menu Move Panel Verified",
       "skills": [
-        {"key": "1–5", "name": "Agile winged combat kit (verify exact slot labels & costs in-game)", "cost": "Charge-based"}
+        {"key": "1", "name": "Claw Strike", "cost": "Land/Air variant"},
+        {"key": "2", "name": "Hatchet Slam", "cost": "Land/Air variant"},
+        {"key": "3", "name": "Wing Rush", "cost": "Land/Air variant"},
+        {"key": "4", "name": "Quake Pounce", "cost": "Land/Air variant"},
+        {"key": "5", "name": "Vampiric Drain", "cost": "Drains Charge (+40 in air/hit)"},
+        {"key": "Special", "name": "Counter Stance", "cost": "Damage reduction + wing counter"}
       ],
-      "summary": "Agile flying Titan observed active over Skull Island and Tokyo airspace. Lower raw durability than Monster Zero, performing best in group skirmishes."
+      "summary": "Subtitled The Winged Parasite in the official menu. Every attack changes between land and air; Vampiric Drain steals enemy Charge and restores +40 Charge per kaiju or building hit while airborne."
     },
     {
       "id": "female-muto",
@@ -194,43 +387,152 @@
         {"key": "2–4", "name": "Slots 2–4 (check live HUD)", "cost": "15–20 Charge"},
         {"key": "5", "name": "EMP Shock", "cost": "30 Charge"}
       ],
-      "summary": "Heavy ground brawler equipped with Slot 5 EMP Shock to pressure energy-reliant rivals. Accessible early-to-mid choice for coastal Tokyo farming."
+      "summary": "Heavy ground brawler equipped with Slot 5 EMP Shock to pressure energy-reliant rivals. Accessible early-to-mid choice in Row 1 of the KAIJUS menu."
     },
     {
-      "id": "male-muto",
-      "name": "Male MUTO",
-      "faction": "MUTO",
+      "id": "mothra",
+      "name": "Mothra",
+      "faction": "Titan",
       "mobility": "Flier",
       "tier": "B",
-      "best_for": "Hit-and-Run Scouting & Early Flight",
-      "fourth_gauge": "Standard 3-Bar (Health/Charge/Level)",
+      "best_for": "Team Support & Aerial Harassment",
+      "fourth_gauge": "Check live HUD",
       "sample_hp": "Check live menu",
-      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/male-muto.webp",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/mothra.webp",
       "featured_strip": false,
       "shift_move": "Fly",
       "v_move": "Check live HUD",
-      "hud_level": "In-Game Model & Flight Verified",
+      "hud_level": "Official Menu + Flight Gameplay Verified",
       "skills": [
-        {"key": "1–5", "name": "Lightweight winged hit-and-run kit (verify exact slot labels & costs in-game)", "cost": "Charge-based"}
+        {"key": "1–5", "name": "Agile winged combat kit (verify exact slot labels & costs in-game)", "cost": "Charge-based"}
       ],
-      "summary": "Compact winged MUTO observed flying over Tokyo City and dueling Female MUTO on the shoreline. Useful for dodging heavy ground titans while leveling."
+      "summary": "Agile flying Titan in Row 1 of the KAIJUS menu, observed over Skull Island and Tokyo airspace. Lower raw durability than Monster Zero, performing best in group skirmishes."
+    },
+    {
+      "id": "skull-crawler",
+      "name": "Skull Crawler",
+      "faction": "Titan",
+      "mobility": "Ground",
+      "tier": "B",
+      "best_for": "Early Mobility & Starter PvE Grinding",
+      "fourth_gauge": "Check live HUD",
+      "sample_hp": "3,250 (Wild LV 8 NPC sample)",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/skull-crawler.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Check live HUD",
+      "hud_level": "Official Menu + Birth Island NPC Verified",
+      "skills": [
+        {"key": "1–5", "name": "Fast lunging bite & tail-whip kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "Agile Row 1 Monsterverse predator playable in the KAIJUS menu and also encountered roaming Birth Island as a wild LV 8 NPC target."
+    },
+    {
+      "id": "mother-longlegs",
+      "name": "Mother Longlegs",
+      "faction": "Titan",
+      "mobility": "Ground",
+      "tier": "B",
+      "best_for": "Early Skirmishes & Narrow Street Ambush",
+      "fourth_gauge": "Check live HUD",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/mother-longlegs.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Check live HUD",
+      "hud_level": "Official KAIJUS Menu Verified (Row 1)",
+      "skills": [
+        {"key": "1–5", "name": "Skull Island bamboo-spider melee kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "Skull Island Monsterverse arachnid confirmed in Row 1 of the official KAIJUS menu as an early-progression ground fighter."
+    },
+    {
+      "id": "kabujin",
+      "name": "Kabujin",
+      "faction": "Original",
+      "mobility": "Ground",
+      "tier": "B",
+      "best_for": "Early Original Progression & City Farming",
+      "fourth_gauge": "Check live HUD",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/kabujin.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Check live HUD",
+      "hud_level": "Official KAIJUS Menu Verified (Row 1)",
+      "skills": [
+        {"key": "1–5", "name": "Starter-row original insectoid kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "First slot in Row 1 of the official KAIJUS menu, serving as an accessible original Kaiju entry point during Early Access."
+    },
+    {
+      "id": "calderex",
+      "name": "Calderex",
+      "faction": "Original",
+      "mobility": "Ground",
+      "tier": "B",
+      "best_for": "Mid-Row Original Brawler & Fire Pressure",
+      "fourth_gauge": "Check live HUD",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/calderex.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Check live HUD",
+      "hud_level": "Official KAIJUS Menu Verified (Row 2)",
+      "skills": [
+        {"key": "1–5", "name": "Volcanic original drake kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "Original winged/volcanic Kaiju confirmed playable in Row 2 of the official KAIJUS menu."
+    },
+    {
+      "id": "inkraken",
+      "name": "Inkraken",
+      "faction": "Original",
+      "mobility": "Ground",
+      "tier": "B",
+      "best_for": "Aquatic Ambush & Coastal Control",
+      "fourth_gauge": "Check live HUD",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/inkraken.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Check live HUD",
+      "hud_level": "Official KAIJUS Menu Verified (Row 2)",
+      "skills": [
+        {"key": "1–5", "name": "Original cephalopod combat kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "Original deep-sea Kaiju confirmed live in Row 2 of the official KAIJUS menu between Godzilla (2014) and Kong (2017)."
+    },
+    {
+      "id": "crystusk",
+      "name": "Crystusk",
+      "faction": "Original",
+      "mobility": "Ground",
+      "tier": "B",
+      "best_for": "Armored Mid-Tier Original Skirmishes",
+      "fourth_gauge": "Check live HUD",
+      "sample_hp": "Check live menu",
+      "icon": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/crystusk.webp",
+      "featured_strip": false,
+      "shift_move": "Sprint",
+      "v_move": "Check live HUD",
+      "hud_level": "Official KAIJUS Menu Verified (Row 3)",
+      "skills": [
+        {"key": "1–5", "name": "Crystal-armored original brawler kit (verify exact slot labels in-game)", "cost": "Charge-based"}
+      ],
+      "summary": "Original armored Kaiju confirmed playable in Row 3 of the official KAIJUS menu beside Thornivore and Behemoth."
     }
   ],
   "tracked_upcoming_searches": [
     {
-      "name": "The New Empire Era (e.g. Evolved Godzilla)",
-      "status": "Scope Mentioned by Developer / Unverified In-Game",
-      "note": "Developer cologaat remarked on Discord that Kaiju Impact is currently a Monsterverse game covering eras classic KU never experienced, naming The New Empire. No specific character release date or live menu unlock has been confirmed yet."
+      "name": "The New Empire Era (Evolved Godzilla / Godzilla 2024)",
+      "status": "Scope Mentioned by Developer / Absent in Current 25-Entity Menu",
+      "note": "Developer cologaat remarked on Discord that Kaiju Impact covers eras classic KU never experienced, naming The New Empire. Confirmed absent from the 2026-12-28 Early Access KAIJUS menu; no release date announced."
     },
     {
-      "name": "MUTO Prime",
-      "status": "Community-Searched / Unverified in Current Beta Frames",
-      "note": "Frequently searched alongside classic KU Monsterverse fighters; check the in-game unlock menu directly as Early Access receives frequent beta patches."
-    },
-    {
-      "name": "Godzilla (2014) & Godzilla (2021)",
-      "status": "Community-Searched Variants / Check Live Menu",
-      "note": "Frequently searched Monsterverse Godzilla variants; exact availability, G-Cells prices, and level prerequisites should be verified directly inside the live Early Access roster menu."
+      "name": "Shimo & Skar King (GxK: The New Empire)",
+      "status": "Community-Searched Future Monsterverse / Unreleased",
+      "note": "Frequently searched alongside Evolved Godzilla; neither appears in the live Early Access roster menu yet."
     },
     {
       "name": "GxK: Supernova Era Content",
@@ -248,8 +550,8 @@
     {
       "name": "New York City",
       "subtitle": "The Big Apple",
-      "weather_seen": "Clear / Sunny",
-      "tip": "Wide skyscraper blocks ideal for Monster Zero, Thermonuclear AoE, and U.S.S. Argo carpet-bombing G-Cells runs."
+      "weather_seen": "Clear / Sunny / Bleak",
+      "tip": "Wide skyscraper blocks ideal for Monster Zero, Burning Godzilla AoE, and U.S.S. Argo runs; also hosts open-harbor Military Invasion fleet battles."
     },
     {
       "name": "Hong Kong",
@@ -261,7 +563,7 @@
       "name": "Birth Island",
       "subtitle": "Coastal Sanctuary",
       "weather_seen": "Clear / Bright",
-      "tip": "Open shoreline and island cliffs great for testing beam ranges and practicing 1v1 duels away from skyscraper clutter."
+      "tip": "Open shoreline and island cliffs great for testing beam ranges and farming wild NPC Skull Crawlers away from crowded skyscraper PvP."
     },
     {
       "name": "Skull Island",
@@ -274,6 +576,24 @@
       "subtitle": "Open Waters & Reefs",
       "weather_seen": "Overcast",
       "tip": "Essential tactical refuge for amphibious Titans—diving into water immediately extinguishes enemy fire status (confirmed by official loading tip)."
+    },
+    {
+      "name": "Isla de Mara",
+      "subtitle": "Volcanic Caldera Coast",
+      "weather_seen": "Clear / Volcanic Haze",
+      "tip": "Verified via live minimap footage; open coastal rim with aerial sightlines favored by fliers and wild NPC encounters."
+    },
+    {
+      "name": "Antarctica",
+      "subtitle": "Glacial Outpost",
+      "weather_seen": "Snow / Clear",
+      "tip": "Official loading screen warns: 'Antarctica is one of the most dangerous places for unprepared players.' Bring a leveled Titan before contesting open ice fields."
+    },
+    {
+      "name": "Mariana Trench",
+      "subtitle": "Deep Oceanic Basin",
+      "weather_seen": "Deep Sea / Overcast",
+      "tip": "Verified in Early Access map footage; wide aquatic terrain favoring amphibious Godzilla forms and deep-sea brawlers."
     }
   ]
 }

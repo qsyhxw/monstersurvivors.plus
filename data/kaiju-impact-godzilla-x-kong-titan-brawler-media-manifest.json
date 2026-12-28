@@ -1,7 +1,7 @@
 {
   "game": "Kaiju Impact: Godzilla x Kong Titan Brawler",
   "slug": "kaiju-impact-godzilla-x-kong-titan-brawler",
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "files": [
     {
       "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/promo/hero.webp",
@@ -35,6 +35,7 @@
         "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/contact/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
@@ -235,6 +236,7 @@
         "/kaiju-impact-godzilla-x-kong-titan-brawler/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
@@ -272,6 +274,7 @@
         "/kaiju-impact-godzilla-x-kong-titan-brawler/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
@@ -292,6 +295,7 @@
         "/kaiju-impact-godzilla-x-kong-titan-brawler/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
       ],
@@ -310,6 +314,7 @@
       "used_on": [
         "/kaiju-impact-godzilla-x-kong-titan-brawler/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
@@ -393,11 +398,347 @@
       "used_on": [
         "/kaiju-impact-godzilla-x-kong-titan-brawler/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
         "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
       ],
       "origin_url": "https://www.youtube.com/watch?v=dRPc0zl1SAU"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/kaijus-menu-roster.webp",
+      "kind": "frame",
+      "width": 960,
+      "height": 541,
+      "bytes": 87478,
+      "sha256": "63387db5cc06cf9c5de43b664d13b6a3812eb7e912bb0fc5f132a44cd60e91d7",
+      "source_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs",
+      "author": "monkeriot",
+      "note": "Official KAIJUS menu displaying 24 live playable icons (Monsterverse + Originals) plus Male MUTO move panel and UPGRADE (20) tab",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/military-invasion-fleet.webp",
+      "kind": "frame",
+      "width": 960,
+      "height": 600,
+      "bytes": 40504,
+      "sha256": "75e11e1e423ad01a7e84487b09f6744a2750df770fd9084e78e73ba3e8d2be06",
+      "source_url": "https://www.youtube.com/watch?v=nHBflZe95OA",
+      "author": "Pmack",
+      "note": "Military Invasion Wave 1/5 event HUD (21 Defending, Carrier protected - Destroy the fleet first) with Godzilla (2021) 5-slot HUD",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=nHBflZe95OA"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/military-invasion-carrier.webp",
+      "kind": "frame",
+      "width": 480,
+      "height": 220,
+      "bytes": 9468,
+      "sha256": "8d210182cd6c1aeb83350b685a7a58307225cbcb60bcca2e99db291cf24246fe",
+      "source_url": "https://www.youtube.com/watch?v=nHBflZe95OA",
+      "author": "Pmack",
+      "note": "Military Invasion naval carrier and escort fleet under Kaiju atomic beam assault off New York City",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=nHBflZe95OA"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/birth-island-npc-skullcrawler.webp",
+      "kind": "frame",
+      "width": 960,
+      "height": 541,
+      "bytes": 72020,
+      "sha256": "6e659a85773e73d90fdb3c0889e8d0a0e8e3a4f37b2f98e1b416fb3f1bc46bb0",
+      "source_url": "https://www.youtube.com/watch?v=WuFL-sJIB9g",
+      "author": "PedrinX",
+      "note": "Birth Island wild Skull Crawler LV 8 NPC alongside Kong (2021) 4-bar Energy HUD",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=WuFL-sJIB9g"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/frostbound-behemoth-hud.webp",
+      "kind": "frame",
+      "width": 960,
+      "height": 504,
+      "bytes": 87342,
+      "sha256": "75afc8c48a1b44cca5438e5c8ddddddf2c03e6e69f8d56ffe3cab76553dd3173",
+      "source_url": "https://www.youtube.com/watch?v=JNVs1WBKTIo",
+      "author": "Dogday The Goat",
+      "note": "Frostbound Behemoth in New York City showing 5,401 HP at Level 7, Resistance (0/30) bar, and full 1-5 + R/T move kit",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=JNVs1WBKTIo"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/frames/kong-2021-energy-hud.webp",
+      "kind": "frame",
+      "width": 960,
+      "height": 541,
+      "bytes": 63346,
+      "sha256": "711aa113810d672baf44f1445abcd739bcaf07c52314bf88a06f8ad21e4c09d6",
+      "source_url": "https://www.youtube.com/watch?v=tyPE3x18PFU",
+      "author": "LajacO",
+      "note": "Kong (2021) Level 100+5 in New York City showing 5,380 HP, Energy (0-100) 4th gauge, 5 named attacks, and Q Summon Axe",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=tyPE3x18PFU"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/godzilla-2021.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 6116,
+      "sha256": "b171aee1954fe0f99cc3a41f566001560c31a049543340fd13c56019fe3cdde0",
+      "source_url": "https://www.youtube.com/watch?v=D4uZd7jjaUw",
+      "author": "Isaah",
+      "note": "Godzilla (2021) in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=D4uZd7jjaUw"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/kong-2017.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 8646,
+      "sha256": "31ebf7ed92c7bfd70b405feebcda515f802a59c3ffef64b11aeb5965ab8c84d6",
+      "source_url": "https://www.youtube.com/watch?v=OAxpSVRtcQk",
+      "author": "FalconeerX",
+      "note": "Kong (2017) remodeled in-game portrait icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=OAxpSVRtcQk"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/muto-prime.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 10034,
+      "sha256": "1b8172e5cd9d5ac05fb3584c655e6c1dbda26a973c401993a2b66673caf9ed1f",
+      "source_url": "https://www.youtube.com/watch?v=yIN-S7My4fo",
+      "author": "sen",
+      "note": "MUTO Prime in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=yIN-S7My4fo"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/godzilla-2014.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 7424,
+      "sha256": "03674ddced867045463a4fbac1edbe12303e9d389f1d6433461e932f8061a2f4",
+      "source_url": "https://www.youtube.com/watch?v=ppB7L_xTXUg",
+      "author": "IzumiToho",
+      "note": "Godzilla (2014) in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=ppB7L_xTXUg"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/thornivore.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 8976,
+      "sha256": "a28ca994020e03df27bb31324901f8e8b129fc9ea995f6d382a38f1e3b320524",
+      "source_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs",
+      "author": "monkeriot",
+      "note": "Thornivore loading screen official in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/frostbound-behemoth.webp",
+      "kind": "icon",
+      "width": 224,
+      "height": 224,
+      "bytes": 9186,
+      "sha256": "4470dc6c7a4c24967b1709612d1176ea629e1ae13a5e75c2ba4cd17a7f556745",
+      "source_url": "https://www.youtube.com/watch?v=JNVs1WBKTIo",
+      "author": "Dogday The Goat",
+      "note": "Frostbound Behemoth in-game model icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=JNVs1WBKTIo"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/kabujin.webp",
+      "kind": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 3060,
+      "sha256": "3f3525e989ee6d0a4cafb8ae990b984c85edbea3f9f5faeb2bc6f6eca87a2879",
+      "source_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs",
+      "author": "monkeriot",
+      "note": "Kabujin official KAIJUS menu icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/mother-longlegs.webp",
+      "kind": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 3224,
+      "sha256": "2604e58c9af0f33b99d18aa4565382f8188e5478ab01a42eab631e928a468c42",
+      "source_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs",
+      "author": "monkeriot",
+      "note": "Mother Longlegs official KAIJUS menu icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/skull-crawler.webp",
+      "kind": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2426,
+      "sha256": "22a833d0d2cefef564899f88d34eb67fd3c508e7dba6071514ced5311e96e0b8",
+      "source_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs",
+      "author": "monkeriot",
+      "note": "Skull Crawler official KAIJUS menu icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/codes/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/calderex.webp",
+      "kind": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 3210,
+      "sha256": "5dd8d4f8545c1ad14b6a8b913db1dc91696ef1de05bd787c00f89fc94fb184cb",
+      "source_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs",
+      "author": "monkeriot",
+      "note": "Calderex official KAIJUS menu icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/scylla.webp",
+      "kind": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 3004,
+      "sha256": "0696db07fcb104f884c7b6b741d2580ce38a2a8f9db6d50959e5776618492f35",
+      "source_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs",
+      "author": "monkeriot",
+      "note": "Scylla official KAIJUS menu icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/inkraken.webp",
+      "kind": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 3400,
+      "sha256": "8b3558a09059515a65573bb899e68505ea8bcbb6d8b379f169b1c0d72cdc8d16",
+      "source_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs",
+      "author": "monkeriot",
+      "note": "Inkraken official KAIJUS menu icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/crystusk.webp",
+      "kind": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2824,
+      "sha256": "d70dc26380d87231d48cca6431127801d6ffb49b9c7e449da02cfcfe8e7d2944",
+      "source_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs",
+      "author": "monkeriot",
+      "note": "Crystusk official KAIJUS menu icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/behemoth.webp",
+      "kind": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2686,
+      "sha256": "d374c6dc5568b0a15cfa56457bb9e30554331b5270f21efdfae3af7b2dd29641",
+      "source_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs",
+      "author": "monkeriot",
+      "note": "Behemoth official KAIJUS menu icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs"
+    },
+    {
+      "file": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/icons/elderok.webp",
+      "kind": "icon",
+      "width": 128,
+      "height": 128,
+      "bytes": 2820,
+      "sha256": "fee073a54fa444f149d83228d59b554a07e9d27e5122edda9b931465e699b155",
+      "source_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs",
+      "author": "monkeriot",
+      "note": "Elderok official KAIJUS menu icon",
+      "used_on": [
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/",
+        "/kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=yuVkKMOYEQs"
     }
   ],
   "retired": []
