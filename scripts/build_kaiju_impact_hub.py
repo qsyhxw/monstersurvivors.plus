@@ -460,6 +460,9 @@ def build_hub_page(
         hub_code_faq = f"As of {codes_data['updated']}, no verifiable public promo codes were found during the 500 Robux Early Access Beta. Creator footage reports restricted special giveaway codes{argo_note}, and Kaiju Alpha codes such as RETURN do not work here."
         hub_code_preview = f"<strong>0 verifiable public codes</strong> during Early Access Beta. Do not waste time on Kaiju Alpha codes like <code>RETURN</code>—use our Codes page to track public drops and player-reported special code notes."
 
+    has_mz = any(t["id"] == "monster-zero" for t in titans)
+    menu_slot_count = n - 1 if has_mz else n
+    mz_clause = f"{menu_slot_count} visible slots on the official KAIJUS menu plus Monster Zero verified via combat HUD" if has_mz else f"{n} visible slots on the official KAIJUS menu"
     faqs = [
         {
             "q": "When does Kaiju Impact become free-to-play on Roblox?",
@@ -475,7 +478,7 @@ def build_hub_page(
         },
         {
             "q": "How many playable Kaiju and Titans are verified in this archive?",
-            "a": f"This archive currently tracks {n} verified playable entities (24 visible slots on the official KAIJUS menu plus Monster Zero verified via combat HUD: {titan_names_csv}) across {m_count} verified arena maps.",
+            "a": f"This archive currently tracks {n} verified playable entities ({mz_clause}: {titan_names_csv}) across {m_count} verified arena maps.",
         },
         {
             "q": "How does the Military Invasion Boss event work in Kaiju Impact?",
@@ -524,7 +527,7 @@ def build_hub_page(
         <div>
           <p class="ki-hero-kicker">MONARCH FILE // PLACE 98078100735527 · UNOFFICIAL GUIDE</p>
           <h1>Kaiju Impact: Godzilla x Kong Titan Brawler Guide &amp; Wiki</h1>
-          <p class="ki-hero-lead">Gameplay-verified Monsterverse &amp; Original Kaiju skills, 5-wave Military Invasion boss tactics, Early Access tier rankings, KU data transfer rules, and live code tracking for Roblox's officially licensed Titan brawler.</p>
+          <p class="ki-hero-lead">Gameplay-verified Monsterverse &amp; Original Kaiju skills, Military Invasion Wave 1/5 HUD tactics, Early Access tier rankings, KU data transfer reports, and live code tracking for Roblox Place 98078100735527.</p>
           <div class="ki-status-bar">
             <span class="ki-status-pill ki-status-pill-hot">Early Access: 500 Robux</span>
             <span class="ki-status-pill ki-status-pill-cyan">Free Launch: Mid-January 2027</span>
@@ -585,7 +588,7 @@ def build_hub_page(
             <h3>Kaiju Impact vs. Kaiju Alpha &amp; Classic KU</h3>
             <p>Players switching from other Roblox monster brawlers often mix up game codes and progression systems:</p>
             <ul>
-              <li><strong>Kaiju Impact (Place 98078100735527):</strong> Official Legendary / TOHO Monsterverse license by the Kaiju Universe team (<code>verret101</code>); 500 Robux Early Access Beta until mid-January 2027; uses <code>G-Cells</code> and <code>Level 100+</code> progression.</li>
+              <li><strong>Kaiju Impact (Place 98078100735527):</strong> Carries Legendary and TOHO Monsterverse copyright notices on its Roblox listing from the Kaiju Universe developer team (<code>verret101</code>); 500 Robux Early Access Beta until mid-January 2027; uses <code>G-Cells</code> and <code>Level 100+</code> progression.</li>
               <li><strong>Kaiju Alpha (Place 127403135954624):</strong> Separate free Roblox arena game by SULU OPPA with its own promo codes and 5-stat leveling.</li>
             </ul>
             <a class="ki-inline-link" href="/{SLUG}/release-date-and-data-transfer/">Read Full Free Release &amp; KU Data Transfer Rules &rarr;</a>
@@ -892,11 +895,14 @@ def build_roster_page(
     titan_names_csv = ", ".join(t["name"] for t in titans)
     orig_count = sum(1 for t in titans if t["faction"] == "Original")
     has_argo = any(t["id"] == "uss-argo" for t in titans)
+    has_mz = any(t["id"] == "monster-zero" for t in titans)
+    menu_slot_count = n - 1 if has_mz else n
+    mz_desc = f"{menu_slot_count} visible slots from the official KAIJUS menu plus Monster Zero confirmed via live combat HUD" if has_mz else f"{n} visible slots from the official KAIJUS menu"
     argo_suffix = " and U.S.S. Argo" if has_argo else ""
     faqs = [
         {
             "q": "How many playable Kaiju and Titans are verified in this Kaiju Impact roster?",
-            "a": f"This archive documents {n} verified playable entities (24 visible slots from the official KAIJUS menu plus Monster Zero confirmed via live combat HUD, including {orig_count} non-Monsterverse designs grouped editorially as Original{argo_suffix}): {titan_names_csv}. Check the scrollable in-game menu for any additional Beta entries.",
+            "a": f"This archive documents {n} verified playable entities ({mz_desc}, including {orig_count} non-Monsterverse designs grouped editorially as Original{argo_suffix}): {titan_names_csv}. Check the scrollable in-game menu for any additional Beta entries.",
         },
         {
             "q": "Are Godzilla (2014), Godzilla (2021), Kong (2017), and MUTO Prime in Kaiju Impact?",
@@ -928,7 +934,7 @@ def build_roster_page(
       </div>
 
       <div class="ki-answer">
-        <p><strong>{n} verified playable entities</strong> are documented below from the official Early Access <strong>KAIJUS</strong> menu (first 24 visible slots) and live combat HUDs (including Monster Zero)—covering Monsterverse Titans{argo_suffix}, plus <strong>{orig_count} non-Monsterverse designs</strong> grouped editorially as <strong>Original</strong>. Sample HP values reflect single-match leveled builds, and the scrollable in-game menu may hold additional Beta updates.</p>
+        <p><strong>{n} verified playable entities</strong> are documented below from the official Early Access <strong>KAIJUS</strong> menu (first {menu_slot_count} visible slots) and live combat HUDs—covering Monsterverse Titans{argo_suffix}, plus <strong>{orig_count} non-Monsterverse designs</strong> grouped editorially as <strong>Original</strong>. Sample HP values reflect single-match leveled builds, and the scrollable in-game menu may hold additional Beta updates.</p>
       </div>
 
       <nav class="ki-toc" aria-label="Page sections">
@@ -1270,7 +1276,7 @@ def build_release_data_page(
       </div>
 
       <div class="ki-answer">
-        <p><strong>Launch Verdict:</strong> <strong>Kaiju Impact: Godzilla x Kong Titan Brawler</strong> is live right now in <strong>Paid Early Access Beta for 500 Robux</strong> (opened December 2026) and transitions to a <strong>free-to-play full release in mid-January 2027</strong>. All Early Access progress officially carries over. Returning <em>Kaiju Universe</em> players report keeping their Monsterverse Kaiju and levels, with inherited G-Cells capped near <strong>1,000,000</strong>.</p>
+        <p><strong>Launch Verdict:</strong> <strong>Kaiju Impact: Godzilla x Kong Titan Brawler</strong> is live right now in <strong>Paid Early Access Beta for 500 Robux</strong> (opened December 2026) and transitions to a <strong>free-to-play full release in mid-January 2027</strong>. All Early Access progress officially carries over. Returning <em>Kaiju Universe</em> players report keeping their Monsterverse Kaiju and levels, while a creator estimates inherited G-Cells are capped near <strong>1,000,000</strong> (not officially confirmed).</p>
       </div>
 
       <div class="ki-table-wrap">
@@ -1327,7 +1333,7 @@ def build_release_data_page(
       </figure>
 
       <h2 id="ku-data-transfer">Old Kaiju Universe Data Transfer Rules (Community-Reported)</h2>
-      <p>Because Kaiju Impact is built by the original <em>Kaiju Universe</em> development team under official Monsterverse licensing, veteran KU accounts see partial data migration upon joining Early Access:</p>
+      <p>Because Kaiju Impact is built by the original <em>Kaiju Universe</em> development team and carries Legendary / TOHO Monsterverse copyright notices on its Roblox listing, veteran KU accounts see partial data migration upon joining Early Access:</p>
       <div class="ki-table-wrap">
         <table class="ki-table">
           <thead>
@@ -1341,7 +1347,7 @@ def build_release_data_page(
             <tr><td><strong>Monsterverse Kaiju &amp; Levels</strong></td><td>Previously owned Monsterverse Titans and levels (e.g., Level 50 Monster Zero or Lv 100+ Godzilla 2019) carry over onto the same Roblox account.</td><td>Community-Reported (Multiple Gameplay HUDs)</td></tr>
             <tr><td><strong>Legacy G-Cells Balance</strong></td><td>Early Access creator commentary estimates accounts with millions of old G-Cells are capped near <strong>1,000,000 G-Cells</strong> (not officially documented; live combat HUDs observed above 1M reflect active match balances).</td><td>Community-Reported (Creator Estimate)</td></tr>
             <tr><td><strong>Original / Returning KU Originals</strong></td><td>7 Original Kaiju (<strong>Kabujin, Calderex, Inkraken, Crystusk, Thornivore, Frostbound Behemoth, Elderok</strong>) are live in the 25-entity menu; verify individual legacy unlocks inside your own menu.</td><td>Verified Official KAIJUS Menu</td></tr>
-            <tr><td><strong>Classic Non-Monsterverse Toho Kaiju</strong></td><td>Absent from the current 25-entity Early Access roster; developer <code>cologaat</code> noted Kaiju Impact's licensed scope focuses on Monsterverse eras (including <em>The New Empire</em> and <em>Supernova</em>).</td><td>Developer Statement + Live Menu</td></tr>
+            <tr><td><strong>Classic Non-Monsterverse Toho Kaiju</strong></td><td>Absent from the current 25-entity Early Access roster; developer <code>cologaat</code> noted Kaiju Impact's current Monsterverse scope focuses on Monsterverse eras (including <em>The New Empire</em> and <em>Supernova</em>).</td><td>Developer Statement + Live Menu</td></tr>
             <tr><td><strong>Legacy Paid Gamepasses (e.g., Skull Island)</strong></td><td>Not yet officially published as a blanket transfer policy; verify inside the live Early Access menu before spending Robux.</td><td>Unconfirmed — Check In-Game</td></tr>
           </tbody>
         </table>
@@ -1443,7 +1449,7 @@ def build_controls_page(
           <li>Open <strong>MENU &rarr; Settings</strong> and toggle <strong>Disable Impact Frames</strong> if you play on mobile or notice lag spikes on kills.</li>
           <li>Pick <strong>one main Titan</strong> to learn first and check <strong>MENU &rarr; UPGRADE</strong> as you level—focusing early playtime on a single moveset helps you reach high levels faster before switching fighters.</li>
           <li>Click the right-hand <strong>MISSIONS</strong> icon (3 slots) before spawning so city destruction and combat hits count immediately.</li>
-          <li>Spawn into <strong>Tokyo City</strong>, <strong>New York City</strong>, or <strong>Birth Island</strong>—smashing city blocks yields rapid <code>+G-Cells</code> and <code>+XP</code>, while wild <a href="/{SLUG}/military-invasion-and-npcs/">Birth Island Skull Crawler NPCs</a> let low-level players farm safely away from max-level PvP.</li>
+          <li>Spawn into <strong>Tokyo City</strong> or <strong>New York City</strong>—smashing city blocks yields rapid <code>+G-Cells</code> and <code>+XP</code>—or try <strong>Birth Island</strong> (where single-match footage shows non-player <a href="/{SLUG}/military-invasion-and-npcs/">Skull Crawler NPCs</a>) to practice combos away from crowded skyscraper PvP.</li>
           <li>Watch your blue <strong>Charge (0–100)</strong> bar and beam distance: official loading tips confirm distant targets take reduced beam damage, so close range before firing 40–70 Charge beams.</li>
           <li>If Rodan or Burning Godzilla ignites you, sprint immediately into <strong>The Ocean</strong> coastline to extinguish fire.</li>
         </ol>
@@ -1870,6 +1876,18 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     assert_true("potential public launch codes" in rel_z and "active Early Access codes can expire early" not in rel_z, "3-state Release live+0 conflict")
     assert_true("0 active public promo codes running right now" in inv_z and "1 active public promo code" not in inv_z, "3-state Invasion live+0 conflict")
 
+    # Beta (live=False) 5-page consistency check
+    hub_b = build_hub_page(pages_data, zero_fixture, roster_data, act0, t_base, upd0)
+    codes_b = build_codes_page(pages_data, zero_fixture, roster_data, act0, exp0, rev0, t_base, upd0, n, m_count)
+    ctrl_b = build_controls_page(pages_data, roster_data, zero_fixture, act0, upd0)
+    rel_b = build_release_data_page(pages_data, roster_data, zero_fixture, act0, upd0)
+    inv_b = build_military_invasion_page(pages_data, roster_data, zero_fixture, act0, upd0)
+    assert_true("0 verifiable public codes" in hub_b and "There is 1 active" not in hub_b, "3-state Hub Beta conflict")
+    assert_true("0 verifiable public promo codes" in codes_b and "Copy the active code below" not in codes_b, "3-state Codes Beta conflict")
+    assert_true("0 public promo codes are active" in ctrl_b and "Yes—1 active" not in ctrl_b, "3-state Controls Beta conflict")
+    assert_true("potential public launch codes" in rel_b and "active Early Access codes can expire early" not in rel_b, "3-state Release Beta conflict")
+    assert_true("0 active public promo codes running right now" in inv_b and "1 active public promo code" not in inv_b, "3-state Invasion Beta conflict")
+
     # 6. Delete-1 Original Titan & Map mutation check (counts AND dynamic named rosters in FAQ + JSON-LD + updates)
     mut_r = copy.deepcopy(roster_data)
     removed_titan = mut_r["titans"].pop()  # Crystusk (Original)
@@ -1883,6 +1901,7 @@ def run_self_tests(pages_data: dict, codes_data: dict, roster_data: dict) -> Non
     mut_ctrl = build_controls_page(pages_data, mut_r, zero_fixture, act0, mut_u)
     mut_hub = build_hub_page(pages_data, zero_fixture, mut_r, act0, t_base, mut_u)
     assert_true(f"Filter &amp; sort all {mn} verified" in mut_db and f"Showing {mn} of {mn}" in mut_db and f"{m_orig} non-Monsterverse designs" in mut_db, "Delete-1 Original mutation failed in Roster")
+    assert_true(f"{mn - 1} visible slots" in mut_db and f"{mn - 1} visible slots" in mut_hub and f"{n - 1} visible slots" not in mut_hub, "Delete-1 menu_slot_count mismatch in FAQ")
     assert_true(f"{m_orig} Originals" in mut_hub and f"{orig_n} Originals" not in mut_hub, "Delete-1 Original count leaked in Hub updates")
     assert_true(f"All {mm} Verified Maps" in mut_ctrl, "Delete-1 Map mutation failed in Controls")
     assert_true(f"Browse All {mn} Kaiju" in mut_hub and f"{mm} Arenas" in mut_hub, "Delete-1 mutation failed in Hub")
@@ -2078,7 +2097,7 @@ def sync_shared_files(pages_data: dict, roster_data: dict) -> None:
         f'                    <img src="/assets/{SLUG}/promo/icon.webp" alt="Kaiju Impact: Godzilla x Kong Titan Brawler game hub" width="64" height="64" loading="lazy" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-gray-700">\n'
         '                    <div>\n'
         '                        <h3 class="text-lg font-bold text-white mb-1">Kaiju Impact</h3>\n'
-        f'                        <p class="text-sm text-gray-400">Unofficial fan guide for the licensed Monsterverse Roblox game: {n}-entity skill roster, U.S.S. Argo &amp; live codes, tier list, mid-January free launch, and {m_count} arena maps.</p>\n'
+        f'                        <p class="text-sm text-gray-400">Unofficial fan guide for Kaiju Impact (Roblox Place 98078100735527): {n}-entity skill roster, U.S.S. Argo &amp; live codes, tier list, mid-January free launch, and {m_count} arena maps.</p>\n'
         '                    </div>\n'
         '                </a>'
     )

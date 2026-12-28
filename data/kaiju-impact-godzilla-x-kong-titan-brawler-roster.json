@@ -563,7 +563,7 @@
       "name": "Birth Island",
       "subtitle": "Coastal Sanctuary",
       "weather_seen": "Clear / Bright",
-      "tip": "Open shoreline and island cliffs great for testing beam ranges and farming wild NPC Skull Crawlers away from crowded skyscraper PvP."
+      "tip": "Open shoreline and island cliffs great for testing beam ranges and spotting non-player NPC targets (such as a single-match wild Skull Crawler LV 8 sample) away from skyscraper clutter."
     },
     {
       "name": "Skull Island",
@@ -581,7 +581,7 @@
       "name": "Isla de Mara",
       "subtitle": "Volcanic Caldera Coast",
       "weather_seen": "Clear / Volcanic Haze",
-      "tip": "Verified via live minimap footage; open coastal rim with aerial sightlines favored by fliers and wild NPC encounters."
+      "tip": "Verified via live minimap footage; open volcanic coastal rim with wide aerial sightlines favored by flying Titans."
     },
     {
       "name": "Antarctica",
