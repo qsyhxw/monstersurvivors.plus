@@ -256,7 +256,12 @@
         "kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/index.html",
-        "kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/index.html"
+        "kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/index.html",
+        "survive-evil-worms/beginner-farming-guide/index.html",
+        "survive-evil-worms/codes/index.html",
+        "survive-evil-worms/index.html",
+        "survive-evil-worms/weapons-and-loadouts/index.html",
+        "survive-evil-worms/worms-and-boss-guide/index.html"
       ],
       "exclude": [
         "404.html",
@@ -275,7 +280,9 @@
         "full-metal-kaiju-hunters/about/index.html",
         "full-metal-kaiju-hunters/contact/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/about/index.html",
-        "kaiju-impact-godzilla-x-kong-titan-brawler/contact/index.html"
+        "kaiju-impact-godzilla-x-kong-titan-brawler/contact/index.html",
+        "survive-evil-worms/about/index.html",
+        "survive-evil-worms/contact/index.html"
       ],
       "checks": [
         {
@@ -1169,7 +1176,14 @@
         "kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/index.html",
-        "kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/index.html"
+        "kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/index.html",
+        "survive-evil-worms/about/index.html",
+        "survive-evil-worms/beginner-farming-guide/index.html",
+        "survive-evil-worms/codes/index.html",
+        "survive-evil-worms/contact/index.html",
+        "survive-evil-worms/index.html",
+        "survive-evil-worms/weapons-and-loadouts/index.html",
+        "survive-evil-worms/worms-and-boss-guide/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -1357,6 +1371,35 @@
         {
           "attrs": {
             "src": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/hub.js?v=26fc771b"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "count": 1,
+          "location": "body",
+          "tag": "script"
+        }
+      ]
+    },
+    {
+      "id": "survive-evil-worms-hub-js",
+      "kind": "existing-ui",
+      "enabled": true,
+      "authorization": "2026-12-28 Survive Evil Worms GAME_HUB copy-code, 5-slot Weapon Locker filter, Worms budget planner & mobile nav script.",
+      "include": [
+        "survive-evil-worms/about/index.html",
+        "survive-evil-worms/beginner-farming-guide/index.html",
+        "survive-evil-worms/codes/index.html",
+        "survive-evil-worms/contact/index.html",
+        "survive-evil-worms/index.html",
+        "survive-evil-worms/weapons-and-loadouts/index.html",
+        "survive-evil-worms/worms-and-boss-guide/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "attrs": {
+            "src": "/assets/survive-evil-worms/hub.js?v=fddee472"
           },
           "boolean_attrs": [
             "defer"
