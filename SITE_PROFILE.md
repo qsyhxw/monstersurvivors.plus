@@ -263,26 +263,28 @@
 | `KI-SENTINEL-GAMES` | Roblox 群组 `Kaiju Impact` (`755497094`) 公开体验列表指纹（剥离动态计数/游标） | `DETECT_ONLY` | 每日 1 次（`17 2 * * *`） | `auto-sentinel` | 2026-12-25 启用（`runs/51727601021`） |
 | `MS-COMP-WATCH` | 同行 sitemap（实测候选体量过小或过重） | `DEFER` | — | — | 暂不建（待指定同行域名再评估） |
 
-## 11. Kaiju Alpha 游戏专区上线与验收状态（2026-12-18 首发，2026-12-23 /buquan 扩增至 11 页）
+## 11. Kaiju Alpha 游戏专区上线与验收状态（2026-12-18 首发，2026-12-28 /buquan 扩增至 13 页）
 
-- 首次上线日期：`2026-12-18`｜最新补全上线：`2026-12-23`｜当前线上提交：`1b27f5d`（`f1a0643..1b27f5d`）｜生成源：`scripts/build_kaiju_alpha_hub.py --as-of-updated --self-test`（纯 Python 标准库零第三方依赖）＋`data/kaiju-alpha-{pages,codes,roster,media-manifest}.json`（19 只怪兽、32 现役 WebP / 2 退役）。
-- 线上 64 位字节总口径（`1b27f5d`，`模板/live_verify.py`）：`11/13` 受检页面（10/11 专区页 + 根首页 `/`）与 `12/12` 关键静态资源及 `sitemap.xml`（94 locs）原始响应 64 位 SHA-256 逐字节一致；`2/13` 含邮箱页（`/kaiju-alpha/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `13/13` PASS（详见 `_private/kaiju-alpha-buquan-20261223/live-verify-final.json`）；本机 Codex 独立只读交叉复审三轮终局签核 `PASS`（`_private/kaiju-alpha-buquan-20261223/codex-signoff-r3.md`）。
+- 首次上线日期：`2026-12-18`｜最新补全上线：`2026-12-28`｜当前内容线上提交：`4cc0bf6`（`6787142..4cc0bf6`）｜生成源：`scripts/build_kaiju_alpha_hub.py --as-of-updated --self-test`（纯 Python 标准库零第三方依赖）＋`data/kaiju-alpha-{pages,codes,roster,media-manifest}.json`（31 条建模条目、19 只核心排行、11 枚官方徽章、47 现役 WebP / 2 退役）。
+- 线上 64 位字节总口径（`4cc0bf6`，`模板/live_verify.py`）：`13/15` 受检页面（12/13 专区页 + 根首页 `/`）与 `12/12` 关键静态资源及 `sitemap.xml`（121 locs，13 条专区 URL）/`sitemap-recent.xml` 原始响应 64 位 SHA-256 逐字节一致；`2/15` 含邮箱页（`/kaiju-alpha/contact/`、`/privacy-policy/`）经 Cloudflare 邮箱混淆可逆解码还原后 64 位逐字节一致，最终内容验收 `15/15` PASS；`/ads.txt` PASS、`5/5` 内部路径隔离 404、`2/2` 随机 404 返回 HTTP 404 且与 `4cc0bf6:404.html` 64 位一致（详见 `_private/kaiju-alpha-buquan-20261228/live-verify-final.json`）；本机 Codex 独立只读交叉复审二轮签核 `PASS`（8/8 全部 `CLOSED`，`_private/kaiju-alpha-buquan-20261228/codex-signoff-r2.md`）。
 - 专区三向对等 `hreflang` 组（仅限 100% 等价的兑换码页）：`en` → `/kaiju-alpha/codes/`、`es` → `/kaiju-alpha/es/codigos/`、`pt-BR` → `/kaiju-alpha/pt/codigos/`、`x-default` → `/kaiju-alpha/codes/`。
 
 | 独立 URL | 本地 QA | 线上 64 位验收 | 提交号 | 诚实保留项 |
 | --- | --- | --- | --- | --- |
-| `/kaiju-alpha/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 12-23 官方 Place `127403135954624` 公开未登录页返回 `Title-Unavailable` 已如实披露；广告真实填充 `NOT_CHECKED` |
-| `/kaiju-alpha/codes/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 4 码（10m/30m/60m/30m）含 `review_by: 2026-12-30`；未测 OS 剪贴板写入 |
-| `/kaiju-alpha/es/codigos/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 西语 F1 兑换码页（4 码同步）；广告填充 `NOT_CHECKED` |
-| `/kaiju-alpha/pt/codigos/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 巴葡 F1 兑换码页（4 码同步）；广告填充 `NOT_CHECKED` |
-| `/kaiju-alpha/updates-and-schedule/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | Update 59 无官宣发布日；如实披露 12-23 公开页受限状态；广告填充 `NOT_CHECKED` |
-| `/kaiju-alpha/boss-guide/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 10–20 分钟与无弹窗掉落限定为 Update 58 首发实录观察；广告填充 `NOT_CHECKED` |
-| `/kaiju-alpha/tier-list/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 19 只怪兽社区综合排名（含 Godzilla 2024）；广告填充 `NOT_CHECKED` |
-| `/kaiju-alpha/cells-and-leveling/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | Update 58 5 维 40 点加点改版已同步；广告填充 `NOT_CHECKED` |
-| `/kaiju-alpha/unlocks-and-locations/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | Godzilla 2024 前置标明社区报告；广告填充 `NOT_CHECKED` |
-| `/kaiju-alpha/about/` | PASS（无广告 / 0 findings） | 原始响应 64 位一致 | `1b27f5d` | 无广告信任页 |
-| `/kaiju-alpha/contact/` | PASS（无广告 / 0 findings） | CF 邮箱混淆解码后 64 位一致 | `1b27f5d` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
-| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `1b27f5d` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
+| `/kaiju-alpha/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `4cc0bf6` | 已同步 12-27 官方 Discord `Kaiju Alpha Memorial (closed)` 与 EXDREAM 分家公告及 EMJEZ 仿冒服对比；广告真实填充 `NOT_CHECKED` |
+| `/kaiju-alpha/kaiju-list/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `4cc0bf6` | 31 建模条目（30 怪兽 + 旧版 Tank）+ 11 枚官方徽章（12-28 API 快照）+ 16 行 Wiki 辅表；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/gamepasses/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `4cc0bf6` | Burning/Frostbite 现价明标未核实，Thermonuclear 伤害标历史 Wiki 记录，EMJEZ 19 个礼包标明属独立未验证体验；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/codes/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `4cc0bf6` | `redemption_live: false` 闭服归档态（4 码归档，原服受限期间无法实兑核验，`review_by: 2027-01-04`）；未测 OS 剪贴板写入 |
+| `/kaiju-alpha/es/codigos/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `4cc0bf6` | 西语 F1 闭服归档码页（4 码同步 + EMJEZ 警示）；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/pt/codigos/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `4cc0bf6` | 巴葡 F1 闭服归档码页（4 码同步 + EMJEZ 警示）；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/updates-and-schedule/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `4cc0bf6` | 同步 12-27 Memorial 闭服公告实拍帧、EXDREAM 分家与 Update 59 暂停边界；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/boss-guide/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `4cc0bf6` | 10–20 分钟与无弹窗掉落限定为 Update 58 首发实录观察；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/tier-list/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `4cc0bf6` | 19 只核心实战怪兽社区综合排名（互链 31 条全量图鉴与通行证页）；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/cells-and-leveling/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `4cc0bf6` | 新增 6 只热门怪兽 40 点 Build 预设表与手机端触控提示；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/unlocks-and-locations/` | PASS（0 BLOCK / 0 WARN / 0 findings） | 原始响应 64 位一致 | `4cc0bf6` | Godzilla 2024 前置标明社区报告；广告填充 `NOT_CHECKED` |
+| `/kaiju-alpha/about/` | PASS（无广告 / 0 findings） | 原始响应 64 位一致 | `4cc0bf6` | 无广告信任页 |
+| `/kaiju-alpha/contact/` | PASS（无广告 / 0 findings） | CF 邮箱混淆解码后 64 位一致 | `4cc0bf6` | 触发 CF 邮箱混淆，可逆还原一致；无广告信任页 |
+| `/404.html`（根/深层随机 404） | 历史既有文件未改 | HTTP 404 且原始 64 位一致 | `4cc0bf6` | 老站原版 `404.html` 未含 `robots noindex` 标签 |
 
 ## 12. Kaiju Omega 游戏专区上线与验收状态（2026-12-22 首发，2026-12-27 事件同步，现名 Kaiju Infinity Revamped!）
 
