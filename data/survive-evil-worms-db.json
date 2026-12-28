@@ -178,9 +178,9 @@
       "slot": "Gadget",
       "rarity": "Uncommon",
       "cost_worms": 2000,
-      "cost_label": "2,000 Worms",
+      "cost_label": "2,000 Worms (reported)",
       "icon": "/assets/survive-evil-worms/icons/w-heal-pistol.webp",
-      "verified_stats": "Cooldown-based healing Gadget (2,000 Worms; trigger around 50% HP)",
+      "verified_stats": "Cooldown-based healing Gadget (2,000 Worms community-reported price; equipped slot confirmed in HUD)",
       "role": "Essential second unlock after Salt Thrower. Keeps you alive through Surges, Spitters, and Wave 8+ pushes."
     },
     {
@@ -297,10 +297,10 @@
       "name": "The Broodmother",
       "tier": "S",
       "category": "Boss",
-      "hp_note": "Scales by lobby (54,149 & 132,768 observed)",
+      "hp_note": "Varies by run (54,149 & 132,768 HUD samples)",
       "icon": "/assets/survive-evil-worms/icons/e-broodmother.webp",
-      "threat": "Massive multi-legged boss with 4 pink weak-point sacs (HUD tracks Sac broken! 1 of 4 sacs) and spawned pink blobs.",
-      "counter": "Focus-fire one sac at a time while kiting laterally; never stop moving directly beneath its legs."
+      "threat": "Massive multi-legged boss with weak-point sac indicators beneath its HP bar (4 or 5 sacs observed across matches) and spawned pink blobs.",
+      "counter": "Track your match HUD sac counter, focus-fire one sac at a time while kiting laterally, and never stop beneath its legs."
     },
     {
       "slug": "worm-copter",

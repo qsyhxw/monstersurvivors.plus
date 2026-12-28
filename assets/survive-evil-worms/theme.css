@@ -226,15 +226,15 @@ body.sew-theme h3 {
   border-color: var(--sew-lime);
 }
 
-/* Focus */
-body.sew-theme :is(a, button, input, select, summary):focus-visible {
+/* Focus (WCAG 2.2 AA >= 3:1 across light and dark surfaces) */
+:where(body.sew-theme) :is(a, button, input, select, summary):focus-visible {
   outline: 3px solid var(--sew-accent);
   outline-offset: 2px;
 }
 
-.sew-header :is(a, button):focus-visible,
-.site-footer :is(a, button):focus-visible {
-  outline-color: var(--sew-lime);
+body.sew-theme :is(.sew-header, .sew-hub-hero, .sew-hero-codes, .sew-page-head, .sew-calc-out, .site-footer) :is(a, button, input, select, summary):focus-visible {
+  outline: 3px solid var(--sew-lime);
+  outline-offset: 2px;
 }
 
 /* Guide Main Container */

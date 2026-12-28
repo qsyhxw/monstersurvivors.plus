@@ -264,12 +264,17 @@
       if (outHave) outHave.textContent = have.toLocaleString("en-US") + " Worms";
       if (outNeed) outNeed.textContent = need.toLocaleString("en-US") + " Worms remaining";
       if (outNote) {
+        var needTxt = need.toLocaleString("en-US");
         if (picked === 0) {
           outNote.textContent = "Select at least one priced item above to compute your Worms gap.";
         } else if (need === 0) {
           outNote.textContent = "You already have enough Worms for this shopping list.";
+        } else if (codeBonus > 0 && codesChk && !codesChk.checked) {
+          outNote.textContent = "Check the active code bonus above (+" + codeBonus.toLocaleString("en-US") + " Worms) if you have not redeemed codes yet, or farm mid-map Surges to close the remaining " + needTxt + " Worms.";
+        } else if (codeBonus > 0 && codesChk && codesChk.checked) {
+          outNote.textContent = "Your available total already includes the active code bonus. Farm mid-map Surges with Salt Thrower to close the remaining " + needTxt + " Worms.";
         } else {
-          outNote.textContent = "Redeem active codes first, then farm mid-map Surges with Salt Thrower to close the remaining " + need.toLocaleString("en-US") + " Worms.";
+          outNote.textContent = "No active code bonus is currently listed. Farm mid-map Surges and claim the Shop Watch Ad ladder to close the remaining " + needTxt + " Worms.";
         }
       }
     }

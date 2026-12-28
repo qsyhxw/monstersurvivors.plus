@@ -199,7 +199,7 @@
       "source_url": "https://www.youtube.com/watch?v=uiKTXlZs4Ik",
       "author": "VendoPlus",
       "captured_date": "2026-12-28",
-      "note": "The Broodmother boss UI displaying Sac broken! 1 of 4 sacs",
+      "note": "The Broodmother boss UI displaying 5 sac indicators and Sac broken! 3 of 5 broken banner",
       "used_on": [
         "/survive-evil-worms/worms-and-boss-guide/"
       ],
@@ -241,13 +241,13 @@
       "file": "/assets/survive-evil-worms/frames/mobile-touch-controls.webp",
       "width": 480,
       "height": 270,
-      "bytes": 11934,
-      "sha256": "87e0ec9e87e0a4cb4ba5ab0c2b5a76ce323863cd6c4c0bbb873cf70cbfd1e92c",
+      "bytes": 19404,
+      "sha256": "8259b84448b553b42f121f95a6eecc1913377dd1a374454efe26a96fc3f6b947",
       "status": "active",
       "source_url": "https://www.youtube.com/watch?v=vaI3ICyoz38",
       "author": "VoxelPulse",
       "captured_date": "2026-12-28",
-      "note": "Mobile touch controls HUD showing Shoot, Reload, Jump, Sprint, Lock zoom, and Auto",
+      "note": "Combat mobile touch HUD displaying movement stick, Fire, Aim, Reload, Sprint, Jump, and Lock zoom buttons",
       "used_on": [
         "/survive-evil-worms/beginner-farming-guide/"
       ],
