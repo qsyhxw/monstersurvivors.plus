@@ -253,6 +253,7 @@
         "kaiju-impact-godzilla-x-kong-titan-brawler/codes/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/index.html"
@@ -1165,6 +1166,7 @@
         "kaiju-impact-godzilla-x-kong-titan-brawler/contact/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/index.html"
@@ -1345,6 +1347,7 @@
         "kaiju-impact-godzilla-x-kong-titan-brawler/contact/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/controls-and-beginner-guide/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/index.html",
+        "kaiju-impact-godzilla-x-kong-titan-brawler/military-invasion-and-npcs/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/release-date-and-data-transfer/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/tier-list/index.html",
         "kaiju-impact-godzilla-x-kong-titan-brawler/titans-roster/index.html"
@@ -1353,7 +1356,7 @@
       "checks": [
         {
           "attrs": {
-            "src": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/hub.js?v=c4d0fb4a"
+            "src": "/assets/kaiju-impact-godzilla-x-kong-titan-brawler/hub.js?v=26fc771b"
           },
           "boolean_attrs": [
             "defer"
