@@ -1,0 +1,419 @@
+/* Survive Evil Worms Hub-Specific Layout (Comic-Outline Full-Bleed Band + 5-Slot Straddle Rail) */
+
+.sew-hub-hero {
+  background-color: #181320;
+  background-image:
+    repeating-conic-gradient(from -12deg at 78% 48%, rgba(240, 81, 141, 0.14) 0deg 10deg, transparent 10deg 22deg),
+    linear-gradient(135deg, #181320 0%, #261b33 60%, #1c1426 100%);
+  color: var(--sew-dark-ink);
+  border-bottom: 4px solid var(--sew-border);
+  padding: 28px 0 42px;
+}
+
+.sew-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.sew-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sew-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 2px solid var(--sew-lime);
+  background: #241c30;
+  color: var(--sew-dark-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sew-status-pill-unofficial {
+  border-color: var(--sew-pink-hi);
+  color: var(--sew-pink-hi);
+}
+
+.sew-hub-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  color: var(--sew-dark-ink);
+}
+
+.sew-hub-hero .sew-hero-sub {
+  margin: 0 0 16px;
+  font-size: 1.02rem;
+  color: var(--sew-dark-muted);
+  max-width: 58ch;
+}
+
+.sew-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sew-hero-codes {
+  background: #221a2e;
+  border: 2px solid var(--sew-lime);
+  border-radius: var(--sew-radius);
+  padding: 12px 14px;
+}
+
+.sew-hero-codes-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  color: var(--sew-lime);
+  font-weight: 700;
+}
+
+.sew-hero-codes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sew-hero-code-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  background: #140f1b;
+  border: 1.5px solid #4c3d63;
+  border-radius: 4px;
+}
+
+.sew-hero-code-chip code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 800;
+  color: var(--sew-dark-ink);
+  font-size: 0.9rem;
+}
+
+.sew-hero-code-chip span {
+  font-size: 0.8rem;
+  color: var(--sew-pink-hi);
+}
+
+.sew-hero-stage {
+  background: #241c30;
+  border: 3px solid var(--sew-lime);
+  border-radius: var(--sew-radius);
+  box-shadow: 6px 6px 0 #0a070f;
+  overflow: hidden;
+}
+
+.sew-hero-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: cover;
+}
+
+.sew-hero-stage-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #140f1b;
+  font-size: 0.84rem;
+  color: var(--sew-dark-muted);
+}
+
+.sew-hero-stage-bar strong {
+  color: var(--sew-lime);
+}
+
+/* 5-Slot Locker Straddle Rail */
+.sew-slot-rail-wrap {
+  margin-top: -24px;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 10;
+}
+
+.sew-slot-rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sew-slot-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--sew-surface);
+  border: 2px solid var(--sew-border);
+  border-radius: var(--sew-radius);
+  box-shadow: var(--sew-shadow-sm);
+  color: var(--sew-ink);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.sew-slot-link:hover {
+  background: var(--sew-lime);
+  color: var(--sew-lime-ink);
+}
+
+.sew-slot-link img {
+  width: 48px;
+  height: 36px;
+  border-radius: 4px;
+  border: 1.5px solid var(--sew-border);
+  background: var(--sew-dark-2);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.sew-slot-link strong {
+  display: block;
+  font-family: "Goldman", system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.15;
+}
+
+.sew-slot-link span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--sew-muted);
+}
+
+.sew-slot-link:hover span {
+  color: var(--sew-lime-ink);
+}
+
+/* Asymmetric Task Mosaic (2 Headline Wide + 4 Compact Tactical Cards) */
+.sew-section {
+  margin-bottom: 34px;
+}
+
+.sew-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sew-section-head h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  color: var(--sew-ink);
+}
+
+.sew-section-head p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--sew-muted);
+}
+
+.sew-mosaic-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.sew-mosaic-sub {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sew-task-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--sew-surface);
+  border: 2px solid var(--sew-border);
+  border-radius: var(--sew-radius);
+  box-shadow: var(--sew-shadow);
+  color: var(--sew-ink);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.sew-task-card:hover {
+  background: #fff8dc;
+  transform: translate(-1px, -1px);
+}
+
+.sew-task-card-featured {
+  background: #fffdf7;
+  border-width: 2.5px;
+}
+
+.sew-task-card img {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  border: 2px solid var(--sew-border);
+  background: var(--sew-dark-2);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sew-task-body {
+  min-width: 0;
+}
+
+.sew-task-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sew-accent);
+  margin-bottom: 3px;
+}
+
+.sew-task-body h3 {
+  margin: 0 0 5px;
+  font-size: 1.08rem;
+  color: var(--sew-ink);
+  overflow-wrap: anywhere;
+}
+
+.sew-task-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--sew-muted);
+}
+
+/* Preview Split + Updates */
+.sew-preview-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: 18px;
+}
+
+.sew-updates-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sew-updates-list li {
+  padding: 10px 12px;
+  background: var(--sew-surface-alt);
+  border: 2px solid var(--sew-border);
+  border-radius: 5px;
+}
+
+.sew-updates-list time {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--sew-accent);
+}
+
+.sew-updates-list a {
+  font-weight: 700;
+  color: var(--sew-ink);
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .sew-hero-grid,
+  .sew-mosaic-top,
+  .sew-preview-split {
+    grid-template-columns: 1fr;
+  }
+  .sew-slot-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sew-slot-link:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .sew-hub-hero {
+    padding: 12px 0 26px;
+  }
+  .sew-status-strip {
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .sew-status-pill {
+    padding: 3px 8px;
+    font-size: 0.74rem;
+  }
+  .sew-hub-hero h1 {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+  }
+  .sew-hub-hero .sew-hero-sub {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .sew-hero-actions {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sew-hero-actions .sew-btn {
+    flex: 1 1 140px;
+    min-height: 40px;
+    padding: 7px 10px;
+    font-size: 0.84rem;
+  }
+  .sew-hero-codes {
+    padding: 9px 10px;
+  }
+  .sew-hero-codes-head {
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+  }
+  .sew-hero-code-chip {
+    width: 100%;
+    justify-content: space-between;
+    padding: 4px 7px;
+  }
+  .sew-hero-stage {
+    display: none;
+  }
+  .sew-slot-rail-wrap {
+    margin-top: -16px;
+    margin-bottom: 18px;
+  }
+  .sew-slot-link {
+    padding: 7px 9px;
+    gap: 8px;
+  }
+  .sew-slot-link img {
+    width: 38px;
+    height: 29px;
+  }
+  .sew-slot-link strong {
+    font-size: 0.82rem;
+  }
+  .sew-slot-link span {
+    font-size: 0.72rem;
+  }
+  .sew-mosaic-sub {
+    grid-template-columns: 1fr;
+  }
+}

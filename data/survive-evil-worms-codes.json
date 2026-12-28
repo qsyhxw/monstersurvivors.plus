@@ -1,0 +1,74 @@
+{
+  "game": "Survive Evil Worms",
+  "slug": "survive-evil-worms",
+  "updated": "2026-12-28",
+  "review_by": "2027-01-04",
+  "redemption_live": true,
+  "codes": [
+    {
+      "code": "WEAPONSFORYOU",
+      "reward_text": "750 Worms & 5 Tickets",
+      "worms": 750,
+      "tickets": 5,
+      "added": "2026-12-24",
+      "expires_at": null,
+      "review_by": "2027-01-04",
+      "status_note": "Confirmed working in Shop Redeem menu on Dec 24–28, 2026"
+    },
+    {
+      "code": "BOSSHUNT",
+      "reward_text": "500 Worms & 5 Tickets",
+      "worms": 500,
+      "tickets": 5,
+      "added": "2026-12-24",
+      "expires_at": null,
+      "review_by": "2027-01-04",
+      "status_note": "Confirmed working in Shop Redeem menu on Dec 24–28, 2026"
+    }
+  ],
+  "expired_codes": [],
+  "ad_ladder": [
+    {
+      "step": "Ad 1",
+      "reward": "100 Worms",
+      "unlock": "Available immediately in Shop"
+    },
+    {
+      "step": "Ad 2",
+      "reward": "1 Ticket",
+      "unlock": "Unlocks after Ad 1"
+    },
+    {
+      "step": "Ad 3",
+      "reward": "Denim (Common Wrap)",
+      "unlock": "Unlocks after Ad 2"
+    },
+    {
+      "step": "Ad 4",
+      "reward": "250 Worms",
+      "unlock": "Unlocks after Ad 3"
+    }
+  ],
+  "robux_packs": [
+    {
+      "worms": 500,
+      "bonus_label": "Base pack",
+      "robux": 19
+    },
+    {
+      "worms": 2000,
+      "bonus_label": "+30% worms",
+      "robux": 59
+    },
+    {
+      "worms": 6500,
+      "bonus_label": "+40% worms",
+      "robux": 179
+    },
+    {
+      "worms": 12500,
+      "bonus_label": "+50% worms",
+      "robux": 319
+    }
+  ]
+}

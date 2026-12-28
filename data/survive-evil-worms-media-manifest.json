@@ -1,0 +1,835 @@
+{
+  "game": "Survive Evil Worms",
+  "slug": "survive-evil-worms",
+  "updated": "2026-12-28",
+  "files": [
+    {
+      "file": "/assets/survive-evil-worms/promo/icon.webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 5968,
+      "sha256": "cf07f003f692e4a5887c4f9174abbf4268aef3ee68193abcdd405650a324111d",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official Roblox API)",
+      "captured_date": "2026-12-28",
+      "note": "Official experience icon 128x128",
+      "used_on": [
+        "/",
+        "/survive-evil-worms/",
+        "/survive-evil-worms/about/",
+        "/survive-evil-worms/beginner-farming-guide/",
+        "/survive-evil-worms/codes/",
+        "/survive-evil-worms/contact/",
+        "/survive-evil-worms/weapons-and-loadouts/",
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/promo/hero-worms.webp",
+      "width": 768,
+      "height": 432,
+      "bytes": 62536,
+      "sha256": "2aa48cbc458f33cd83fa6e5e4182adf8bfcf900896b1268bb98977f5ad6d2cba",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official Roblox API)",
+      "captured_date": "2026-12-28",
+      "note": "Official thumbnail 1: rocket blast against worm swarm",
+      "used_on": [
+        "/survive-evil-worms/",
+        "/survive-evil-worms/about/",
+        "/survive-evil-worms/contact/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/promo/promo-cliff.webp",
+      "width": 768,
+      "height": 432,
+      "bytes": 59280,
+      "sha256": "48957aa6a8663a09245335a5f7cd9d7b902bcede2a88df624fbcbab4a69d0321",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official Roblox API)",
+      "captured_date": "2026-12-28",
+      "note": "Official thumbnail 2: worms swarming cliff wall",
+      "used_on": [
+        "/survive-evil-worms/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/promo/promo-ball.webp",
+      "width": 768,
+      "height": 432,
+      "bytes": 43676,
+      "sha256": "08ea9a9cb9302e4cc0fba5af44031d07d1dd9964518c838edfdb0d11bc2fb562",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official Roblox API)",
+      "captured_date": "2026-12-28",
+      "note": "Official thumbnail 3: Worm Ball & Worm Spiders in quarry",
+      "used_on": [
+        "/survive-evil-worms/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/frames/shop-codes-ui.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 47898,
+      "sha256": "df58287179655d50d09e9b3de4281025bd8db085a5e2a81608cd5d810c95d28a",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=7nrmZuDh4OM&t=30s",
+      "author": "GameWala",
+      "captured_date": "2026-12-28",
+      "note": "In-game Shop & Codes menu showing Robux Worm packs and Redeem input",
+      "used_on": [
+        "/survive-evil-worms/codes/",
+        "/survive-evil-worms/contact/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=7nrmZuDh4OM&t=30s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/frames/weapon-locker-salt.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 55288,
+      "sha256": "457763aaa6e232e69a5307d8aa91d0bc5d14b588bd467b09cd2ddf20d16a4614",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Weapon Locker showing 5 loadout slots and Salt Thrower stats",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/frames/deploy-lobby-quarry.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 77422,
+      "sha256": "5ae1019ec0ecd0542a2bfd44180e394d34625e8f1a0beeab389619335c6a1359",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=6s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Deploy/Ghost lobby menu overlooking Flooded Quarry excavator",
+      "used_on": [
+        "/survive-evil-worms/beginner-farming-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=6s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/frames/snow-wave-salt-thrower.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 56382,
+      "sha256": "1dbb391723c57b4b179a9c5cc1f2e21fa8cc0b6e988dd5d90e128e8feb197c03",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=30s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Snow outpost Wave 2 center farming with Salt Thrower and PC HUD",
+      "used_on": [
+        "/survive-evil-worms/beginner-farming-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=30s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/frames/snow-wave-spider-snake.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 63664,
+      "sha256": "33bc2d1ee7c6d0fea6aac83a58a081f7ba700a879ac225b70dc6363206470758",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=50s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Wave 8 showing Worm Spider 110/110 HP and Worm Snake health bars",
+      "used_on": [
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=50s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/frames/solo-flak-nest-acid.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 85442,
+      "sha256": "31ab8a9bd8561ae5c142392d12871761ad9b6999d04c0b8ff8e461118268e1b8",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=dfw9Og5dPyw&t=35s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Solo farming with Acid Blowpipe poison cloud, Flak Nest, and 4-slot loadout",
+      "used_on": [
+        "/survive-evil-worms/beginner-farming-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=dfw9Og5dPyw&t=35s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/frames/broodmother-boss.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 25704,
+      "sha256": "ce3968dd19dfc877602cfc6327e40b47053e8c1ed9af49c6fe976d60595bf8df",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=Dt5l9hQqQQ8",
+      "author": "Hansiboy00",
+      "captured_date": "2026-12-28",
+      "note": "The Broodmother boss encounter with 4 sac indicators and overhead HP bar",
+      "used_on": [
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=Dt5l9hQqQQ8"
+    },
+    {
+      "file": "/assets/survive-evil-worms/frames/broodmother-sacs.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 11450,
+      "sha256": "5284b1e09957ee20c21855bc61ae70667ea451db8c4745918d76de0b42b5d79a",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=uiKTXlZs4Ik",
+      "author": "VendoPlus",
+      "captured_date": "2026-12-28",
+      "note": "The Broodmother boss UI displaying Sac broken! 1 of 4 sacs",
+      "used_on": [
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=uiKTXlZs4Ik"
+    },
+    {
+      "file": "/assets/survive-evil-worms/frames/worm-copter-final-wave.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 23508,
+      "sha256": "71a797452acd93e5935e21b220535e746895bea5b2f62c0e7d400028b56c8e4c",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "FINAL WAVE Down the copter! featuring Worm Copter and Worm Ball",
+      "used_on": [
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE"
+    },
+    {
+      "file": "/assets/survive-evil-worms/frames/charge-shed-tunnel.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 30084,
+      "sha256": "f738961c8b11164522d638738211e2febcd205454cf239856353477039e674d3",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=l0RW_gDUNCU",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Rail tunnel choke point with Charge Shed and Acid Blowpipe swarm clear",
+      "used_on": [
+        "/survive-evil-worms/beginner-farming-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=l0RW_gDUNCU"
+    },
+    {
+      "file": "/assets/survive-evil-worms/frames/mobile-touch-controls.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 11934,
+      "sha256": "87e0ec9e87e0a4cb4ba5ab0c2b5a76ce323863cd6c4c0bbb873cf70cbfd1e92c",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=vaI3ICyoz38",
+      "author": "VoxelPulse",
+      "captured_date": "2026-12-28",
+      "note": "Mobile touch controls HUD showing Shoot, Reload, Jump, Sprint, Lock zoom, and Auto",
+      "used_on": [
+        "/survive-evil-worms/beginner-farming-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=vaI3ICyoz38"
+    },
+    {
+      "file": "/assets/survive-evil-worms/frames/watch-ad-rewards.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 14708,
+      "sha256": "bbb4fd90c579bc5b86ee16b4b47a5e9c46a1dab2da004dc24788492dff9a569e",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=uiKTXlZs4Ik",
+      "author": "VendoPlus",
+      "captured_date": "2026-12-28",
+      "note": "Shop free Watch Ad reward ladder (100 Worms, 1 Ticket, Denim wrap, 250 Worms)",
+      "used_on": [
+        "/survive-evil-worms/codes/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=uiKTXlZs4Ik"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/pass-starter.webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 3174,
+      "sha256": "3f8d5b228aee9cf8f2256cf96194620ac67362ab266c39600f0ff697a1f8dd2e",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official Roblox Game Passes API)",
+      "captured_date": "2026-12-28",
+      "note": "Official icon for Starter Bundle (9 Robux)",
+      "used_on": [
+        "/survive-evil-worms/",
+        "/survive-evil-worms/beginner-farming-guide/",
+        "/survive-evil-worms/weapons-and-loadouts/",
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/pass-air-support.webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 5056,
+      "sha256": "7578a8c9debc642e6db4a18cdd3d6e13d06e2b7f4247530a674a343d797e90e9",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official Roblox Game Passes API)",
+      "captured_date": "2026-12-28",
+      "note": "Official icon for Air Support Bundle (99 Robux)",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/pass-void.webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 4620,
+      "sha256": "ef74243df75a34b6d97322c58c9137d4fa7cfdf65eaf96608cad54488caea3a2",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official Roblox Game Passes API)",
+      "captured_date": "2026-12-28",
+      "note": "Official icon for Void Bundle (149 Robux)",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/pass-deep-freeze.webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 5766,
+      "sha256": "ea571751f17c1166a650d99bf3a206da6b6a2f477e9bddfd0f0ac118d76c3ac3",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official Roblox Game Passes API)",
+      "captured_date": "2026-12-28",
+      "note": "Official icon for Deep Freeze Bundle (149 Robux)",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/pass-demon.webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 4984,
+      "sha256": "47a159d038af0c8c24d3c1b71e0e992d7ded24e215227022bdc640daf67e36c9",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official Roblox Game Passes API)",
+      "captured_date": "2026-12-28",
+      "note": "Official icon for Demon Bundle (199 Robux)",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/pass-frost-fallout.webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 5246,
+      "sha256": "8c2edce3526ab31a98267296a7820ce8edd9dde5b8d1031bcfcf498be17dd073",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official Roblox Game Passes API)",
+      "captured_date": "2026-12-28",
+      "note": "Official icon for Frost & Fallout Bundle (499 Robux)",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/pass-demolition.webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 6366,
+      "sha256": "aa26cc988ce109a7bf8885220b204263b9fb6dab34487e32a0d42ad1f917f595",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official Roblox Game Passes API)",
+      "captured_date": "2026-12-28",
+      "note": "Official icon for Demolition Bundle (499 Robux)",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/pass-vip.webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 4622,
+      "sha256": "3094ca3a68285facb50146ea93187ab5bdbbf9e257ab2da068464d34bb7b017e",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official Roblox Game Passes API)",
+      "captured_date": "2026-12-28",
+      "note": "Official icon for VIP (999 Robux)",
+      "used_on": [
+        "/survive-evil-worms/",
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/pass-legendary-wraps.webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 6050,
+      "sha256": "5ff5d1f0e577131fc1d6ec613cef85ea1ad070bf2e52ff69e295406fb7ae2503",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official Roblox Game Passes API)",
+      "captured_date": "2026-12-28",
+      "note": "Official icon for Legendary Wraps Bundle (Off-sale)",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/w-m1a1-thompson.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 600,
+      "sha256": "a6b6ac45a8421fb1d1ca610339a93a7a4269d41139acb6d894a1479f66b6d99b",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "M1A1 Thompson Primary icon from Weapon Locker",
+      "used_on": [
+        "/survive-evil-worms/",
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/w-glock-19.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 502,
+      "sha256": "f17eb7bb6b6cbc8fa762c8f11433c1fe5b688a9776f3bcc01723070621ed6891",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Glock 19 Secondary icon from Weapon Locker",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/w-salt-thrower.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 1406,
+      "sha256": "5bebae4fa66d8cafd8f613427f4aa07ae245c294873d7d1c2c9d8e8c43540392",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Salt Thrower Special icon from Weapon Locker",
+      "used_on": [
+        "/survive-evil-worms/",
+        "/survive-evil-worms/beginner-farming-guide/",
+        "/survive-evil-worms/codes/",
+        "/survive-evil-worms/weapons-and-loadouts/",
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/w-heal-pistol.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 926,
+      "sha256": "3238b4c17fabadaf440ee0bf1d161baa5bcf34471228ee9922c852c464eea4f8",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Heal Pistol Gadget icon from Weapon Locker",
+      "used_on": [
+        "/survive-evil-worms/",
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/w-m72-law.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 960,
+      "sha256": "f584d8094a81ca23b43800662e66dec41a82612dcca243a8079ceb9eca9319ac",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "M72 LAW Special icon from Weapon Locker",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/w-blueprint.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 1654,
+      "sha256": "318220fd035c1e6aebc26fac233ad16a2931b5aba34386ee51f873a7e71c581d",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Blueprint Special icon from Weapon Locker",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/w-shock-hammer.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 1060,
+      "sha256": "7db4bbee995de1eeb94b2abf77d010c4f16d5d95773d99cb10d48cde20010fa9",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Shock Hammer Special icon from Weapon Locker",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/w-rpg-7.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 772,
+      "sha256": "4560bcbaa29bbe765faac44818b38133b638938e2048460be5003d874e2476ac",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "RPG-7 Special icon from Weapon Locker",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/w-leaf-blower.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 968,
+      "sha256": "784d4be16b273e24e1e8915683b377ddac82d780098180b375cf5164fb20f8b4",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Leaf Blower Special icon from Weapon Locker",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=15s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/w-akm.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 918,
+      "sha256": "d3ca4d384bcf087b4a6442713a8d4dab719c614c582d9e0435e6bf82781b44bc",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=dfw9Og5dPyw&t=35s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "AKM Primary hotbar icon from gameplay HUD",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=dfw9Og5dPyw&t=35s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/w-acid-blowpipe.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 1172,
+      "sha256": "1398691deb302e345fbbb8ccfa46884b037d8180b0e02fc658395507f5287c30",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=dfw9Og5dPyw&t=35s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Acid Blowpipe Secondary hotbar icon from gameplay HUD",
+      "used_on": [
+        "/survive-evil-worms/",
+        "/survive-evil-worms/codes/",
+        "/survive-evil-worms/weapons-and-loadouts/",
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=dfw9Og5dPyw&t=35s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/w-thumper.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 1298,
+      "sha256": "495c7b22d67902f5b38500201332d7a7715452d09c7ae6112db127db5d611f9f",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=dfw9Og5dPyw&t=35s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Thumper Special hotbar icon from gameplay HUD",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=dfw9Og5dPyw&t=35s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/b-flak-nest.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 1274,
+      "sha256": "35120b369afa6fff8e7eb85cad4532b9a0a49611722776a39ddbe581a7f32b7d",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=dfw9Og5dPyw&t=35s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Flak Nest Building HUD icon",
+      "used_on": [
+        "/survive-evil-worms/",
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=dfw9Og5dPyw&t=35s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/b-charge-shed.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 1324,
+      "sha256": "c5fce593bb923d90ee0568f7cc481d8b258d5a1282d03f3e7fabaf8330cc2ece",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=l0RW_gDUNCU",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Charge Shed Building HUD icon",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=l0RW_gDUNCU"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/w-frag-grenade.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 1188,
+      "sha256": "acb7c3bc7ca96d4283d7e8be4237f508294707c65b2ee6047c518fef4047aa49",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=Dt5l9hQqQQ8",
+      "author": "Hansiboy00",
+      "captured_date": "2026-12-28",
+      "note": "Frag Grenade Gadget hotbar icon",
+      "used_on": [
+        "/survive-evil-worms/weapons-and-loadouts/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=Dt5l9hQqQQ8"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/e-broodmother.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 3196,
+      "sha256": "6ed15c945fe02d12c1c1ea14f167cef0234d8f5c9c88ca5ca92cb29a69e9ff96",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=Dt5l9hQqQQ8",
+      "author": "Hansiboy00",
+      "captured_date": "2026-12-28",
+      "note": "The Broodmother boss",
+      "used_on": [
+        "/survive-evil-worms/",
+        "/survive-evil-worms/beginner-farming-guide/",
+        "/survive-evil-worms/codes/",
+        "/survive-evil-worms/weapons-and-loadouts/",
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=Dt5l9hQqQQ8"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/e-worm-copter.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 3718,
+      "sha256": "1513ba23c92be78b9cba4cfd9dee2074c9efe44e20e5e6314f251eae9afdfe90",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Worm Copter aerial boss",
+      "used_on": [
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/e-worm-spider.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 3786,
+      "sha256": "a121ed2bb0055dcd2eb158415ae90de460f65184be668c5d15040d5096e3fc9f",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official)",
+      "captured_date": "2026-12-28",
+      "note": "Worm Spider silhouette from official quarry thumbnail",
+      "used_on": [
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/e-worm-ball.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 2950,
+      "sha256": "854abb4fda5f6b91724600af135ec67e7cf62b88831036750fb7a054f2d057cf",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official)",
+      "captured_date": "2026-12-28",
+      "note": "Worm Ball rolling mass",
+      "used_on": [
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/e-worm-snake.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 3082,
+      "sha256": "7be9d469fae3b3d92433c246d369783bc2727d91c39d4854a289df4c0dac6b32",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=50s",
+      "author": "Ricoko Tutorial & Showcase",
+      "captured_date": "2026-12-28",
+      "note": "Worm Snake segmented enemy",
+      "used_on": [
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=4UXrteD_svE&t=50s"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/e-burrower.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 4332,
+      "sha256": "b26f5d29dd0922d913aabbc109115716841e222793f09e924bdf729087528c32",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=xm8oh2pJ9O0",
+      "author": "RRobloxRReviews",
+      "captured_date": "2026-12-28",
+      "note": "Burrower grabbing worm",
+      "used_on": [
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=xm8oh2pJ9O0"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/e-flying.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 3610,
+      "sha256": "810317c4178015e2c4df4dcfcc9b321ec55fc59251a0b661ad149af19d0c1615",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official)",
+      "captured_date": "2026-12-28",
+      "note": "Flying & climbing worm variants",
+      "used_on": [
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/e-spitter.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 2848,
+      "sha256": "db94301455b75ae8182acff8dba95d55d583214cca97eb0302f144f0e3bcdc7b",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=THCMU50RxKc",
+      "author": "Bloxophobia",
+      "captured_date": "2026-12-28",
+      "note": "Worm Spitter ranged attack",
+      "used_on": [
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=THCMU50RxKc"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/e-thick.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 3492,
+      "sha256": "0f9a9a425846b77e0d92ea7bef2f557d3ba09a026f0f6b11bc327f0d075e8965",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=THCMU50RxKc",
+      "author": "Bloxophobia",
+      "captured_date": "2026-12-28",
+      "note": "Thick armored worm",
+      "used_on": [
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.youtube.com/watch?v=THCMU50RxKc"
+    },
+    {
+      "file": "/assets/survive-evil-worms/icons/e-worm.webp",
+      "width": 128,
+      "height": 96,
+      "bytes": 4554,
+      "sha256": "0c4c19f3b8803d512770e526e931fe4c334f754f1841277d9a383846d732bc17",
+      "status": "active",
+      "source_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+      "author": "vVoxicity (Official)",
+      "captured_date": "2026-12-28",
+      "note": "Standard Worm swarm from official thumbnail",
+      "used_on": [
+        "/survive-evil-worms/worms-and-boss-guide/"
+      ],
+      "origin_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+    }
+  ]
+}

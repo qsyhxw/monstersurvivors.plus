@@ -1,0 +1,207 @@
+{
+  "game": "Survive Evil Worms",
+  "slug": "survive-evil-worms",
+  "updated": "2026-12-28",
+  "hub_url": "/survive-evil-worms/",
+  "brand_name": "Survive Evil Worms",
+  "brand_sub": "Fan Guide & Weapon Wiki",
+  "site_origin": "https://monstersurvivors.plus",
+  "contact_email": "support@monstersurvivors.plus",
+  "roblox_place_id": "102572017957768",
+  "roblox_universe_id": "10779278931",
+  "roblox_url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms",
+  "group_url": "https://www.roblox.com/communities/280366456/Too-Many-Worms",
+  "footer": {
+    "tagline": "Practical loadouts, active codes, boss counters, and Worms farming routes for Survive Evil Worms on Roblox.",
+    "disclaimer": "Unofficial fan guide on MonsterSurvivors.plus. Not affiliated with or endorsed by vVoxicity, Too Many Worms, or Roblox Corporation.",
+    "version": "Checked Dec 28, 2026 · Roblox Update Dec 25, 2026",
+    "official": [
+      {
+        "label": "Play on Roblox",
+        "url": "https://www.roblox.com/games/102572017957768/Survive-Evil-Worms"
+      },
+      {
+        "label": "Too Many Worms Group",
+        "url": "https://www.roblox.com/communities/280366456/Too-Many-Worms"
+      }
+    ],
+    "info": [
+      {
+        "label": "About",
+        "url": "/survive-evil-worms/about/"
+      },
+      {
+        "label": "Contact",
+        "url": "/survive-evil-worms/contact/"
+      },
+      {
+        "label": "Privacy Policy",
+        "url": "/privacy-policy/#survive-evil-worms"
+      },
+      {
+        "label": "More games",
+        "url": "/#more-games"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "slug": "",
+      "file": "survive-evil-worms/index.html",
+      "url": "/survive-evil-worms/",
+      "title": "Survive Evil Worms Guide & Wiki: Codes, Weapons & Bosses",
+      "short_title": "Hub Home",
+      "nav_label": "Overview",
+      "section": "Hub",
+      "nav": false,
+      "card": 0,
+      "footer": true,
+      "plain": false,
+      "format": "hub",
+      "updated": "2026-12-28",
+      "thumb": "/assets/survive-evil-worms/promo/hero-worms.webp",
+      "icon": "/assets/survive-evil-worms/promo/icon.webp",
+      "desc": "Active Survive Evil Worms codes (1,250 Worms & 10 Tickets), 5-slot Weapon Locker guide, 9 worm types, Broodmother & Worm Copter bosses, and farming routes.",
+      "related": [
+        "/survive-evil-worms/codes/",
+        "/survive-evil-worms/weapons-and-loadouts/",
+        "/survive-evil-worms/worms-and-boss-guide/",
+        "/survive-evil-worms/beginner-farming-guide/"
+      ]
+    },
+    {
+      "slug": "codes",
+      "file": "survive-evil-worms/codes/index.html",
+      "url": "/survive-evil-worms/codes/",
+      "title": "Survive Evil Worms Codes (December 2026): Tickets & Worms",
+      "short_title": "Active Codes",
+      "nav_label": "Codes",
+      "section": "Codes & Economy",
+      "nav": true,
+      "card": 1,
+      "footer": true,
+      "plain": false,
+      "format": "codes",
+      "updated": "2026-12-28",
+      "thumb": "/assets/survive-evil-worms/frames/shop-codes-ui.webp",
+      "icon": "/assets/survive-evil-worms/icons/pass-starter.webp",
+      "desc": "Working Survive Evil Worms codes for free Worms and Tickets, Shop Redeem steps, free Watch Ad reward ladder, and Robux bundle value breakdown.",
+      "related": [
+        "/survive-evil-worms/weapons-and-loadouts/",
+        "/survive-evil-worms/beginner-farming-guide/",
+        "/survive-evil-worms/worms-and-boss-guide/",
+        "/survive-evil-worms/"
+      ]
+    },
+    {
+      "slug": "weapons-and-loadouts",
+      "file": "survive-evil-worms/weapons-and-loadouts/index.html",
+      "url": "/survive-evil-worms/weapons-and-loadouts/",
+      "title": "Survive Evil Worms Weapons, Buildings & Best Loadouts",
+      "short_title": "Weapons & Loadouts",
+      "nav_label": "Weapons & Loadouts",
+      "section": "Arsenal",
+      "nav": true,
+      "card": 2,
+      "footer": true,
+      "plain": false,
+      "format": "database",
+      "updated": "2026-12-28",
+      "thumb": "/assets/survive-evil-worms/frames/weapon-locker-salt.webp",
+      "icon": "/assets/survive-evil-worms/icons/w-salt-thrower.webp",
+      "desc": "Filterable 5-slot Weapon Locker (Primary to Building), verified Salt Thrower stats, budget & solo loadouts, Worms planner, and 9 official passes.",
+      "related": [
+        "/survive-evil-worms/codes/",
+        "/survive-evil-worms/beginner-farming-guide/",
+        "/survive-evil-worms/worms-and-boss-guide/",
+        "/survive-evil-worms/"
+      ]
+    },
+    {
+      "slug": "worms-and-boss-guide",
+      "file": "survive-evil-worms/worms-and-boss-guide/index.html",
+      "url": "/survive-evil-worms/worms-and-boss-guide/",
+      "title": "Survive Evil Worms Bosses & All 9 Worm Types Tier List",
+      "short_title": "Worms & Bosses",
+      "nav_label": "Worms & Bosses",
+      "section": "Enemies & Bosses",
+      "nav": true,
+      "card": 3,
+      "footer": true,
+      "plain": false,
+      "format": "tier",
+      "updated": "2026-12-28",
+      "thumb": "/assets/survive-evil-worms/frames/broodmother-boss.webp",
+      "icon": "/assets/survive-evil-worms/icons/e-broodmother.webp",
+      "desc": "Threat tier list for all 9 worm variants plus full fight breakdowns for The Broodmother (4 sacs) and Final Wave Worm Copter, Surges, and Spider Stampedes.",
+      "related": [
+        "/survive-evil-worms/weapons-and-loadouts/",
+        "/survive-evil-worms/beginner-farming-guide/",
+        "/survive-evil-worms/codes/",
+        "/survive-evil-worms/"
+      ]
+    },
+    {
+      "slug": "beginner-farming-guide",
+      "file": "survive-evil-worms/beginner-farming-guide/index.html",
+      "url": "/survive-evil-worms/beginner-farming-guide/",
+      "title": "Survive Evil Worms Beginner Guide: Fast Worms & Controls",
+      "short_title": "Beginner & Farming",
+      "nav_label": "Beginner & Farming",
+      "section": "Guides",
+      "nav": true,
+      "card": 4,
+      "footer": true,
+      "plain": false,
+      "format": "beginner",
+      "updated": "2026-12-28",
+      "thumb": "/assets/survive-evil-worms/frames/solo-flak-nest-acid.webp",
+      "icon": "/assets/survive-evil-worms/icons/w-acid-blowpipe.webp",
+      "desc": "First 30 minutes plan, Salt Thrower + Heal Pistol early farming loop, solo Acid Blowpipe & Flak Nest choke points, and PC + mobile controls.",
+      "related": [
+        "/survive-evil-worms/codes/",
+        "/survive-evil-worms/weapons-and-loadouts/",
+        "/survive-evil-worms/worms-and-boss-guide/",
+        "/survive-evil-worms/"
+      ]
+    },
+    {
+      "slug": "about",
+      "file": "survive-evil-worms/about/index.html",
+      "url": "/survive-evil-worms/about/",
+      "title": "About the Survive Evil Worms Guide Hub",
+      "short_title": "About Hub",
+      "nav_label": "About",
+      "section": "Info",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "plain": true,
+      "format": "other",
+      "updated": "2026-12-28",
+      "thumb": "/assets/survive-evil-worms/promo/hero-worms.webp",
+      "icon": "/assets/survive-evil-worms/promo/icon.webp",
+      "desc": "Editorial scope, verification sources, and unofficial disclaimer for the Survive Evil Worms hub on MonsterSurvivors.plus.",
+      "related": []
+    },
+    {
+      "slug": "contact",
+      "file": "survive-evil-worms/contact/index.html",
+      "url": "/survive-evil-worms/contact/",
+      "title": "Contact the Survive Evil Worms Guide Team",
+      "short_title": "Contact",
+      "nav_label": "Contact",
+      "section": "Info",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "plain": true,
+      "format": "other",
+      "updated": "2026-12-28",
+      "thumb": "/assets/survive-evil-worms/promo/hero-worms.webp",
+      "icon": "/assets/survive-evil-worms/promo/icon.webp",
+      "desc": "Report expired Survive Evil Worms codes, balance patches, or weapon stat changes to the MonsterSurvivors.plus editorial team.",
+      "related": []
+    }
+  ]
+}

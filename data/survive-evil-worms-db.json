@@ -1,0 +1,396 @@
+{
+  "game": "Survive Evil Worms",
+  "slug": "survive-evil-worms",
+  "updated": "2026-12-28",
+  "roblox_snapshot": {
+    "place_id": "102572017957768",
+    "universe_id": "10779278931",
+    "creator": "vVoxicity",
+    "group_name": "Too Many Worms",
+    "group_id": "280366456",
+    "max_players": 10,
+    "created_date": "2026-11-27",
+    "updated_date": "2026-12-25",
+    "platforms": "Desktop, Mobile, Tablet, Console"
+  },
+  "slots": [
+    {
+      "id": "Primary",
+      "name": "Primary",
+      "key": "1",
+      "icon": "/assets/survive-evil-worms/icons/w-m1a1-thompson.webp",
+      "role": "Sustained rifle fire for mid-range swarms, Spiders, and Boss sacs"
+    },
+    {
+      "id": "Secondary",
+      "name": "Secondary",
+      "key": "2",
+      "icon": "/assets/survive-evil-worms/icons/w-acid-blowpipe.webp",
+      "role": "Backup sidearm or crowd-melting area damage like Acid Blowpipe"
+    },
+    {
+      "id": "Special",
+      "name": "Special",
+      "key": "3",
+      "icon": "/assets/survive-evil-worms/icons/w-salt-thrower.webp",
+      "role": "Heavy crowd control, slows, explosives, and utility tools"
+    },
+    {
+      "id": "Gadget",
+      "name": "Gadget",
+      "key": "4",
+      "icon": "/assets/survive-evil-worms/icons/w-heal-pistol.webp",
+      "role": "Self-sustain healing or burst grenades on cooldown"
+    },
+    {
+      "id": "Building",
+      "name": "Building",
+      "key": "Place",
+      "icon": "/assets/survive-evil-worms/icons/b-flak-nest.webp",
+      "role": "Deployable defensive structures upgraded up to Tier 3 during matches"
+    }
+  ],
+  "gear": [
+    {
+      "slug": "m1a1-thompson",
+      "name": "M1A1 Thompson",
+      "slot": "Primary",
+      "rarity": "Starter",
+      "cost_worms": 0,
+      "cost_label": "Starter",
+      "icon": "/assets/survive-evil-worms/icons/w-m1a1-thompson.webp",
+      "verified_stats": "30-round magazine; reliable early full-auto firearm",
+      "role": "Default Primary for clearing early waves and picking off Worm Spiders while saving for Special and Gadget unlocks."
+    },
+    {
+      "slug": "akm",
+      "name": "AKM",
+      "slot": "Primary",
+      "rarity": "Rare",
+      "cost_worms": null,
+      "cost_label": "Shop unlock",
+      "icon": "/assets/survive-evil-worms/icons/w-akm.webp",
+      "verified_stats": "Rare-tier Primary rifle seen in solo late-wave clears",
+      "role": "Hard-hitting Primary upgrade paired with Acid Blowpipe to finish armored threats and aerial bosses."
+    },
+    {
+      "slug": "glock-19",
+      "name": "Glock 19",
+      "slot": "Secondary",
+      "rarity": "Starter",
+      "cost_worms": 0,
+      "cost_label": "Starter",
+      "icon": "/assets/survive-evil-worms/icons/w-glock-19.webp",
+      "verified_stats": "Default Secondary pistol in Weapon Locker",
+      "role": "Emergency backup while Primary reloads during early waves before switching to Acid Blowpipe."
+    },
+    {
+      "slug": "acid-blowpipe",
+      "name": "Acid Blowpipe",
+      "slot": "Secondary",
+      "rarity": "Uncommon",
+      "cost_worms": null,
+      "cost_label": "Shop unlock",
+      "icon": "/assets/survive-evil-worms/icons/w-acid-blowpipe.webp",
+      "verified_stats": "1-shot reload; spawns lingering toxic cloud ticking 12 AoE damage per hit",
+      "role": "Top community pick for fast-kill solo farming in choke points such as rail tunnels and Flak Nest holds."
+    },
+    {
+      "slug": "m72-law",
+      "name": "M72 LAW",
+      "slot": "Special",
+      "rarity": "Common",
+      "cost_worms": 50,
+      "cost_label": "50 Worms",
+      "icon": "/assets/survive-evil-worms/icons/w-m72-law.webp",
+      "verified_stats": "Lowest-cost explosive launcher in Special slot (50 Worms)",
+      "role": "Cheap burst splash option, though Salt Thrower (300 Worms) offers far steadier wave control."
+    },
+    {
+      "slug": "salt-thrower",
+      "name": "Salt Thrower",
+      "slot": "Special",
+      "rarity": "Common",
+      "cost_worms": 300,
+      "cost_label": "300 Worms",
+      "icon": "/assets/survive-evil-worms/icons/w-salt-thrower.webp",
+      "verified_stats": "Damage: 20 / 0.3 s cone | Slow: 50% for 3 s | Tank: 6 s | Pump: 2.5 s (100 capacity HUD)",
+      "role": "Best first purchase for beginners. Wide cone slows entire worm clusters by 50% while tagging multi-kills."
+    },
+    {
+      "slug": "blueprint",
+      "name": "Blueprint",
+      "slot": "Special",
+      "rarity": "Uncommon",
+      "cost_worms": 350,
+      "cost_label": "350 Worms",
+      "icon": "/assets/survive-evil-worms/icons/w-blueprint.webp",
+      "verified_stats": "Uncommon Special utility item (350 Worms in Weapon Locker)",
+      "role": "Builder-oriented Special pick for players leaning into defensive fortifications and structure upkeep."
+    },
+    {
+      "slug": "shock-hammer",
+      "name": "Shock Hammer",
+      "slot": "Special",
+      "rarity": "Rare",
+      "cost_worms": 700,
+      "cost_label": "700 Worms",
+      "icon": "/assets/survive-evil-worms/icons/w-shock-hammer.webp",
+      "verified_stats": "Rare close-range impact Special weapon (700 Worms)",
+      "role": "Close-quarters shockwave breaker when worms collapse onto your defensive hold."
+    },
+    {
+      "slug": "rpg-7",
+      "name": "RPG-7",
+      "slot": "Special",
+      "rarity": "Rare",
+      "cost_worms": null,
+      "cost_label": "Shop unlock",
+      "icon": "/assets/survive-evil-worms/icons/w-rpg-7.webp",
+      "verified_stats": "Rare explosive rocket launcher in Weapon Locker",
+      "role": "Heavy splash damage for breaking clustered Worm Balls and grouped mid-wave swarms."
+    },
+    {
+      "slug": "leaf-blower",
+      "name": "Leaf Blower",
+      "slot": "Special",
+      "rarity": "Rare",
+      "cost_worms": null,
+      "cost_label": "Shop unlock",
+      "icon": "/assets/survive-evil-worms/icons/w-leaf-blower.webp",
+      "verified_stats": "Rare knockback utility Special in Weapon Locker",
+      "role": "Pushes encroaching swarms back to protect teammates or buy reload breathing room."
+    },
+    {
+      "slug": "thumper",
+      "name": "Thumper",
+      "slot": "Special",
+      "rarity": "Epic",
+      "cost_worms": null,
+      "cost_label": "Shop unlock",
+      "icon": "/assets/survive-evil-worms/icons/w-thumper.webp",
+      "verified_stats": "Epic deployable thumper device seen in solo late-wave loadouts",
+      "role": "Pairs with Acid Blowpipe and Flak Nest to control ground swarm flow in solo farming."
+    },
+    {
+      "slug": "heal-pistol",
+      "name": "Heal Pistol",
+      "slot": "Gadget",
+      "rarity": "Uncommon",
+      "cost_worms": 2000,
+      "cost_label": "2,000 Worms",
+      "icon": "/assets/survive-evil-worms/icons/w-heal-pistol.webp",
+      "verified_stats": "Cooldown-based healing Gadget (2,000 Worms; trigger around 50% HP)",
+      "role": "Essential second unlock after Salt Thrower. Keeps you alive through Surges, Spitters, and Wave 8+ pushes."
+    },
+    {
+      "slug": "frag-grenade",
+      "name": "Frag Grenade",
+      "slot": "Gadget",
+      "rarity": "Starter",
+      "cost_worms": 0,
+      "cost_label": "Starter / Shop",
+      "icon": "/assets/survive-evil-worms/icons/w-frag-grenade.webp",
+      "verified_stats": "Throwable explosive Gadget in Slot 4",
+      "role": "Early burst clear before unlocking Heal Pistol, or offensive swap when running with dedicated healers."
+    },
+    {
+      "slug": "flak-nest",
+      "name": "Flak Nest",
+      "slot": "Building",
+      "rarity": "Building",
+      "cost_worms": null,
+      "cost_label": "Building slot",
+      "icon": "/assets/survive-evil-worms/icons/b-flak-nest.webp",
+      "verified_stats": "Upgrades to Tier 3; repairable mid-wave with match points (e.g. 29 pts repair observed)",
+      "role": "Automated turret defense that anchors solo choke holds and chips aerial threats during Final Wave."
+    },
+    {
+      "slug": "charge-shed",
+      "name": "Charge Shed",
+      "slot": "Building",
+      "rarity": "Building",
+      "cost_worms": null,
+      "cost_label": "Building slot",
+      "icon": "/assets/survive-evil-worms/icons/b-charge-shed.webp",
+      "verified_stats": "Deployable support structure with independent health bar in HUD",
+      "role": "Defensive hold anchor used in rail tunnel fast-kill loops to funnel worms into Acid Blowpipe clouds."
+    }
+  ],
+  "gamepasses": [
+    {
+      "id": 2116308440,
+      "name": "Starter Bundle",
+      "price_robux": 9,
+      "for_sale": true,
+      "icon": "/assets/survive-evil-worms/icons/pass-starter.webp",
+      "note": "Lowest-cost entry pack featuring SMG/pistol art, wraps, and 3 Tickets shown on icon."
+    },
+    {
+      "id": 2108287799,
+      "name": "Air Support Bundle",
+      "price_robux": 99,
+      "for_sale": true,
+      "icon": "/assets/survive-evil-worms/icons/pass-air-support.webp",
+      "note": "Tactical radio/laser designator airstrike theme bundle."
+    },
+    {
+      "id": 2109414830,
+      "name": "Void Bundle",
+      "price_robux": 149,
+      "for_sale": true,
+      "icon": "/assets/survive-evil-worms/icons/pass-void.webp",
+      "note": "Void gravity/black-hole sidearm and matching dark purple wrap."
+    },
+    {
+      "id": 2125387254,
+      "name": "Deep Freeze Bundle",
+      "price_robux": 149,
+      "for_sale": true,
+      "icon": "/assets/survive-evil-worms/icons/pass-deep-freeze.webp",
+      "note": "Cryo launcher and two ice-patterned cosmetic wraps."
+    },
+    {
+      "id": 2123910963,
+      "name": "Demon Bundle",
+      "price_robux": 199,
+      "for_sale": true,
+      "icon": "/assets/survive-evil-worms/icons/pass-demon.webp",
+      "note": "Crimson demonic scythe weapon art plus two fiery/lava wraps."
+    },
+    {
+      "id": 2110900772,
+      "name": "Frost & Fallout Bundle",
+      "price_robux": 499,
+      "for_sale": true,
+      "icon": "/assets/survive-evil-worms/icons/pass-frost-fallout.webp",
+      "note": "Multi-weapon bundle showing drone, energy cannon, heavy rifles, and dual wraps."
+    },
+    {
+      "id": 2127150373,
+      "name": "Demolition Bundle",
+      "price_robux": 499,
+      "for_sale": true,
+      "icon": "/assets/survive-evil-worms/icons/pass-demolition.webp",
+      "note": "Explosive arsenal bundle showing launcher, grenade launcher, detonator, and fire wraps."
+    },
+    {
+      "id": 2132682383,
+      "name": "VIP",
+      "price_robux": 999,
+      "for_sale": true,
+      "icon": "/assets/survive-evil-worms/icons/pass-vip.webp",
+      "note": "Top-tier VIP crown pass added Dec 22, 2026."
+    },
+    {
+      "id": 2108870667,
+      "name": "Legendary Wraps Bundle",
+      "price_robux": null,
+      "for_sale": false,
+      "icon": "/assets/survive-evil-worms/icons/pass-legendary-wraps.webp",
+      "note": "Currently off-sale (isForSale: false in Roblox API as of Dec 28, 2026)."
+    }
+  ],
+  "enemies": [
+    {
+      "slug": "the-broodmother",
+      "name": "The Broodmother",
+      "tier": "S",
+      "category": "Boss",
+      "hp_note": "Scales by lobby (54,149 & 132,768 observed)",
+      "icon": "/assets/survive-evil-worms/icons/e-broodmother.webp",
+      "threat": "Massive multi-legged boss with 4 pink weak-point sacs (HUD tracks Sac broken! 1 of 4 sacs) and spawned pink blobs.",
+      "counter": "Focus-fire one sac at a time while kiting laterally; never stop moving directly beneath its legs."
+    },
+    {
+      "slug": "worm-copter",
+      "name": "Worm Copter",
+      "tier": "S",
+      "category": "Final Wave Boss",
+      "hp_note": "Final Wave target (Down the copter!)",
+      "icon": "/assets/survive-evil-worms/icons/e-worm-copter.webp",
+      "threat": "Airborne boss in Final Wave that pressures teams from above while Worm Balls and swarms flood the ground.",
+      "counter": "Walk backward while clearing ground swarms with Salt Thrower or Acid Blowpipe, then burst the copter with rifles and Flak Nest."
+    },
+    {
+      "slug": "worm-spider",
+      "name": "Worm Spider",
+      "tier": "A",
+      "category": "Elite Swarm",
+      "hp_note": "110 HP observed on HUD",
+      "icon": "/assets/survive-evil-worms/icons/e-worm-spider.webp",
+      "threat": "Fast skittering hunter that appears in Wave 9 Spider Stampedes and closes distance quickly.",
+      "counter": "Slow with Salt Thrower cone (50% for 3 s) or pick off early with M1A1 Thompson / AKM before stampedes surround you."
+    },
+    {
+      "slug": "worm-ball",
+      "name": "Worm Ball",
+      "tier": "A",
+      "category": "Heavy Swarm",
+      "hp_note": "High-density rolling cluster",
+      "icon": "/assets/survive-evil-worms/icons/e-worm-ball.webp",
+      "threat": "Tangled sphere of worms that barrels into defensive holds during mid-to-final waves.",
+      "counter": "Use splash weapons (RPG-7, Acid Blowpipe, Salt Thrower) and hold elevated rocks or quarry ledges."
+    },
+    {
+      "slug": "burrower",
+      "name": "Burrower",
+      "tier": "A",
+      "category": "Ambush",
+      "hp_note": "Grab & wrap hazard",
+      "icon": "/assets/survive-evil-worms/icons/e-burrower.webp",
+      "threat": "Erupts underfoot and wraps players, forcing Mash Space (PC) or Tap (Mobile) to break free while taking damage.",
+      "counter": "Stay near teammates who can shoot you loose, keep Heal Pistol ready, and watch for Ambush warnings."
+    },
+    {
+      "slug": "flying-worm",
+      "name": "Flying Worm",
+      "tier": "A",
+      "category": "Aerial",
+      "hp_note": "Aerial swarm flanker",
+      "icon": "/assets/survive-evil-worms/icons/e-flying.webp",
+      "threat": "Bypasses ground choke points and high-ground perches like excavators and snow ridges.",
+      "counter": "Place a Flak Nest near your hold and swap to Primary hitscan rifles as soon as flyers spawn."
+    },
+    {
+      "slug": "worm-snake",
+      "name": "Worm Snake",
+      "tier": "B",
+      "category": "Segmented",
+      "hp_note": "Multi-segment (12 worms observed)",
+      "icon": "/assets/survive-evil-worms/icons/e-worm-snake.webp",
+      "threat": "Long segmented chain that weaves across open terrain and blocks retreat lanes.",
+      "counter": "Coat its path in Acid Blowpipe clouds or sweep across multiple segments with Salt Thrower."
+    },
+    {
+      "slug": "spitter",
+      "name": "Worm Spitter",
+      "tier": "B",
+      "category": "Ranged",
+      "hp_note": "Ranged chip pressure",
+      "icon": "/assets/survive-evil-worms/icons/e-spitter.webp",
+      "threat": "Fires projectiles at stationary defenders camping on rocks or buildings.",
+      "counter": "Strafe between bursts and pop Heal Pistol around 50% HP so chip damage never stacks into a wipe."
+    },
+    {
+      "slug": "thick-worm",
+      "name": "Thick Worm",
+      "tier": "C",
+      "category": "Tank",
+      "hp_note": "Heavier ground unit",
+      "icon": "/assets/survive-evil-worms/icons/e-thick.webp",
+      "threat": "Soaks early pistol rounds and shields faster worms moving behind it.",
+      "counter": "Do not dump full reloads into one Thick Worm alone; splash through it into the pack behind."
+    },
+    {
+      "slug": "standard-worm",
+      "name": "Standard Worm",
+      "tier": "C",
+      "category": "Swarm",
+      "hp_note": "Fodder (hundreds per Surge)",
+      "icon": "/assets/survive-evil-worms/icons/e-worm.webp",
+      "threat": "Individually weak, but Surges spawn 60–130+ at once to trap players reloading in corners.",
+      "counter": "Farm Surges aggressively with Salt Thrower or Acid Blowpipe for the fastest Worms income per minute."
+    }
+  ]
+}
