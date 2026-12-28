@@ -1168,7 +1168,7 @@ def build_bosses_page(pages_data: dict, db_data: dict, updates: list[dict]) -> s
         for e in enemies:
             if e["tier"] == t_key:
                 chips.append(
-                    f"""            <a class="sew-tier-chip" href="#{html.escape(e['slug'])}">
+                    f"""            <a class="sew-tier-chip" href="#enemy-{html.escape(e['slug'])}">
               {img_tag(e['icon'], '', '')}
               <span>{html.escape(e['name'])}</span>
             </a>"""
@@ -1185,7 +1185,7 @@ def build_bosses_page(pages_data: dict, db_data: dict, updates: list[dict]) -> s
     enemy_rows = []
     for e in enemies:
         enemy_rows.append(
-            f"""            <tr id="{html.escape(e['slug'])}">
+            f"""            <tr id="enemy-{html.escape(e['slug'])}">
               <td>
                 <div class="sew-item-cell">
                   {img_tag(e['icon'], '', 'sew-icon-box')}
@@ -1823,6 +1823,9 @@ def run_self_tests(pages_data: dict, codes_data: dict, db_data: dict) -> None:
         else:
             assert "adsbygoogle" in doc, f"AdSense missing on content page {name}"
         assert "G-511JG9F2HD" in doc, f"GA4 missing on {name}"
+        ids = re.findall(r'\bid="([^"]+)"', doc)
+        dups = sorted({x for x in ids if ids.count(x) > 1})
+        assert not dups, f"Duplicate HTML id(s) on {name}: {dups}"
 
     all_html = "\n".join(rendered.values())
     assets_root = ROOT / "assets" / SLUG
