@@ -1,7 +1,7 @@
 {
   "game": "Kaiju Alpha",
   "slug": "kaiju-alpha",
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "files": [
     {
       "asset": "assets/kaiju-alpha/frames/codes-options-ui.webp",
@@ -59,6 +59,25 @@
       "origin_url": "https://www.youtube.com/watch?v=td5KiIC23-Y"
     },
     {
+      "asset": "assets/kaiju-alpha/frames/discord-memorial-closed.webp",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=Yd5dSghLRrA&t=45s",
+      "source_page": "https://www.youtube.com/watch?v=Yd5dSghLRrA",
+      "creator": "Silent (YouTube gameplay/Discord announcement capture 0:45)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/",
+        "/kaiju-alpha/updates-and-schedule/"
+      ],
+      "path": "assets/kaiju-alpha/frames/discord-memorial-closed.webp",
+      "sha256": "a1cf4e9468dd79ed2770b37fb9a34dbc049c49f0d643931ed0671a2a6e8e6cef",
+      "width": 844,
+      "height": 540,
+      "bytes": 49434,
+      "file": "/assets/kaiju-alpha/frames/discord-memorial-closed.webp",
+      "origin_url": "https://www.youtube.com/watch?v=Yd5dSghLRrA&t=45s"
+    },
+    {
       "asset": "assets/kaiju-alpha/frames/endgame-combat-hud.webp",
       "status": "active",
       "source_url": "https://www.youtube.com/watch?v=FwUJQ5vdkP4",
@@ -66,8 +85,8 @@
       "creator": "Game by Halil (YouTube gameplay frame hq1)",
       "downloaded": "2026-12-18",
       "used_on": [
-        "/kaiju-alpha/tier-list/",
-        "/kaiju-alpha/cells-and-leveling/"
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/tier-list/"
       ],
       "path": "assets/kaiju-alpha/frames/endgame-combat-hud.webp",
       "sha256": "86ec338d8b80a73bb0619cfe696006ff9fc61bcbe70868ca0857a971d6ccbaf3",
@@ -85,9 +104,9 @@
       "creator": "Silent (YouTube gameplay frame 2:10)",
       "downloaded": "2026-12-23",
       "used_on": [
-        "/kaiju-alpha/updates-and-schedule/",
         "/kaiju-alpha/boss-guide/",
-        "/kaiju-alpha/cells-and-leveling/"
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/updates-and-schedule/"
       ],
       "path": "assets/kaiju-alpha/frames/godzilla-2024-stats-ui.webp",
       "sha256": "1b51045a141bf72f2da97b6d7c1d999e390a8eb742fe52395426a873041866f3",
@@ -153,6 +172,24 @@
       "retired_note": "Replaced by Update 58 5-stat STATS UI frame (godzilla-2024-stats-ui.webp) on 2026-12-23"
     },
     {
+      "asset": "assets/kaiju-alpha/frames/thermo-gamepass-hud.webp",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=_coSeeTJjQ0",
+      "source_page": "https://www.youtube.com/watch?v=_coSeeTJjQ0",
+      "creator": "Nostalgia81 (YouTube Level 200 Gamepass gameplay frame hq3)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/gamepasses/"
+      ],
+      "path": "assets/kaiju-alpha/frames/thermo-gamepass-hud.webp",
+      "sha256": "2da90577c9492c3028348bc20df83ccb3de16861cc918ff567308bd347ceb403",
+      "width": 480,
+      "height": 270,
+      "bytes": 32644,
+      "file": "/assets/kaiju-alpha/frames/thermo-gamepass-hud.webp",
+      "origin_url": "https://www.youtube.com/watch?v=_coSeeTJjQ0"
+    },
+    {
       "asset": "assets/kaiju-alpha/frames/thermo-tower-supercharge.webp",
       "status": "active",
       "source_url": "https://www.youtube.com/watch?v=coM6QuBCtMk&t=235s",
@@ -196,8 +233,7 @@
       "creator": "Nerdious Momentos (YouTube gameplay frame 0:18)",
       "downloaded": "2026-12-23",
       "used_on": [
-        "/kaiju-alpha/boss-guide/",
-        "/kaiju-alpha/"
+        "/kaiju-alpha/boss-guide/"
       ],
       "path": "assets/kaiju-alpha/frames/tiamat-boss-fight.webp",
       "sha256": "56880a68665ab634cfb259d984d77258a87b3ca403f20bbd79c9723191499309",
@@ -236,8 +272,7 @@
         "/kaiju-alpha/codes/",
         "/kaiju-alpha/es/codigos/",
         "/kaiju-alpha/pt/codigos/",
-        "/kaiju-alpha/updates-and-schedule/",
-        "/kaiju-alpha/"
+        "/kaiju-alpha/updates-and-schedule/"
       ],
       "path": "assets/kaiju-alpha/frames/update58-settings-ui.webp",
       "sha256": "4a0fc53088c54807432d232f5e21abde515782930b96be84791b4fc9a90799e4",
@@ -248,6 +283,42 @@
       "origin_url": "https://www.youtube.com/watch?v=0jaWudsNB78&t=30s"
     },
     {
+      "asset": "assets/kaiju-alpha/frames/volcanic-biollante-gamepass.webp",
+      "status": "active",
+      "source_url": "https://www.youtube.com/watch?v=WVCDdqSVo0g",
+      "source_page": "https://www.youtube.com/watch?v=WVCDdqSVo0g",
+      "creator": "Game by Halil (YouTube All Gamepass Kaijus gameplay frame hq1)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/gamepasses/"
+      ],
+      "path": "assets/kaiju-alpha/frames/volcanic-biollante-gamepass.webp",
+      "sha256": "af785105f741bd01347a4d6fbdd91c4c5aeb68b60b420e027d41d435f8c33850",
+      "width": 480,
+      "height": 270,
+      "bytes": 22088,
+      "file": "/assets/kaiju-alpha/frames/volcanic-biollante-gamepass.webp",
+      "origin_url": "https://www.youtube.com/watch?v=WVCDdqSVo0g"
+    },
+    {
+      "asset": "assets/kaiju-alpha/icons/anguirus-1955.webp",
+      "status": "active",
+      "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/9/9e/Angi.png/revision/latest?cb=20220710022708",
+      "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Anguirus_1955",
+      "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/kaiju-list/"
+      ],
+      "path": "assets/kaiju-alpha/icons/anguirus-1955.webp",
+      "sha256": "a40bf3c705b146a3a2e240f14d2c688481154a90ecbc4153db18ce0c1d9d343b",
+      "width": 192,
+      "height": 192,
+      "bytes": 4244,
+      "file": "/assets/kaiju-alpha/icons/anguirus-1955.webp",
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/9/9e/Angi.png/revision/latest?cb=20220710022708"
+    },
+    {
       "asset": "assets/kaiju-alpha/icons/biollante.webp",
       "status": "active",
       "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/0/00/BiollanteKAAAA.png/revision/latest?cb=20261011023544",
@@ -256,9 +327,9 @@
       "downloaded": "2026-12-18",
       "used_on": [
         "/kaiju-alpha/",
-        "/kaiju-alpha/codes/",
-        "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/unlocks-and-locations/"
       ],
       "path": "assets/kaiju-alpha/icons/biollante.webp",
@@ -278,9 +349,12 @@
       "downloaded": "2026-12-18",
       "used_on": [
         "/kaiju-alpha/",
+        "/kaiju-alpha/es/codigos/",
+        "/kaiju-alpha/gamepasses/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/pt/codigos/",
         "/kaiju-alpha/tier-list/",
-        "/kaiju-alpha/cells-and-leveling/",
-        "/kaiju-alpha/unlocks-and-locations/"
+        "/kaiju-alpha/updates-and-schedule/"
       ],
       "path": "assets/kaiju-alpha/icons/burning-godzilla.webp",
       "sha256": "138084cedebb77bbc80cf980b71a85c25c6c31b1f3397a71a23bbcc56d26d714",
@@ -299,9 +373,12 @@
       "downloaded": "2026-12-18",
       "used_on": [
         "/kaiju-alpha/",
-        "/kaiju-alpha/codes/",
-        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/boss-guide/",
         "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/gamepasses/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/unlocks-and-locations/"
       ],
       "path": "assets/kaiju-alpha/icons/destoroyah-final-form.webp",
@@ -320,6 +397,7 @@
       "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
       "downloaded": "2026-12-18",
       "used_on": [
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/tier-list/"
       ],
       "path": "assets/kaiju-alpha/icons/final-wars-godzilla.webp",
@@ -331,6 +409,24 @@
       "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/3/3d/FinalWarsKAAAAA.png/revision/latest?cb=20261014083422"
     },
     {
+      "asset": "assets/kaiju-alpha/icons/gezora.webp",
+      "status": "active",
+      "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/9/90/Gezora.png/revision/latest?cb=20261202213120",
+      "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Gezora",
+      "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/kaiju-list/"
+      ],
+      "path": "assets/kaiju-alpha/icons/gezora.webp",
+      "sha256": "f015b341a8d870179a40b74faa2f80f2664386fea9bef94a48e329a75fd04e84",
+      "width": 192,
+      "height": 192,
+      "bytes": 4772,
+      "file": "/assets/kaiju-alpha/icons/gezora.webp",
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/9/90/Gezora.png/revision/latest?cb=20261202213120"
+    },
+    {
       "asset": "assets/kaiju-alpha/icons/godzilla-1954.webp",
       "status": "active",
       "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/8/85/1954_GodzillaKA.png/revision/latest?cb=20261009022055",
@@ -338,8 +434,9 @@
       "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
       "downloaded": "2026-12-18",
       "used_on": [
-        "/kaiju-alpha/tier-list/",
-        "/kaiju-alpha/cells-and-leveling/"
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/tier-list/"
       ],
       "path": "assets/kaiju-alpha/icons/godzilla-1954.webp",
       "sha256": "38def6fd347ea045a2fb70ca069df636478077acd69753e623dbe7e25af0ca7b",
@@ -350,6 +447,70 @@
       "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/8/85/1954_GodzillaKA.png/revision/latest?cb=20261009022055"
     },
     {
+      "asset": "assets/kaiju-alpha/icons/godzilla-1955.webp",
+      "status": "active",
+      "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/d/d6/1955_GodzillaKA.png/revision/latest?cb=20261009022957",
+      "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Godzilla_1955",
+      "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/kaiju-list/"
+      ],
+      "path": "assets/kaiju-alpha/icons/godzilla-1955.webp",
+      "sha256": "ad11ab417843e14db57c987b8ec53c5907cedb66979f0d21bd7eff3b8cf423bb",
+      "width": 192,
+      "height": 192,
+      "bytes": 2320,
+      "file": "/assets/kaiju-alpha/icons/godzilla-1955.webp",
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/d/d6/1955_GodzillaKA.png/revision/latest?cb=20261009022957"
+    },
+    {
+      "asset": "assets/kaiju-alpha/icons/godzilla-1962.webp",
+      "status": "active",
+      "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/0/06/Goji1962.png/revision/latest?cb=20220710165459",
+      "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Godzilla_1962",
+      "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/kaiju-list/"
+      ],
+      "path": "assets/kaiju-alpha/icons/godzilla-1962.webp",
+      "sha256": "50d0b0f6850b57dd4a40caf37379a2a78d9b4d21bd481774d60653036f5df3f4",
+      "width": 192,
+      "height": 192,
+      "bytes": 4232,
+      "file": "/assets/kaiju-alpha/icons/godzilla-1962.webp",
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/0/06/Goji1962.png/revision/latest?cb=20220710165459"
+    },
+    {
+      "asset": "assets/kaiju-alpha/icons/godzilla-2000.webp",
+      "status": "active",
+      "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/9/94/Godzilla2000KAAAA.png/revision/latest?cb=20261027073823",
+      "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Godzilla_2000",
+      "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/",
+        "/kaiju-alpha/boss-guide/",
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/es/codigos/",
+        "/kaiju-alpha/gamepasses/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/pt/codigos/",
+        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/unlocks-and-locations/",
+        "/kaiju-alpha/updates-and-schedule/"
+      ],
+      "path": "assets/kaiju-alpha/icons/godzilla-2000.webp",
+      "sha256": "8649c33d6459e7aa6b3536d6681e66cdd44b7aaaf49f9e4f9be7056d1d4e7f64",
+      "width": 192,
+      "height": 192,
+      "bytes": 9776,
+      "file": "/assets/kaiju-alpha/icons/godzilla-2000.webp",
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/9/94/Godzilla2000KAAAA.png/revision/latest?cb=20261027073823"
+    },
+    {
       "asset": "assets/kaiju-alpha/icons/godzilla-2014.webp",
       "status": "active",
       "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/9/93/2014GojiKAAA.png/revision/latest?cb=20261009031704",
@@ -357,6 +518,7 @@
       "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
       "downloaded": "2026-12-18",
       "used_on": [
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/tier-list/"
       ],
       "path": "assets/kaiju-alpha/icons/godzilla-2014.webp",
@@ -375,6 +537,7 @@
       "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
       "downloaded": "2026-12-18",
       "used_on": [
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/unlocks-and-locations/"
       ],
@@ -394,6 +557,7 @@
       "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
       "downloaded": "2026-12-18",
       "used_on": [
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/tier-list/"
       ],
       "path": "assets/kaiju-alpha/icons/godzilla-2021.webp",
@@ -413,6 +577,7 @@
       "downloaded": "2026-12-23",
       "used_on": [
         "/kaiju-alpha/",
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/unlocks-and-locations/",
         "/kaiju-alpha/updates-and-schedule/"
@@ -433,6 +598,7 @@
       "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
       "downloaded": "2026-12-18",
       "used_on": [
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/unlocks-and-locations/"
       ],
@@ -452,6 +618,7 @@
       "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
       "downloaded": "2026-12-18",
       "used_on": [
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/unlocks-and-locations/"
       ],
@@ -472,6 +639,12 @@
       "downloaded": "2026-12-18",
       "used_on": [
         "/kaiju-alpha/",
+        "/kaiju-alpha/boss-guide/",
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/es/codigos/",
+        "/kaiju-alpha/gamepasses/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/pt/codigos/",
         "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/unlocks-and-locations/"
       ],
@@ -491,6 +664,7 @@
       "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
       "downloaded": "2026-12-18",
       "used_on": [
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/unlocks-and-locations/"
       ],
@@ -503,6 +677,42 @@
       "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/9/94/HeiseiGojiKAA.png/revision/latest?cb=20261009024820"
     },
     {
+      "asset": "assets/kaiju-alpha/icons/jet-jaguar-1973.webp",
+      "status": "active",
+      "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/f/fc/Jet_Jaguar.png/revision/latest?cb=20221008015220",
+      "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Jet_Jaguar_1973",
+      "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/kaiju-list/"
+      ],
+      "path": "assets/kaiju-alpha/icons/jet-jaguar-1973.webp",
+      "sha256": "b720605b50e5c934ab68623835b108c05fa373fe10a154ad87469b947f3ea8e4",
+      "width": 192,
+      "height": 192,
+      "bytes": 5910,
+      "file": "/assets/kaiju-alpha/icons/jet-jaguar-1973.webp",
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/f/fc/Jet_Jaguar.png/revision/latest?cb=20221008015220"
+    },
+    {
+      "asset": "assets/kaiju-alpha/icons/kong-2017.webp",
+      "status": "active",
+      "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/5/58/Kong2017KAA.png/revision/latest?cb=20261025020753",
+      "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Kong_2017",
+      "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/kaiju-list/"
+      ],
+      "path": "assets/kaiju-alpha/icons/kong-2017.webp",
+      "sha256": "9f75b4a60139e70495c2408f82818ecaaab5b9c8398dbe717a54cfa0919e6cc0",
+      "width": 192,
+      "height": 192,
+      "bytes": 4954,
+      "file": "/assets/kaiju-alpha/icons/kong-2017.webp",
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/5/58/Kong2017KAA.png/revision/latest?cb=20261025020753"
+    },
+    {
       "asset": "assets/kaiju-alpha/icons/mechagodzilla-2021.webp",
       "status": "active",
       "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/e/e1/MG21KAAAA.png/revision/latest?cb=20261025140544",
@@ -510,6 +720,7 @@
       "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
       "downloaded": "2026-12-18",
       "used_on": [
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/unlocks-and-locations/"
       ],
@@ -530,9 +741,10 @@
       "downloaded": "2026-12-18",
       "used_on": [
         "/kaiju-alpha/",
-        "/kaiju-alpha/codes/",
-        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/boss-guide/",
         "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/unlocks-and-locations/"
       ],
       "path": "assets/kaiju-alpha/icons/monster-zero.webp",
@@ -544,6 +756,42 @@
       "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/b/b1/MZKAAAAA.png/revision/latest?cb=20261014082247"
     },
     {
+      "asset": "assets/kaiju-alpha/icons/mothra-imago-1964.webp",
+      "status": "active",
+      "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/8/81/Mothra.png/revision/latest?cb=20221008190320",
+      "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Mothra_Imago_1964",
+      "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/kaiju-list/"
+      ],
+      "path": "assets/kaiju-alpha/icons/mothra-imago-1964.webp",
+      "sha256": "63cb02d5bc85057c1aeafb1c4c1d3bd6b197a317530b572a3755078040a7e64b",
+      "width": 192,
+      "height": 192,
+      "bytes": 7140,
+      "file": "/assets/kaiju-alpha/icons/mothra-imago-1964.webp",
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/8/81/Mothra.png/revision/latest?cb=20221008190320"
+    },
+    {
+      "asset": "assets/kaiju-alpha/icons/mothra-larva-1964.webp",
+      "status": "active",
+      "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/8/82/MothraL.png/revision/latest?cb=20220710021736",
+      "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Mothra_Larva_1964",
+      "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/kaiju-list/"
+      ],
+      "path": "assets/kaiju-alpha/icons/mothra-larva-1964.webp",
+      "sha256": "7b6f6b81157ce5e9a4c4fc298432dff2567b384c389d03bd25e5dcee4e8d1389",
+      "width": 192,
+      "height": 192,
+      "bytes": 4238,
+      "file": "/assets/kaiju-alpha/icons/mothra-larva-1964.webp",
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/8/82/MothraL.png/revision/latest?cb=20220710021736"
+    },
+    {
       "asset": "assets/kaiju-alpha/icons/shimo.webp",
       "status": "active",
       "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/2/20/ShimoKAAAAAA.png/revision/latest?cb=20261014074533",
@@ -551,6 +799,7 @@
       "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
       "downloaded": "2026-12-18",
       "used_on": [
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/unlocks-and-locations/"
       ],
@@ -570,8 +819,9 @@
       "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
       "downloaded": "2026-12-18",
       "used_on": [
-        "/kaiju-alpha/tier-list/",
-        "/kaiju-alpha/cells-and-leveling/"
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/tier-list/"
       ],
       "path": "assets/kaiju-alpha/icons/shin-godzilla.webp",
       "sha256": "424ed48a6d282cb7e4232a78bd554a12982a14cee8d806b4122998f1241a4c29",
@@ -582,6 +832,24 @@
       "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/a/a6/ShinGojiKAAA.png/revision/latest?cb=20261009030703"
     },
     {
+      "asset": "assets/kaiju-alpha/icons/skeleton-godzilla-1954.webp",
+      "status": "active",
+      "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/4/4a/Skeletal54.png/revision/latest?cb=20261025162012",
+      "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Skeleton_Godzilla_1954",
+      "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/kaiju-list/"
+      ],
+      "path": "assets/kaiju-alpha/icons/skeleton-godzilla-1954.webp",
+      "sha256": "e93c4cd306bd95c8478a43db4b788ece060a588caea93ca7fb8b882dc4875408",
+      "width": 192,
+      "height": 192,
+      "bytes": 3674,
+      "file": "/assets/kaiju-alpha/icons/skeleton-godzilla-1954.webp",
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/4/4a/Skeletal54.png/revision/latest?cb=20261025162012"
+    },
+    {
       "asset": "assets/kaiju-alpha/icons/space-godzilla.webp",
       "status": "active",
       "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/a/ad/Screenshot_2026-07-22_011902.png/revision/latest?cb=20260722051920",
@@ -590,8 +858,9 @@
       "downloaded": "2026-12-18",
       "used_on": [
         "/kaiju-alpha/",
-        "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/unlocks-and-locations/"
       ],
       "path": "assets/kaiju-alpha/icons/space-godzilla.webp",
@@ -603,6 +872,25 @@
       "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/a/ad/Screenshot_2026-07-22_011902.png/revision/latest?cb=20260722051920"
     },
     {
+      "asset": "assets/kaiju-alpha/icons/tank.webp",
+      "status": "active",
+      "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/9/9d/Tank.png/revision/latest?cb=20221206173051",
+      "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Tank",
+      "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/gamepasses/",
+        "/kaiju-alpha/kaiju-list/"
+      ],
+      "path": "assets/kaiju-alpha/icons/tank.webp",
+      "sha256": "00ce15205681366439b1e3e5d5ae35fa300bfe4ebfa574097dbdff7a0e0f0451",
+      "width": 192,
+      "height": 192,
+      "bytes": 4918,
+      "file": "/assets/kaiju-alpha/icons/tank.webp",
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/9/9d/Tank.png/revision/latest?cb=20221206173051"
+    },
+    {
       "asset": "assets/kaiju-alpha/icons/thermonuclear-godzilla.webp",
       "status": "active",
       "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/6/63/ThermoGojiKAAAAA.png/revision/latest?cb=20261015063345",
@@ -610,7 +898,15 @@
       "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
       "downloaded": "2026-12-18",
       "used_on": [
-        "/kaiju-alpha/tier-list/"
+        "/kaiju-alpha/",
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/es/codigos/",
+        "/kaiju-alpha/gamepasses/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/pt/codigos/",
+        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/updates-and-schedule/"
       ],
       "path": "assets/kaiju-alpha/icons/thermonuclear-godzilla.webp",
       "sha256": "0e863a7b6d324730894672ef184f6a968b37dc3c12ee4f3c09c950900266de89",
@@ -621,6 +917,24 @@
       "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/6/63/ThermoGojiKAAAAA.png/revision/latest?cb=20261015063345"
     },
     {
+      "asset": "assets/kaiju-alpha/icons/titanus-rodan.webp",
+      "status": "active",
+      "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/3/34/TitanusRodanKAAAAA.png/revision/latest?cb=20261014074946",
+      "source_page": "https://roblox-kaiju-alpha.fandom.com/wiki/Titanus_Rodan",
+      "creator": "Roblox Kaiju Alpha Wiki contributors (in-game model capture)",
+      "downloaded": "2026-12-28",
+      "used_on": [
+        "/kaiju-alpha/kaiju-list/"
+      ],
+      "path": "assets/kaiju-alpha/icons/titanus-rodan.webp",
+      "sha256": "221e7973cd4c8ad158f8479760c5a9f22304756cc7ec034e843735c6226f8f67",
+      "width": 192,
+      "height": 192,
+      "bytes": 2800,
+      "file": "/assets/kaiju-alpha/icons/titanus-rodan.webp",
+      "origin_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/3/34/TitanusRodanKAAAAA.png/revision/latest?cb=20261014074946"
+    },
+    {
       "asset": "assets/kaiju-alpha/promo/hero.webp",
       "status": "active",
       "source_url": "https://static.wikia.nocookie.net/roblox-kaiju-alpha/images/1/18/NoFilter.webp/revision/latest?cb=20260722061607",
@@ -629,12 +943,18 @@
       "downloaded": "2026-12-18",
       "used_on": [
         "/kaiju-alpha/",
-        "/kaiju-alpha/codes/",
-        "/kaiju-alpha/tier-list/",
-        "/kaiju-alpha/cells-and-leveling/",
-        "/kaiju-alpha/unlocks-and-locations/",
         "/kaiju-alpha/about/",
-        "/kaiju-alpha/contact/"
+        "/kaiju-alpha/boss-guide/",
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/contact/",
+        "/kaiju-alpha/es/codigos/",
+        "/kaiju-alpha/gamepasses/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/pt/codigos/",
+        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/unlocks-and-locations/",
+        "/kaiju-alpha/updates-and-schedule/"
       ],
       "path": "assets/kaiju-alpha/promo/hero.webp",
       "sha256": "56eb652e9b2dadca600a01ccce70165427354325498ae684cb40e10290dbe9a8",
@@ -654,12 +974,18 @@
       "used_on": [
         "/",
         "/kaiju-alpha/",
-        "/kaiju-alpha/codes/",
-        "/kaiju-alpha/tier-list/",
-        "/kaiju-alpha/cells-and-leveling/",
-        "/kaiju-alpha/unlocks-and-locations/",
         "/kaiju-alpha/about/",
-        "/kaiju-alpha/contact/"
+        "/kaiju-alpha/boss-guide/",
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/codes/",
+        "/kaiju-alpha/contact/",
+        "/kaiju-alpha/es/codigos/",
+        "/kaiju-alpha/gamepasses/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/pt/codigos/",
+        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/unlocks-and-locations/",
+        "/kaiju-alpha/updates-and-schedule/"
       ],
       "path": "assets/kaiju-alpha/promo/icon.webp",
       "sha256": "85367381d36bdb9916bacbf444203174b7b7bd7c15f413036ebe32f9bc8a5642",

@@ -4,8 +4,8 @@
   "hub_url": "/kaiju-alpha/",
   "site_name": "MonsterSurvivors.plus",
   "brand_subtitle": "Unofficial Roblox Guide Hub",
-  "updated": "2026-12-23",
-  "version_label": "Update 58 (Returned Dec 20 · Dec 23 Access Restricted Check)",
+  "updated": "2026-12-28",
+  "version_label": "Update 58 Archive (Closed Dec 27, 2026)",
   "contact_email": "contact@monstersurvivors.plus",
   "official_game_url": "https://www.roblox.com/games/127403135954624/Kaiju-Alpha",
   "official_game_label": "Official Kaiju Alpha on Roblox (Place 127403135954624)",
@@ -13,8 +13,8 @@
   "official_group_label": "SULU OPPA Verified Roblox Group",
   "wiki_url": "https://roblox-kaiju-alpha.fandom.com/wiki/Kaiju_Alpha",
   "footer": {
-    "tagline": "Tracked Update 58 codes, Tiamat Boss Fight strategy, update schedule & log, community kaiju tier list, Cell farming, and endgame unlock routes for Kaiju Alpha on Roblox.",
-    "disclaimer": "Unofficial fan guide hosted on MonsterSurvivors.plus. Not affiliated with SULU OPPA (SULU KAKA), Toho Company Ltd., or Roblox Corporation."
+    "tagline": "Tracked Update 58 codes, 31-kaiju full roster & badges, gamepass guide & EMJEZ clone safety, Tiamat Boss strategy, Dec 27 closure log, tier list, and builds for Kaiju Alpha on Roblox.",
+    "disclaimer": "Unofficial fan guide hosted on MonsterSurvivors.plus. Not affiliated with SULU OPPA (SULU KAKA), EXDREAM, Toho Company Ltd., or Roblox Corporation."
   },
   "codes_hreflang": [
     {"lang": "en", "url": "/kaiju-alpha/codes/", "label": "English"},
@@ -35,7 +35,7 @@
       "footer": false,
       "plain": false,
       "thumb": "/assets/kaiju-alpha/promo/hero.webp",
-      "updated": "2026-12-23"
+      "updated": "2026-12-28"
     },
     {
       "slug": "codes",
@@ -45,7 +45,7 @@
       "short_title": "Codes",
       "title": "Kaiju Alpha Codes (December 2026) — Active & Status",
       "card_title": "Kaiju Alpha Codes",
-      "card_desc": "Codes that still work (Nov–Dec 2026), exact playtime gates, and new Update 58 Settings UI.",
+      "card_desc": "Update 58 codes, playtime gates, Dec 27 closure status, and EMJEZ clone warnings.",
       "format": "codes",
       "nav": true,
       "card": true,
@@ -55,12 +55,12 @@
       "thumb": "/assets/kaiju-alpha/icons/burning-godzilla.webp",
       "related": [
         "/kaiju-alpha/updates-and-schedule/",
-        "/kaiju-alpha/boss-guide/",
+        "/kaiju-alpha/gamepasses/",
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/tier-list/",
-        "/kaiju-alpha/cells-and-leveling/",
         "/kaiju-alpha/"
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-28"
     },
     {
       "slug": "es/codigos",
@@ -70,7 +70,7 @@
       "short_title": "Códigos (ES)",
       "title": "Códigos de Kaiju Alpha (Diciembre 2026) — Canje y Estado",
       "card_title": "Códigos de Kaiju Alpha (Español)",
-      "card_desc": "Códigos recientes, tiempos mínimos verificados y guía del menú Settings en español.",
+      "card_desc": "Códigos de Update 58, aviso de cierre del 27 dic y alerta sobre clones como EMJEZ.",
       "format": "codes",
       "nav": false,
       "card": false,
@@ -80,11 +80,11 @@
       "related": [
         "/kaiju-alpha/codes/",
         "/kaiju-alpha/updates-and-schedule/",
-        "/kaiju-alpha/boss-guide/",
-        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/gamepasses/",
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/"
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-28"
     },
     {
       "slug": "pt/codigos",
@@ -94,7 +94,7 @@
       "short_title": "Códigos (PT)",
       "title": "Códigos de Kaiju Alpha (Dezembro 2026) — Resgate",
       "card_title": "Códigos de Kaiju Alpha (Português)",
-      "card_desc": "Códigos ativos, tempo mínimo confirmado e resgate na nova tela Settings em português.",
+      "card_desc": "Códigos da Update 58, aviso de encerramento em 27 dez e alerta sobre clones como EMJEZ.",
       "format": "codes",
       "nav": false,
       "card": false,
@@ -104,11 +104,36 @@
       "related": [
         "/kaiju-alpha/codes/",
         "/kaiju-alpha/updates-and-schedule/",
-        "/kaiju-alpha/boss-guide/",
-        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/gamepasses/",
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/"
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-28"
+    },
+    {
+      "slug": "kaiju-list",
+      "url": "/kaiju-alpha/kaiju-list/",
+      "file": "kaiju-alpha/kaiju-list/index.html",
+      "lang": "en",
+      "short_title": "Roster",
+      "title": "Kaiju Alpha All Kaiju List — Prices, HP, Eras & Badges",
+      "card_title": "All Kaiju Roster & Badges",
+      "card_desc": "Filterable 31-kaiju database across Showa to MonsterVerse, plus all 11 official badges.",
+      "format": "database",
+      "nav": true,
+      "card": true,
+      "card_order": 2,
+      "footer": true,
+      "plain": false,
+      "thumb": "/assets/kaiju-alpha/icons/godzilla-2000.webp",
+      "related": [
+        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/gamepasses/",
+        "/kaiju-alpha/unlocks-and-locations/",
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/"
+      ],
+      "updated": "2026-12-28"
     },
     {
       "slug": "tier-list",
@@ -118,47 +143,47 @@
       "short_title": "Tier List",
       "title": "Kaiju Alpha Tier List — Best Kaiju & Unlock Costs",
       "card_title": "Kaiju Tier List",
-      "card_desc": "S+ to C community rankings including Update 58 Godzilla 2024, Cell costs, and HP.",
+      "card_desc": "S+ to C community rankings for 19 core fighters including Update 58 Godzilla 2024.",
       "format": "tier",
-      "nav": true,
-      "card": true,
-      "card_order": 2,
-      "footer": true,
-      "plain": false,
-      "thumb": "/assets/kaiju-alpha/icons/destoroyah-final-form.webp",
-      "related": [
-        "/kaiju-alpha/boss-guide/",
-        "/kaiju-alpha/unlocks-and-locations/",
-        "/kaiju-alpha/cells-and-leveling/",
-        "/kaiju-alpha/codes/",
-        "/kaiju-alpha/"
-      ],
-      "updated": "2026-12-23"
-    },
-    {
-      "slug": "boss-guide",
-      "url": "/kaiju-alpha/boss-guide/",
-      "file": "kaiju-alpha/boss-guide/index.html",
-      "lang": "en",
-      "short_title": "Boss Guide",
-      "title": "Kaiju Alpha Boss Guide — How to Beat Tiamat Boss",
-      "card_title": "Tiamat Boss Guide",
-      "card_desc": "Lobby BOSS button entry, 84,000 HP phases, stamina costs, and ABSORBING heal interrupts.",
-      "format": "location",
       "nav": true,
       "card": true,
       "card_order": 3,
       "footer": true,
       "plain": false,
-      "thumb": "/assets/kaiju-alpha/icons/godzilla-2024.webp",
+      "thumb": "/assets/kaiju-alpha/icons/destoroyah-final-form.webp",
       "related": [
-        "/kaiju-alpha/updates-and-schedule/",
-        "/kaiju-alpha/unlocks-and-locations/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/gamepasses/",
+        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/boss-guide/",
+        "/kaiju-alpha/"
+      ],
+      "updated": "2026-12-28"
+    },
+    {
+      "slug": "gamepasses",
+      "url": "/kaiju-alpha/gamepasses/",
+      "file": "kaiju-alpha/gamepasses/index.html",
+      "lang": "en",
+      "short_title": "Passes",
+      "title": "Kaiju Alpha Gamepasses — Burning, Thermo & Clone Alert",
+      "card_title": "Gamepasses & Clone Alert",
+      "card_desc": "Burning vs Thermonuclear vs Frostbite stats, Meltdown nerfs, and EMJEZ fake pack warning.",
+      "format": "other",
+      "nav": true,
+      "card": true,
+      "card_order": 4,
+      "footer": true,
+      "plain": false,
+      "thumb": "/assets/kaiju-alpha/icons/thermonuclear-godzilla.webp",
+      "related": [
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/updates-and-schedule/",
         "/kaiju-alpha/codes/",
         "/kaiju-alpha/"
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-28"
     },
     {
       "slug": "updates-and-schedule",
@@ -166,49 +191,74 @@
       "file": "kaiju-alpha/updates-and-schedule/index.html",
       "lang": "en",
       "short_title": "Updates",
-      "title": "Kaiju Alpha Update Schedule, Update 58 Log & Leaks",
-      "card_title": "Updates & Schedule",
-      "card_desc": "Release cadence, Update 58 patch log, Classic UI toggle, level-bug fixes, and Update 59 leaks.",
+      "title": "Kaiju Alpha Update Schedule, Dec 27 Closure & Patch 58",
+      "card_title": "Updates & Dec 27 Closure",
+      "card_desc": "Dec 27 Memorial closure announcement, EXDREAM split, Update 58 log, and EMJEZ check.",
       "format": "other",
       "nav": true,
       "card": true,
-      "card_order": 4,
+      "card_order": 5,
       "footer": true,
       "plain": false,
       "thumb": "/assets/kaiju-alpha/icons/godzilla-ultima.webp",
       "related": [
         "/kaiju-alpha/codes/",
+        "/kaiju-alpha/gamepasses/",
         "/kaiju-alpha/boss-guide/",
-        "/kaiju-alpha/tier-list/",
-        "/kaiju-alpha/cells-and-leveling/",
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/"
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-28"
+    },
+    {
+      "slug": "boss-guide",
+      "url": "/kaiju-alpha/boss-guide/",
+      "file": "kaiju-alpha/boss-guide/index.html",
+      "lang": "en",
+      "short_title": "Boss",
+      "title": "Kaiju Alpha Boss Guide — How to Beat Tiamat Boss",
+      "card_title": "Tiamat Boss Guide",
+      "card_desc": "Lobby BOSS button entry, 84,000 HP phases, stamina costs, and ABSORBING heal interrupts.",
+      "format": "location",
+      "nav": true,
+      "card": true,
+      "card_order": 6,
+      "footer": true,
+      "plain": false,
+      "thumb": "/assets/kaiju-alpha/icons/godzilla-2024.webp",
+      "related": [
+        "/kaiju-alpha/updates-and-schedule/",
+        "/kaiju-alpha/unlocks-and-locations/",
+        "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/kaiju-list/",
+        "/kaiju-alpha/"
+      ],
+      "updated": "2026-12-28"
     },
     {
       "slug": "cells-and-leveling",
       "url": "/kaiju-alpha/cells-and-leveling/",
       "file": "kaiju-alpha/cells-and-leveling/index.html",
       "lang": "en",
-      "short_title": "Cells & Builds",
+      "short_title": "Builds",
       "title": "Kaiju Alpha Cells Farming, Leveling & Skill Points",
       "card_title": "Cells, Leveling & Builds",
-      "card_desc": "Fast Cell assist farming, Update 58 5-stat 40-point Skill builds, Limit Break, and controls.",
+      "card_desc": "Fast Cell farming, 40-point Skill builds for top kaiju, Limit Break, and mobile controls.",
       "format": "beginner",
       "nav": true,
       "card": true,
-      "card_order": 5,
+      "card_order": 7,
       "footer": true,
       "plain": false,
       "thumb": "/assets/kaiju-alpha/icons/biollante.webp",
       "related": [
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/tier-list/",
+        "/kaiju-alpha/gamepasses/",
         "/kaiju-alpha/unlocks-and-locations/",
-        "/kaiju-alpha/codes/",
-        "/kaiju-alpha/boss-guide/",
         "/kaiju-alpha/"
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-28"
     },
     {
       "slug": "unlocks-and-locations",
@@ -222,18 +272,18 @@
       "format": "location",
       "nav": true,
       "card": true,
-      "card_order": 6,
+      "card_order": 8,
       "footer": true,
       "plain": false,
       "thumb": "/assets/kaiju-alpha/icons/monster-zero.webp",
       "related": [
+        "/kaiju-alpha/kaiju-list/",
         "/kaiju-alpha/boss-guide/",
         "/kaiju-alpha/tier-list/",
         "/kaiju-alpha/cells-and-leveling/",
-        "/kaiju-alpha/updates-and-schedule/",
         "/kaiju-alpha/"
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-28"
     },
     {
       "slug": "about",
@@ -248,7 +298,7 @@
       "footer": false,
       "plain": true,
       "thumb": "/assets/kaiju-alpha/promo/icon.webp",
-      "updated": "2026-12-23"
+      "updated": "2026-12-28"
     },
     {
       "slug": "contact",
@@ -263,7 +313,7 @@
       "footer": false,
       "plain": true,
       "thumb": "/assets/kaiju-alpha/promo/icon.webp",
-      "updated": "2026-12-23"
+      "updated": "2026-12-28"
     }
   ],
   "extra_hub_cards": []

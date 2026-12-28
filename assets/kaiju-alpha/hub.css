@@ -63,11 +63,11 @@
   object-fit: cover;
 }
 
-/* Hub Task Cards (6 cards before first H2 for F9 & mobile viewport budget) */
+/* Hub Task Cards (8 cards before first H2: desktop 4x2, mobile 2x4 symmetric grid) */
 .ka-task-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.8rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
   margin: 0 0 1.45rem;
 }
 body.ka-theme .ka-task-card {
