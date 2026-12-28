@@ -923,25 +923,32 @@ def build_weapons_page(pages_data: dict, codes_data: dict, db_data: dict, active
     calc_checks = []
     for item in priced_items:
         checked = " checked" if item["slug"] in {"salt-thrower", "heal-pistol"} else ""
+        reported_attr = ' data-reported="true"' if "reported" in item["cost_label"].lower() else ""
         calc_checks.append(
             f"""          <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--sew-surface-alt);border:2px solid var(--sew-border);border-radius:5px;cursor:pointer;">
-            <input type="checkbox" data-item-key="{html.escape(item['slug'])}" data-cost-worms="{item['cost_worms']}"{checked}>
+            <input type="checkbox" data-item-key="{html.escape(item['slug'])}" data-cost-worms="{item['cost_worms']}"{reported_attr}{checked}>
             <span><strong>{html.escape(item['name'])}</strong> ({html.escape(item['cost_label'])} · {html.escape(item['slot'])})</span>
           </label>"""
         )
 
     n_act = len(active_codes)
+    w_is_live = bool(codes_data.get("redemption_live", True))
     code_word_w = "code" if n_act == 1 else "codes"
-    if n_act > 0:
+    if w_is_live and n_act > 0:
         w_code_faq_a = f"Salt Thrower (300 Worms) plus Heal Pistol (2,000 Worms, community-reported) totals an estimated 2,300 Worms. Redeeming {n_act} active {code_word_w} covers {tw:,} Worms, leaving an estimated {max(2300 - tw, 0):,} Worms to farm in matches."
         w_loadout_note = f"Best early setup for Wave 1–8 farming. Estimated <strong>2,300 Worms</strong> total (Heal Pistol 2,000 community-reported; ~{max(2300 - tw, 0):,} Worms remaining after redeeming {n_act} <a href=\"/{SLUG}/codes/\">active {code_word_w}</a>)."
         w_calc_intro = f"Check the priced Weapon Locker items you want next and enter your current Worms balance (Heal Pistol uses its 2,000-Worm community-reported estimate). Toggle the active-code bonus ({tw:,} Worms from {n_act} live {code_word_w}) to estimate how many Worms remain to farm."
-        w_lead_tail = "and estimate your remaining Worms gap after redeeming codes."
-    else:
+        w_lead_tail = "and estimate your remaining Worms gap after redeeming active codes."
+    elif w_is_live:
         w_code_faq_a = "Salt Thrower (300 Worms) plus Heal Pistol (2,000 Worms, community-reported) totals an estimated 2,300 Worms. With 0 active promo codes listed right now, farm Surges and claim the Shop Watch Ad ladder to reach that target."
-        w_loadout_note = f"Best early setup for Wave 1–8 farming. Estimated <strong>2,300 Worms</strong> total (Heal Pistol 2,000 community-reported; 0 active code bonus currently listed—check <a href=\"/{SLUG}/codes/\">Shop Watch Ad rewards</a>)."
-        w_calc_intro = "Check the priced Weapon Locker items you want next and enter your current Worms balance (Heal Pistol uses its 2,000-Worm community-reported estimate) to see how many Worms remain to farm (0 active code bonus currently listed)."
-        w_lead_tail = "and estimate your remaining Worms gap with the budget calculator."
+        w_loadout_note = f"Best early setup for Wave 1–8 farming. Estimated <strong>2,300 Worms</strong> total (Heal Pistol 2,000 community-reported; 0 active promo codes listed right now—check <a href=\"/{SLUG}/codes/\">Shop Watch Ad rewards</a>)."
+        w_calc_intro = "Check the priced Weapon Locker items you want next and enter your current Worms balance (Heal Pistol uses its 2,000-Worm community-reported estimate) to see how many Worms remain to farm (0 active promo codes listed right now)."
+        w_lead_tail = "and estimate your remaining Worms gap with 0 active promo codes currently listed."
+    else:
+        w_code_faq_a = "Salt Thrower (300 Worms) plus Heal Pistol (2,000 Worms, community-reported) totals an estimated 2,300 Worms. Because code redemption is currently paused, farm Surges and claim the Shop Watch Ad ladder to reach that target."
+        w_loadout_note = f"Best early setup for Wave 1–8 farming. Estimated <strong>2,300 Worms</strong> total (Heal Pistol 2,000 community-reported; code redemption is paused—check the <a href=\"/{SLUG}/codes/\">code archive &amp; Watch Ad ladder</a>)."
+        w_calc_intro = "Check the priced Weapon Locker items you want next and enter your current Worms balance (Heal Pistol uses its 2,000-Worm community-reported estimate) to see how many Worms remain while code redemption is paused."
+        w_lead_tail = "and estimate your remaining Worms gap while code redemption is paused."
 
     faqs = [
         {
@@ -1082,7 +1089,7 @@ def build_weapons_page(pages_data: dict, codes_data: dict, db_data: dict, active
               </div>
               <div class="sew-slot-mini">
                 {img_tag('/assets/survive-evil-worms/icons/w-heal-pistol.webp', '', 'sew-icon-box')}
-                <div><span>Gadget · 2,000</span><strong>Heal Pistol</strong></div>
+                <div><span>Gadget · 2,000 est. (reported)</span><strong>Heal Pistol</strong></div>
               </div>
             </div>
             <p style="margin:0;">Hold mid-map spawns with Salt Thrower to tag and slow dozens of worms per Surge, switch to M1A1 Thompson for Worm Spiders, and fire Heal Pistol whenever health drops near 50%.</p>
@@ -1132,9 +1139,9 @@ def build_weapons_page(pages_data: dict, codes_data: dict, db_data: dict, active
 {chr(10).join(calc_checks)}
           </div>
           <div class="sew-calc-out" aria-live="polite">
-            <p style="margin:0 0 6px;">Selected Shopping List: <strong id="sew-calc-total">2,300 Worms (2 items)</strong></p>
+            <p style="margin:0 0 6px;">Selected Shopping List: <strong id="sew-calc-total">~2,300 Worms est. (2 items)</strong></p>
             <p style="margin:0 0 6px;">Available Worms: <strong id="sew-calc-have">{100 + tw:,} Worms</strong></p>
-            <p style="margin:0 0 6px;">Gap to Farm: <strong id="sew-calc-need">{max(2300 - (100 + tw), 0):,} Worms remaining</strong></p>
+            <p style="margin:0 0 6px;">Gap to Farm: <strong id="sew-calc-need">{'0 Worms remaining' if max(2300 - (100 + tw), 0) == 0 else f'~{max(2300 - (100 + tw), 0):,} Worms est. remaining'}</strong></p>
             <p id="sew-calc-note" style="margin:0;font-size:0.9rem;color:#d5cce0;"></p>
           </div>
         </form>
@@ -1343,15 +1350,20 @@ def build_beginner_page(pages_data: dict, codes_data: dict, active_codes: list[d
     tw, tt = sum_code_rewards(active_codes)
     rem_after_codes = max(2300 - tw, 0)
     n_act_b = len(active_codes)
+    b_is_live = bool(codes_data.get("redemption_live", True))
     code_word_b = "code" if n_act_b == 1 else "codes"
-    if n_act_b > 0:
+    if b_is_live and n_act_b > 0:
         b_step1 = f'<strong>Redeem active codes before your first wave:</strong> Open <strong>Shop</strong> and enter {n_act_b} <a href="/{SLUG}/codes/">working {code_word_b}</a> for an instant <strong>{tw:,} Worms and {tt} Tickets</strong>.'
         b_step5 = f'<strong>Save ~2,000 Worms (community-reported) for Heal Pistol:</strong> After active {code_word_b} and Salt Thrower, you need an estimated <strong>{rem_after_codes:,} farmed Worms</strong> to unlock <a href="/{SLUG}/weapons-and-loadouts/?item=heal-pistol#sew-gear-table">Heal Pistol</a> in Slot 4. Pop it whenever HP drops near 50%.'
         b_mistake1 = f'<strong>Skipping active codes and grinding bare-handed:</strong> Missing the {n_act_b} free {code_word_b} ({tw:,} Worms) delays Salt Thrower and Heal Pistol by multiple matches. Grab them on the <a href="/{SLUG}/codes/">Codes page</a> first.'
-    else:
-        b_step1 = f'<strong>Claim free Shop rewards before your first wave:</strong> Open <strong>Shop</strong>, check the <a href="/{SLUG}/codes/">Codes status page</a>, and clear the free Watch Ad ladder for early Worms and Tickets.'
+    elif b_is_live:
+        b_step1 = f'<strong>Claim free Shop rewards before your first wave:</strong> Open <strong>Shop</strong>, check the <a href="/{SLUG}/codes/">Codes tracker (0 active)</a>, and clear the free Watch Ad ladder for early Worms and Tickets.'
         b_step5 = f'<strong>Save ~2,000 Worms (community-reported) for Heal Pistol:</strong> Farm mid-map Surges with Salt Thrower until you reach the community-reported 2,000-Worm target to unlock <a href="/{SLUG}/weapons-and-loadouts/?item=heal-pistol#sew-gear-table">Heal Pistol</a> in Slot 4. Pop it whenever HP drops near 50%.'
-        b_mistake1 = f'<strong>Ignoring free Shop rewards:</strong> Check the <a href="/{SLUG}/codes/">Codes &amp; Watch Ad page</a> early so you do not miss free Worms, Tickets, or the Denim wrap.'
+        b_mistake1 = f'<strong>Ignoring free Shop rewards:</strong> Even with 0 active promo codes right now, check the <a href="/{SLUG}/codes/">Codes &amp; Watch Ad page</a> early so you do not miss free Worms, Tickets, or the Denim wrap.'
+    else:
+        b_step1 = f'<strong>Claim Watch Ad rewards while code redemption is paused:</strong> Open <strong>Shop</strong>, review the <a href="/{SLUG}/codes/">archived codes log</a>, and clear the free Watch Ad ladder for early Worms and Tickets.'
+        b_step5 = f'<strong>Save ~2,000 Worms (community-reported) for Heal Pistol:</strong> While code redemption is paused, farm mid-map Surges with Salt Thrower until you reach the community-reported 2,000-Worm target to unlock <a href="/{SLUG}/weapons-and-loadouts/?item=heal-pistol#sew-gear-table">Heal Pistol</a> in Slot 4. Pop it whenever HP drops near 50%.'
+        b_mistake1 = f'<strong>Ignoring Watch Ad rewards while codes are paused:</strong> Check the <a href="/{SLUG}/codes/">Code Archive &amp; Watch Ad page</a> early so you do not miss free Worms, Tickets, or the Denim wrap.'
 
     faqs = [
         {
@@ -1617,12 +1629,21 @@ def sync_media_manifest_used_on(outputs: dict[Path, str]) -> None:
     write_lf(mpath, json.dumps(manifest, ensure_ascii=False, indent=2))
 
 
-def sync_shared_files(pages_data: dict, db_data: dict, active_codes: list[dict]) -> None:
+def render_root_card_code_blurb(codes_data: dict, active_codes: list[dict]) -> str:
+    tw, tt = sum_code_rewards(active_codes)
+    is_live = bool(codes_data.get("redemption_live", True))
+    if is_live and active_codes:
+        return f"active codes ({tw:,} Worms &amp; {tt} Tickets)"
+    if is_live:
+        return "Shop code tracker (0 active) &amp; Watch Ad rewards"
+    return "code archive (redemption paused) &amp; Watch Ad rewards"
+
+
+def sync_shared_files(pages_data: dict, codes_data: dict, db_data: dict, active_codes: list[dict]) -> None:
     all_files = sorted(p["file"] for p in pages_data["pages"])
     content_files = sorted(p["file"] for p in pages_data["pages"] if not p.get("plain"))
     trust_files = sorted(p["file"] for p in pages_data["pages"] if p.get("plain"))
     prefix = f"{SLUG}/"
-    tw, tt = sum_code_rewards(active_codes)
 
     # 1. config/integrations.json
     cfg_path = ROOT / "config" / "integrations.json"
@@ -1707,11 +1728,7 @@ def sync_shared_files(pages_data: dict, db_data: dict, active_codes: list[dict])
         idx_text,
         flags=re.S,
     )
-    code_blurb = (
-        f"active codes ({tw:,} Worms &amp; {tt} Tickets)"
-        if active_codes
-        else "Shop code status &amp; Watch Ad rewards"
-    )
+    code_blurb = render_root_card_code_blurb(codes_data, active_codes)
     sew_card = (
         f'                <a href="/{SLUG}/" class="panel guide-card p-5 flex items-start gap-4 no-underline text-inherit">\n'
         f'                    <img src="/assets/{SLUG}/promo/icon.webp" alt="Survive Evil Worms game hub" width="64" height="64" loading="lazy" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-gray-700">\n'
@@ -1805,14 +1822,21 @@ def run_self_tests(pages_data: dict, codes_data: dict, db_data: dict) -> None:
             assert forbidden not in docs0[k], f"Zero-code state leaked {forbidden!r} on {k}"
     assert "0 active codes" in docs0["codes"]
     assert "Code Tracker &amp; Shop Redeem Steps" in docs0["hub"]
+    assert "0 active promo codes currently listed" in docs0["weapons"]
+    assert "Codes tracker (0 active)" in docs0["beginner"]
+    assert render_root_card_code_blurb(c_zero, act0) == "Shop code tracker (0 active) &amp; Watch Ad rewards"
 
-    # Paused state: codes move to expired archive on codes page; hub/weapons/beginner never show active code bonus or live-code prompts
+    # Paused state: codes move to expired archive on codes page; hub/weapons/beginner/root card reflect paused state
     c_paused = copy.deepcopy(codes_data)
     c_paused["redemption_live"] = False
     act_p, exp_p, _, docs_p = render_all_content(c_paused, as_of_now)
     assert len(act_p) == 0 and len(exp_p) == 2
     assert "Code redemption paused" in docs_p["codes"]
     assert "Code Redemption Status &amp; Archive" in docs_p["hub"]
+    assert "while code redemption is paused" in docs_p["weapons"]
+    assert "while code redemption is paused" in docs_p["beginner"]
+    assert render_root_card_code_blurb(c_paused, act_p) == "code archive (redemption paused) &amp; Watch Ad rewards"
+    assert render_root_card_code_blurb(codes_data, act) == "active codes (1,250 Worms &amp; 10 Tickets)"
     for k in ("hub", "weapons", "beginner"):
         for forbidden in (
             "WEAPONSFORYOU",
@@ -1917,7 +1941,7 @@ def main() -> None:
         print(f"WROTE {out_path.relative_to(ROOT).as_posix()} ({len(content)} chars)")
 
     if args.sync_shared:
-        sync_shared_files(pages_data, db_data, active_codes)
+        sync_shared_files(pages_data, codes_data, db_data, active_codes)
         print("SYNCED shared host files (integrations.json, sitemap.xml, index.html, privacy-policy/index.html)")
 
     if args.sync_manifest:

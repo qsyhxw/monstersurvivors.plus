@@ -1399,7 +1399,7 @@
       "checks": [
         {
           "attrs": {
-            "src": "/assets/survive-evil-worms/hub.js?v=58ee7885"
+            "src": "/assets/survive-evil-worms/hub.js?v=472ec3b4"
           },
           "boolean_attrs": [
             "defer"

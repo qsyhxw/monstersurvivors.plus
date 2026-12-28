@@ -248,6 +248,7 @@
       var seen = {};
       var totalCost = 0;
       var picked = 0;
+      var hasEstimated = false;
       for (var i = 0; i < targetChecks.length; i++) {
         var cb = targetChecks[i];
         if (!cb.checked) continue;
@@ -257,24 +258,33 @@
         var c = parseInt(cb.getAttribute("data-cost-worms") || "0", 10) || 0;
         totalCost += c;
         picked++;
+        if (cb.getAttribute("data-reported") === "true") hasEstimated = true;
       }
 
       var need = totalCost > have ? totalCost - have : 0;
-      if (outTotal) outTotal.textContent = totalCost.toLocaleString("en-US") + " Worms (" + picked + " items)";
+      var itemWord = picked === 1 ? "item" : "items";
+      var estPrefix = hasEstimated && totalCost > 0 ? "~" : "";
+      var estSuffix = hasEstimated && totalCost > 0 ? " est." : "";
+      if (outTotal) outTotal.textContent = estPrefix + totalCost.toLocaleString("en-US") + " Worms" + estSuffix + " (" + picked + " " + itemWord + ")";
       if (outHave) outHave.textContent = have.toLocaleString("en-US") + " Worms";
-      if (outNeed) outNeed.textContent = need.toLocaleString("en-US") + " Worms remaining";
+      if (outNeed) {
+        outNeed.textContent = need === 0
+          ? "0 Worms remaining"
+          : (hasEstimated ? "~" : "") + need.toLocaleString("en-US") + " Worms" + (hasEstimated ? " est." : "") + " remaining";
+      }
       if (outNote) {
-        var needTxt = need.toLocaleString("en-US");
+        var needTxt = (hasEstimated ? "~" : "") + need.toLocaleString("en-US");
+        var estClause = hasEstimated ? " (includes community-reported Heal Pistol price)" : "";
         if (picked === 0) {
           outNote.textContent = "Select at least one priced item above to compute your Worms gap.";
         } else if (need === 0) {
-          outNote.textContent = "You already have enough Worms for this shopping list.";
+          outNote.textContent = "You already have enough Worms for this shopping list" + estClause + ".";
         } else if (codeBonus > 0 && codesChk && !codesChk.checked) {
-          outNote.textContent = "Check the active code bonus above (+" + codeBonus.toLocaleString("en-US") + " Worms) if you have not redeemed codes yet, or farm mid-map Surges to close the remaining " + needTxt + " Worms.";
+          outNote.textContent = "Check the active code bonus above (+" + codeBonus.toLocaleString("en-US") + " Worms) if you have not redeemed codes yet, or farm mid-map Surges to close the remaining " + needTxt + " Worms" + estClause + ".";
         } else if (codeBonus > 0 && codesChk && codesChk.checked) {
-          outNote.textContent = "Your available total already includes the active code bonus. Farm mid-map Surges with Salt Thrower to close the remaining " + needTxt + " Worms.";
+          outNote.textContent = "Your available total already includes the active code bonus. Farm mid-map Surges with Salt Thrower to close the remaining " + needTxt + " Worms" + estClause + ".";
         } else {
-          outNote.textContent = "No active code bonus is currently listed. Farm mid-map Surges and claim the Shop Watch Ad ladder to close the remaining " + needTxt + " Worms.";
+          outNote.textContent = "No active code bonus is currently listed. Farm mid-map Surges and claim the Shop Watch Ad ladder to close the remaining " + needTxt + " Worms" + estClause + ".";
         }
       }
     }
