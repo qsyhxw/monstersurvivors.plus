@@ -1409,6 +1409,31 @@
           "tag": "script"
         }
       ]
+    },
+    {
+      "id": "umami-sitewide",
+      "kind": "analytics",
+      "enabled": true,
+      "authorization": "2026-12-29 user-authorized self-hosted Umami (stats.megabonk.org) tag on all public HTML pages.",
+      "include": [
+        "**/*.html",
+        "**/*.htm"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "tag": "script",
+          "attrs": {
+            "src": "https://stats.megabonk.org/script.js",
+            "data-website-id": "ab383850-c084-4c56-ac64-e93771f23b28"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "location": "head",
+          "count": 1
+        }
+      ]
     }
   ]
 }
